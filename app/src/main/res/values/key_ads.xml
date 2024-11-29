@@ -2,41 +2,41 @@
 
 <resources>
 
-    <string name="id_ads_app" translatable="false">ca-app-pub-4291449379740467~5201613022</string>//
-    <string name="key_ads_inter_splash" translatable="false">ca-app-pub-4291449379740467/9844830963</string>//
-    <string name="key_ads_inter_splash_high" translatable="false">ca-app-pub-4291449379740467/1090977626</string>//
-    <string name="key_ads_inter_home" translatable="false">ca-app-pub-4291449379740467/4532794537</string>//
-    <string name="key_ads_inter_select_photo" translatable="false">ca-app-pub-4291449379740467/4228146979</string>//
+    <string name="id_ads_app" translatable="false">ca-app-pub-9678478338298312~7433583171</string>//
+    <string name="key_ads_inter_splash" translatable="false">ca-app-pub-9678478338298312/1534588925</string>//
+    <string name="key_ads_inter_splash_high" translatable="false">ca-app-pub-9678478338298312/1398296478</string>//
+    <string name="key_ads_inter_home" translatable="false">ca-app-pub-9678478338298312/5282262241</string>//
+    <string name="key_ads_inter_select_photo" translatable="false">ca-app-pub-9678478338298312/2931431070</string>//
 
-    <string name="key_ads_native_language" translatable="false">ca-app-pub-4291449379740467/2946854891</string>//
-    <string name="key_ads_native_setting" translatable="false">ca-app-pub-4291449379740467/4093551074</string>
-    <string name="key_ads_native_language_high" translatable="false">ca-app-pub-4291449379740467/7027095930</string>//
-    <string name="key_ads_native_language_dup" translatable="false">ca-app-pub-4291449379740467/6639823368</string>
-    <string name="key_ads_native_language_dup_high" translatable="false">ca-app-pub-4291449379740467/6134786286</string>
-    <string name="key_ads_native_onboard_1" translatable="false">ca-app-pub-4291449379740467/5162084575</string>//
-    <string name="key_ads_native_onboard_2" translatable="false">ca-app-pub-4291449379740467/2479951039</string>//
-    <string name="key_ads_native_onboard_3" translatable="false">ca-app-pub-4291449379740467/1358570937</string>//
-    <string name="key_ads_banner" translatable="false">ca-app-pub-4291449379740467/3278027387</string>//
-    <string name="key_ads_collapsible_banner" translatable="false">ca-app-pub-4291449379740467/9843435737</string>//
-    <string name="key_ads_resume" translatable="false">ca-app-pub-4291449379740467/4451508250</string>//
+    <string name="key_ads_native_language" translatable="false">ca-app-pub-9678478338298312/8355148143</string>//
+    <string name="key_ads_native_setting" translatable="false">ca-app-pub-9678478338298312/9889792917</string>
+    <string name="key_ads_native_language_high" translatable="false">ca-app-pub-9678478338298312/1398296478</string>//
+    <string name="key_ads_native_language_dup" translatable="false">ca-app-pub-9678478338298312/4899118861</string>
+    <string name="key_ads_native_language_dup_high" translatable="false">ca-app-pub-9678478338298312/6441502491</string>
+    <string name="key_ads_native_onboard_1" translatable="false">ca-app-pub-9678478338298312/7772133139</string>//
+    <string name="key_ads_native_onboard_2" translatable="false">ca-app-pub-9678478338298312/8742160959</string>//
+    <string name="key_ads_native_onboard_3" translatable="false">ca-app-pub-9678478338298312/9113696041</string>//
+    <string name="key_ads_banner" translatable="false">ca-app-pub-9678478338298312/6459051467</string>//
+    <string name="key_ads_collapsible_banner" translatable="false">ca-app-pub-9678478338298312/5027685768</string>//
+    <string name="key_ads_resume" translatable="false">ca-app-pub-9678478338298312/9608621699</string>//
 
-    <string name="key_ads_native_select_photo_view" translatable="false">ca-app-pub-4291449379740467/3278027387</string>//
-    <string name="key_ads_native_select_photo_view_high" translatable="false">ca-app-pub-4291449379740467/3278027387</string>//
-    <string name="key_ads_native_arrange_photo_view" translatable="false">ca-app-pub-4291449379740467/3278027387</string>//
+    <string name="key_ads_native_select_photo_view" translatable="false">ca-app-pub-9678478338298312/2353982042</string>//
+    <string name="key_ads_native_select_photo_view_high" translatable="false">ca-app-pub-9678478338298312/1165125080</string>//
+    <string name="key_ads_native_arrange_photo_view" translatable="false">ca-app-pub-9678478338298312/9997604123</string>//
 
-    <string name="key_ads_native_result" translatable="false">ca-app-pub-4291449379740467/1174608221</string>//
+    <string name="key_ads_native_result" translatable="false">ca-app-pub-9678478338298312/4491363672</string>//
 
-    <string name="key_ads_reward_download" translatable="false">ca-app-pub-4291449379740467/2487689896</string>//
-    <string name="key_ads_reward_save_video" translatable="false">ca-app-pub-4291449379740467/7923979280</string>//
-    <string name="native_popup_loading_result" translatable="false">ca-app-pub-4291449379740467/3912036911</string>//
+    <string name="key_ads_reward_download" translatable="false">ca-app-pub-9678478338298312/4735740402</string>//
+    <string name="key_ads_reward_save_video" translatable="false">ca-app-pub-9678478338298312/2301148756</string>//
+    <string name="native_popup_loading_result" translatable="false">ca-app-pub-9678478338298312/2446315535</string>//
 
-    <string name="key_ads_banner_splash" translatable="false">ca-app-pub-4291449379740467/1964945711</string>//
-    <string name="key_native_onboard_full_src" translatable="false">ca-app-pub-4291449379740467/4966513577</string>//
-    <string name="key_ads_native_my_project_view" translatable="false">ca-app-pub-4291449379740467/1467387732</string>
-    <string name="key_native_my_projects" translatable="false">ca-app-pub-4291449379740467/7628767136</string>//
-    <string name="native_home" translatable="false">ca-app-pub-4291449379740467/9293202599</string>
-    <string name="key_ads_native_progress" translatable="false">ca-app-pub-4291449379740467/1168004831</string>
-    <string name="key_ads_native_create_success" translatable="false">ca-app-pub-4291449379740467/4285122761</string>
+    <string name="key_ads_banner_splash" translatable="false">ca-app-pub-9678478338298312/2613938125</string>//
+    <string name="key_native_onboard_full_src" translatable="false">ca-app-pub-9678478338298312/5090690552</string>//
+    <string name="key_ads_native_my_project_view" translatable="false">ca-app-pub-9678478338298312/3927019792</string>
+    <string name="key_native_my_projects" translatable="false">ca-app-pub-9678478338298312/8838363878</string>//
+    <string name="native_home" translatable="false">ca-app-pub-9678478338298312/6838988126</string>
+    <string name="key_ads_native_progress" translatable="false">ca-app-pub-9678478338298312/4871773096</string>
+    <string name="key_ads_native_create_success" translatable="false">ca-app-pub-9678478338298312/1576086994</string>
 
 </resources>
 
