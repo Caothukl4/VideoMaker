@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/match_match"
+    android:orientation="vertical">
+
+    <RelativeLayout
+        android:id="@+id/toolbar"
+        style="@style/match_wrap"
+        android:background="@color/bg_color_app_dark"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            style="@style/match_match"
+            android:layout_height="?actionBarSize"
+            android:layout_centerInParent="true"
+            android:layout_gravity="center"
+            android:gravity="start">
+
+            <com.slideshow.maker.features.widget.TextViewApp
+                android:id="@+id/selected_album"
+                style="@style/text_wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginStart="?actionBarSize"
+                android:gravity="center"
+                android:text="@string/label_selected_images"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_15sdp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/back"
+            android:layout_width="?actionBarSize"
+            android:layout_height="?actionBarSize"
+            android:padding="@dimen/_14sdp"
+            android:src="@drawable/ic_back"
+            android:visibility="visible" />
+
+        <com.slideshow.maker.features.widget.TextViewApp
+            android:id="@+id/btnNext"
+            style="@style/text_wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_gravity="center"
+            android:layout_marginStart="?actionBarSize"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:background="@drawable/bg_round_button_app"
+            android:gravity="center"
+            android:paddingHorizontal="@dimen/_12sdp"
+            android:paddingVertical="@dimen/_5sdp"
+            android:text="@string/next"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_10sdp"
+            android:textStyle="bold" />
+    </RelativeLayout>
+
+    <RelativeLayout
+        style="@style/match_match"
+        android:background="@color/white"
+        android:orientation="vertical">
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/listPhoto"
+            style="@style/match_wrap"
+            android:layout_above="@+id/itemAds"
+            android:background="@drawable/vb_circle_action"
+            app:cardBackgroundColor="#F6F6F8"
+            app:cardCornerRadius="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <com.slideshow.maker.features.widget.TextViewApp
+                    android:id="@+id/tv_tip"
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/bg_color_app_dark"
+                    android:gravity="center|start"
+                    android:padding="@dimen/_10sdp"
+                    android:text="@string/drag_drop"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_12sdp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_80sdp"
+                    android:background="@color/bg_color_app_dark"
+                    android:orientation="horizontal">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/photo_add_float"
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="@dimen/_30sdp"
+                        android:layout_gravity="center"
+                        android:layout_margin="@dimen/_10sdp"
+                        android:src="@drawable/vb_ic_add"
+                        android:visibility="visible" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/recyclerPhoto"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_80sdp"
+                        android:layout_gravity="center" />
+                </LinearLayout>
+
+
+            </LinearLayout>
+
+
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/big_photo_container"
+            style="@style/match_match"
+            android:layout_above="@id/listPhoto"
+            android:layout_alignParentTop="true"
+            app:cardBackgroundColor="@color/backgroundEditActivitySecondary"
+            app:cardCornerRadius="0dp">
+
+            <com.slideshow.maker.viewsvideo.VideoMaker_RoundRectView
+                android:id="@+id/llRecyclerView"
+                android:layout_width="fill_parent"
+                android:layout_height="fill_parent"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/imageViewPhoto"
+                    android:layout_width="fill_parent"
+                    android:layout_height="fill_parent" />
+            </com.slideshow.maker.viewsvideo.VideoMaker_RoundRectView>
+
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/btnEditPhoto"
+                android:layout_width="@dimen/_45sdp"
+                android:layout_height="@dimen/_45sdp"
+                android:layout_gravity="bottom|center|right"
+                android:layout_margin="@dimen/_10sdp"
+                android:src="@drawable/vb_ic_edit_photo"
+                android:visibility="visible"
+                tools:ignore="RtlHardcoded" />
+
+
+        </androidx.cardview.widget.CardView>
+
+        <FrameLayout
+            android:id="@+id/itemAds"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:gravity="center">
+
+            <com.slideshow.maker.ads.banner.BannerNativeSmallLightView
+                android:id="@+id/bannerNative"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:banner_light_has_ads="true"
+                app:banner_light_key="@string/key_ads_native_arrange_photo_view" />
+        </FrameLayout>
+    </RelativeLayout>
+</LinearLayout>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/match_match">
+
+    <LinearLayout
+        style="@style/match_match"
+        android:layout_gravity="center"
+        android:background="@color/bg_color_app_dark"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <de.hdodenhof.circleimageview.CircleImageView
+            android:layout_width="@dimen/_120sdp"
+            android:layout_height="@dimen/_120sdp"
+            android:src="@drawable/ic_splash_2"
+            />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="30dp"
+            android:gravity="center"
+            android:text="@string/app_name"
+            android:textAlignment="center"
+            android:textColor="@color/test22"
+            android:textSize="@dimen/_16sdp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        style="@style/match_wrap"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ProgressBar
+            android:id="@+id/progress"
+            style="@style/CustomerHorizontal"
+            android:layout_width="@dimen/_180sdp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:layout_marginBottom="@dimen/_20sdp"
+            android:indeterminate="true"
+            android:indeterminateTint="@color/imagepicker_snack_bar_message"
+            android:indeterminateTintMode="src_in" />
+
+        <com.slideshow.maker.ads.banner.AdsBannerView
+            android:id="@+id/banner"
+            style="@style/match_wrap"
+            android:background="@color/white"
+            android:visibility="gone"
+            app:abv_key="@string/key_ads_banner_splash"
+            app:banner_load_before_ads="false" />
+    </LinearLayout>
+</RelativeLayout>
+

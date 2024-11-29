@@ -1,0 +1,291 @@
+<resources>
+    <string name="app_name" translatable="false">Photo Video Maker</string>
+
+    <string name="privacy" translatable="false">https://www.google.com/</string>
+
+    <string name="BannerAdID" translatable="false">/6499/example/banner</string>
+    <string name="FullscreenAdID" translatable="false">/6499/example/interstitial</string>
+    <string name="Admob" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
+
+    <string name="share_app_text" translatable="false">Hi! I\'m using</string>
+    <string name="share_firends" translatable="false">Share with Friends</string>
+    <string name="app_name_string" translatable="false">Story Maker</string>
+    <string name="if_you_go_back_you_will_lose_your_photo" translatable="false">If you go back, you will lose your photo.</string>
+    <string name="max_item" translatable="false">Too much item</string>
+    <string name="app_not_install" translatable="false">Cannot find this App, please download and try it again</string>
+    <string name="appbar_scrolling_view_behavior" translatable="false">com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior</string>
+    <string name="bottom_sheet_behavior" translatable="false">com.google.android.material.bottomsheet.BottomSheetBehavior</string>
+
+    <string name="com_facebook_loading" translatable="true">Loading...</string>
+    <string name="discard" translatable="false">Discard</string>
+    <string name="discard_movie" translatable="false">Discard?</string>
+    <string name="doubletap" translatable="false"></string>
+    <string name="drag_drop" translatable="false">Hold and move to re-arrange the photos</string>
+    <string name="duration_title" translatable="false">Duration each Photo</string>
+
+
+    <string name="if_you_go_back_you_will_lose_your_movie" translatable="false">This movie will be canceled</string>
+    <string name="keep" translatable="false">Keep</string>
+
+    <string name="my_music" translatable="false">My Music</string>
+    <string name="next" translatable="false">Next</string>
+
+    <string name="rating_dialog_experience" translatable="false">We are a team working extremely hard to give you the best apps for free.
+        Your 5-Stars are better than anything in the world!
+    </string>
+
+    <string name="rating_dialog_feedback_title" translatable="false">Feedback</string>
+    <string name="rating_dialog_maybe_later" translatable="false">Maybe later</string>
+    <string name="rating_dialog_submit" translatable="false">Submit</string>
+    <string name="s1" translatable="false">Save image</string>
+    <string name="s2" translatable="false">Allow Ad to store image in Picture gallery?</string>
+    <string name="s3" translatable="false">Accept</string>
+    <string name="s4" translatable="false">Decline</string>
+    <string name="s5" translatable="false">Create calendar event</string>
+    <string name="s6" translatable="false">Allow Ad to create a calendar event?</string>
+    <string name="s7" translatable="false">Test Ad</string>
+    <string name="search_menu_title" translatable="false">Search</string>
+    <string name="select_photos" translatable="false">Select Photos</string>
+    <string name="share_this" translatable="false">Share to Friends</string>
+    <string name="status_bar_notification_info_overflow" translatable="false">999+</string>
+    <string name="str_duration" translatable="false">Duration</string>
+    <string name="str_filter" translatable="false">Filter</string>
+    <string name="str_frame" translatable="false">Frame</string>
+    <string name="str_gradient" translatable="false">Gradient</string>
+    <string name="str_leftright" translatable="false">LeftRight</string>
+    <string name="str_music" translatable="false"> Add Music</string>
+    <string name="str_new_video" translatable="false">Create new</string>
+    <string name="str_random" translatable="false">Random</string>
+    <string name="str_ratio" translatable="false">Ratio</string>
+    <string name="str_saving_video" translatable="false">Save</string>
+    <string name="str_saving_video_new" translatable="false">Saving your video...</string>
+    <string name="str_scale" translatable="false">Scale</string>
+    <string name="str_thaw" translatable="false">Thaw</string>
+    <string name="str_tranlation" translatable="false">Translation</string>
+    <string name="str_transfer" translatable="false">Transition</string>
+    <string name="str_updown" translatable="false">UpDown</string>
+    <string name="str_window" translatable="false">Window</string>
+    <string name="try_again" translatable="false">Try again!</string>
+    <string name="more_than_3_photos" translatable="false">Need more than 3 photos</string>
+    <string name="maxtext" translatable="false">Too much item</string>
+    <string name="text_0_star" translatable="false">We are working hard for a better user experience. We’d greatly appreciate if you can rate us.</string>
+    <string name="text_1_star" translatable="false">Please give us some feedback.</string>
+    <string name="text_2_star" translatable="false">Please give us some feedback.</string>
+    <string name="text_3_star" translatable="false">Please give us some feedback.</string>
+    <string name="text_4_star" translatable="false">Thanks for your feedback.</string>
+    <string name="text_5_star" translatable="false">Thanks for your feedback.</string>
+    <string name="text_recommend_5_star" translatable="false">The best we can get :)</string>
+    <string name="rating_hint" translatable="false">Please leave feedback to help us improve product</string>
+
+    <string name="title_1_star" translatable="false">Oh, no!</string>
+    <string name="title_2_star" translatable="false">Oh, no!</string>
+    <string name="title_3_star" translatable="false">Oh, no!</string>
+    <string name="title_4_star" translatable="false">We like you too!</string>
+    <string name="title_5_star" translatable="false">We like you too!</string>
+
+    <string name="label_skip" translatable="false">Skip</string>
+    <string name="label_next" translatable="false">Next</string>
+    <string name="label_get_started" translatable="false">Get Started</string>
+    <string name="select_language" translatable="false">Languages</string>
+    <string name="label_home" translatable="false">Photo Video Maker</string>
+    <string name="label_play_tooltips" translatable="false">Play</string>
+    <string name="label_delete_tooltips" translatable="false">Delete</string>
+    <string name="label_headers_delete_project_dialog" translatable="false">Delete this video</string>
+    <string name="label_body_delete_project_dialog" translatable="false">This action cannot be undone</string>
+    <string name="label_confirm_delete_project_dialog" translatable="false">Confirm</string>
+    <string name="label_recent_projects" translatable="false">Project</string>
+    <string name="label_my_projects" translatable="false">Projects</string>
+    <string name="label_click_new_project_to_create_your_video" translatable="false">Click “New Project” to create your video</string>
+    <string name="label_ready_to_create_own_video" translatable="false">Ready to create own video</string>
+    <string name="label_new_project" translatable="false">New Project</string>
+    <string name="label_setting" translatable="false">Setting</string>
+    <string name="label_language" translatable="false">Language</string>
+    <string name="label_term_of_service" translatable="false">About us</string>
+    <string name="label_privacy_policy" translatable="false">Privacy Policy</string>
+    <string name="label_contact_us" translatable="false">Contact us</string>
+    <string name="label_selected_images" translatable="false">Selected images</string>
+    <string name="label_edit_image" translatable="false">Edit image</string>
+    <string name="label_video_preview" translatable="false">Video preview</string>
+    <string name="label_video_creation" translatable="false">Video creation</string>
+    <string name="label_top_feature" translatable="false">Top Feature</string>
+    <string name="label_2s" translatable="false">2s</string>
+    <string name="label_3s" translatable="false">3s</string>
+    <string name="label_5s" translatable="false">5s</string>
+    <string name="label_6s" translatable="false">6s</string>
+    <string name="label_8s" translatable="false">8s</string>
+    <string name="label__4s" translatable="false">4s</string>
+    <string name="label_share" translatable="false">Share</string>
+    <string name="label_download" translatable="false">DOWNLOAD</string>
+    <string name="label_watch_ad_to_download_video" translatable="false">Watch ad to download video</string>
+    <string name="label_video_created" translatable="false">Video created</string>
+    <string name="label_save_video_successfully" translatable="false">Save video successfully!</string>
+    <string name="label_project_s_name" translatable="false">Project’s Name</string>
+    <string name="label_watch_ad_to_save_video" translatable="false">Watch ad to save video</string>
+    <string name="label_enter_name_of_video" translatable="false">Enter name of video</string>
+    <string name="label_duration" formatted="false" translatable="false">Duration : %s</string>
+    <string name="label_last_edited" formatted="false" translatable="false">Last edited %s</string>
+    <string name="label_created_on_video" formatted="false" translatable="false">Created on %s</string>
+    <string name="label_input_your_text" translatable="false">Input your text</string>
+    <string name="label_cancel" translatable="false">Cancel</string>
+    <string name="label_add" translatable="false">ADD</string>
+    <string name="label_add_text_into_your_image" translatable="false">Add text into your image</string>
+    <string name="label_video_not_saved_yet" translatable="false">Video not saved yet!</string>
+    <string name="label_are_you_sure_to_go_back_before_save_this_video" translatable="false">Are you sure to go back before save this video?</string>
+    <string name="label_discard" translatable="false">Discard</string>
+    <string name="label_stay_here" translatable="false">Stay Here</string>
+    <string name="label_install" translatable="false">Install</string>
+    <string name="label_loading_ads" translatable="false">Loading ad...</string>
+    <string name="label_share_to" translatable="false">Share to</string>
+    <string name="label_ad" translatable="false">Ad</string>
+    <string name="facebook_app_id" translatable="false">477604901620032</string>
+    <string name="facebook_client_token" translatable="false">4246c6ab6f342318d633d0a717fe92a2</string>
+
+    <string name="imagepicker_action_ok" translatable="false">OK</string>
+
+    <string name="imagepicker_action_cancel" translatable="false">CANCEL</string>
+
+    <string name="imagepicker_title_folder" translatable="false">All media</string>
+
+    <string name="imagepicker_text_gif" translatable="false">GIF</string>
+
+    <string name="imagepicker_error_no_camera" translatable="false">No camera found.</string>
+    <string name="imagepicker_error_camera" translatable="false">Could not open camera.</string>
+
+    <string name="imagepicker_msg_no_image" translatable="false">No image available.</string>
+    <string name="imagepicker_msg_no_photo_access_permission" translatable="false">Please allow permission to access photos and media.</string>
+    <string name="imagepicker_msg_no_camera_permission" translatable="false">Please allow permission to access camera.</string>
+    <string name="imagepicker_msg_selection_limit" translatable="false">You have reached the limit number of images.</string>
+    <string name="see_all" translatable="false">See all</string>
+    <string name="view_all" translatable="false">View all</string>
+    <string name="empty_project" translatable="false">You don’t have any projects right now</string>
+    <string name="create_new_project" translatable="false">Start Now</string>
+    <string name="label_processing" translatable="false">Saving your video...</string>
+    <string name="label_your_video_will_be_created_soon" translatable="false">Your video will be created soon!</string>
+    <string name="label_creating_video_percent" translatable="false">Creating video</string>
+    <string name="label_created_successfully" translatable="false">Save video successfully!</string>
+    <string name="label_or" translatable="false">or</string>
+    <string name="label_your_video_be_saved" translatable="false">Your video has been saved!</string>
+    <string name="label_go_to_project" translatable="false">My project</string>
+
+    <string name="filter_video" translatable="false">Filter Video</string>
+    <string name="format_video" translatable="false">Format Video</string>
+    <string name="video_mp3" translatable="false">Video MP3</string>
+    <string name="add_audio" translatable="false">Add Audio</string>
+    <string name="adjust_video" translatable="false">Adjust Video</string>
+    <string name="duration_video" translatable="false">Duration Video</string>
+    <string name="selectedLanguageText" translatable="false">English</string>
+
+    <string name="facebook_success" translatable="false">Sent event facebook success.</string>
+    <string name="facebook_error" translatable="false">Sent event facebook error</string>
+
+    <string name="create_your_own_story" translatable="false">Create Your Own Story</string>
+    <string name="studio" translatable="false">Studio</string>
+
+
+    <string name="music_edit" translatable="false">Music Edit</string>
+
+    <string name="label_go_to_projects" translatable="false">New Project</string>
+    <string name="create_new_projects" translatable="false">My Projects</string>
+
+    <string name="imagepicker_title_images" translatable="false">All Media</string>
+
+
+    <string name="show_inter_ad" translatable="false">This action can contain ads.</string>
+    <string name="show_inter_ad_error" translatable="false">This action can contain ads error</string>
+
+    <string name="fr_image_1" translatable="false">Daily</string>
+    <string name="fr_image_2" translatable="false">Birthday</string>
+    <string name="fr_image_3" translatable="false">Love</string>
+    <string name="fr_image_4" translatable="false">Halloween</string>
+    <string name="fr_image_5" translatable="false">Christmas</string>
+    <string name="fr_image_6" translatable="false">New year</string>
+
+
+
+
+    <string name="edit_photo" translatable="false">Done</string>
+    <string name="text_image_1" translatable="false">Bold</string>
+    <string name="text_image_2" translatable="false">Medium</string>
+    <string name="text_image_3" translatable="false">Italic</string>
+    <string name="text_spacing_1" translatable="false">Letter spacing</string>
+    <string name="text_spacing_2" translatable="false">Line height</string>
+    <string name="text_stroke" translatable="false">Width</string>
+    <string name="text_editor" translatable="false">ADD</string>
+    <string name="item_music" translatable="false">Happy</string>
+
+    <string name="item_recent_project" translatable="false">Time lapse</string>
+
+    <string name="popup_rating" translatable="false">Rate us</string>
+    <string name="popup_rating_2" translatable="false">Cancel</string>
+    <string name="view_music" translatable="false">Select music</string>
+
+    <string name="imagepicker_title_image" translatable="false">All Media</string>
+    <string name="imagepicker_action_done" translatable="false">DONE</string>
+
+    <string name="text_exit" translatable="false">Are You Sure To Exit?</string>
+
+    <string name="text_exit_2" translatable="false">Exit</string>
+    <string name="text_custom" translatable="false">Please select one language</string>
+
+    <string name="text_dialog_rate_1" translatable="false">Enjoy Our App?</string>
+    <string name="text_dialog_rate_2" translatable="false">If you enjoy using our app.Would you Mind \n rating us on the play store?</string>
+    <string name="text_dialog_rate_3" translatable="false">Rate Now</string>
+    <string name="text_dialog_rate_4" translatable="false">No Thanks </string>
+
+    <string name="text_overlays_1" translatable="false">Phrases</string>
+    <string name="text_overlays_2" translatable="false">Food</string>
+    <string name="text_overlays_3" translatable="false">Love</string>
+    <string name="text_overlays_4" translatable="false">Christmas</string>
+    <string name="text_overlays_5" translatable="false">Sayings</string>
+    <string name="text_overlays_6" translatable="false">Summer</string>
+    <string name="text_overlays_7" translatable="false">Winter</string>
+    <string name="text_overlays_8" translatable="false">Travel</string>
+    <string name="text_overlays_9" translatable="false">Motivation</string>
+
+    <string name="text_movie_music_1" translatable="false">Current Song</string>
+    <string name="text_movie_music_2" translatable="false">Default Musics</string>
+    <string name="text_movie_music_3" translatable="false">My Musics</string>
+    <string name="text_font" translatable="false">Sample font</string>
+
+    <string name="move_activity" translatable="false">You need to enter the name of the video</string>
+
+
+    <string name="icon_edit_1" translatable="false">Sticker</string>
+    <string name="icon_edit_2" translatable="false">Overlays</string>
+    <string name="icon_edit_3" translatable="false">Text</string>
+    <string name="icon_edit_4" translatable="false">Emoji</string>
+    <string name="icon_edit_5" translatable="false">Tune</string>
+
+
+    <string name="text_tune_1" translatable="false">Saturation</string>
+    <string name="text_tune_2" translatable="false">Hue</string>
+    <string name="text_tune_3" translatable="false">Contrast</string>
+    <string name="text_tune_4" translatable="false">Brightness</string>
+
+
+    <string name="text_filter_1" translatable="false">Normal</string>
+    <string name="text_filter_2" translatable="false">Black White</string>
+    <string name="text_filter_3" translatable="false">Snow</string>
+    <string name="text_filter_4" translatable="false">Walden</string>
+    <string name="text_filter_5" translatable="false">Lut 2</string>
+    <string name="text_filter_6" translatable="false">Lut 3</string>
+    <string name="text_filter_7" translatable="false">Lut 4</string>
+    <string name="text_filter_8" translatable="false">Lut 5</string>
+    <string name="text_filter_9" translatable="false">Cameo</string>
+
+    <string name="text_0" translatable="false">Thin</string>
+    <string name="text_1" translatable="false">Extra Light</string>
+    <string name="text_2" translatable="false">Light</string>
+    <string name="text_3" translatable="false">Regular</string>
+    <string name="text_4" translatable="false">Medium</string>
+    <string name="text_5" translatable="false">Semi Boldl</string>
+    <string name="text_6" translatable="false">Bold</string>
+    <string name="text_7" translatable="false">Extra Bold</string>
+    <string name="text_8" translatable="false">Black</string>
+
+    <string name="text_10" translatable="false">Please enter text!</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+
+</resources>

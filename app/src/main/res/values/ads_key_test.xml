@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources translatable="false">
+    <string name="id_test_ads_app" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
+    <string name="id_test_ads_banner" translatable="false">ca-app-pub-3940256099942544/6300978111</string>
+    <string name="id_test_ads_popup" translatable="false">ca-app-pub-3940256099942544/1033173712</string>
+    <string name="id_test_ads_native" translatable="false">ca-app-pub-3940256099942544/2247696110</string>
+    <string name="id_test_ads_video" translatable="false">ca-app-pub-3940256099942544/5224354917</string>
+    <string name="id_test_ads_open_beta" translatable="false">ca-app-pub-3940256099942544/9257395921</string>
+    <string name="id_test_collapsible" translatable="false">ca-app-pub-3940256099942544/1033173712</string>
+</resources>

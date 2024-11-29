@@ -1,0 +1,293 @@
+<resources>
+    <string name="app_name" translatable="false">Pembuat Foto Video</string>
+
+    <string name="privacy" translatable="false">https://www.google.com/</string>
+
+    <string name="BannerAdID" translatable="false">/6499/example/banner</string>
+    <string name="FullscreenAdID" translatable="false">/6499/example/interstitial</string>
+    <string name="Admob" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
+
+    <string name="share_app_text" translatable="false">Hai! Saya menggunakan</string>
+    <string name="share_firends" translatable="false">Bagikan dengan Teman</string>
+    <string name="app_name_string" translatable="false">Pembuat Cerita</string>
+    <string name="if_you_go_back_you_will_lose_your_photo" translatable="false">Jika Anda kembali, Anda akan kehilangan foto Anda.</string>
+    <string name="max_item" translatable="false">Terlalu banyak item</string>
+    <string name="app_not_install" translatable="false">Tidak dapat menemukan aplikasi ini, silakan unduh dan coba lagi</string>
+    <string name="appbar_scrolling_view_behavior" translatable="false">com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior</string>
+    <string name="bottom_sheet_behavior" translatable="false">com.google.android.material.bottomsheet.BottomSheetBehavior</string>
+
+    <string name="com_facebook_loading" translatable="false">Memuat...</string>
+    <string name="discard" translatable="false">Buang</string>
+    <string name="discard_movie" translatable="false">Buang?</string>
+    <string name="doubletap" translatable="false"></string>
+    <string name="drag_drop" translatable="false">Tahan dan pindahkan untuk mengatur ulang foto</string>
+    <string name="duration_title" translatable="false">Durasi setiap Foto</string>
+
+    <string name="if_you_go_back_you_will_lose_your_movie" translatable="false">Film ini akan dibatalkan</string>
+    <string name="keep" translatable="false">Simpan</string>
+
+    <string name="my_music" translatable="false">Musik Saya</string>
+    <string name="next" translatable="false">Selesai</string>
+
+    <string name="rating_dialog_experience" translatable="false">Kami adalah tim yang bekerja sangat keras untuk memberi Anda aplikasi terbaik secara gratis.
+        Bintang 5 Anda lebih berharga daripada apa pun di dunia!
+    </string>
+
+    <string name="rating_dialog_feedback_title" translatable="false">Umpan Balik</string>
+    <string name="rating_dialog_maybe_later" translatable="false">Mungkin nanti</string>
+    <string name="rating_dialog_submit" translatable="false">Kirim</string>
+    <string name="s1" translatable="false">Simpan gambar</string>
+    <string name="s2" translatable="false">Izinkan Iklan untuk menyimpan gambar di galeri Gambar?</string>
+    <string name="s3" translatable="false">Terima</string>
+    <string name="s4" translatable="false">Tolak</string>
+    <string name="s5" translatable="false">Buat acara kalender</string>
+    <string name="s6" translatable="false">Izinkan Iklan untuk membuat acara kalender?</string>
+    <string name="s7" translatable="false">Uji Iklan</string>
+    <string name="search_menu_title" translatable="false">Cari</string>
+    <string name="select_photos" translatable="false">Pilih Foto</string>
+    <string name="share_this" translatable="false">Bagikan ke Teman</string>
+    <string name="status_bar_notification_info_overflow" translatable="false">999+</string>
+    <string name="str_duration" translatable="false">Durasi</string>
+    <string name="str_filter" translatable="false">Filter</string>
+    <string name="str_frame" translatable="false">Bingkai</string>
+    <string name="str_gradient" translatable="false">Gradien</string>
+    <string name="str_leftright" translatable="false">KiriKanan</string>
+    <string name="str_music" translatable="false">Musik</string>
+    <string name="str_new_video" translatable="false">Buat baru</string>
+    <string name="str_random" translatable="false">Acak</string>
+    <string name="str_ratio" translatable="false">Rasio</string>
+    <string name="str_saving_video" translatable="false">Simpan</string>
+    <string name="str_saving_video_new" translatable="false">Menyimpan video Anda...</string>
+    <string name="str_scale" translatable="false">Skala</string>
+    <string name="str_thaw" translatable="false">Thaw</string>
+    <string name="str_tranlation" translatable="false">Terjemahan</string>
+    <string name="str_transfer" translatable="false">Transisi</string>
+    <string name="str_updown" translatable="false">AtasBawah</string>
+    <string name="str_window" translatable="false">Jendela</string>
+    <string name="try_again" translatable="false">Coba lagi!</string>
+    <string name="more_than_3_photos" translatable="false">Butuh lebih dari 3 foto</string>
+    <string name="maxtext" translatable="false">Terlalu banyak item</string>
+    <string name="text_0_star" translatable="false">Kami bekerja keras untuk pengalaman pengguna yang lebih baik. Kami sangat menghargai jika Anda dapat memberi kami penilaian.</string>
+    <string name="text_1_star" translatable="false">Silakan beri kami umpan balik.</string>
+    <string name="text_2_star" translatable="false">Silakan beri kami umpan balik.</string>
+    <string name="text_3_star" translatable="false">Silakan beri kami umpan balik.</string>
+    <string name="text_4_star" translatable="false">Terima kasih atas umpan balik Anda.</string>
+    <string name="text_5_star" translatable="false">Terima kasih atas umpan balik Anda.</string>
+    <string name="text_recommend_5_star" translatable="false">Yang terbaik yang kami dapatkan :)</string>
+    <string name="rating_hint" translatable="false">Silakan tinggalkan umpan balik untuk membantu kami meningkatkan produk</string>
+
+    <string name="title_1_star" translatable="false">Oh, tidak!</string>
+    <string name="title_2_star" translatable="false">Oh, tidak!</string>
+    <string name="title_3_star" translatable="false">Oh, tidak!</string>
+    <string name="title_4_star" translatable="false">Kami juga menyukai Anda!</string>
+    <string name="title_5_star" translatable="false">Kami juga menyukai Anda!</string>
+
+    <string name="label_skip">Lewati</string>
+    <string name="label_next">Selanjutnya</string>
+    <string name="label_get_started">Mulai</string>
+    <string name="select_language">Bahasa</string>
+    <string name="label_home">Pembuat Foto Video</string>
+    <string name="label_play_tooltips">Putar</string>
+    <string name="label_delete_tooltips">Hapus</string>
+    <string name="label_headers_delete_project_dialog">Hapus video ini</string>
+    <string name="label_body_delete_project_dialog">Tindakan ini tidak dapat dibatalkan</string>
+    <string name="label_confirm_delete_project_dialog">Konfirmasi</string>
+    <string name="label_recent_projects">Proyek</string>
+    <string name="label_my_projects">Proyek Saya</string>
+    <string name="label_click_new_project_to_create_your_video">Klik “Proyek Baru” untuk membuat video Anda</string>
+    <string name="label_ready_to_create_own_video">Siap membuat video sendiri</string>
+    <string name="label_new_project">Proyek Baru</string>
+    <string name="label_setting">Pengaturan</string>
+    <string name="label_language">Bahasa</string>
+    <string name="label_term_of_service">Tentang kami</string>
+    <string name="label_privacy_policy">Kebijakan Privasi</string>
+    <string name="label_contact_us">Hubungi kami</string>
+    <string name="label_selected_images">Gambar yang dipilih</string>
+    <string name="label_edit_image">Edit gambar</string>
+    <string name="label_video_preview">Prabaca video</string>
+    <string name="label_video_creation">Pembuatan video</string>
+    <string name="label_top_feature">Fitur Utama</string>
+    <string name="label_2s">2d</string>
+    <string name="label_3s">3d</string>
+    <string name="label_5s">5d</string>
+    <string name="label_6s">6d</string>
+    <string name="label_8s">8d</string>
+    <string name="label__4s">4d</string>
+    <string name="label_share">Bagikan</string>
+    <string name="label_download">Unduh</string>
+    <string name="label_watch_ad_to_download_video">Tonton iklan untuk mengunduh video</string>
+    <string name="label_video_created">Video dibuat</string>
+    <string name="label_save_video_successfully">Simpan video berhasil!</string>
+    <string name="label_project_s_name">Nama Proyek</string>
+    <string name="label_watch_ad_to_save_video">Tonton iklan untuk menyimpan video</string>
+    <string name="label_enter_name_of_video">Masukkan nama video</string>
+    <string name="label_duration" formatted="false">Durasi : %s</string>
+    <string name="label_last_edited" formatted="false">Terakhir diedit %s</string>
+    <string name="label_created_on_video" formatted="false">Dibuat pada %s</string>
+    <string name="label_input_your_text">Masukkan teks Anda</string>
+    <string name="label_cancel">Batal</string>
+    <string name="label_add">Tambah</string>
+    <string name="label_add_text_into_your_image">Tambahkan teks ke gambar Anda</string>
+    <string name="label_video_not_saved_yet">Video belum disimpan!</string>
+    <string name="label_are_you_sure_to_go_back_before_save_this_video">Apakah Anda yakin ingin kembali sebelum menyimpan video ini?</string>
+    <string name="label_discard">Buang</string>
+    <string name="label_stay_here">Tinggal Di Sini</string>
+    <string name="label_install">Instal</string>
+    <string name="label_loading_ads">Memuat iklan...</string>
+    <string name="label_share_to">Bagikan ke</string>
+    <string name="label_ad">Iklan</string>
+    <string name="facebook_app_id">477604901620032</string>
+    <string name="facebook_client_token">4246c6ab6f342318d633d0a717fe92a2</string>
+
+    <string name="imagepicker_action_ok">OK</string>
+    <string name="imagepicker_action_done">SELESAI</string>
+    <string name="imagepicker_action_cancel">BATALKAN</string>
+
+    <string name="imagepicker_title_folder">Galeri</string>
+    <string name="imagepicker_title_image">Foto</string>
+
+    <string name="imagepicker_text_gif">GIF</string>
+
+    <string name="imagepicker_error_no_camera">Tidak ada kamera ditemukan.</string>
+    <string name="imagepicker_error_camera">Tidak dapat membuka kamera.</string>
+
+    <string name="imagepicker_msg_no_image">Tidak ada gambar tersedia.</string>
+    <string name="imagepicker_msg_no_photo_access_permission">Harap izinkan izin untuk mengakses foto dan media.</string>
+    <string name="imagepicker_msg_no_camera_permission">Harap izinkan izin untuk mengakses kamera.</string>
+    <string name="imagepicker_msg_selection_limit">Anda telah mencapai batas jumlah gambar.</string>
+    <string name="see_all">Lihat semua</string>
+    <string name="view_all">Lihat semua</string>
+    <string name="empty_project">Anda tidak memiliki proyek saat ini</string>
+    <string name="create_new_project">Buat sekarang</string>
+    <string name="label_processing">Memproses...</string>
+    <string name="label_your_video_will_be_created_soon">Video Anda akan segera dibuat!</string>
+    <string name="label_creating_video_percent">Membuat video</string>
+    <string name="label_created_successfully">Dibuat dengan sukses</string>
+    <string name="label_or">atau</string>
+    <string name="label_your_video_be_saved">Video Anda telah disimpan!</string>
+    <string name="label_go_to_project">Pergi ke proyek saya</string>
+
+    <string name="filter_video">Filter Video</string>
+    <string name="format_video">Format Video</string>
+    <string name="video_mp3">Video MP3</string>
+    <string name="add_audio">Tambahkan Audio</string>
+    <string name="adjust_video">Sesuaikan Video</string>
+    <string name="duration_video">Durasi Video</string>
+
+    <string name="selectedLanguageText" translatable="false">Bahasa Indonesia</string>
+
+
+
+    <string-array name="title_intro">
+        <item>Jadilah pembuat video</item>
+        <item>Buat banyak video yang hidup</item>
+        <item>Suara yang beragam dan hidup</item>
+    </string-array>
+
+    <string-array name="content_intro">
+        <item>Dengan foto yang tersedia, Anda dapat dengan mudah membuat video menakjubkan dengan tangan Anda sendiri</item>
+        <item>Perbaiki video Anda dengan efek menarik dan latar belakang yang indah, memastikan gerakan yang halus dan hidup</item>
+        <item>Personalisasi pilihan melodi Anda yang sempurna untuk melengkapi gaya video Anda.</item>
+    </string-array>
+
+    <string name="facebook_success">Event Facebook berhasil dikirim.</string>
+    <string name="facebook_error">Terjadi kesalahan saat mengirim event Facebook</string>
+
+    <string name="create_your_own_story">Buat Cerita Anda Sendiri</string>
+    <string name="studio">Studio</string>
+    <string name="music_edit">Edit Musik</string>
+
+    <string name="label_go_to_projects" translatable="false">Proyek Baru</string>
+    <string name="create_new_projects" translatable="false">Proyek Saya</string>
+
+    <string name="show_inter_ad" translatable="false">Tindakan ini dapat mengandung iklan.</string>
+    <string name="show_inter_ad_error" translatable="false">Tindakan ini dapat mengandung iklan, terjadi kesalahan.</string>
+
+
+    <string name="fr_image_1" translatable="false">Harian</string>
+    <string name="fr_image_2" translatable="false">Hari Lahir</string>
+    <string name="fr_image_3" translatable="false">Cinta</string>
+    <string name="fr_image_4" translatable="false">Halloween</string>
+    <string name="fr_image_5" translatable="false">Krismas</string>
+    <string name="fr_image_6" translatable="false">Tahun baharu</string>
+
+
+    <string name="edit_photo" translatable="false">Selesai</string>
+    <string name="text_image_1" translatable="false">Tebal</string>
+    <string name="text_image_2" translatable="false">Sedang</string>
+    <string name="text_image_3" translatable="false">Miring</string>
+    <string name="text_spacing_1" translatable="false">Jarak huruf</string>
+    <string name="text_spacing_2" translatable="false">Tinggi baris</string>
+    <string name="text_stroke" translatable="false">Lebar</string>
+    <string name="text_editor" translatable="false">TAMBAH</string>
+    <string name="item_music" translatable="false">Bahagia</string>
+    <string name="item_recent_project" translatable="false">Waktu lapse</string>
+    <string name="popup_rating" translatable="false">Beri kami penilaian</string>
+    <string name="popup_rating_2" translatable="false">Batalkan</string>
+    <string name="view_music" translatable="false">Pilih musik</string>
+
+
+    <string name="text_exit" translatable="false">Apakah Anda yakin ingin keluar?</string>
+    <string name="text_exit_2" translatable="false">Keluar</string>
+    <string name="text_custom" translatable="false">Silakan pilih satu bahasa</string>
+
+    <string name="text_dialog_rate_1" translatable="false">Apakah Anda menikmati aplikasi kami?</string>
+    <string name="text_dialog_rate_2" translatable="false">Jika Anda menikmati menggunakan aplikasi kami, apakah Anda keberatan \n memberi kami penilaian di toko aplikasi?</string>
+    <string name="text_dialog_rate_3" translatable="false">Nilai Sekarang</string>
+    <string name="text_dialog_rate_4" translatable="false">Tidak, Terima Kasih</string>
+
+    <string name="text_overlays_1" translatable="false">Frasa</string>
+    <string name="text_overlays_2" translatable="false">Makanan</string>
+    <string name="text_overlays_3" translatable="false">Cinta</string>
+    <string name="text_overlays_4" translatable="false">Natal</string>
+    <string name="text_overlays_5" translatable="false">Kata-kata Bijak</string>
+    <string name="text_overlays_6" translatable="false">Musim Panas</string>
+    <string name="text_overlays_7" translatable="false">Musim Dingin</string>
+    <string name="text_overlays_8" translatable="false">Perjalanan</string>
+    <string name="text_overlays_9" translatable="false">Motivasi</string>
+
+    <string name="text_movie_music_1" translatable="false">Lagu Saat Ini</string>
+    <string name="text_movie_music_2" translatable="false">Musik Default</string>
+    <string name="text_movie_music_3" translatable="false">Musik Saya</string>
+    <string name="text_font" translatable="false">Font Contoh</string>
+    <string name="move_activity" translatable="false">Anda perlu memasukkan nama video</string>
+    <string name="button_preview">Pratonton</string>
+    <string name="imagepicker_title_images" translatable="false">Semua Media</string>
+
+    <string name="icon_edit_1" translatable="true">Stiker</string>
+    <string name="icon_edit_2" translatable="true">Overlay</string>
+    <string name="icon_edit_3" translatable="true">Teks</string>
+    <string name="icon_edit_4" translatable="true">Emoji</string>
+    <string name="icon_edit_5" translatable="true">Tuning</string>
+
+
+    <string name="text_tune_1" translatable="false">Saturasi</string>
+    <string name="text_tune_2" translatable="false">Hue</string>
+    <string name="text_tune_3" translatable="false">Kontras</string>
+    <string name="text_tune_4" translatable="false">Kecerahan</string>
+
+
+    <string name="text_filter_1">Normal</string>
+    <string name="text_filter_2">Hitam Putih</string>
+    <string name="text_filter_3">Salju</string>
+    <string name="text_filter_4">Walden</string>
+    <string name="text_filter_5">Lut 2</string>
+    <string name="text_filter_6">Lut 3</string>
+    <string name="text_filter_7">Lut 4</string>
+    <string name="text_filter_8">Lut 5</string>
+    <string name="text_filter_9">Cameo</string>
+
+    <string name="text_0" translatable="false">Tipis</string>
+    <string name="text_1" translatable="false">Sangat Ringan</string>
+    <string name="text_2" translatable="false">Ringan</string>
+    <string name="text_3" translatable="false">Reguler</string>
+    <string name="text_4" translatable="false">Sedang</string>
+    <string name="text_5" translatable="false">Semi Tebal</string>
+    <string name="text_6" translatable="false">Tebal</string>
+    <string name="text_7" translatable="false">Sangat Tebal</string>
+    <string name="text_8" translatable="false">Hitam</string>
+    <string name="text_10">Silakan masukkan teks!</string>
+
+
+
+</resources>

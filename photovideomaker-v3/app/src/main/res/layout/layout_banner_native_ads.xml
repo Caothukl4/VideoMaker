@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/mainAds"
+    style="@style/match_wrap"
+    android:visibility="visible">
+
+    <include
+        android:id="@+id/itemLoading"
+        layout="@layout/item_loading_native_small" />
+
+</RelativeLayout>

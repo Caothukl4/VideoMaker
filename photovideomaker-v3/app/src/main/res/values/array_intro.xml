@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="title_intro">
+        <item>Become a video creator</item>
+        <item>Make many lively videos</item>
+        <item>Diverse and vibrant sounds</item>
+    </string-array>
+
+    <string-array name="content_intro">
+        <item>With just the available photos, you can effortlessly craft a stunning video with your own hands</item>
+        <item>Enhance your videos with captivating effects and beautiful backgrounds, ensuring smooth and vibrant motion</item>
+        <item>Personalize your melody choices that perfectly complement the style of your videos.</item>
+    </string-array>
+</resources>

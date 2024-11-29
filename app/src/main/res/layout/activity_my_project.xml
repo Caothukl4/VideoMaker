@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    android:orientation="vertical"
+    android:backgroundTint="@color/white">
+
+
+
+    <LinearLayout
+        style="@style/match_match"
+        android:layout_height="?actionBarSize"
+        android:layout_gravity="center|start"
+        android:gravity="center|start"
+        android:paddingTop="@dimen/_10sdp"
+        android:paddingBottom="@dimen/_10sdp"
+        android:paddingLeft="@dimen/_10sdp">
+
+
+
+        <RelativeLayout
+            android:id="@+id/backMyProjectBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <ImageView
+
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:paddingEnd="@dimen/_15sdp"
+                android:background="@drawable/back_studio" />
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:layout_marginLeft="9dp"
+                android:src="@drawable/back_toolbar"/>
+        </RelativeLayout>
+
+        <com.slideshow.maker.features.widget.TextViewApp
+            style="@style/text_match_parent"
+            android:layout_marginLeft="20dp"
+            android:layout_width="322dp"
+            android:layout_gravity="center"
+            android:layout_weight="1"
+            android:gravity="center|start"
+            android:text="@string/studio"
+            android:textColor="#050000"
+            android:textSize="@dimen/_15sdp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/deleteOption"
+            android:layout_marginEnd="25dp"
+            android:layout_width="27dp"
+            android:background="@color/deletebackgr"
+            android:layout_gravity="center_horizontal"
+            android:layout_height="30dp">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/iconTrash"
+                android:layout_width="35dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center"
+                android:foregroundGravity="center_horizontal"
+                android:paddingRight="@dimen/_6sdp"
+                android:src="@drawable/deletestudio" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="@dimen/_12sdp"
+        android:visibility="visible">
+
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerView"
+        style="@style/match_match">
+    </androidx.recyclerview.widget.RecyclerView>
+    <LinearLayout
+        android:id="@+id/llEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="visible">
+
+        <ImageView
+            android:id="@+id/imageView2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:srcCompat="@drawable/iconstartnow"
+            android:paddingTop="@dimen/_35sdp"/>
+
+        <TextView
+            android:layout_marginTop="9dp"
+            android:id="@+id/emptyListProjectTextview"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/_5sdp"
+            android:text="@string/empty_project"
+            android:textAlignment="center"
+            android:textColor="@color/error_color_material_dark" />
+
+        <RelativeLayout
+            android:layout_marginTop="6dp"
+            android:id="@+id/createNewProject"
+            android:layout_width="@dimen/_130sdp"
+            android:layout_height="@dimen/_35sdp"
+            android:layout_gravity="center"
+            android:background="@drawable/color_btnplus_home">
+
+            <com.slideshow.maker.features.widget.TextViewApp
+                android:id="@+id/textViewCreate"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_30sdp"
+                android:gravity="center"
+                android:text="@string/create_new_project"
+                android:textColor="@color/colorWhite"
+                android:textSize="@dimen/_13sdp"
+                android:textStyle="bold" />
+
+        </RelativeLayout>
+    </LinearLayout>
+    </RelativeLayout>
+
+
+
+    <com.slideshow.maker.ads.natip.NativeHomeView
+        android:id="@+id/nativeHomeView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="visible"
+        app:native_home_view_key="@string/key_ads_native_my_project_view" />
+
+
+</LinearLayout>

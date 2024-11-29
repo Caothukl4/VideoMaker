@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/itemCreateName"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#80000000"
+    android:orientation="vertical">
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:layout_margin="@dimen/_30sdp"
+        android:clickable="false"
+        android:focusable="false"
+        app:cardCornerRadius="@dimen/_10sdp"
+        app:cardElevation="0dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:background="@color/image_edit_tabs_bg"
+            android:padding="@dimen/_30sdp"
+            tools:ignore="UselessParent">
+
+            <com.makeramen.roundedimageview.RoundedImageView
+                android:layout_width="@dimen/_150sdp"
+                android:layout_height="@dimen/_150sdp"
+                android:layout_marginBottom="8.0dip"
+                android:src="@drawable/ic_bg_name_video"
+                app:riv_corner_radius="@dimen/_10sdp" />
+
+            <com.slideshow.maker.features.widget.TextViewApp
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="-20dp"
+                android:text="@string/label_project_s_name"
+                android:textColor="@color/white"
+                android:textSize="14.0sp"
+                android:textStyle="bold" />
+
+            <com.slideshow.maker.features.widget.EditTextApp
+                android:id="@+id/edName"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_30sdp"
+                android:gravity="center|start"
+                android:hint="@string/label_enter_name_of_video"
+                android:lines="1"
+                android:maxLines="1"
+                android:textColorHint="#E9E9E9"
+                android:textColor="@color/white"
+                android:backgroundTint="@color/white"
+                android:textSize="@dimen/_11sdp"
+                tools:ignore="SmallSp" />
+
+            <TextView
+                android:paddingTop="@dimen/_15sdp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/label_watch_ad_to_save_video"
+                android:textSize="@dimen/_8sdp"
+                android:textColor="@color/white"/>
+
+            <LinearLayout
+                android:id="@+id/saveVideoWithName"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_35sdp"
+                android:layout_gravity="center"
+                android:layout_marginTop="@dimen/_3sdp"
+                android:background="@drawable/bg_round_button_app"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                    android:src="@drawable/ic_ph_video" />
+
+                <com.slideshow.maker.features.widget.TextViewApp
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:gravity="center"
+                    android:text="@string/str_saving_video"
+                    android:textColor="@color/white"
+                    android:textSize="14.0sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/cancelDialogSaveVideoBtn"
+                android:layout_width="@dimen/_75sdp"
+                android:layout_height="@dimen/_35sdp"
+                android:text="@string/label_cancel"
+                android:textSize="@dimen/_14sdp"
+                android:textAlignment="center"
+                android:paddingTop="@dimen/_10sdp"
+                android:textColor="@color/white"/>
+
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+
+</RelativeLayout>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="@dimen/_260sdp"
+    android:layout_height="wrap_content"
+    app:cardCornerRadius="@dimen/_15sdp"
+    app:cardUseCompatPadding="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center"
+        android:orientation="vertical"
+        android:padding="@dimen/_15sdp"
+        android:background="@color/image_edit_tabs_bg">
+
+        <com.slideshow.maker.features.widget.TextViewApp
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:text="@string/label_input_your_text"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_18sdp"
+            android:textStyle="bold" />
+
+        <com.slideshow.maker.features.widget.EditTextApp
+            android:id="@+id/edtQuotes"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_marginTop="@dimen/_20sdp"
+            android:gravity="center|start"
+            android:hint="@string/label_add_text_into_your_image"
+            android:textColorHint="@color/cardView_text_gray"
+            android:backgroundTint="@color/cardView_text_gray"
+            android:lines="1"
+            android:maxLines="1"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_11sdp"
+            tools:ignore="SmallSp" />
+
+        <LinearLayout
+            android:id="@+id/toolbar1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:orientation="vertical">
+
+            <com.slideshow.maker.features.widget.TextViewApp
+                android:id="@+id/addButton"
+                android:layout_width="@dimen/_120sdp"
+                android:layout_gravity="center_horizontal"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_round_button_app"
+                android:gravity="center"
+                android:text="@string/label_add"
+                android:textColor="@color/white"
+                android:textSize="14.0sp"
+                android:textStyle="bold" />
+
+            <com.slideshow.maker.features.widget.TextViewApp
+                android:id="@+id/btnCancel"
+                android:layout_width="@dimen/_120sdp"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_weight="1"
+                android:layout_gravity="center_horizontal"
+                android:gravity="center"
+                android:text="@string/label_cancel"
+                android:textColor="@color/white"
+                android:textSize="14.0sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

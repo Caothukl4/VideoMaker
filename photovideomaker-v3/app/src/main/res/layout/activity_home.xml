@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/match_match"
+    android:background="@color/background_color"
+    android:orientation="vertical">
+
+    <LinearLayout
+        style="@style/match_match"
+        android:layout_height="?actionBarSize"
+        android:layout_gravity="center|start"
+        android:gravity="center|start">
+
+        <com.slideshow.maker.features.widget.TextViewApp
+            style="@style/text_match_parent"
+            android:layout_width="0dp"
+            android:layout_gravity="center"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_weight="1"
+            android:gravity="center|start"
+            android:text="@string/label_home"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_19sdp"
+            android:textStyle="bold" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivSetting"
+            android:layout_width="?actionBarSize"
+            android:layout_height="?actionBarSize"
+            android:padding="@dimen/_12sdp"
+            android:src="@drawable/ic_mingcute_setting" />
+
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            style="@style/match_match"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/_12sdp">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/createNewProjectBanner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:adjustViewBounds="true"
+                android:scaleType="fitCenter"
+                android:src="@drawable/img_home_banner" />
+
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_15sdp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.slideshow.maker.features.widget.TextViewApp
+                    style="@style/text_wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center|start"
+                    android:text="@string/label_recent_projects"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_18sdp"
+                    android:textStyle="bold" />
+
+                <com.slideshow.maker.features.widget.TextViewApp
+                    android:id="@+id/myProject"
+                    style="@style/text_wrap_content"
+                    android:textFontWeight="600"
+                    android:text="@string/view_all"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_11sdp" />
+
+            </LinearLayout>
+
+            <RelativeLayout
+                style="@style/match_match"
+                android:layout_marginTop="@dimen/_12sdp">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recyclerView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone"
+                    />
+
+                <LinearLayout
+                    android:id="@+id/llEmpty"
+                    style="@style/match_match"
+                    android:background="@color/tt_transparent"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:visibility="visible">
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1">
+                        <ImageView
+                            android:layout_width="119dp"
+                            android:layout_height="119dp"
+                            android:src="@drawable/img_empty_project"/>
+                    </RelativeLayout>
+
+                    <LinearLayout
+                        android:layout_weight="0.75"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        >
+                        <com.slideshow.maker.features.widget.TextViewApp
+                            style="@style/text_wrap_content"
+                            android:text="@string/empty_project"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/_11sdp"
+                            />
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="@dimen/_14sdp"/>
+                        <androidx.appcompat.widget.AppCompatButton
+                            android:id="@+id/btnCreateProject"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/create_new_project"
+                            android:textAllCaps="false"
+                            android:textColor="@color/white"
+                            android:background="@drawable/bg_button_create"
+                            android:paddingHorizontal="@dimen/_17sdp"
+                            />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+            </RelativeLayout>
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_15sdp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.slideshow.maker.features.widget.TextViewApp
+                    style="@style/text_wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center|start"
+                    android:text="@string/label_top_feature"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_18sdp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginTop="@dimen/_12sdp">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/featureRecyclerView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"/>
+            </RelativeLayout>
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_15sdp" />
+
+            <com.slideshow.maker.ads.natip.NativeHomeView
+                android:id="@+id/nativeHomeView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:native_home_view_key="@string/native_home" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_112sdp" />
+        </LinearLayout>
+
+    </ScrollView>
+
+
+    <LinearLayout
+        android:id="@+id/bottomAds"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_1sdp"
+            android:background="#A0A0A0"
+            android:visibility="gone" />
+
+        <com.slideshow.maker.ads.banner.AdsBannerView
+            android:id="@+id/banner"
+            style="@style/match_wrap"
+            android:background="@color/white"
+            app:abv_key="@string/key_ads_collapsible_banner"
+            app:abv_type="collapsible" />
+    </LinearLayout>
+
+</LinearLayout>

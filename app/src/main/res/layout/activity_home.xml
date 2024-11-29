@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/match_match"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_home">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:orientation="vertical"
+        android:layout_gravity="bottom"
+        android:layout_marginBottom="@dimen/_85sdp"
+        android:layout_height="wrap_content">
+        <FrameLayout
+            android:id="@+id/myProject"
+            android:layout_width="@dimen/_285sdp"
+            android:layout_height="@dimen/_100sdp"
+            android:layout_gravity="center_horizontal"
+            android:background="@drawable/color_btnplus_home">
+
+            <ImageButton
+                android:id="@+id/btn_home"
+                android:layout_width="@dimen/_50sdp"
+                android:layout_height="@dimen/_50sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:layout_gravity="center_horizontal"
+                android:background="@drawable/plus_btn" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/create_your_own_story"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                android:textSize="@dimen/_20sdp"
+                android:layout_gravity="center|bottom"
+                android:layout_marginBottom="@dimen/_15sdp"/>
+        </FrameLayout>
+
+        <LinearLayout
+            android:id="@+id/featureRecyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:id="@+id/filterVideo"
+                android:layout_marginEnd="@dimen/_5sdp"
+                android:layout_width="@dimen/_140sdp"
+                android:layout_height="@dimen/_70sdp"
+                android:background="@drawable/color_btn">
+                <ImageButton
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginBottom="16dp"
+                    android:background="@drawable/btn5_home"
+                    android:clickable="false"
+                    android:focusableInTouchMode="false"
+                    android:focusable="false"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filter_video"
+                    android:textColor="@color/white"
+                    android:textStyle="bold"
+                    android:layout_gravity="center|bottom"
+                    android:layout_marginBottom="22dp"
+                    android:clickable="false"
+                    android:focusableInTouchMode="false"
+                    android:focusable="false"/>
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/formatVd"
+                android:layout_width="@dimen/_140sdp"
+                android:layout_height="@dimen/_70sdp"
+                android:background="@drawable/color_btn">
+                <ImageButton
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginBottom="16dp"
+                    android:background="@drawable/btn6_home"
+                    android:clickable="false"
+                    android:focusableInTouchMode="false"
+                    android:focusable="false"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/format_video"
+                    android:textColor="@color/white"
+                    android:textStyle="bold"
+                    android:layout_gravity="center|bottom"
+                    android:layout_marginBottom="22dp"
+                    android:clickable="false"
+                    android:focusableInTouchMode="false"
+                    android:focusable="false"/>
+            </FrameLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:id="@+id/btnCreateProject"
+                android:layout_width="@dimen/_140sdp"
+                android:layout_height="@dimen/_70sdp"
+                android:layout_marginEnd="@dimen/_5sdp"
+                android:background="@drawable/color_btn">
+
+                <ImageButton
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginBottom="16dp"
+                    android:background="@drawable/btn7_home"
+                    android:clickable="false"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center|bottom"
+                    android:layout_marginBottom="22dp"
+                    android:clickable="false"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false"
+                    android:text="@string/studio"
+                    android:textColor="@color/white"
+                    android:textStyle="bold" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/musicEd"
+                android:layout_width="@dimen/_140sdp"
+                android:layout_height="@dimen/_70sdp"
+                android:background="@drawable/color_btn">
+                <ImageButton
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginBottom="16dp"
+                    android:background="@drawable/btn8_home"
+                    android:clickable="false"
+                    android:focusableInTouchMode="false"
+                    android:focusable="false"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/music_edit"
+                    android:textColor="@color/white"
+                    android:textStyle="bold"
+                    android:layout_gravity="center|bottom"
+                    android:layout_marginBottom="22dp"
+                    android:clickable="false"
+                    android:focusableInTouchMode="false"
+                    android:focusable="false"/>
+            </FrameLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- AppCompatImageView nằm ở góc trên bên phải và đè lên viewPg1 -->
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/ivSetting"
+        android:layout_width="?actionBarSize"
+        android:layout_height="?actionBarSize"
+        android:layout_gravity="top|end"
+        android:padding="@dimen/_12sdp"
+        android:src="@drawable/ic_mingcute_setting" />
+
+    <LinearLayout
+        android:id="@+id/bottomAds"
+        android:layout_gravity="bottom"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:orientation="vertical"
+        android:visibility="visible">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_1sdp"
+            android:background="#A0A0A0"
+            android:visibility="visible" />
+
+        <com.slideshow.maker.ads.banner.AdsBannerView
+            android:id="@+id/banner"
+            style="@style/match_wrap"
+            android:layout_height="70dp"
+            android:background="@color/white"
+            android:visibility="visible"
+            app:abv_key="@string/key_ads_collapsible_banner"
+            app:abv_type="collapsible" />
+    </LinearLayout>
+</FrameLayout>

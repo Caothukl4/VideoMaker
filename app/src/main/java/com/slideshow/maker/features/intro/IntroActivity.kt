@@ -1,0 +1,272 @@
+package com.slideshow.maker.features.intro
+
+import android.content.Intent
+import android.os.Looper
+import android.view.View
+import androidx.viewpager2.widget.ViewPager2
+import com.slideshow.maker.base.BaseActivity
+import com.slideshow.maker.base.viewmodel.NoneViewModel
+import com.slideshow.maker.eventbus.EventBusData
+import com.slideshow.maker.eventbus.RxBus
+import com.slideshow.maker.features.home.HomeActivity
+import com.slideshow.maker.model.SliderItem
+import com.slideshow.maker.remote.FbRemoteConfig
+import com.slideshow.maker.storage.data.StorageLocal
+import com.triple.photo.video.maker.R
+import com.triple.photo.video.maker.databinding.ActivityIntroBinding
+import com.zhpan.indicator.enums.IndicatorStyle
+import com.zhpan.indicator.utils.IndicatorUtils
+
+class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
+
+    private var normalWidth: Float = 0f
+    private var checkedWidth: Float = 0f
+
+    private var introAdapter: IntroAdapter = IntroAdapter()
+
+    override fun initView() {
+//        binding.next.isEnabled = false
+          binding.tvSkip.isEnabled = false
+    }
+
+    override fun initData() {
+        initIntroAdapter()
+        initAdapterAds()
+    }
+
+    private fun initAdapterAds() {
+        if (FbRemoteConfig.remoteConfig.isNativeOnboarding1 || FbRemoteConfig.remoteConfig.isNativeOnboarding2 || FbRemoteConfig.remoteConfig.isNativeOnboarding3) {
+            val adsViewAdapter = AdsViewAdapter(this@IntroActivity)
+            adsViewAdapter.addFragment(0)
+            adsViewAdapter.addFragment(1)
+            adsViewAdapter.addFragment(2)
+            binding.viewPagerAds.adapter = adsViewAdapter
+            binding.viewPagerAds.registerOnPageChangeCallback(object :
+                ViewPager2.OnPageChangeCallback() {
+                override fun onPageSelected(position: Int) {
+                    super.onPageSelected(position)
+                    adsViewAdapter.getCurrentFragment(position).loadAds()
+                    updateUIAds(position)
+                }
+            })
+            binding.viewPagerAds.offscreenPageLimit = 3
+            binding.viewPagerAds.isUserInputEnabled = false
+
+            RxBus.getDefault().subscribe(this, object : RxBus.Callback<EventBusData>() {
+                override fun onEvent(event: EventBusData?) {
+                    println("EventBusData$event")
+                    event?.let {
+                        if (event.key.equals(AdsIntroUtils::class.java.simpleName) && !isFinishing) {
+                            updateUIAds(binding.viewPager.currentItem)
+                        }
+                    }
+                }
+
+            });
+        }
+    }
+
+    private fun updateUIAds(position: Int) {
+        var needTimeout = false
+        if (position == 0
+            && AdsIntroUtils.instance?.isLoadNativeIntroOne != true
+        ) {
+            needTimeout = true
+        } else if (position == 1
+            && AdsIntroUtils.instance?.isLoadNativeIntroTwo != true
+        ) {
+            needTimeout = true
+        } else if (position == 2
+            && AdsIntroUtils.instance?.isLoadNativeIntroThree != true
+        ) {
+            needTimeout = true
+        }
+        if (needTimeout) {
+            binding.next.isEnabled = false
+            binding.tvSkip.isEnabled = false
+//            binding.next.setTextColor(Color.RED)
+            handleRelease()
+        } else {
+            binding.next.isEnabled = true
+            binding.tvSkip.isEnabled = true
+//            binding.next.setTextColor(Color.BLACK)
+        }
+        if (FbRemoteConfig.remoteConfig.isNativeOnboarding1 && position == 0) {
+            if (AdsIntroUtils.instance?.bannerNativeSmallViewOne == null) {
+                binding.viewPagerAds.visibility = View.GONE
+            } else if (AdsIntroUtils.instance?.isLoadNativeIntroOne != null) {
+                binding.viewPagerAds.visibility =
+                    if (AdsIntroUtils.instance?.isLoadNativeIntroOne == true) View.VISIBLE else View.GONE
+            }
+        }
+        if (FbRemoteConfig.remoteConfig.isNativeOnboarding2 && position == 1) {
+            if (AdsIntroUtils.instance?.bannerNativeSmallViewOne == null) {
+                binding.viewPagerAds.visibility = View.GONE
+            } else if (AdsIntroUtils.instance?.isLoadNativeIntroTwo != null) {
+                binding.viewPagerAds.visibility =
+                    if (AdsIntroUtils.instance?.isLoadNativeIntroTwo == true) View.VISIBLE else View.GONE
+            }
+        }
+        if (FbRemoteConfig.remoteConfig.isNativeOnboarding3 && position == 2) {
+            if (AdsIntroUtils.instance?.bannerNativeSmallViewThree == null) {
+                binding.viewPagerAds.visibility = View.GONE
+            } else if (AdsIntroUtils.instance?.isLoadNativeIntroThree != null) {
+                binding.viewPagerAds.visibility =
+                    if (AdsIntroUtils.instance?.isLoadNativeIntroThree == true) View.VISIBLE else View.GONE
+            }
+        }
+    }
+
+    private fun initIntroAdapter() {
+//        val introAdapter = IntroAdapter()
+        val titleArray = resources.getStringArray(R.array.title_intro)
+        val contentArray = resources.getStringArray(R.array.content_intro)
+        val list = mutableListOf<SliderItem>()
+        if (!FbRemoteConfig.remoteConfig.isNativeOnboardingFull) {
+            list.add(SliderItem(R.drawable.bg_intro_four))
+            list.add(SliderItem(R.drawable.bg_intro_five))
+            list.add(SliderItem(R.drawable.bg_intro_six))
+        } else {
+            System.out.println("XXXXXXXX_1" + AdsIntroUtils.instance?.nativeAdsPool?.pop())
+            list.add(SliderItem(R.drawable.bg_intro_four))
+            list.add(SliderItem(R.drawable.bg_intro_five))
+            list.add(SliderItem(0, AdsIntroUtils.instance?.nativeAdsPool?.pop()))
+            list.add(SliderItem(R.drawable.bg_intro_six))
+            reloadNativeAd()
+        }
+        introAdapter.setList(list)
+        binding.viewPager.adapter = introAdapter
+        binding.viewPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
+            override fun onPageScrolled(
+                position: Int,
+                positionOffset: Float,
+                positionOffsetPixels: Int
+            ) {
+                super.onPageScrolled(position, positionOffset, positionOffsetPixels)
+                if (positionOffset == 0f) {
+                    if (FbRemoteConfig.remoteConfig.isNativeOnboardingFull) {
+                        if (position == 2) {
+                            binding.viewPagerAds.visibility = View.GONE
+                            binding.bottomHeader.visibility = View.GONE
+                        } else {
+                            val pos = if (position == 3) 2 else position
+                            binding.titleIntro.text = titleArray[pos]
+                            binding.contentIntro.text = contentArray[pos]
+                            binding.next.text =
+                                if (position == getLastPosition()) getString(R.string.label_get_started) else getString(
+                                    R.string.label_next
+                                )
+                            binding.viewPagerAds.setCurrentItem(pos, false)
+                            binding.viewPagerAds.visibility = View.VISIBLE
+                            binding.bottomHeader.visibility = View.VISIBLE
+                        }
+//                        var pos = position
+//                        if (position == 3) {
+//                            pos = 2
+//                            AdsIntroUtils.instance?.nativeAdsPool?.refresh(1)
+//                        } else if (position != 2) {
+//                            pos = position
+//                            AdsIntroUtils.instance?.nativeAdsPool?.refresh(1)
+//                        }
+//                        binding.titleIntro.text = titleArray[pos]
+//                        //println("InitIntroAdapter" + contentArray[position])
+//                        binding.contentIntro.text = contentArray[pos]
+//                        binding.next.text =
+//                            if (position == getLastPosition()) getString(R.string.label_get_started) else getString(
+//                                R.string.label_next
+//                            )
+//                        binding.viewPagerAds.setCurrentItem(position, false)
+////                        updateUIAds(pos)
+//                        binding.viewPagerAds.visibility =
+//                            if (position == 2) View.GONE else View.VISIBLE
+                        binding.tvSkip.visibility = if (position == 2) View.GONE else View.VISIBLE
+//                        binding.bottomHeader.visibility =
+//                            if (position == 2) View.GONE else View.VISIBLE
+                    } else {
+                        binding.titleIntro.text = titleArray[position]
+                        //println("InitIntroAdapter" + contentArray[position])
+                        binding.contentIntro.text = contentArray[position]
+                        binding.next.text =
+                            if (position == getLastPosition()) getString(R.string.label_get_started) else getString(
+                                R.string.label_next
+                            )
+                        binding.viewPagerAds.setCurrentItem(position, false)
+                        updateUIAds(position)
+                    }
+                }
+            }
+        })
+
+        binding.dotsIndicator.setupWithViewPager(binding.viewPager)
+        setupRoundRectIndicator()
+
+    }
+
+    private fun getLastPosition(): Int {
+        return introAdapter.dataList.size - 1;
+    }
+
+    private fun reloadNativeAd() {
+        AdsIntroUtils.instance?.nativeAdsPool?.setOnPoolRefreshedListener {
+            System.out.println("XXXXXXXX_1" + AdsIntroUtils.instance?.nativeAdsPool?.pop())
+//                list[2].nativeAd = AdsIntroUtils.instance?.nativeAdsPool?.pop()
+//                introAdapter.notifyItemChanged(2)
+//                introAdapter.notifyItemChanged(2, list[2])
+            introAdapter.reloadNativeAd(position = 2)
+        }
+    }
+
+    override fun initListener() {
+
+        binding.next.setOnClickListener {
+            if (binding.viewPager.currentItem == getLastPosition()) {
+                gotoMain()
+            } else {
+                binding.viewPager.setCurrentItem(binding.viewPager.currentItem + 1, true)
+            }
+        }
+
+        binding.tvSkip.setOnClickListener {
+           gotoMain()
+        }
+
+        handleRelease()
+    }
+
+    private fun handleRelease() {
+        android.os.Handler(Looper.getMainLooper()).postDelayed({
+            binding.next.isEnabled = true
+        }, 3000L)
+
+        android.os.Handler(Looper.getMainLooper()).postDelayed({
+           binding.tvSkip.isEnabled = true
+        }, 3000L)
+    }
+
+    private fun gotoMain() {
+        StorageLocal.put(IntroActivity::class.java.simpleName, true)
+        openActivity(HomeActivity::class.java, true)
+    }
+
+    private fun setupRoundRectIndicator() {
+        normalWidth = resources.getDimension(com.intuit.sdp.R.dimen._8sdp)
+        checkedWidth = resources.getDimension(com.intuit.sdp.R.dimen._28sdp)
+        binding.dotsIndicator.apply {
+            setIndicatorStyle(IndicatorStyle.ROUND_RECT)
+            setSliderGap(IndicatorUtils.dp2px(4f).toFloat())
+            setSliderHeight(
+                resources.getDimensionPixelOffset(com.intuit.sdp.R.dimen._8sdp).toFloat()
+            )
+            setSliderWidth(normalWidth, checkedWidth)
+            notifyDataChanged()
+        }
+    }
+
+
+    override fun onDestroy() {
+        super.onDestroy()
+//        if (FbRemoteConfig.remoteConfig.isInterHome) {
+//            AdMobManage.getInstance().loadPopupAds(getString(R.string.key_ads_inter_home))
+//        }
+    }
+}

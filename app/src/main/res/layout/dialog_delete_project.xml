@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/dialogDeleteProject"
+    android:layout_width="310dp"
+    android:layout_height="187dp"
+    android:background="@drawable/dialog_delete_project"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/textView2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_20sdp"
+        android:text="@string/label_headers_delete_project_dialog"
+        android:textAlignment="center"
+        android:textColor="@color/black"
+        android:textSize="@dimen/_15sdp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/textView3"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/_15sdp"
+        android:text="@string/label_body_delete_project_dialog"
+        android:textAlignment="center"
+        android:textColor="@color/black"
+        android:textSize="@dimen/_10sdp" />
+
+    <Button
+        android:id="@+id/dialogConfirmBtn"
+        android:layout_width="@dimen/_160sdp"
+        android:layout_height="@dimen/_28sdp"
+        android:layout_gravity="center"
+        android:background="@drawable/dialog_delete_project_confirm_button"
+        android:text="@string/label_confirm_delete_project_dialog"
+        android:textColor="@color/colorWhite" />
+
+    <Button
+        android:id="@+id/dialogCancelBtn"
+        android:layout_width="@dimen/_160sdp"
+        android:layout_height="@dimen/_28sdp"
+        android:layout_gravity="center"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/dialog_cancel_project_confirm_button"
+        android:text="@string/label_cancel"
+        android:textColor="@color/error_color_material_light" />
+</LinearLayout>

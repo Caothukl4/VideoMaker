@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent">
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:fitsSystemWindows="true"
+        android:orientation="horizontal"
+        android:scrollbars="none"
+        tools:ignore="UselessParent"
+        android:background="@color/image_edit_bg">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/itemScrollView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+
+                <com.slideshow.videomaker.view.NoneRecyclerView
+                    android:id="@+id/rvTop"
+                    style="@style/match_match" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+
+                <com.slideshow.videomaker.view.NoneRecyclerView
+                    android:id="@+id/rvDown"
+                    style="@style/match_match" />
+            </LinearLayout>
+
+
+        </LinearLayout>
+    </HorizontalScrollView>
+</FrameLayout>

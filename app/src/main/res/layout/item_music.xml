@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/_35sdp"
+    android:layout_marginLeft="3.0dip"
+    android:layout_marginTop="8.0dip"
+    android:layout_marginRight="3.0dip"
+    android:layout_marginBottom="6.0dip"
+    android:clickable="true"
+    android:focusable="true"
+    app:cardCornerRadius="@dimen/_9sdp"
+    app:backgroundTint="@null"
+    android:background="@color/image_edit_tabs_bg"
+    app:cardUseCompatPadding="false">
+
+    <FrameLayout
+        android:id="@+id/item_music"
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:background="@drawable/unselected_music">
+
+        <ImageView
+            android:id="@+id/ic_music"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:src="@drawable/ic_unselected_music" />
+
+        <TextView
+            android:id="@+id/nameMusic"
+            style="@style/TextBelowImage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="@dimen/_35sdp"
+            android:textColor="@color/black"
+            android:text="@string/item_music" />
+
+        <ImageView
+            android:id="@+id/music_playbtn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_playbtn_unselected"
+            android:layout_gravity="end|center_vertical"
+            android:layout_marginEnd="@dimen/_10sdp"/>
+
+    </FrameLayout>
+</androidx.cardview.widget.CardView>

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?><!--<resources>-->
+<!--    <string name="id_ads_app" translatable="false">ca-app-pub-6530974883137971~7379773860</string>-->
+
+<!--    <string name="key_ads_banner_splash" translatable="false">ca-app-pub-6530974883137971/1194489526</string>-->
+<!--    <string name="key_ads_inter_splash" translatable="false">ca-app-pub-6530974883137971/1342663334</string>-->
+<!--    <string name="key_ads_native_language" translatable="false">ca-app-pub-6530974883137971/7347984278</string>-->
+<!--    <string name="key_ads_native_onboard" translatable="false">ca-app-pub-6530974883137971/9029581668</string>-->
+<!--    <string name="key_ads_banner" translatable="false">ca-app-pub-6530974883137971/7561992298</string>-->
+<!--    <string name="key_ads_collapsible_banner" translatable="false">ca-app-pub-6530974883137971/4557389154</string>-->
+<!--    <string name="key_ads_resume" translatable="false">ca-app-pub-6530974883137971/8221301994</string>-->
+
+<!--    <string name="key_ads_native_view" translatable="false">ca-app-pub-6530974883137971/3991193198</string>-->
+
+<!--    <string name="key_ads_native_search" translatable="false">ca-app-pub-6530974883137971/1151091646</string>-->
+<!--    <string name="key_ads_native_liked" translatable="false">ca-app-pub-6530974883137971/2095657597</string>-->
+
+<!--    <string name="key_ads_inter_theme" translatable="false">ca-app-pub-6530974883137971/4721820934</string>-->
+<!--</resources>-->
+
+<!--    inter_splash	Intersitial	ca-app-pub-6530974883137971/1342663334	Khi vào app hiện ad Inter splash-->
+<!--    native_onboard	Native	ca-app-pub-6530974883137971/9029581668	Ad Native 3 màn On Board-->
+<!--    native_language	Native	ca-app-pub-6530974883137971/7347984278	Ad Native màn Language first open và màn Language settings-->
+<!--    native_language_select	Native		Thêm 1 id mới native_language-->
+<!--    inter_theme	Intersitial	ca-app-pub-6530974883137971/4721820934	Ad Inter khi chọn vào mỗi theme ở màn Home-->
+<!--    banner_splash	Banner	ca-app-pub-6530974883137971/1194489526	Thêm ad banner vào màn splash-->
+<!--    collapsible_banner	Collapsible	ca-app-pub-6530974883137971/4557389154	Thêm ad collapsible_banner vào màn Home-->
+<!--    native_view	Native	ca-app-pub-6530974883137971/3991193198	Ad native_view ở màn View Wallpaper-->
+<!--    banner	Banner	ca-app-pub-6530974883137971/7561992298	Ad banner ở các màn Edit Wallpaper-->
+<!--    native_settings	Native	ca-app-pub-6530974883137971/2678111523	Thêm ad native bé ở các màn Auto Wallpaper, Saved, Favorites trong mục Settings-->
+<!--    native_liked	Native	ca-app-pub-6530974883137971/2095657597	Ad native ở màn Liked trong mục Settings-->
+<!--    native_search	Native	ca-app-pub-6530974883137971/1151091646	Ad native to ở màn Search-->
+<!--    ad_resume	Resume	ca-app-pub-6530974883137971/8221301994	Thêm ad_resume khi quay lại app từ nền máy-->
+
+<!--    <?xml version="1.0" encoding="utf-8"?>-->
+<!--
+<resources>
+    <string name="id_ads_app" translatable="false">ca-app-pub-6149662257274808~2708851365</string>
+    <string name="key_ads_inter_splash" translatable="false">ca-app-pub-6149662257274808/3960592976</string>
+    <string name="key_ads_inter_splash_high" translatable="false">ca-app-pub-6149662257274808/6706175815</string>
+    <string name="key_ads_inter_home" translatable="false">ca-app-pub-6149662257274808/3339406757</string>
+    <string name="key_ads_inter_select_photo" translatable="false">ca-app-pub-6149662257274808/1808485625</string>
+
+    <string name="key_ads_native_language" translatable="false">ca-app-pub-6149662257274808/8831082521</string>
+    <string name="key_ads_native_language_high" translatable="false">ca-app-pub-6149662257274808/2457245868</string>
+    <string name="key_ads_native_language_dup" translatable="false">ca-app-pub-6149662257274808/7111666541</string>
+    <string name="key_ads_native_language_dup_high" translatable="false">ca-app-pub-6149662257274808/7881838645</string>
+    <string name="key_ads_native_onboard_1" translatable="false">ca-app-pub-6149662257274808/3176814058</string>
+    <string name="key_ads_native_onboard_2" translatable="false">ca-app-pub-6149662257274808/2128490103</string>
+    <string name="key_ads_native_onboard_3" translatable="false">ca-app-pub-6149662257274808/9283057405</string>
+    <string name="key_ads_banner" translatable="false">ca-app-pub-6149662257274808/1349320622</string>
+    <string name="key_ads_collapsible_banner" translatable="false">ca-app-pub-6149662257274808/5965570098</string>
+    <string name="key_ads_resume" translatable="false">ca-app-pub-6149662257274808/4368583248</string>
+
+    <string name="key_ads_native_select_photo_view" translatable="false">ca-app-pub-6149662257274808/5082102950</string>
+    <string name="key_ads_native_select_photo_view_high" translatable="false">ca-app-pub-6149662257274808/1372726490</string>
+    <string name="key_ads_native_arrange_photo_view" translatable="false">ca-app-pub-6149662257274808/6526459831</string>
+    <string name="key_ads_native_my_project_view" translatable="false">ca-app-pub-6149662257274808/6526459831</string>
+    <string name="key_ads_native_result" translatable="false">ca-app-pub-6149662257274808/3975483961</string>
+
+    <string name="key_ads_reward_download" translatable="false">ca-app-pub-6149662257274808/9455041351</string>
+    <string name="key_ads_reward_save_video" translatable="false">ca-app-pub-6149662257274808/1768123020</string>
+
+    <string name="key_ads_banner_splash" translatable="false">ca-app-pub-6149662257274808/5494426643</string>
+    <string name="key_native_onboard_full_src" translatable="false">ca-app-pub-6149662257274808/8324318703</string>
+
+    <string name="key_native_my_projects" translatable="false">ca-app-pub-6149662257274808/1093972005</string>
+    <string name="native_home" translatable="false">ca-app-pub-6149662257274808/8502326769</string>
+    <string name="key_ads_native_progress" translatable="false">ca-app-pub-6149662257274808/5280560182</string>
+    <string name="key_ads_native_create_success" translatable="false">ca-app-pub-6149662257274808/8736573551</string>
+</resources>
+-->
+
+<resources>
+    <string name="id_ads_app" translatable="false">ca-app-pub-6149662257274808~6016845793</string>
+    <string name="key_ads_inter_splash" translatable="false">ca-app-pub-6149662257274808/4030359592</string>
+    <string name="key_ads_inter_splash_high" translatable="false">ca-app-pub-6149662257274808/5868053436</string>
+    <string name="key_ads_inter_home" translatable="false">ca-app-pub-6149662257274808/8488479356</string>
+    <string name="key_ads_inter_select_photo" translatable="false">ca-app-pub-6149662257274808/7365586485</string>
+
+    <string name="key_ads_native_language" translatable="false">ca-app-pub-6149662257274808/8076032925</string>
+    <string name="key_ads_native_language_high" translatable="false">ca-app-pub-6149662257274808/5680351176</string>
+    <string name="key_ads_native_language_dup" translatable="false">ca-app-pub-6149662257274808/6726072010</string>
+    <string name="key_ads_native_language_dup_high" translatable="false">ca-app-pub-6149662257274808/9845026114</string>
+    <string name="key_ads_native_onboard_1" translatable="false">ca-app-pub-6149662257274808/3236152671</string>
+    <string name="key_ads_native_onboard_2" translatable="false">ca-app-pub-6149662257274808/2717277926</string>
+    <string name="key_ads_native_onboard_3" translatable="false">ca-app-pub-6149662257274808/1371023777</string>
+    <string name="key_ads_banner" translatable="false">ca-app-pub-6149662257274808/4136787910</string>
+    <string name="key_ads_collapsible_banner" translatable="false">ca-app-pub-6149662257274808/6796091916</string>
+    <string name="key_ads_resume" translatable="false">ca-app-pub-6149662257274808/4554971761</string>
+
+    <string name="key_ads_native_select_photo_view" translatable="false">ca-app-pub-6149662257274808/4231538135</string>
+    <string name="key_ads_native_select_photo_view_high" translatable="false">ca-app-pub-6149662257274808/2113259805</string>
+    <string name="key_ads_native_arrange_photo_view" translatable="false">ca-app-pub-6149662257274808/5942207064</string>
+    <string name="key_ads_native_my_project_view" translatable="false">ca-app-pub-6149662257274808/6989563417</string>
+    <string name="key_ads_native_result" translatable="false">ca-app-pub-6149662257274808/4629125396</string>
+
+    <string name="key_ads_reward_download" translatable="false">ca-app-pub-6149662257274808/7553288745</string>
+    <string name="key_ads_reward_save_video" translatable="false">ca-app-pub-6149662257274808/7979211459</string>
+
+    <string name="key_ads_banner_splash" translatable="false">ca-app-pub-6149662257274808/6983825991</string>
+    <string name="key_native_onboard_full_src" translatable="false">ca-app-pub-6149662257274808/3316043727</string>
+
+    <string name="key_native_my_projects" translatable="false">ca-app-pub-6149662257274808/6989563417</string>
+    <string name="native_home" translatable="false">ca-app-pub-6149662257274808/8159343699</string>
+    <string name="key_ads_native_progress" translatable="false">ca-app-pub-6149662257274808/2138760637</string>
+    <string name="key_ads_native_create_success" translatable="false">ca-app-pub-6149662257274808/7218862777</string>
+</resources>
+
+    <!--    &lt;!&ndash;<string name="id_test_ads_app">ca-app-pub-3940256099942544~3347511713</string>&ndash;&gt;-->
+    <!--    &lt;!&ndash;<string name="id_test_ads_banner">ca-app-pub-3940256099942544/6300978111</string>&ndash;&gt;-->
+    <!--    &lt;!&ndash;<string name="id_test_ads_popup">ca-app-pub-3940256099942544/1033173712</string>&ndash;&gt;-->
+    <!--    &lt;!&ndash;<string name="id_test_ads_native">ca-app-pub-3940256099942544/2247696110</string>&ndash;&gt;-->
+    <!--    &lt;!&ndash;<string name="id_test_ads_video">ca-app-pub-3940256099942544/5224354917</string>&ndash;&gt;-->
+    <!--    &lt;!&ndash;<string name="id_test_ads_open_beta">ca-app-pub-3940256099942544/9257395921</string>&ndash;&gt;-->
+    <!--    &lt;!&ndash;<string name="id_test_collapsible">ca-app-pub-3940256099942544/2014213617</string>&ndash;&gt;-->
+
+

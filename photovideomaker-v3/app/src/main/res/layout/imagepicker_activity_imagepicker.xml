@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    tools:background="@color/imagepicker_dark">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fitsSystemWindows="true"
+        tools:background="@color/imagepicker_dark">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <com.slideshow.maker.imagepickerlib.widget.ImagePickerToolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentTop="true"
+                android:paddingEnd="@dimen/imagepicker_padding_medium" />
+
+            <androidx.fragment.app.FragmentContainerView
+                android:id="@+id/fragmentContainer"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_below="@+id/toolbar" />
+
+            <com.slideshow.maker.imagepickerlib.widget.SnackBarView
+                android:id="@+id/snackbar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentBottom="true" />
+
+        </RelativeLayout>
+
+        <FrameLayout
+            android:id="@+id/overlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/imagepicker_popup_backdrop"
+            android:visibility="gone" />
+
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/black"
+        android:orientation="vertical">
+
+<!--        <Button-->
+<!--            android:id="@+id/button_done_new"-->
+<!--            android:layout_width="@dimen/_70sdp"-->
+<!--            android:layout_height="@dimen/_35sdp"-->
+<!--            android:background="@drawable/bg_ads_new_ui"-->
+<!--            android:layout_gravity="end"-->
+<!--            android:layout_margin="@dimen/_10sdp"-->
+<!--            android:text="@string/imagepicker_action_done"-->
+<!--            android:textColor="@color/white"-->
+<!--            android:textSize="16sp"-->
+<!--            android:textStyle="bold"-->
+<!--            tools:ignore="SmallSp" />-->
+
+        <FrameLayout
+            android:id="@+id/itemAds"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <com.slideshow.maker.ads.banner.BannerNativeSmallLightView
+                android:id="@+id/bannerNative"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:banner_light_has_ads="true"
+                app:banner_light_key="@string/key_ads_native_select_photo_view" />
+        </FrameLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

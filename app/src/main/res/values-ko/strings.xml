@@ -1,0 +1,293 @@
+<resources>
+    <string name="app_name" translatable="false">사진 비디오 제작기</string>
+
+    <string name="privacy" translatable="false">https://www.google.com/</string>
+
+    <string name="BannerAdID" translatable="false">/6499/example/banner</string>
+    <string name="FullscreenAdID" translatable="false">/6499/example/interstitial</string>
+    <string name="Admob" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
+
+    <string name="share_app_text" translatable="false">안녕하세요! 저는</string>
+    <string name="share_firends" translatable="false">친구와 공유하기</string>
+    <string name="app_name_string" translatable="false">스토리 메이커</string>
+    <string name="if_you_go_back_you_will_lose_your_photo" translatable="false">뒤로 가면 사진이 사라집니다.</string>
+    <string name="max_item" translatable="false">항목이 너무 많습니다</string>
+    <string name="app_not_install" translatable="false">이 앱을 찾을 수 없습니다. 다시 다운로드하여 시도해 주세요.</string>
+    <string name="appbar_scrolling_view_behavior" translatable="false">com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior</string>
+    <string name="bottom_sheet_behavior" translatable="false">com.google.android.material.bottomsheet.BottomSheetBehavior</string>
+
+    <string name="com_facebook_loading" translatable="false">로딩 중...</string>
+    <string name="discard" translatable="false">버리기</string>
+    <string name="discard_movie" translatable="false">버리시겠습니까?</string>
+    <string name="doubletap" translatable="false"></string>
+    <string name="drag_drop" translatable="false">드래그하여 사진을 재배치하세요</string>
+    <string name="duration_title" translatable="false">각 사진의 지속 시간</string>
+
+    <string name="if_you_go_back_you_will_lose_your_movie" translatable="false">이 영화는 취소됩니다</string>
+    <string name="keep" translatable="false">유지</string>
+
+    <string name="my_music" translatable="false">내 음악</string>
+    <string name="next" translatable="false">완료</string>
+
+    <string name="rating_dialog_experience" translatable="false">우리는 최고의 앱을 무료로 제공하기 위해 열심히 노력하고 있습니다. 당신의 5성급 평가는 세상의 어떤 것보다 더 좋습니다!</string>
+
+    <string name="rating_dialog_feedback_title" translatable="false">피드백</string>
+    <string name="rating_dialog_maybe_later" translatable="false">나중에</string>
+    <string name="rating_dialog_submit" translatable="false">제출</string>
+    <string name="s1" translatable="false">이미지 저장</string>
+    <string name="s2" translatable="false">광고를 허용하여 이미지 저장?</string>
+    <string name="s3" translatable="false">수락</string>
+    <string name="s4" translatable="false">거부</string>
+    <string name="s5" translatable="false">캘린더 이벤트 생성</string>
+    <string name="s6" translatable="false">광고를 허용하여 캘린더 이벤트 생성?</string>
+    <string name="s7" translatable="false">테스트 광고</string>
+    <string name="search_menu_title" translatable="false">검색</string>
+    <string name="select_photos" translatable="false">사진 선택</string>
+    <string name="share_this" translatable="false">친구와 공유</string>
+    <string name="status_bar_notification_info_overflow" translatable="false">999+</string>
+    <string name="str_duration" translatable="false">지속 시간</string>
+    <string name="str_filter" translatable="false">필터</string>
+    <string name="str_frame" translatable="false">액자</string>
+    <string name="str_gradient" translatable="false">그라디언트</string>
+    <string name="str_leftright" translatable="false">좌우</string>
+    <string name="str_music" translatable="false">음악</string>
+    <string name="str_new_video" translatable="false">새로 만들기</string>
+    <string name="str_random" translatable="false">무작위</string>
+    <string name="str_ratio" translatable="false">비율</string>
+    <string name="str_saving_video" translatable="false">저장 중</string>
+    <string name="str_saving_video_new" translatable="false">비디오 저장 중...</string>
+    <string name="str_scale" translatable="false">스케일</string>
+    <string name="str_thaw" translatable="false">해동</string>
+    <string name="str_tranlation" translatable="false">번역</string>
+    <string name="str_transfer" translatable="false">전환</string>
+    <string name="str_updown" translatable="false">상하</string>
+    <string name="str_window" translatable="false">창</string>
+    <string name="try_again" translatable="false">다시 시도하세요!</string>
+    <string name="more_than_3_photos" translatable="false">3장 이상의 사진이 필요합니다</string>
+    <string name="maxtext" translatable="false">항목이 너무 많습니다</string>
+    <string name="text_0_star" translatable="false">우리는 더 나은 사용자 경험을 위해 열심히 노력하고 있습니다. 평가해 주시면 감사하겠습니다.</string>
+    <string name="text_1_star" translatable="false">피드백을 부탁드립니다.</string>
+    <string name="text_2_star" translatable="false">피드백을 부탁드립니다.</string>
+    <string name="text_3_star" translatable="false">피드백을 부탁드립니다.</string>
+    <string name="text_4_star" translatable="false">피드백 감사합니다.</string>
+    <string name="text_5_star" translatable="false">피드백 감사합니다.</string>
+    <string name="text_recommend_5_star" translatable="false">우리가 얻을 수 있는 최고의 평가 :)</string>
+    <string name="rating_hint" translatable="false">제품 개선을 위한 피드백을 남겨주세요</string>
+
+    <string name="title_1_star" translatable="false">오, 아니요!</string>
+    <string name="title_2_star" translatable="false">오, 아니요!</string>
+    <string name="title_3_star" translatable="false">오, 아니요!</string>
+    <string name="title_4_star" translatable="false">우리는 당신을 좋아합니다!</string>
+    <string name="title_5_star" translatable="false">우리는 당신을 좋아합니다!</string>
+
+    <string name="label_skip">건너뛰기</string>
+    <string name="label_next">다음</string>
+    <string name="label_get_started">시작하기</string>
+    <string name="select_language">언어</string>
+    <string name="label_home">사진 비디오 제작기</string>
+    <string name="label_play_tooltips">재생</string>
+    <string name="label_delete_tooltips">삭제</string>
+    <string name="label_headers_delete_project_dialog">이 비디오 삭제</string>
+    <string name="label_body_delete_project_dialog">이 작업은 취소할 수 없습니다</string>
+    <string name="label_confirm_delete_project_dialog">확인</string>
+    <string name="label_recent_projects">프로젝트</string>
+    <string name="label_my_projects">프로젝트</string>
+    <string name="label_click_new_project_to_create_your_video">“새 프로젝트”를 클릭하여 비디오를 만드세요</string>
+    <string name="label_ready_to_create_own_video">비디오를 만들 준비가 되었습니다</string>
+    <string name="label_new_project">새 프로젝트</string>
+    <string name="label_setting">설정</string>
+    <string name="label_language">언어</string>
+    <string name="label_term_of_service">회사 소개</string>
+    <string name="label_privacy_policy">개인정보 처리방침</string>
+    <string name="label_contact_us">문의하기</string>
+    <string name="label_selected_images">선택한 이미지</string>
+    <string name="label_edit_image">이미지 편집</string>
+    <string name="label_video_preview">비디오 미리보기</string>
+    <string name="label_video_creation">비디오 생성</string>
+    <string name="label_top_feature">주요 기능</string>
+    <string name="label_2s">2초</string>
+    <string name="label_3s">3초</string>
+    <string name="label_5s">5초</string>
+    <string name="label_6s">6초</string>
+    <string name="label_8s">8초</string>
+    <string name="label__4s">4초</string>
+    <string name="label_share">공유</string>
+    <string name="label_download">다운로드</string>
+    <string name="label_watch_ad_to_download_video">광고를 보고 비디오 다운로드</string>
+    <string name="label_video_created">비디오 생성됨</string>
+    <string name="label_save_video_successfully">비디오 저장 성공!</string>
+    <string name="label_project_s_name">프로젝트 이름</string>
+    <string name="label_watch_ad_to_save_video">광고를 보고 비디오 저장</string>
+    <string name="label_enter_name_of_video">비디오 이름 입력</string>
+    <string name="label_duration" formatted="false">지속 시간 : %s</string>
+    <string name="label_last_edited" formatted="false">마지막 편집 %s</string>
+    <string name="label_created_on_video" formatted="false">생성된 날짜 %s</string>
+    <string name="label_input_your_text">텍스트 입력</string>
+    <string name="label_cancel">취소</string>
+    <string name="label_add">추가</string>
+    <string name="label_add_text_into_your_image">이미지에 텍스트 추가</string>
+    <string name="label_video_not_saved_yet">비디오가 아직 저장되지 않았습니다!</string>
+    <string name="label_are_you_sure_to_go_back_before_save_this_video">비디오 저장 전에 돌아가시겠습니까?</string>
+    <string name="label_discard">버리기</string>
+    <string name="label_stay_here">여기 머무르기</string>
+    <string name="label_install">설치</string>
+    <string name="label_loading_ads">광고 로딩 중...</string>
+    <string name="label_share_to">공유하기</string>
+    <string name="label_ad">광고</string>
+    <string name="facebook_app_id">477604901620032</string>
+    <string name="facebook_client_token">4246c6ab6f342318d633d0a717fe92a2</string>
+
+    <string name="imagepicker_action_ok">확인</string>
+    <string name="imagepicker_action_done">완료</string>
+    <string name="imagepicker_action_cancel">취소</string>
+
+    <string name="imagepicker_title_folder">갤러리</string>
+    <string name="imagepicker_title_image">사진</string>
+
+    <string name="imagepicker_text_gif">GIF</string>
+
+    <string name="imagepicker_error_no_camera">카메라를 찾을 수 없습니다.</string>
+    <string name="imagepicker_error_camera">카메라를 열 수 없습니다.</string>
+
+    <string name="imagepicker_msg_no_image">사용 가능한 이미지가 없습니다.</string>
+    <string name="imagepicker_msg_no_photo_access_permission">사진 및 미디어 접근 권한을 허용해 주세요.</string>
+    <string name="imagepicker_msg_no_camera_permission">카메라 접근 권한을 허용해 주세요.</string>
+    <string name="imagepicker_msg_selection_limit">이미지 수를 초과했습니다.</string>
+    <string name="see_all">모두 보기</string>
+    <string name="view_all">모두 보기</string>
+    <string name="empty_project">현재 프로젝트가 없습니다</string>
+    <string name="create_new_project">지금 만들기</string>
+    <string name="label_processing">처리 중...</string>
+    <string name="label_your_video_will_be_created_soon">비디오가 곧 생성됩니다!</string>
+    <string name="label_creating_video_percent">비디오 생성 중</string>
+    <string name="label_created_successfully">성공적으로 생성됨</string>
+    <string name="label_or">또는</string>
+    <string name="label_your_video_be_saved">비디오가 저장되었습니다!</string>
+    <string name="label_go_to_project">내 프로젝트로 가기</string>
+
+    <string name="filter_video">비디오 필터</string>
+    <string name="format_video">비디오 포맷</string>
+    <string name="video_mp3">비디오 MP3</string>
+    <string name="add_audio">오디오 추가</string>
+    <string name="adjust_video">비디오 조정</string>
+    <string name="duration_video">비디오 길이</string>
+
+    <string name="selectedLanguageText" translatable="false">한국어</string>
+
+
+
+    <string-array name="title_intro">
+        <item>비디오 제작자가 되세요</item>
+        <item>많은 생동감 있는 비디오 만들기</item>
+        <item>다양하고 생동감 있는 소리</item>
+    </string-array>
+
+    <string-array name="content_intro">
+        <item>사진만으로 멋진 비디오를 손쉽게 제작할 수 있습니다.</item>
+        <item>매력적인 효과와 아름다운 배경으로 비디오를 향상시키며 부드럽고 생동감 있는 움직임을 보장합니다.</item>
+        <item>비디오 스타일에 완벽하게 어울리는 멜로디를 개인화하세요.</item>
+    </string-array>
+
+    <string name="facebook_success">페이스북 이벤트 성공.</string>
+    <string name="facebook_error">페이스북 이벤트 오류</string>
+
+    <string name="create_your_own_story">나만의 이야기를 만들어 보세요</string>
+    <string name="studio">스튜디오</string>
+    <string name="music_edit">음악 편집</string>
+
+    <string name="label_go_to_projects" translatable="false">새 프로젝트</string>
+    <string name="create_new_projects" translatable="false">내 프로젝트</string>
+
+    <string name="show_inter_ad" translatable="false">이 동작에는 광고가 포함될 수 있습니다.</string>
+    <string name="show_inter_ad_error" translatable="false">이 동작에 광고 포함 오류가 발생했습니다.</string>
+
+    <string name="fr_image_1" translatable="false">매일</string>
+    <string name="fr_image_2" translatable="false">생일</string>
+    <string name="fr_image_3" translatable="false">사랑</string>
+    <string name="fr_image_4" translatable="false">할로윈</string>
+    <string name="fr_image_5" translatable="false">크리스마스</string>
+    <string name="fr_image_6" translatable="false">새해</string>
+
+    <string name="edit_photo" translatable="false">완료</string>
+    <string name="text_image_1" translatable="false">굵게</string>
+    <string name="text_image_2" translatable="false">중간</string>
+    <string name="text_image_3" translatable="false">기울임</string>
+    <string name="text_spacing_1" translatable="false">문자 간격</string>
+    <string name="text_spacing_2" translatable="false">줄 높이</string>
+    <string name="text_stroke" translatable="false">너비</string>
+    <string name="text_editor" translatable="false">추가</string>
+    <string name="item_music" translatable="false">행복한</string>
+    <string name="item_recent_project" translatable="false">타임랩스</string>
+    <string name="popup_rating" translatable="false">평가해 주세요</string>
+    <string name="popup_rating_2" translatable="false">취소</string>
+    <string name="view_music" translatable="false">음악 선택</string>
+
+
+    <string name="text_exit" translatable="false">정말 종료하시겠습니까?</string>
+    <string name="text_exit_2" translatable="false">종료</string>
+    <string name="text_custom" translatable="false">하나의 언어를 선택해주세요</string>
+
+    <string name="text_dialog_rate_1" translatable="false">앱을 즐기셨나요?</string>
+    <string name="text_dialog_rate_2" translatable="false">앱 사용이 즐거우셨다면, \n 플레이 스토어에 평가해 주시겠어요?</string>
+    <string name="text_dialog_rate_3" translatable="false">지금 평가하기</string>
+    <string name="text_dialog_rate_4" translatable="false">아니요, 괜찮습니다</string>
+
+    <string name="text_overlays_1" translatable="false">문구</string>
+    <string name="text_overlays_2" translatable="false">음식</string>
+    <string name="text_overlays_3" translatable="false">사랑</string>
+    <string name="text_overlays_4" translatable="false">크리스마스</string>
+    <string name="text_overlays_5" translatable="false">속담</string>
+    <string name="text_overlays_6" translatable="false">여름</string>
+    <string name="text_overlays_7" translatable="false">겨울</string>
+    <string name="text_overlays_8" translatable="false">여행</string>
+    <string name="text_overlays_9" translatable="false">동기 부여</string>
+
+    <string name="text_movie_music_1" translatable="false">현재 곡</string>
+    <string name="text_movie_music_2" translatable="false">기본 음악</string>
+    <string name="text_movie_music_3" translatable="false">내 음악</string>
+    <string name="text_font" translatable="false">샘플 글꼴</string>
+    <string name="move_activity" translatable="false">비디오 이름을 입력해야 합니다</string>
+    <string name="button_preview">미리 보기</string>
+    <string name="imagepicker_title_images" translatable="false">모든 미디어</string>
+
+
+    <string name="icon_edit_1" translatable="true">스티커</string>
+    <string name="icon_edit_2" translatable="true">오버레이</string>
+    <string name="icon_edit_3" translatable="true">텍스트</string>
+    <string name="icon_edit_4" translatable="true">이모지</string>
+    <string name="icon_edit_5" translatable="true">조정</string>
+
+
+    <string name="text_tune_1" translatable="false">채도</string>
+    <string name="text_tune_2" translatable="false">색조</string>
+    <string name="text_tune_3" translatable="false">대비</string>
+    <string name="text_tune_4" translatable="false">밝기</string>
+
+
+    <string name="text_filter_1">노말</string>
+    <string name="text_filter_2">흑백</string>
+    <string name="text_filter_3">눈</string>
+    <string name="text_filter_4">월든</string>
+    <string name="text_filter_5">룻 2</string>
+    <string name="text_filter_6">룻 3</string>
+    <string name="text_filter_7">룻 4</string>
+    <string name="text_filter_8">룻 5</string>
+    <string name="text_filter_9">카메오</string>
+
+    <string name="text_0" translatable="false">얇은</string>
+    <string name="text_1" translatable="false">엑스트라 라이트</string>
+    <string name="text_2" translatable="false">라이트</string>
+    <string name="text_3" translatable="false">일반</string>
+    <string name="text_4" translatable="false">미디엄</string>
+    <string name="text_5" translatable="false">세미 볼드</string>
+    <string name="text_6" translatable="false">볼드</string>
+    <string name="text_7" translatable="false">엑스트라 볼드</string>
+    <string name="text_8" translatable="false">블랙</string>
+    <string name="text_10">텍스트를 입력해 주세요!</string>
+
+
+
+
+
+
+</resources>
