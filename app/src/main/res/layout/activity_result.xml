@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_color_app"
+    android:padding="16dp">
+
+    <!-- Tiêu đề màn hình -->
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Result"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:padding="8dp"
+        android:textColor="@color/black" />
+
+    <!-- VideoView để hiển thị video -->
+    <FrameLayout
+        android:id="@+id/videoView"
+        android:layout_gravity="center_horizontal"
+        android:layout_width="370dp"
+        android:layout_height="380dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/result_video_view">
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_30sdp"
+        android:layout_gravity="center"
+        android:layout_marginHorizontal="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+
+        <androidx.appcompat.widget.AppCompatSeekBar
+            android:id="@+id/seekbarVideo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:thumb="@drawable/thumbq" />
+
+        <com.slideshow.maker.features.widget.TextViewApp
+            android:id="@+id/textDuration"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="00:00/"
+            android:textColor="@color/error_color_material_light"
+            android:textSize="@dimen/_9sdp"
+            android:textStyle="bold" />
+
+        <com.slideshow.maker.features.widget.TextViewApp
+            android:id="@+id/textAllDuration"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="12dp"
+            android:text="00:00"
+            android:textColor="@color/error_color_material_light"
+            android:textSize="@dimen/_9sdp"
+            android:textStyle="bold"/>
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="340dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:background="@drawable/btnn_result"
+        android:layout_gravity="center_horizontal"
+        android:padding="10dp">
+
+        <!-- View con 1: Một ImageView -->
+        <ImageView
+            android:id="@+id/result1"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_marginLeft="23dp"
+            android:src="@drawable/fast_rewind" />
+        <ImageView
+            android:id="@+id/result2"
+            android:layout_width="50dp"
+            android:layout_height="45dp"
+            android:layout_marginTop="3.5dp"
+            android:layout_marginLeft="95dp"
+            android:src="@drawable/group_55" />
+        <ImageView
+            android:id="@+id/result3"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_marginLeft="170dp"
+            android:src="@drawable/fast_forward" />
+        <ImageView
+            android:layout_marginTop="5dp"
+            android:id="@+id/result4"
+            android:layout_width="45dp"
+            android:layout_height="40dp"
+            android:layout_marginLeft="253dp"
+            android:src="@drawable/vector__3_" />
+    </FrameLayout>
+
+
+
+</LinearLayout>

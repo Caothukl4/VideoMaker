@@ -201,7 +201,6 @@ public class AdsBannerView extends LinearLayout {
                 public void onAdLoaded() {
                     isLoadedAds = true;
                     loadAds = false;
-                    isAdLoaded = true;
                     if (loadAdsBannerLoadedListener != null)
                         loadAdsBannerLoadedListener.onLoaded(true);
                     //System.out.println("Banner_init_admob" + true);
@@ -219,15 +218,15 @@ public class AdsBannerView extends LinearLayout {
             });
             if (EmptyUtils.isNotEmpty(type)) {
                 Bundle extras = new Bundle();
-                //extras.putString("collapsible", "bottom");
-                AdRequest adRequest = new AdRequest.Builder()/*.addNetworkExtrasBundle(AdMobAdapter.class, extras)*/.build();
+                extras.putString("collapsible", "bottom");
+                AdRequest adRequest = new AdRequest.Builder().addNetworkExtrasBundle(AdMobAdapter.class, extras).build();
                 adView.loadAd(adRequest);
             } else {
                 adView.loadAd(AdMobManage.getInstance().getAdsRequest());
             }
-            adView.setOnPaidEventListener(LogFirebase::logFromAdmob);
         }
     }
+
 
     public void loadAd() {
         loadAd(true);

@@ -198,7 +198,7 @@
                 </LinearLayout>
             </RelativeLayout>
 
-        </FrameLayout>tabLayoutMovie
+        </FrameLayout>
 
         <FrameLayout
             android:id="@+id/itemAds"

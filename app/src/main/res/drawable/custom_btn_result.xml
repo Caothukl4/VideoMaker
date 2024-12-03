@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Màu nền hoặc gradient -->
+    <item android:drawable="@android:color/white" />
+
+    <!-- Ảnh nền -->
+    <item>
+        <bitmap
+            android:src="@drawable/btnn_result"
+            android:gravity="center" />
+    </item>
+
+
+
+</layer-list>

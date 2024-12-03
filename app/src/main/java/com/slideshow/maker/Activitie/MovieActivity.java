@@ -483,6 +483,8 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
     @SuppressLint("SetTextI18n")
     public void saveVideo() {
+//        Intent intent = new Intent(this, ResultActivity.class);
+//        startActivity(intent);
         EditTextApp edName = findViewById(R.id.edName);
         findViewById(R.id.btnBack).setEnabled(true);
         // Vô hiệu hóa tất cả các tab

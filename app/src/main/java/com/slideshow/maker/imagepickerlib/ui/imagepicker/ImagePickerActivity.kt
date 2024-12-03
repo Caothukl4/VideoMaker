@@ -149,14 +149,14 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
             }
         })
 
-        loadAdsSelectPhoto()
+//        loadAdsSelectPhoto()
     }
 
     override fun onResume() {
         super.onResume()
         fetchDataWithPermission()
         // Add new ad
-        loadAdsSelectPhoto()
+//        loadAdsSelectPhoto()
     }
 
     private fun setupViews() {
@@ -510,15 +510,6 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
         }
         loadInterstitialAdSelectPhoto()
     }
-
-
-
-
-
-
-
-
-    // code tự thêm fix code
 
     private fun loadAdsSelectPhoto() {
         binding.bannerCollapView.visibility = View.VISIBLE
