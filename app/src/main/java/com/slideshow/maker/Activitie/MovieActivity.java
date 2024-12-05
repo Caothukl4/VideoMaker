@@ -60,7 +60,7 @@ import com.slideshow.maker.remote.FbRemoteConfig;
 import com.slideshow.maker.storage.VideoStoreManager;
 import com.slideshow.maker.utils.EmptyUtils;
 import com.slideshow.maker.utils.GlideUtil;
-import com.slideshow.maker.utils.ImageUtils;
+import com.slideshow.maker.utils.ImageUtil;
 import com.slideshow.maker.utils.ThreadUtils;
 import com.slideshow.maker.utils.VideoUtil;
 import com.slideshow.maker.viewsvideo.PlayPauseView;
@@ -627,7 +627,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 MovieActivity.this.nativeCreateSuccess.loadAd();
             }
             ImageView videoThumbnail = findViewById(R.id.videoThumbnail);
-            String thumbnailPath = currentFrameId != -1 ? ImageUtils.addOverlayImage(MovieActivity.this, stringArrayList.get(0), currentFrameId) : stringArrayList.get(0);
+            String thumbnailPath = currentFrameId != -1 ? ImageUtil.addOverlayImage(MovieActivity.this, stringArrayList.get(0), currentFrameId) : stringArrayList.get(0);
             GlideUtil.INSTANCE.loadImage(MovieActivity.this, videoThumbnail, thumbnailPath);
 
             // Go to project screen
