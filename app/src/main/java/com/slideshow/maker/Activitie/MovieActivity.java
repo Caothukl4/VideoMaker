@@ -483,46 +483,47 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
     @SuppressLint("SetTextI18n")
     public void saveVideo() {
-        Intent intent = new Intent(this, ResultActivity.class);
-        startActivity(intent);
-//        EditTextApp edName = findViewById(R.id.edName);
-//        findViewById(R.id.btnBack).setEnabled(true);
-//        // Vô hiệu hóa tất cả các tab
-//        setTabsEnabled(false);
-//
-//        if (createdNameVideoLayoutpa.getVisibility() != View.VISIBLE) {
-//            createdNameVideoLayoutpa.setVisibility(View.VISIBLE);
-//
-//            binding.createNameVideo.saveVideoWithName.setOnClickListener(v -> {
-//                String nameVideo = Objects.requireNonNull(edName.getText()).toString();
-//                if (EmptyUtils.isNotEmpty(nameVideo)) {
-//                    nameVideo = VideoStoreManager.checkNameVideo(nameVideo);
-//                    String finalNameVideo = nameVideo;
-//                    MovieActivity.this.onPauseVideo();
-//
-//                    // Gọi phương thức lưu video
-//                    RewardManage.getInstance().showVideoAdsRewarded(this, () -> {
-//                        saveCreateVideo(finalNameVideo);
-//                        findViewById(R.id.btnBack).setEnabled(true);
-//                        // Kích hoạt lại các tab sau khi lưu xong
-//                        setTabsEnabled(true);
-//                    });
-//
-//                } else {
-//                    Toast.makeText(this, getString(R.string.move_activity), Toast.LENGTH_SHORT).show();
-//                    // Kích hoạt lại các tab nếu không có tên video
-//                    setTabsEnabled(true);
-//                }
-//            });
-//
-//            binding.createNameVideo.cancelDialogSaveVideoBtn.setOnClickListener(v -> {
-//                createdNameVideoLayoutpa.setVisibility(View.GONE);
-//                binding.createNameVideo.edName.setText("");
-//                findViewById(R.id.btnBack).setEnabled(true);
-//                // Kích hoạt lại các tab nếu người dùng hủy
-//                setTabsEnabled(true);
-//            });
-//        }
+//        Intent intent = new Intent(this, ResultActivity.class);
+//        startActivity(intent);
+
+        EditTextApp edName = findViewById(R.id.edName);
+        findViewById(R.id.btnBack).setEnabled(true);
+        // Vô hiệu hóa tất cả các tab
+        setTabsEnabled(false);
+
+        if (createdNameVideoLayoutpa.getVisibility() != View.VISIBLE) {
+            createdNameVideoLayoutpa.setVisibility(View.VISIBLE);
+
+            binding.createNameVideo.saveVideoWithName.setOnClickListener(v -> {
+                String nameVideo = Objects.requireNonNull(edName.getText()).toString();
+                if (EmptyUtils.isNotEmpty(nameVideo)) {
+                    nameVideo = VideoStoreManager.checkNameVideo(nameVideo);
+                    String finalNameVideo = nameVideo;
+                    MovieActivity.this.onPauseVideo();
+
+                    // Gọi phương thức lưu video
+                    RewardManage.getInstance().showVideoAdsRewarded(this, () -> {
+                        saveCreateVideo(finalNameVideo);
+                        findViewById(R.id.btnBack).setEnabled(true);
+                        // Kích hoạt lại các tab sau khi lưu xong
+                        setTabsEnabled(true);
+                    });
+
+                } else {
+                    Toast.makeText(this, getString(R.string.move_activity), Toast.LENGTH_SHORT).show();
+                    // Kích hoạt lại các tab nếu không có tên video
+                    setTabsEnabled(true);
+                }
+            });
+
+            binding.createNameVideo.cancelDialogSaveVideoBtn.setOnClickListener(v -> {
+                createdNameVideoLayoutpa.setVisibility(View.GONE);
+                binding.createNameVideo.edName.setText("");
+                findViewById(R.id.btnBack).setEnabled(true);
+                // Kích hoạt lại các tab nếu người dùng hủy
+                setTabsEnabled(true);
+            });
+        }
     }
     @SuppressLint("SetTextI18n")
     public void saveCreateVideo(String nameVideo) {
@@ -812,7 +813,6 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             onBackPressed();
         } else if (id == R.id.btnFinish) {
             saveVideo();
-            view.setEnabled(false);
         } else if (id == R.id.gl_texture) {
             this.prewedding_handler.removeCallbacks(this.alphaRunnable);
             this.prewedding_controlContainer.setAlpha(1.0f);
