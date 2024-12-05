@@ -97,4 +97,4 @@ jobs:
           packageName: video.ichime.photo.video.maker.with.music
           releaseFiles: app/build/outputs/bundle/release/*.aab
           track: internal
-          changesNotSentForReview: true
+          # changesNotSentForReview: true
