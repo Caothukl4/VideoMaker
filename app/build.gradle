@@ -67,7 +67,7 @@ android {
         release {
 //            shrinkResources true
             minifyEnabled false
-            signingConfig signingConfigs.debug// This must be after shrinkResources
+           // signingConfig signingConfigs.debug// This must be after shrinkResources
             //useProguard true
 //            zipAlignEnabled true
             proguardFiles 'proguard-android.txt', 'proguard-rules.pro'
