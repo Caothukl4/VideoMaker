@@ -8,22 +8,22 @@ plugins {
 }
 
 android {
-    signingConfigs {
-        debug {
-            storeFile file('./com.triple.photo.video.maker')
-            keyAlias 'com.triple.photo.video.maker'
-            storePassword '123456'
-            keyPassword '123456'
-        }
-        release {
-            keyAlias 'com.triple.photo.video.maker'
-            storeFile file('./com.triple.photo.video.maker')
-            storePassword '123456'
-            keyPassword '123456'
-        }
-
-
-    }
+//    signingConfigs {
+//        debug {
+//            storeFile file('./com.triple.photo.video.maker')
+//            keyAlias 'com.triple.photo.video.maker'
+//            storePassword '123456'
+//            keyPassword '123456'
+//        }
+//        release {
+//            keyAlias 'com.triple.photo.video.maker'
+//            storeFile file('./com.triple.photo.video.maker')
+//            storePassword '123456'
+//            keyPassword '123456'
+//        }
+//
+//
+//    }
     namespace 'com.triple.photo.video.maker'
     compileSdk 34
 
