@@ -30,5 +30,4 @@ local.properties
 app/build
 local.properties
 app/.DS_Store
-gradle/wrapper/gradle-wrapper.properties
 app/.DS_Store
