@@ -3,22 +3,22 @@ apply plugin: 'com.android.library'
 apply plugin: 'checkstyle'
 
 android {
-    signingConfigs {
-        debug {
-            storeFile file('../app/com.triple.photo.video.maker')
-            storePassword '123456'
-            keyAlias 'com.triple.photo.video.maker'
-            keyPassword '123456'
-        }
-        release {
-            storeFile file('../app/com.triple.photo.video.maker')
-            keyAlias 'com.triple.photo.video.maker'
-            storePassword '123456'
-            keyPassword '123456'
-        }
-
-
-    }
+//    signingConfigs {
+//        debug {
+//            storeFile file('../app/com.triple.photo.video.maker')
+//            storePassword '123456'
+//            keyAlias 'com.triple.photo.video.maker'
+//            keyPassword '123456'
+//        }
+//        release {
+//            storeFile file('../app/com.triple.photo.video.maker')
+//            keyAlias 'com.triple.photo.video.maker'
+//            storePassword '123456'
+//            keyPassword '123456'
+//        }
+//
+//
+//    }
     compileSdkVersion 34
 
     defaultConfig {
