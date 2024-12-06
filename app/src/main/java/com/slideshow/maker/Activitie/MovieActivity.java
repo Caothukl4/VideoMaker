@@ -484,6 +484,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     @SuppressLint("SetTextI18n")
     public void saveVideo() {
 //        Intent intent = new Intent(this, ResultActivity.class);
+//        intent.putExtra("KEY_NAME", "Hello");
 //        startActivity(intent);
 
         EditTextApp edName = findViewById(R.id.edName);

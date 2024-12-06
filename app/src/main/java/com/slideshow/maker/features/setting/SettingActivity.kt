@@ -91,12 +91,12 @@ class SettingActivity : BaseActivity<ActivitySettingBinding, NoneViewModel>() {
         }
 
         binding.itemPrivacyPolicy.setOnClickListener {
-            openUrl("https://www.ichime.dev/en/policy")
+            openUrl("https://sites.google.com/ichime.dev/photovideomaker-privacypolicy/home")
         }
-
-        binding.itemContactUs.setOnClickListener {
-            openUrl("https://www.ichime.dev/en#contact")
-        }
+//
+//        binding.itemContactUs.setOnClickListener {
+//            openUrl("https://sites.google.com/ichime.dev/photovideomaker-privacypolicy/home")
+//        }
 
         binding.back.setOnClickListener {
             val intent = Intent(this,HomeActivity::class.java);
