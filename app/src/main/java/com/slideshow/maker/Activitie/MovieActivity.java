@@ -5,6 +5,7 @@ import android.annotation.SuppressLint;
 import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
@@ -120,7 +121,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     ImageView prewedding_btnBack;
     TextView prewedding_btnFinish;
     PlayPauseView prewedding_btnPlayPause;
-
+    private final ArrayList<String> prewedding_sendPhotos = new ArrayList<>();
     public ViewGroup prewedding_controlContainer;
     int prewedding_duration = 2000;
     private final Handler prewedding_handler = new Handler();
@@ -483,49 +484,67 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
     @SuppressLint("SetTextI18n")
     public void saveVideo() {
-//        Intent intent = new Intent(this, ResultActivity.class);
-//        intent.putExtra("KEY_NAME", "Hello");
-//        startActivity(intent);
-
-        EditTextApp edName = findViewById(R.id.edName);
-        findViewById(R.id.btnBack).setEnabled(true);
-        // Vô hiệu hóa tất cả các tab
-        setTabsEnabled(false);
-
-        if (createdNameVideoLayoutpa.getVisibility() != View.VISIBLE) {
-            createdNameVideoLayoutpa.setVisibility(View.VISIBLE);
-
-            binding.createNameVideo.saveVideoWithName.setOnClickListener(v -> {
-                String nameVideo = Objects.requireNonNull(edName.getText()).toString();
-                if (EmptyUtils.isNotEmpty(nameVideo)) {
-                    nameVideo = VideoStoreManager.checkNameVideo(nameVideo);
-                    String finalNameVideo = nameVideo;
-                    MovieActivity.this.onPauseVideo();
-
-                    // Gọi phương thức lưu video
-                    RewardManage.getInstance().showVideoAdsRewarded(this, () -> {
-                        saveCreateVideo(finalNameVideo);
-                        findViewById(R.id.btnBack).setEnabled(true);
-                        // Kích hoạt lại các tab sau khi lưu xong
-                        setTabsEnabled(true);
-                    });
-
-                } else {
-                    Toast.makeText(this, getString(R.string.move_activity), Toast.LENGTH_SHORT).show();
-                    // Kích hoạt lại các tab nếu không có tên video
-                    setTabsEnabled(true);
-                }
-            });
-
-            binding.createNameVideo.cancelDialogSaveVideoBtn.setOnClickListener(v -> {
-                createdNameVideoLayoutpa.setVisibility(View.GONE);
-                binding.createNameVideo.edName.setText("");
-                findViewById(R.id.btnBack).setEnabled(true);
-                // Kích hoạt lại các tab nếu người dùng hủy
-                setTabsEnabled(true);
-            });
-        }
+        gotoResultActivity();
+//
+//        EditTextApp edName = findViewById(R.id.edName);
+//        findViewById(R.id.btnBack).setEnabled(true);
+//        // Vô hiệu hóa tất cả các tab
+//        setTabsEnabled(false);
+//
+//        if (createdNameVideoLayoutpa.getVisibility() != View.VISIBLE) {
+//            createdNameVideoLayoutpa.setVisibility(View.VISIBLE);
+//
+//            binding.createNameVideo.saveVideoWithName.setOnClickListener(v -> {
+//                String nameVideo = Objects.requireNonNull(edName.getText()).toString();
+//                if (EmptyUtils.isNotEmpty(nameVideo)) {
+//                    nameVideo = VideoStoreManager.checkNameVideo(nameVideo);
+//                    String finalNameVideo = nameVideo;
+//                    MovieActivity.this.onPauseVideo();
+//
+//                    // Gọi phương thức lưu video
+//                    RewardManage.getInstance().showVideoAdsRewarded(this, () -> {
+//                        saveCreateVideo(finalNameVideo);
+//                        findViewById(R.id.btnBack).setEnabled(true);
+//                        // Kích hoạt lại các tab sau khi lưu xong
+//                        setTabsEnabled(true);
+//                    });
+//
+//                } else {
+//                    Toast.makeText(this, getString(R.string.move_activity), Toast.LENGTH_SHORT).show();
+//                    // Kích hoạt lại các tab nếu không có tên video
+//                    setTabsEnabled(true);
+//                }
+//            });
+//
+//            binding.createNameVideo.cancelDialogSaveVideoBtn.setOnClickListener(v -> {
+//                createdNameVideoLayoutpa.setVisibility(View.GONE);
+//                binding.createNameVideo.edName.setText("");
+//                findViewById(R.id.btnBack).setEnabled(true);
+//                // Kích hoạt lại các tab nếu người dùng hủy
+//                setTabsEnabled(true);
+//            });
+//        }
     }
+    private void gotoResultActivity() {
+        Intent intent = new Intent(this, ResultActivity.class);
+        initVideoFile = initVideoFile("test");
+        String videoPath = initVideoFile.getAbsolutePath();
+        if (!initVideoFile.exists()) {
+            Log.e("VideoError", "Video file does not exist. Aborting transition.");
+            Toast.makeText(this, "Video creation failed!", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        String key = "video" + System.currentTimeMillis();
+        SharedPreferences sharedPreferences = getSharedPreferences("VideoPrefs", MODE_PRIVATE);
+        SharedPreferences.Editor editor = sharedPreferences.edit();
+        editor.putString(key, videoPath);
+        editor.apply();
+        intent.putExtra("video", key);
+        startActivity(intent);
+
+        Log.d("VideoTransition", "Video path saved with key: " + key);
+    }
+
     @SuppressLint("SetTextI18n")
     public void saveCreateVideo(String nameVideo) {
         // Hide soft keyboard if focused
@@ -656,6 +675,8 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         }
         MovieActivity.this.binding.frVideoProcessing.setVisibility(View.GONE);
     }
+
+
 
     private void addOverlayImageToVideo(File inputVideo, int resourceId) {
         // Create temporary image file from resources

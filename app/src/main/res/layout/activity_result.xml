@@ -23,21 +23,25 @@
             android:padding="8dp"
             android:textColor="@color/black" />
 
-        <!-- VideoView để hiển thị video -->
         <com.slideshow.maker.viewsvideo.VideoMaker_radioview.VideoMaker_RatioFrameLayout
-            android:id="@+id/videoResult"
+            android:id="@+id/videoContainer2"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_gravity="center"
             android:layout_weight="1"
             app:datumRatio="datumWidth"
-            app:heightRatio="1.3"
+            app:heightRatio="1.0"
             app:widthRatio="1.0">
 
             <com.slideshow.video.render.GLTextureView
                 android:id="@+id/gl_texture2"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent" />
+            <ImageView
+                android:id="@+id/overlayFrame"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone" />
 
         </com.slideshow.maker.viewsvideo.VideoMaker_radioview.VideoMaker_RatioFrameLayout>
 
