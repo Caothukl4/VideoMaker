@@ -18,7 +18,6 @@
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
 .DS_Store
-/build
 /captures
 .externalNativeBuild
 .cxx
@@ -26,8 +25,7 @@ local.properties
 /nativetemplates/build
  matisse/build/
 /matisse/build
-.gradle
 app/build
-local.properties
 app/.DS_Store
-app/.DS_Store
+build.gradle
+/app/build.gradle

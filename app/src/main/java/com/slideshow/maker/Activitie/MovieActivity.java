@@ -529,17 +529,18 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         Intent intent = new Intent(this, ResultActivity.class);
         initVideoFile = initVideoFile("test");
         String videoPath = initVideoFile.getAbsolutePath();
-        if (!initVideoFile.exists()) {
-            Log.e("VideoError", "Video file does not exist. Aborting transition.");
-            Toast.makeText(this, "Video creation failed!", Toast.LENGTH_SHORT).show();
-            return;
-        }
+//        if (!initVideoFile.exists()) {
+//            Log.e("VideoError", "Video file does not exist. Aborting transition.");
+//            Toast.makeText(this, "Video creation failed!", Toast.LENGTH_SHORT).show();
+//            return;
+//        }
         String key = "video" + System.currentTimeMillis();
         SharedPreferences sharedPreferences = getSharedPreferences("VideoPrefs", MODE_PRIVATE);
         SharedPreferences.Editor editor = sharedPreferences.edit();
         editor.putString(key, videoPath);
         editor.apply();
         intent.putExtra("video", key);
+        intent.putStringArrayListExtra("PHOTO", stringArrayList);
         startActivity(intent);
 
         Log.d("VideoTransition", "Video path saved with key: " + key);

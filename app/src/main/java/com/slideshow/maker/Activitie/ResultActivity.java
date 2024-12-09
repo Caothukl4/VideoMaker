@@ -125,7 +125,7 @@ public class ResultActivity extends BaseSplitActivity implements View.OnClickLis
 
         // Access views using binding
         GLTextureView glTextureView = binding.glTexture2;
-
+        initView();
         // Retrieve video path
         String key = getIntent().getStringExtra("video");
         if (key != null) {
@@ -143,17 +143,13 @@ public class ResultActivity extends BaseSplitActivity implements View.OnClickLis
 
         // Retrieve photos
         if (getIntent().getExtras() != null) {
-            stringArrayList = getIntent().getExtras().getStringArrayList("PHOTO");
+            stringArrayList = getIntent().getStringArrayListExtra("PHOTO");
             if (stringArrayList != null) {
                 onPhotoPick(stringArrayList);
             } else {
                 Log.e("IntentError", "No photo data received.");
             }
         }
-
-        initView();
-        stringArrayList = getIntent().getExtras().getStringArrayList("PHOTO");
-        onPhotoPick(stringArrayList);
     }
 
 
@@ -249,9 +245,9 @@ public class ResultActivity extends BaseSplitActivity implements View.OnClickLis
 
     public void startVideo() {
         this.prewedding_mPhotoMoviePlayer.prewedding_start();
-        int duration2 = this.prewedding_mPhotoMovie.prewedding_getDuration() / 1000;
-        this.prewedding_tvControlTotalTime.setText(DeviceUtils.getTimeString(duration2));
-        this.prewedding_sbControl.setMax(duration2);
+//        int duration2 = this.prewedding_mPhotoMovie.prewedding_getDuration() / 1000;
+//        this.prewedding_tvControlTotalTime.setText(DeviceUtils.getTimeString(duration2));
+//        this.prewedding_sbControl.setMax(duration2);
     }
     @SuppressLint("SetTextI18n")
     public void saveVideo() {
@@ -498,7 +494,7 @@ public class ResultActivity extends BaseSplitActivity implements View.OnClickLis
     }
     public void createVideo(PhotoSource photoSource, PhotoMovieFactory.PhotoMovieType photoMovieType) {
         // Hiển thị dialog và vô hiệu hóa các thao tác hủy
-        this.prewedding_progressDialog.show();
+//        this.prewedding_progressDialog.show();
 
         this.prewedding_mPhotoMoviePlayer.prewedding_stop();
         PhotoMovie generatePhotoMovie = PhotoMovieFactory.generatePhotoMovie(photoSource, photoMovieType, this.prewedding_duration);
@@ -518,19 +514,13 @@ public class ResultActivity extends BaseSplitActivity implements View.OnClickLis
                         @Override
                         public void run() {
                             // Đóng progress dialog nếu đang hiển thị
-                            if (ResultActivity.this.prewedding_progressDialog.isShowing()) {
-                                ResultActivity.this.prewedding_progressDialog.dismiss();
-                            }
                         }
                     }, 1000);
                 });
             }
 
             public void onError(PhotoMoviePlayer photoMoviePlayer) {
-                if (ResultActivity.this.prewedding_progressDialog != null) {
-                    ResultActivity.this.prewedding_progressDialog.dismiss();
-                }
-                Log.d("onPrepare", "onPrepare onError");
+
             }
         });
 
@@ -547,9 +537,6 @@ public class ResultActivity extends BaseSplitActivity implements View.OnClickLis
                         prewedding_mPhotoMoviePlayer.seekTo(0);
                         prewedding_mPhotoMoviePlayer.onMovieStarted();
                         // Đóng progress dialog nếu đang hiển thị
-                        if (ResultActivity.this.prewedding_progressDialog.isShowing()) {
-                            ResultActivity.this.prewedding_progressDialog.dismiss();
-                        }
                     }, 1000);
                     Log.d("onPrepare", "Music OK");
                 }
@@ -629,10 +616,10 @@ public class ResultActivity extends BaseSplitActivity implements View.OnClickLis
 
     @Override
     public void onMovieUpdate(int i) {
-        if (!this.prewedding_isSeekBarTracking) {
-            int round = Math.round(((float) i) / 1000.0f);
-            this.prewedding_sbControl.setProgress(round);
-            this.prewedding_tvControlCurrentTime.setText(DeviceUtils.getTimeString(round));
-        }
+//        if (!this.prewedding_isSeekBarTracking) {
+//            int round = Math.round(((float) i) / 1000.0f);
+//            this.prewedding_sbControl.setProgress(round);
+//            this.prewedding_tvControlCurrentTime.setText(DeviceUtils.getTimeString(round));
+//        }
     }
 }

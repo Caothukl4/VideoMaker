@@ -41,7 +41,7 @@
                 android:id="@+id/overlayFrame"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:visibility="gone" />
+                android:visibility="visible" />
 
         </com.slideshow.maker.viewsvideo.VideoMaker_radioview.VideoMaker_RatioFrameLayout>
 
