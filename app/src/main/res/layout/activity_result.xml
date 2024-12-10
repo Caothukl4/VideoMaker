@@ -26,7 +26,8 @@
         <com.slideshow.maker.viewsvideo.VideoMaker_radioview.VideoMaker_RatioFrameLayout
             android:id="@+id/videoContainer2"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
+            android:layout_height="450dp"
+            android:layout_marginTop="15dp"
             android:layout_gravity="center"
             android:layout_weight="1"
             app:datumRatio="datumWidth"
@@ -143,7 +144,7 @@
 
         <LinearLayout
             android:layout_width="380dp"
-            android:layout_marginTop="30dp"
+            android:layout_marginTop="60dp"
             android:layout_height="wrap_content">
             <FrameLayout
                 android:layout_marginLeft="5dp"
@@ -166,9 +167,10 @@
                     android:layout_marginLeft="48dp"
                     android:textSize="13dp"/>
             </FrameLayout>
+
             <FrameLayout
                 android:layout_marginLeft="20dp"
-                android:id="@+id/btnFinish"
+                android:id="@+id/btnnFinish"
                 android:layout_width="104dp"
                 android:layout_height="45dp"
                 android:background="@drawable/custombtnresult">

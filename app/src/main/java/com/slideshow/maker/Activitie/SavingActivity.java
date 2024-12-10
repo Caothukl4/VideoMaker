@@ -2,6 +2,7 @@ package com.slideshow.maker.Activitie;
 
 import android.os.Bundle;
 
+import com.slideshow.maker.model.FrameItem;
 import com.triple.photo.video.maker.R;
 
 
@@ -14,6 +15,7 @@ public class SavingActivity extends BaseSplitActivity {
 //
 
     }
+
 
 
 }

@@ -10,6 +10,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -21,6 +22,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.SeekBar;
@@ -39,6 +41,7 @@ import com.google.android.gms.common.util.GmsVersion;
 import com.google.android.material.tabs.TabLayout;
 import com.slideshow.maker.ads.natip.NativeVideoCreationView;
 import com.slideshow.maker.ads.reward.RewardManage;
+import com.slideshow.maker.dialog.PhotoDiscardDialog;
 import com.slideshow.maker.features.widget.EditTextApp;
 import com.slideshow.maker.helper.DeviceUtils;
 import com.slideshow.maker.storage.VideoStoreManager;
@@ -74,8 +77,9 @@ public class ResultActivity extends BaseSplitActivity implements View.OnClickLis
     private GLMovieRecorder gLMovieRecorder;
     private File initVideoFile;
     private ArrayList<String> stringArrayList;
-
+    public TextView prewedding_tvSaving;
     String prewedding_audioPath = null;
+    String prewedding_path = null;
     private ActivityResultBinding binding;
     public ViewGroup prewedding_controlContainer;
     int prewedding_duration = 2000;
@@ -94,11 +98,13 @@ public class ResultActivity extends BaseSplitActivity implements View.OnClickLis
     private TextView prewedding_tvControlTotalTime;
     VideoMaker_RatioFrameLayout prewedding_ratioFrameLayout;
 //    String prewedding_audioPath = null;
-    ImageView prewedding_btnBack;
-    TextView prewedding_btnFinish;
+    FrameLayout prewedding_btnBack;
+    FrameLayout prewedding_btnFinish;
+    public ViewGroup createdNameVideoLayout;
     private final Handler prewedding_handler = new Handler();
     PlayPauseView prewedding_btnPlayPause;
     private final boolean prewedding_isSeekBarTracking = false;
+    public static final String TAG = MovieActivity.class.getSimpleName();
     private final Runnable alphaRunnable = new Runnable() {
         public void run() {
             ResultActivity.this.prewedding_controlContainer.animate().alpha(0.0f).setListener(new Animator.AnimatorListener() {
@@ -121,31 +127,19 @@ public class ResultActivity extends BaseSplitActivity implements View.OnClickLis
     protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         binding = ActivityResultBinding.inflate(LayoutInflater.from(this));
-        setContentView(binding.getRoot()); // Use only this for setting content view
-
-        // Access views using binding
+        setContentView(binding.getRoot());
         GLTextureView glTextureView = binding.glTexture2;
         initView();
-        // Retrieve video path
-        String key = getIntent().getStringExtra("video");
-        if (key != null) {
-            SharedPreferences sharedPreferences = getSharedPreferences("VideoPrefs", MODE_PRIVATE);
-            String videoPath = sharedPreferences.getString(key, null);
-            if (videoPath != null) {
-                Log.d("VideoPath", "Video path retrieved: " + videoPath);
-                initMoviePlayer();
-            } else {
-                Log.e("VideoError", "No video path found for key: " + key);
-            }
-        } else {
-            Log.e("IntentError", "No video key received.");
-        }
-
-        // Retrieve photos
         if (getIntent().getExtras() != null) {
             stringArrayList = getIntent().getStringArrayListExtra("PHOTO");
             if (stringArrayList != null) {
                 onPhotoPick(stringArrayList);
+            } else {
+                Log.e("IntentError", "No photo data received.");
+        }
+            String videoPath = getIntent().getStringExtra("video");
+            if (videoPath != null) {
+                initMoviePlayer();
             } else {
                 Log.e("IntentError", "No photo data received.");
             }
@@ -159,24 +153,27 @@ public class ResultActivity extends BaseSplitActivity implements View.OnClickLis
         this.prewedding_mGLTextureView = (GLTextureView) findViewById(R.id.gl_texture2);
 //
 //        this.prewedding_btnPlayPause = (PlayPauseView) findViewById(R.id.btn_play_pause);
-//        ImageView imageView = (ImageView) findViewById(R.id.btnBack);
-//        this.prewedding_btnBack = imageView;
-//        imageView.setOnClickListener(this);
-//        TextView imageView2 = (TextView) findViewById(R.id.btnFinish);
-//        this.prewedding_btnFinish = imageView2;
-//        imageView2.setOnClickListener(this);
-//        this.prewedding_mGLTextureView.setOnClickListener(this);
+        FrameLayout fr = (FrameLayout) findViewById(R.id.btnnBack);
+        this.prewedding_btnBack = fr;
+        fr.setOnClickListener(this);
+        FrameLayout fr2 = (FrameLayout) findViewById(R.id.btnnFinish);
+        this.prewedding_btnFinish = fr2;
+        fr2.setOnClickListener(this);
+        this.prewedding_mGLTextureView.setOnClickListener(this);
 //        ViewPager viewPager = (ViewPager) findViewById(R.id.viewpagerMovie);
 //        TabLayout tabLayout = (TabLayout) findViewById(R.id.tablayoutMovie);
 //        this.prewedding_tabLayoutMovie = tabLayout;
 //
 //        this.prewedding_btnPlayPause.setprewedding_isPlaying(true);
-//        this.prewedding_controlContainer = (ViewGroup) findViewById(R.id.control_container);
-//        this.prewedding_sbControl = (SeekBar) findViewById(R.id.sb_control);
-//        this.prewedding_tvControlCurrentTime = (TextView) findViewById(R.id.tv_control_current_time);
-//        this.prewedding_tvControlTotalTime = (TextView) findViewById(R.id.tv_control_total_time);
-//        this.prewedding_sbControl.setOnTouchListener((view, motionEvent) -> true);
-
+        this.prewedding_controlContainer = (ViewGroup) findViewById(R.id.control_container);
+        this.prewedding_sbControl = (SeekBar) findViewById(R.id.sb_control);
+        this.prewedding_tvControlCurrentTime = (TextView) findViewById(R.id.tv_control_current_time);
+        this.prewedding_tvControlTotalTime = (TextView) findViewById(R.id.tv_control_total_time);
+        this.prewedding_sbControl.setOnTouchListener((view, motionEvent) -> true);
+        createdNameVideoLayout = findViewById(R.id.create_name_video);
+        createdNameVideoLayoutpa =findViewById(R.id.create_name_video_parent);
+        this.prewedding_tvSaving = (TextView) findViewById(R.id.tv_saving);
+        hideControl();
     }
     private void initMoviePlayer() {
         this.prewedding_mMovieRenderer = new GLTextureMovieRender(this.prewedding_mGLTextureView);
@@ -252,9 +249,9 @@ public class ResultActivity extends BaseSplitActivity implements View.OnClickLis
     @SuppressLint("SetTextI18n")
     public void saveVideo() {
         EditTextApp edName = findViewById(R.id.edName);
-        findViewById(R.id.btnBack).setEnabled(true);
-        // Vô hiệu hóa tất cả các tab
-        setTabsEnabled(false);
+        findViewById(R.id.btnnBack).setEnabled(true);
+//        setTabsEnabled(false);
+
         if (createdNameVideoLayoutpa.getVisibility() != View.VISIBLE) {
             createdNameVideoLayoutpa.setVisibility(View.VISIBLE);
 
@@ -265,47 +262,40 @@ public class ResultActivity extends BaseSplitActivity implements View.OnClickLis
                     String finalNameVideo = nameVideo;
                     ResultActivity.this.onPauseVideo();
 
-                    // Gọi phương thức lưu video
                     RewardManage.getInstance().showVideoAdsRewarded(this, () -> {
-//                        saveCreateVideo(finalNameVideo);
-                        findViewById(R.id.btnBack).setEnabled(true);
-                        // Kích hoạt lại các tab sau khi lưu xong
-                        setTabsEnabled(true);
+                        saveCreateVideo(finalNameVideo);
+                        findViewById(R.id.btnnBack).setEnabled(true);
+//                        setTabsEnabled(true);
                     });
 
                 } else {
                     Toast.makeText(this, getString(R.string.move_activity), Toast.LENGTH_SHORT).show();
-                    // Kích hoạt lại các tab nếu không có tên video
-                    setTabsEnabled(true);
+//                    setTabsEnabled(true);
                 }
             });
 
             binding.createNameVideo.cancelDialogSaveVideoBtn.setOnClickListener(v -> {
                 createdNameVideoLayoutpa.setVisibility(View.GONE);
                 binding.createNameVideo.edName.setText("");
-                findViewById(R.id.btnBack).setEnabled(true);
+                findViewById(R.id.btnnBack).setEnabled(true);
                 // Kích hoạt lại các tab nếu người dùng hủy
-                setTabsEnabled(true);
+//                setTabsEnabled(true);
             });
         }
     }
     @SuppressLint("SetTextI18n")
     public void saveCreateVideo(String nameVideo) {
-        // Hide soft keyboard if focused
         View view = this.getCurrentFocus();
         if (view != null) {
             InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
             imm.hideSoftInputFromWindow(view.getWindowToken(), 0);
 
         }
-
-        // Hide name video layout and show processing UI
         createdNameVideoLayoutpa.setVisibility(View.GONE);
         this.prewedding_mPhotoMoviePlayer.prewedding_pause();
         binding.frVideoProcessing.setVisibility(View.VISIBLE);
 
         try {
-            // Release the old video recorder if any
             if (gLMovieRecorder != null) {
                 gLMovieRecorder.releaseEncoder();
                 gLMovieRecorder = null;
@@ -313,8 +303,6 @@ public class ResultActivity extends BaseSplitActivity implements View.OnClickLis
         } catch (Exception e) {
             e.printStackTrace();
         }
-
-        // Initialize new video recorder
         gLMovieRecorder = new GLMovieRecorder(this);
         initVideoFile = initVideoFile(nameVideo);
 
@@ -454,18 +442,18 @@ public class ResultActivity extends BaseSplitActivity implements View.OnClickLis
     public void onResumeVideo() {
         this.prewedding_mPhotoMoviePlayer.prewedding_start();
     }
-    private void setTabsEnabled(boolean enabled) {
-        for (int i = 0; i < prewedding_tabLayoutMovie.getTabCount(); i++) {
-            TabLayout.Tab tab = prewedding_tabLayoutMovie.getTabAt(i);
-            if (tab != null) {
-                View tabView = tab.view;
-                if (tabView != null) {
-                    tabView.setEnabled(enabled);
-                    // tabView.setAlpha(enabled ? 1.0f : 0.5f); // Thay đổi độ mờ nếu cần
-                }
-            }
-        }
-    }
+//    private void setTabsEnabled(boolean enabled) {
+//        for (int i = 0; i < prewedding_tabLayoutMovie.getTabCount(); i++) {
+//            TabLayout.Tab tab = prewedding_tabLayoutMovie.getTabAt(i);
+//            if (tab != null) {
+//                View tabView = tab.view;
+//                if (tabView != null) {
+//                    tabView.setEnabled(enabled);
+//                    // tabView.setAlpha(enabled ? 1.0f : 0.5f); // Thay đổi độ mờ nếu cần
+//                }
+//            }
+//        }
+//    }
     // Method to create a temporary image file from a resource
     private String createTempImageFile(Context context, int resourceId) {
         try {
@@ -485,8 +473,71 @@ public class ResultActivity extends BaseSplitActivity implements View.OnClickLis
         }
     }
 
+    private void getMusicData(int i) {
+        Log.d("PackageName", getPackageName());
+        String packageName = getPackageName();
+        switch (i) {
+            case 0:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song1);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "0.m4r";
+                return;
+            case 1:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song2);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "1.m4r";
+                return;
+            case 2:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song3);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "2.m4r";
+                return;
+            case 3:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song4);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "3.m4r";
+                return;
+            case 4:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song5);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "4.m4r";
+                return;
+            case 5:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song6);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "5.m4r";
+                return;
+            case 6:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song7);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "6.m4r";
+                return;
+            case 7:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song8);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "7.m4r";
+                return;
+            case 8:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song9);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "8.m4r";
+                return;
+            case 9:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song10);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "9.m4r";
+                return;
+            case 10:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song11);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "10.m4r";
+                return;
+            case 11:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song12);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "11.m4r";
+                return;
+            case 12:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song6);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "12.m4r";
+                return;
 
+            default:
+        }
+    }
 
+    public void onTypeMusic(int i) {
+        getMusicData(i);
+        setMusic(this.prewedding_mMusicUri);
+    }
 
     public void setMusic(Uri uri) {
         this.prewedding_mMusicUri = uri;
@@ -579,15 +630,26 @@ public class ResultActivity extends BaseSplitActivity implements View.OnClickLis
     @Override
     public void onClick(View v) {
         int id = v.getId();
-        if (id == R.id.btnBack) {
+        if (id == R.id.btnnBack) {
             onBackPressed();
-        } else if (id == R.id.btnFinish) {
+        } else if (id == R.id.btnnFinish) {
             saveVideo();
-        } else if (id == R.id.gl_texture) {
+
+        } else if (id == R.id.gl_texture2) {
             this.prewedding_handler.removeCallbacks(this.alphaRunnable);
             this.prewedding_controlContainer.setAlpha(1.0f);
             this.prewedding_controlContainer.setVisibility(View.VISIBLE);
             hideControl();
+        }
+    }
+    @SuppressLint("MissingSuperCall")
+    @Override
+    public void onBackPressed() {
+        if (binding.frVideoSuccess.getVisibility() != View.VISIBLE) {
+            PhotoDiscardDialog photoDiscardDialog = new PhotoDiscardDialog(ResultActivity.this);
+            Objects.requireNonNull(photoDiscardDialog.getWindow()).setBackgroundDrawable(new ColorDrawable(0));
+            photoDiscardDialog.setCancelable(false);
+            photoDiscardDialog.show();
         }
     }
     private void hideControl() {
@@ -612,6 +674,13 @@ public class ResultActivity extends BaseSplitActivity implements View.OnClickLis
     @Override
     public void onMovieStarted() {
         _MLog.d(TAG, "onMovieStarted");
+    }
+
+
+
+    public void onDestroy() {
+        super.onDestroy();
+        Runtime.getRuntime().gc();
     }
 
     @Override

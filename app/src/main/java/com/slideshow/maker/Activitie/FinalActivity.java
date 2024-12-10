@@ -17,6 +17,7 @@ import android.widget.Toast;
 import androidx.core.content.FileProvider;
 
 import com.slideshow.maker._ads.AdAdmob;
+import com.slideshow.maker.model.FrameItem;
 import com.slideshow.maker.model.MySharedPreferences;
 import com.triple.photo.video.maker.R;
 
@@ -209,4 +210,6 @@ public class FinalActivity extends BaseSplitActivity implements View.OnClickList
     public void onBackPressed() {
         super.onBackPressed();
     }
+
+
 }

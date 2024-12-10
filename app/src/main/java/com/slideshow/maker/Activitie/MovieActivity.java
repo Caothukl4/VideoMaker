@@ -295,9 +295,9 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         this.prewedding_tvControlCurrentTime = (TextView) findViewById(R.id.tv_control_current_time);
         this.prewedding_tvControlTotalTime = (TextView) findViewById(R.id.tv_control_total_time);
         this.prewedding_sbControl.setOnTouchListener((view, motionEvent) -> true);
-        createdNameVideoLayout = findViewById(R.id.create_name_video);
-        createdNameVideoLayoutpa =findViewById(R.id.create_name_video_parent);
-        this.prewedding_tvSaving = (TextView) findViewById(R.id.tv_saving);
+//        createdNameVideoLayout = findViewById(R.id.create_name_video);
+//        createdNameVideoLayoutpa =findViewById(R.id.create_name_video_parent);
+//        this.prewedding_tvSaving = (TextView) findViewById(R.id.tv_saving);
         hideControl();
     }
 
@@ -541,6 +541,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         editor.apply();
         intent.putExtra("video", key);
         intent.putStringArrayListExtra("PHOTO", stringArrayList);
+        intent.putExtra("video",prewedding_path);
         startActivity(intent);
 
         Log.d("VideoTransition", "Video path saved with key: " + key);
