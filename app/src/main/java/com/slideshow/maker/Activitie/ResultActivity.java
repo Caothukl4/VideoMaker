@@ -1,5 +1,6 @@
 package com.slideshow.maker.Activitie;
 
+
 import static com.slideshow.maker.Activitie.MovieActivity.TAG;
 
 import android.animation.Animator;
@@ -35,18 +36,28 @@ import androidx.viewpager.widget.ViewPager;
 
 import com.arthenica.ffmpegkit.FFmpegKit;
 import com.arthenica.ffmpegkit.ReturnCode;
+import com.bumptech.glide.Glide;
 import com.google.android.gms.common.util.GmsVersion;
 import com.google.android.material.tabs.TabLayout;
+import com.slideshow.maker.VideoMaker_UriUtil;
 import com.slideshow.maker.ads.natip.NativeVideoCreationView;
 import com.slideshow.maker.ads.reward.RewardManage;
 import com.slideshow.maker.features.widget.EditTextApp;
+import com.slideshow.maker.fragment.VideoMaker_Movie.DurationFragment;
+import com.slideshow.maker.fragment.VideoMaker_Movie.MusicFragment;
+import com.slideshow.maker.fragment.VideoMaker_Movie.RatioFragment;
+import com.slideshow.maker.fragment.VideoMaker_Movie.TransferFragment;
 import com.slideshow.maker.helper.DeviceUtils;
+import com.slideshow.maker.model.FilterItem;
+import com.slideshow.maker.model.FrameItem;
+import com.slideshow.maker.model.VideoMaker_TransferItem;
 import com.slideshow.maker.storage.VideoStoreManager;
 import com.slideshow.maker.utils.EmptyUtils;
 import com.slideshow.maker.utils.GlideUtil;
 import com.slideshow.maker.utils.ThreadUtils;
 import com.slideshow.maker.utils.VideoUtil;
 import com.slideshow.maker.viewsvideo.PlayPauseView;
+import com.slideshow.maker.viewsvideo.VideoMaker_radioview.VideoMaker_RatioDatumMode;
 import com.slideshow.maker.viewsvideo.VideoMaker_radioview.VideoMaker_RatioFrameLayout;
 import com.slideshow.video.PhotoMovie;
 import com.slideshow.video.PhotoMovieFactory;
@@ -70,11 +81,11 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.Objects;
 
-public class ResultActivity extends BaseSplitActivity implements View.OnClickListener, IMovieTimer.MovieListener {
+public class ResultActivity extends BaseSplitActivity implements View.OnClickListener, IMovieTimer.MovieListener, TransferFragment.TransferFragmentListener {
     private GLMovieRecorder gLMovieRecorder;
     private File initVideoFile;
     private ArrayList<String> stringArrayList;
-
+private Movie movie;
     String prewedding_audioPath = null;
     private ActivityResultBinding binding;
     public ViewGroup prewedding_controlContainer;
@@ -82,6 +93,7 @@ public class ResultActivity extends BaseSplitActivity implements View.OnClickLis
     private GLSurfaceMovieRenderer prewedding_mMovieRenderer;
     private PhotoMovieFactory.PhotoMovieType prewedding_mMovieType = PhotoMovieFactory.PhotoMovieType.RANDOM;
     private Uri prewedding_mMusicUri;
+    private static final int REQUEST_MUSIC = 234;
     private PhotoMovie prewedding_mPhotoMovie;
     private   RelativeLayout createdNameVideoLayoutpa;
     public PhotoMoviePlayer prewedding_mPhotoMoviePlayer;
@@ -93,7 +105,8 @@ public class ResultActivity extends BaseSplitActivity implements View.OnClickLis
     private TextView prewedding_tvControlCurrentTime;
     private TextView prewedding_tvControlTotalTime;
     VideoMaker_RatioFrameLayout prewedding_ratioFrameLayout;
-//    String prewedding_audioPath = null;
+    String prewedding_path = null;
+
     ImageView prewedding_btnBack;
     TextView prewedding_btnFinish;
     private final Handler prewedding_handler = new Handler();
@@ -126,6 +139,8 @@ public class ResultActivity extends BaseSplitActivity implements View.OnClickLis
         // Access views using binding
         GLTextureView glTextureView = binding.glTexture2;
         initView();
+        movie = Movie.INSTANCE;
+
         // Retrieve video path
         String key = getIntent().getStringExtra("video");
         if (key != null) {
@@ -140,7 +155,6 @@ public class ResultActivity extends BaseSplitActivity implements View.OnClickLis
         } else {
             Log.e("IntentError", "No video key received.");
         }
-
         // Retrieve photos
         if (getIntent().getExtras() != null) {
             stringArrayList = getIntent().getStringArrayListExtra("PHOTO");
@@ -149,6 +163,133 @@ public class ResultActivity extends BaseSplitActivity implements View.OnClickLis
             } else {
                 Log.e("IntentError", "No photo data received.");
             }
+        }
+
+        startMovie();
+    }
+    int i;
+    private int ratioVideo = 11;
+    private void startMovie() {
+        if(movie.getFilter()!=null){
+            this.prewedding_mMovieRenderer.prewedding_setMovieFilter(movie.getFilter().initFilter());
+        }if (movie.getMusicType()!=null){
+          onTypeMusic(movie.getMusicType());
+
+        }if (movie.getFrame()!=null){
+            currentFrameId = movie.getFrame().getImgRes();
+            ImageView overlayFrame = findViewById(R.id.overlayFrame);
+
+            if (movie.getFrame() != null) {
+                Glide.with(this)
+                        .load(movie.getFrame().getImgRes())
+                        .into(overlayFrame);
+                overlayFrame.setVisibility(View.VISIBLE);
+            } else {
+                Toast.makeText(this, "Không thể tải ảnh. Vui lòng thử lại!", Toast.LENGTH_SHORT).show();
+            }
+
+        }if (movie.getRatio()!=null){
+//            ratioVideo = movie.getRatio();
+//            if (movie.getRatio() == 11) {
+//                this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 1.0f, 1.0f);
+//                createVideo(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType);
+//            } else if (movie.getRatio() == 34) {
+//                this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 3.0f, 4.0f);
+//                createVideo(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType);
+//            } else if (movie.getRatio() == 43) {
+//                this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 4.0f, 3.0f);
+//                createVideo(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType);
+//            } else if (movie.getRatio() == 169) {
+//                this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 16.0f, 9.0f);
+//                createVideo(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType);
+//            } else if (movie.getRatio() == 916) {
+//                this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 9.0f, 16.0f);
+//                createVideo(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType);
+//            }
+        }if (movie.getDuration()!=null){
+//            this.prewedding_duration = movie.getDuration();
+//            createVideo(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType);
+        }if (movie.getTrasition()!=null){
+            this.prewedding_mMovieType = movie.getTrasition().type;
+            createVideo(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType);
+        }
+    }
+
+//    @Override
+//    public void onMyMusic() {
+//        Intent intent = new Intent();
+//        intent.setType("audio/*");
+//        intent.setAction("android.intent.action.GET_CONTENT");
+//        startActivityForResult(intent, REQUEST_MUSIC);
+//    }
+
+    public void onTypeMusic(int i) {
+        getMusicData(i);
+        setMusic(movie.getMusic());
+    }
+
+    public void setMusic(Uri uri) {
+        this.prewedding_mMusicUri = uri;
+        createVideo(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType);
+    }
+    private void getMusicData(int i) {
+        Log.d("PackageName", getPackageName());
+        String packageName = getPackageName();
+        switch (i) {
+            case 0:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song1);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "0.m4r";
+                return;
+            case 1:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song2);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "1.m4r";
+                return;
+            case 2:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song3);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "2.m4r";
+                return;
+            case 3:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song4);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "3.m4r";
+                return;
+            case 4:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song5);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "4.m4r";
+                return;
+            case 5:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song6);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "5.m4r";
+                return;
+            case 6:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song7);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "6.m4r";
+                return;
+            case 7:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song8);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "7.m4r";
+                return;
+            case 8:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song9);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "8.m4r";
+                return;
+            case 9:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song10);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "9.m4r";
+                return;
+            case 10:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song11);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "10.m4r";
+                return;
+            case 11:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song12);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "11.m4r";
+                return;
+            case 12:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song6);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "12.m4r";
+                return;
+
+            default:
         }
     }
 
@@ -193,6 +334,7 @@ public class ResultActivity extends BaseSplitActivity implements View.OnClickLis
                 ResultActivity.this.runOnUiThread(new Runnable() {
                     public void run() {
                         ResultActivity.this.prewedding_mPhotoMoviePlayer.prewedding_start();
+
                     }
                 });
             }
@@ -330,12 +472,13 @@ public class ResultActivity extends BaseSplitActivity implements View.OnClickLis
         // Set audio if available
         if (this.prewedding_mMusicUri != null) {
             this.prewedding_audioPath = this.prewedding_musicPath;
+            movie.getMusicType();
         }
         if (!TextUtils.isEmpty(this.prewedding_audioPath)) {
             if (Build.VERSION.SDK_INT < 18) {
                 Toast.makeText(getApplicationContext(), "Mix audio needs api18!", Toast.LENGTH_LONG).show();
             } else {
-                gLMovieRecorder.setMusic(this.prewedding_audioPath);
+                gLMovieRecorder.setMusic(this.prewedding_audioPath = String.valueOf(prewedding_mMusicUri));
             }
         }
 
@@ -488,10 +631,7 @@ public class ResultActivity extends BaseSplitActivity implements View.OnClickLis
 
 
 
-    public void setMusic(Uri uri) {
-        this.prewedding_mMusicUri = uri;
-        createVideo(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType);
-    }
+
     public void createVideo(PhotoSource photoSource, PhotoMovieFactory.PhotoMovieType photoMovieType) {
         // Hiển thị dialog và vô hiệu hóa các thao tác hủy
 //        this.prewedding_progressDialog.show();
@@ -622,4 +762,22 @@ public class ResultActivity extends BaseSplitActivity implements View.OnClickLis
 //            this.prewedding_tvControlCurrentTime.setText(DeviceUtils.getTimeString(round));
 //        }
     }
+
+    @Override
+    public void onTransfer(VideoMaker_TransferItem transferItem) {
+        this.prewedding_mMovieType = transferItem.type;
+        createVideo(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType);
+    }
+
+//    @Override
+//    public void onDurationSelect(int i) {
+//        movie.setDuration(i);
+//        this.prewedding_duration = i;
+//        createVideo(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType);
+//    }
+
+//    @Override
+//    public void onRatio(int i) {
+//
+//    }
 }

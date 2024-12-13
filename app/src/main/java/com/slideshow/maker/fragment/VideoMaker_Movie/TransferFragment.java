@@ -38,6 +38,7 @@ public class TransferFragment extends Fragment {
     }
 
     private void prewedding_setRecyclerTransfer() {
+        
         this.prewedding_recyclerTransfer.setHasFixedSize(true);
         this.prewedding_recyclerTransfer.setLayoutManager(new LinearLayoutManager(getActivity(), RecyclerView.HORIZONTAL, false));
         ArrayList prewedding_arrayList = new ArrayList();
