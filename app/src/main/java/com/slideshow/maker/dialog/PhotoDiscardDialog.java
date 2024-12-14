@@ -9,6 +9,7 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import com.slideshow.maker.Activitie.MovieActivity;
+import com.slideshow.maker.Activitie.ResultActivity;
 import com.triple.photo.video.maker.R;
 
 public class PhotoDiscardDialog extends Dialog {
@@ -37,6 +38,10 @@ public class PhotoDiscardDialog extends Dialog {
                 events.setValue(true);
                 if (PhotoDiscardDialog.this.prewedding_context instanceof MovieActivity) {
                     ((MovieActivity) PhotoDiscardDialog.this.prewedding_context).prewedding_destroyMovie();
+
+                } if (PhotoDiscardDialog.this.prewedding_context instanceof ResultActivity) {
+                    ((ResultActivity) PhotoDiscardDialog.this.prewedding_context).prewedding_destroyMovie();
+
                 }
             }
         });

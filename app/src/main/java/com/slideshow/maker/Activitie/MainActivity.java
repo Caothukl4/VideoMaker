@@ -13,6 +13,7 @@ import android.widget.Toast;
 import androidx.cardview.widget.CardView;
 
 import com.slideshow.maker._ads.AdAdmob;
+import com.slideshow.maker.model.FrameItem;
 import com.triple.photo.video.maker.R;
 import com.slideshow.maker.dialog.SettingDialog;
 import com.karumi.dexter.Dexter;
@@ -157,5 +158,6 @@ public class MainActivity extends BaseSplitActivity implements View.OnClickListe
 
 
     }
+
 
 }

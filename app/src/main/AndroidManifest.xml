@@ -81,6 +81,12 @@
         <activity
             android:name="com.slideshow.maker.Activitie.ResultActivity"
             android:exported="false" />
+        <activity
+            android:name="com.slideshow.maker.Activitie.ResultActivity1"
+            android:exported="false" />
+        <activity
+            android:name="com.slideshow.maker.Activitie.ResultActivity"
+            android:exported="false" />
 
         <meta-data
             android:name="com.facebook.sdk.ApplicationId"

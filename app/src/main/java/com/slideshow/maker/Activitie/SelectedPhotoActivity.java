@@ -329,9 +329,12 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
                     if (PopupManage.getInstance().checkShowSelectPhotoClick()) {
                         AdMobManage.getInstance().showAdsPopup(AdsManager.INSTANCE.getInterstitialAdSelectPhoto(), () -> {
                             gotoMovieActivity();
+                            gotoResultActivity();
                         });
                     } else {
                         gotoMovieActivity();
+//                        gotoResultActivity();
+
                     }
 
                     if (loadingDialogApp != null && loadingDialogApp.isVisible()) {
@@ -347,6 +350,14 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
 
     private void gotoMovieActivity() {
         Intent intent = new Intent(SelectedPhotoActivity.this, MovieActivity.class);
+        Bundle bundle = new Bundle();
+        bundle.putStringArrayList("PHOTO", prewedding_sendPhotos);
+        intent.putExtras(bundle);
+        startActivity(intent);
+        //finish();
+    }
+    private void gotoResultActivity() {
+        Intent intent = new Intent(SelectedPhotoActivity.this, ResultActivity.class);
         Bundle bundle = new Bundle();
         bundle.putStringArrayList("PHOTO", prewedding_sendPhotos);
         intent.putExtras(bundle);
