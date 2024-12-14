@@ -7,6 +7,7 @@ import android.view.View;
 import android.widget.MediaController;
 import android.widget.VideoView;
 
+import com.slideshow.maker.model.FrameItem;
 import com.triple.photo.video.maker.R;
 
 
@@ -75,4 +76,6 @@ public class PlayVideoActivity extends BaseSplitActivity implements View.OnClick
     public void onBackPressed() {
         super.onBackPressed();
     }
+
+
 }

@@ -134,8 +134,9 @@
     <string name="label_loading_ads">광고 로딩 중...</string>
     <string name="label_share_to">공유하기</string>
     <string name="label_ad">광고</string>
-    <string name="facebook_app_id">477604901620032</string>
-    <string name="facebook_client_token">4246c6ab6f342318d633d0a717fe92a2</string>
+    <string name="facebook_app_id">1086468272730580</string>
+    <string name="facebook_client_token">fe6fe649bf0e85e5fbf6e64fc03cfc80</string>
+    <string name="tiktok_app_id">7445126226215223303</string>
 
     <string name="imagepicker_action_ok">확인</string>
     <string name="imagepicker_action_done">완료</string>

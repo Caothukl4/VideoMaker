@@ -216,7 +216,6 @@
         </FrameLayout>
     </LinearLayout>
 
-
     <RelativeLayout
         android:id="@+id/create_name_video_parent"
         android:visibility="gone"

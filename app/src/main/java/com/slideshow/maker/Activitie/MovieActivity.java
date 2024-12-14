@@ -5,7 +5,6 @@ import android.annotation.SuppressLint;
 import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
@@ -121,7 +120,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     ImageView prewedding_btnBack;
     TextView prewedding_btnFinish;
     PlayPauseView prewedding_btnPlayPause;
-    private final ArrayList<String> prewedding_sendPhotos = new ArrayList<>();
+
     public ViewGroup prewedding_controlContainer;
     int prewedding_duration = 2000;
     private final Handler prewedding_handler = new Handler();
@@ -131,7 +130,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     private PhotoMovieFactory.PhotoMovieType prewedding_mMovieType = PhotoMovieFactory.PhotoMovieType.RANDOM;
     private Uri prewedding_mMusicUri;
     private PhotoMovie prewedding_mPhotoMovie;
-    private Movie movie;
+
     public PhotoMoviePlayer prewedding_mPhotoMoviePlayer;
     String prewedding_musicPath = null;
     String prewedding_path = null;
@@ -172,7 +171,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         setContentView(binding.getRoot());
         hideNavigationBar();
         showStatusBar();
-        movie = Movie.INSTANCE;
+
 //        AdAdmob adAdmob = new AdAdmob(this);
 //        adAdmob.FullscreenAd(this);
 //        adAdmob.BannerAd((RelativeLayout) findViewById(R.id.banner), this);
@@ -484,7 +483,9 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
     @SuppressLint("SetTextI18n")
     public void saveVideo() {
-//        gotoResultActivity();
+//        Intent intent = new Intent(this, ResultActivity.class);
+//        intent.putExtra("KEY_NAME", "Hello");
+//        startActivity(intent);
 
         EditTextApp edName = findViewById(R.id.edName);
         findViewById(R.id.btnBack).setEnabled(true);
@@ -525,27 +526,6 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             });
         }
     }
-    private void gotoResultActivity() {
-        Intent intent = new Intent(this, ResultActivity.class);
-        initVideoFile = initVideoFile("test");
-        String videoPath = initVideoFile.getAbsolutePath();
-//        if (!initVideoFile.exists()) {
-//            Log.e("VideoError", "Video file does not exist. Aborting transition.");
-//            Toast.makeText(this, "Video creation failed!", Toast.LENGTH_SHORT).show();
-//            return;
-//        }
-        String key = "video" + System.currentTimeMillis();
-        SharedPreferences sharedPreferences = getSharedPreferences("VideoPrefs", MODE_PRIVATE);
-        SharedPreferences.Editor editor = sharedPreferences.edit();
-        editor.putString(key, videoPath);
-        editor.apply();
-        intent.putExtra("video", key);
-        intent.putStringArrayListExtra("PHOTO", stringArrayList);
-        startActivity(intent);
-
-        Log.d("VideoTransition", "Video path saved with key: " + key);
-    }
-
     @SuppressLint("SetTextI18n")
     public void saveCreateVideo(String nameVideo) {
         // Hide soft keyboard if focused
@@ -583,7 +563,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         GLSurfaceMovieRenderer gLSurfaceMovieRenderer = new GLSurfaceMovieRenderer(this.prewedding_mMovieRenderer);
         gLSurfaceMovieRenderer.prewedding_setPhotoMovie(generatePhotoMovie);
 
-        // Set audio if availablefv
+        // Set audio if available
         if (this.prewedding_mMusicUri != null) {
             this.prewedding_audioPath = this.prewedding_musicPath;
         }
@@ -677,8 +657,6 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         MovieActivity.this.binding.frVideoProcessing.setVisibility(View.GONE);
     }
 
-
-
     private void addOverlayImageToVideo(File inputVideo, int resourceId) {
         // Create temporary image file from resources
         String inputImagePath = createTempImageFile(this, resourceId);
@@ -747,7 +725,6 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
 
     public void setMusic(Uri uri) {
-        movie.setMusic(uri);
         this.prewedding_mMusicUri = uri;
         createVideo(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType);
     }
@@ -853,7 +830,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     private int currentFrameId = -1;
     @Override
     public void onFrame(FrameItem frameItem) {
-        movie.setFrame(frameItem);
+
         currentFrameId = frameItem.getImgRes();
         ImageView overlayFrame = findViewById(R.id.overlayFrame);
 
@@ -868,7 +845,6 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     }
 
     public void onFilter(FilterItem filterItem) {
-        movie.setFilter(filterItem);
         this.prewedding_mMovieRenderer.prewedding_setMovieFilter(filterItem.initFilter());
     }
 
@@ -880,7 +856,6 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     }
 
     public void onTypeMusic(int i) {
-        movie.setMusicType(i);
         getMusicData(i);
         setMusic(this.prewedding_mMusicUri);
     }
@@ -888,7 +863,6 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
     private void getMusicData(int i) {
         Log.d("PackageName", getPackageName());
-        movie.setMusicData(i);
         String packageName = getPackageName();
         switch (i) {
             case 0:
@@ -949,13 +923,11 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     }
 
     public void onTransfer(VideoMaker_TransferItem transferItem) {
-        movie.setTrasition(transferItem);
         this.prewedding_mMovieType = transferItem.type;
         createVideo(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType);
     }
 
     public void onDurationSelect(int i) {
-        movie.setDuration(i);
         this.prewedding_duration = i;
         createVideo(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType);
     }
@@ -1043,7 +1015,6 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
     public void onRatio(int i) {
         ratioVideo = i;
-        movie.setRatio(i);
         if (i == 11) {
             this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 1.0f, 1.0f);
             createVideo(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType);

@@ -34,6 +34,7 @@ import androidx.viewpager.widget.ViewPager;
 
 import com.slideshow.maker.Activitie.BaseSplitActivity;
 import com.slideshow.maker.helper.ColorFilterGenerator;
+import com.slideshow.maker.model.FrameItem;
 import com.slideshow.maker.remote.FbRemoteConfig;
 import com.slideshow.maker.viewsvideo.VideoMaker_RoundViewDelegate;
 import com.slideshow.videomaker._utils.VideoMaker_PreWedding_BitmapProcess;
@@ -886,4 +887,5 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
     public void onChangeToTextFragment() {
         this.prewedding_viewPagerImageTools.setCurrentItem(this.prewedding_addTextTabIndex);
     }
+
 }

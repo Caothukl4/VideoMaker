@@ -13,6 +13,8 @@ import com.slideshow.maker.storage.data.StorageLocal;
 import com.facebook.FacebookSdk;
 import com.facebook.LoggingBehavior;
 import com.slideshow.maker.utils.LanguageUtils;
+import com.tiktok.TikTokBusinessSdk;
+import com.triple.photo.video.maker.R;
 
 public class VideoMakerApp extends MultiDexApplication {
 
@@ -45,7 +47,19 @@ public class VideoMakerApp extends MultiDexApplication {
         FacebookSdk.setIsDebugEnabled(true);
         FacebookSdk.addLoggingBehavior(LoggingBehavior.APP_EVENTS);
 
+        if (!TikTokBusinessSdk.isInitialized()) {
+//            String correctToken = this.getResources().getString(R.string.correct_tiktok_business_app_access_token);
 
+            TikTokBusinessSdk.TTConfig ttConfig =
+                    new TikTokBusinessSdk.TTConfig(this)
+                            .disableLaunchLogging()
+                            .setAppId(getPackageName())
+                            .setTTAppId(getString(R.string.tiktok_app_id))
+                            // you may switch between setting a wrong token or not setting token at call
+//                            .setAccessToken(correctToken)
+                            .setLogLevel(TikTokBusinessSdk.LogLevel.DEBUG);
+            TikTokBusinessSdk.initializeSdk(ttConfig);
+        }
         StorageLocal.init(this).build();
 
                             
