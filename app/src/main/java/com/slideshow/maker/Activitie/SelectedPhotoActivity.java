@@ -126,7 +126,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         setContentView(getBinding().getRoot());
-
+        AdsManager.INSTANCE.loadInterstitialAdPickImg();
 //        AdAdmob adAdmob = new AdAdmob(this);
 //        adAdmob.FullscreenAd(this);
 //        adAdmob.BannerAd((RelativeLayout) findViewById(R.id.banner), this);
@@ -164,14 +164,31 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
         this.prewedding_recyclerPhoto.setLayoutManager(new LinearLayoutManager(this, RecyclerView.HORIZONTAL, false));
         PhotoAdapter photoAdapter2 = new PhotoAdapter(this.prewedding_listPhoto, this, new itemClickListener() {
             public void onItemClick(View view, int i) {
-                SelectedPhotoActivity.this.prewedding_positionSelected = i;
-                SelectedPhotoActivity selectedPhotoActivity = SelectedPhotoActivity.this;
-                selectedPhotoActivity.prewedding_photoselected = (VideoMaker_Photo) selectedPhotoActivity.prewedding_listPhoto.get(i);
-                SelectedPhotoActivity selectedPhotoActivity2 = SelectedPhotoActivity.this;
-                selectedPhotoActivity2.prewedding_pathSelected = selectedPhotoActivity2.prewedding_photoselected.paths;
-                RequestOptions requestOptions = new RequestOptions();
-                ((requestOptions.centerCrop()).placeholder((int) R.drawable.vb_picker_ic_photo_black_48dp)).error((int) R.drawable.vb_picker_ic_broken_image_black_48dp);
-                Glide.with(SelectedPhotoActivity.this).load(SelectedPhotoActivity.this.prewedding_photoselected.paths).apply((BaseRequestOptions<?>) requestOptions).thumbnail(0.1f).into(SelectedPhotoActivity.this.prewedding_imgPhoto);
+                //AdsManager.INSTANCE.loadInterstitialAdPickImg();
+                if(AdsManager.INSTANCE.getLoadInterstitialAdPickImg() != null ){
+                AdMobManage.getInstance().showAdsPopup(AdsManager.INSTANCE.getLoadInterstitialAdPickImg(), () -> {
+                    AdsManager.INSTANCE.setLoadInterstitialAdPickImg(null);
+                    SelectedPhotoActivity.this.prewedding_positionSelected = i;
+                    SelectedPhotoActivity selectedPhotoActivity = SelectedPhotoActivity.this;
+                    selectedPhotoActivity.prewedding_photoselected = (VideoMaker_Photo) selectedPhotoActivity.prewedding_listPhoto.get(i);
+                    SelectedPhotoActivity selectedPhotoActivity2 = SelectedPhotoActivity.this;
+                    selectedPhotoActivity2.prewedding_pathSelected = selectedPhotoActivity2.prewedding_photoselected.paths;
+                    RequestOptions requestOptions = new RequestOptions();
+                    ((requestOptions.centerCrop()).placeholder((int) R.drawable.vb_picker_ic_photo_black_48dp)).error((int) R.drawable.vb_picker_ic_broken_image_black_48dp);
+                    Glide.with(SelectedPhotoActivity.this).load(SelectedPhotoActivity.this.prewedding_photoselected.paths).apply((BaseRequestOptions<?>) requestOptions).thumbnail(0.1f).into(SelectedPhotoActivity.this.prewedding_imgPhoto);
+                });}
+                else{
+                    SelectedPhotoActivity.this.prewedding_positionSelected = i;
+                    SelectedPhotoActivity selectedPhotoActivity = SelectedPhotoActivity.this;
+                    selectedPhotoActivity.prewedding_photoselected = (VideoMaker_Photo) selectedPhotoActivity.prewedding_listPhoto.get(i);
+                    SelectedPhotoActivity selectedPhotoActivity2 = SelectedPhotoActivity.this;
+                    selectedPhotoActivity2.prewedding_pathSelected = selectedPhotoActivity2.prewedding_photoselected.paths;
+                    RequestOptions requestOptions = new RequestOptions();
+                    ((requestOptions.centerCrop()).placeholder((int) R.drawable.vb_picker_ic_photo_black_48dp)).error((int) R.drawable.vb_picker_ic_broken_image_black_48dp);
+                    Glide.with(SelectedPhotoActivity.this).load(SelectedPhotoActivity.this.prewedding_photoselected.paths).apply((BaseRequestOptions<?>) requestOptions).thumbnail(0.1f).into(SelectedPhotoActivity.this.prewedding_imgPhoto);
+
+                }
+
             }
 
             public void onItemDeleteClick(View view, int i) {
@@ -423,6 +440,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
     public void onAttachedToWindow() {
         super.onAttachedToWindow();
         if (!FbRemoteConfig.getRemoteConfig().isNativeArrangePhoto()) {
+
             getBinding().itemAds.removeAllViews();
         }
     }
@@ -434,66 +452,66 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
         super.onResume();
 
         // Load ads if the photo arrangement feature is enabled
-        if (FbRemoteConfig.getRemoteConfig().isNativeArrangePhoto()) {
-            try {
-                getBinding().bannerCollapView.loadAd(true);
-            } catch (Exception e) {
-                Log.e("AdsDebug", "Error loading Native Arrange Photo Ad: " + e.getMessage());
-            }
-        }
-
-        // Load ads if the banner feature is enabled
-        if (FbRemoteConfig.getRemoteConfig().isBanner()) {
-            try {
-                getBinding().bannerCollapView.loadAd(true);
-            } catch (Exception e) {
-                Log.e("AdsDebug", "Error loading Banner Ad: " + e.getMessage());
-            }
-        }
-
-        // Load the progress ad if the banner is visible
-        if (nativeProgress != null && getBinding().bannerCollapView.getVisibility() == View.VISIBLE) {
-            try {
-                nativeProgress.loadAd();
-            } catch (Exception e) {
-                Log.e("AdsDebug", "Error loading Native Progress Ad: " + e.getMessage());
-            }
-        }
+//        if (FbRemoteConfig.getRemoteConfig().isNativeArrangePhoto()) {
+//            try {
+//                getBinding().bannerCollapView.loadAd(true);
+//            } catch (Exception e) {
+//                Log.e("AdsDebug", "Error loading Native Arrange Photo Ad: " + e.getMessage());
+//            }
+//        }
+//
+//        // Load ads if the banner feature is enabled
+//        if (FbRemoteConfig.getRemoteConfig().isBanner()) {
+//            try {
+//                getBinding().bannerCollapView.loadAd(true);
+//            } catch (Exception e) {
+//                Log.e("AdsDebug", "Error loading Banner Ad: " + e.getMessage());
+//            }
+//        }
+//
+//        // Load the progress ad if the banner is visible
+//        if (nativeProgress != null && getBinding().bannerCollapView.getVisibility() == View.VISIBLE) {
+//            try {
+//                nativeProgress.loadAd();
+//            } catch (Exception e) {
+//                Log.e("AdsDebug", "Error loading Native Progress Ad: " + e.getMessage());
+//            }
+//        }
 
         // Handle collapsing or expanding the banner
-        if (shouldCollapseBanner()) {
-            collapseBanner();
-        } else {
-            expandBanner();
-        }
+//        if (shouldCollapseBanner()) {
+//            collapseBanner();
+//        } else {
+//            expandBanner();
+//        }
     }
 
     // Method to collapse the banner with an animation
-    private void collapseBanner() {
-        // Kiểm tra xem banner đã hiển thị chưa
-        if (getBinding().bannerCollapView.getVisibility() == View.VISIBLE) {
-            getBinding().bannerCollapView.animate()
-                    .translationY(getBinding().bannerCollapView.getHeight()) // Đưa banner lên trên
-                    .setDuration(300) // Thời gian animation
-                    .withEndAction(() -> {
-                        getBinding().bannerCollapView.setVisibility(View.GONE); // Ẩn banner
-                    })
-                    .start();
-        } else {
-            Log.d("AdsDebug", "Banner is already hidden, skipping collapse.");
-        }
-    }
+//    private void collapseBanner() {
+//        // Kiểm tra xem banner đã hiển thị chưa
+//        if (getBinding().bannerCollapView.getVisibility() == View.VISIBLE) {
+//            getBinding().bannerCollapView.animate()
+//                    .translationY(getBinding().bannerCollapView.getHeight()) // Đưa banner lên trên
+//                    .setDuration(300) // Thời gian animation
+//                    .withEndAction(() -> {
+//                        getBinding().bannerCollapView.setVisibility(View.GONE); // Ẩn banner
+//                    })
+//                    .start();
+//        } else {
+//            Log.d("AdsDebug", "Banner is already hidden, skipping collapse.");
+//        }
+//    }
 
     // Method to expand the banner with an animation
-    private void expandBanner() {
-        // Đặt banner xuất hiện và bắt đầu animation từ vị trí ngoài màn hình
-        getBinding().bannerCollapView.setVisibility(View.VISIBLE);
-        getBinding().bannerCollapView.setTranslationY(getBinding().bannerCollapView.getHeight()); // Đưa banner xuống ngoài màn hình
-        getBinding().bannerCollapView.animate()
-                .translationY(0) // Đưa về vị trí ban đầu
-                .setDuration(300) // Thời gian animation
-                .start();
-    }
+//    private void expandBanner() {
+//        // Đặt banner xuất hiện và bắt đầu animation từ vị trí ngoài màn hình
+//        getBinding().bannerCollapView.setVisibility(View.VISIBLE);
+//        getBinding().bannerCollapView.setTranslationY(getBinding().bannerCollapView.getHeight()); // Đưa banner xuống ngoài màn hình
+//        getBinding().bannerCollapView.animate()
+//                .translationY(0) // Đưa về vị trí ban đầu
+//                .setDuration(300) // Thời gian animation
+//                .start();
+//    }
     // Method to determine if the banner should collapse
     private boolean shouldCollapseBanner() {
         boolean isBannerEnabled = FbRemoteConfig.getRemoteConfig().isBanner();

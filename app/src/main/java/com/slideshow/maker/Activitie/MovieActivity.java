@@ -213,7 +213,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
         if (FbRemoteConfig.getRemoteConfig().isNativeProgress()) {
             nativeProgress = new NativeVideoCreationView(this);
-            nativeProgress.setKeyAds(getString(R.string.key_ads_native_progress));
+//            nativeProgress.setKeyAds(getString(R.string.key_ads_native_progress));
             nativeProgress.setAdListener(new AdsAppListener() {
                 @Override
                 public void onLoaded(boolean isLoaded) {
@@ -232,7 +232,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         }
         if (FbRemoteConfig.getRemoteConfig().isNativeVideoCreation()) {
             nativeCreateSuccess = new NativeVideoCreationView(this);
-            nativeCreateSuccess.setKeyAds(getString(R.string.key_ads_native_create_success));
+//            nativeCreateSuccess.setKeyAds(getString(R.string.key_ads_native_create_success));
             nativeCreateSuccess.setAdListener(new AdsAppListener() {
                 @Override
                 public void onLoaded(boolean isLoaded) {

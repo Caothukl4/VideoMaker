@@ -103,12 +103,12 @@
 
     </RelativeLayout>
 
-    <com.slideshow.maker.ads.natip.NativeHomeView
-        android:id="@+id/nativeHomeView"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="@dimen/_12sdp"
-        app:native_home_view_key="@string/key_native_my_projects" />
+<!--    <com.slideshow.maker.ads.natip.NativeHomeView-->
+<!--        android:id="@+id/nativeHomeView"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:padding="@dimen/_12sdp"-->
+<!--        app:native_home_view_key="@string/key_native_my_projects" />-->
 
 
 </LinearLayout>
