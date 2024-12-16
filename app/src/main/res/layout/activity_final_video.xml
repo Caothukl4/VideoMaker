@@ -222,11 +222,11 @@
         android:layout_height="wrap_content"
         android:gravity="center">
 
-        <com.slideshow.maker.ads.natip.NativeHomeView
-            android:id="@+id/nativeHomeView"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:visibility="visible"
-            app:native_home_view_key="@string/key_ads_native_result" />
+<!--        <com.slideshow.maker.ads.natip.NativeHomeView-->
+<!--            android:id="@+id/nativeHomeView"-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:visibility="visible"-->
+<!--            app:native_home_view_key="@string/key_ads_native_result" />-->
     </FrameLayout>
 </LinearLayout>

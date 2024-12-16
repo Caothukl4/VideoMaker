@@ -155,16 +155,17 @@
             android:id="@+id/itemAds"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
             android:layout_alignParentBottom="true"
             android:gravity="center">
 
-            <com.slideshow.maker.ads.banner.AdsBannerView
-                android:id="@+id/bannerCollapView"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:visibility="visible"
-                app:abv_type="collapsible"
-                app:abv_key="@string/key_ads_native_select_photo_view_high" />
+<!--            <com.slideshow.maker.ads.banner.AdsBannerView-->
+<!--                android:id="@+id/bannerCollapView"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:visibility="visible"-->
+<!--                app:abv_type="collapsible"-->
+<!--                app:abv_key="@string/key_ads_native_select_photo_view_high" />-->
         </FrameLayout>
 
     </RelativeLayout>

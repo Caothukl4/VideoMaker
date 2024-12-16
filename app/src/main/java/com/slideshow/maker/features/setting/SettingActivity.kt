@@ -45,27 +45,27 @@ class SettingActivity : BaseActivity<ActivitySettingBinding, NoneViewModel>() {
 
         override fun onResume() {
         super.onResume()
-        // Tải quảng cáo
-        if (nativeSmallViewLight != null) {
-            binding.bannerAds.removeAllViews()
-            binding.bannerAds.addView(nativeSmallViewLight)
-            nativeSmallViewLight!!.keyAds = getString(R.string.key_ads_native_setting)
-            nativeSmallViewLight!!.setAdListener(object : AdsAppListener {
-                override fun onLoaded(isLoaded: Boolean) {
-                    if (isLoaded) {
-                        binding.itemLoading.mainAds.visibility = View.GONE
-                    } else {
-                        Log.e("Ads", "Quảng cáo không tải thành công")
-                    }
-                }
-
-
-                override fun onClick() {}
-            })
-            binding.itemLoading.mainAds.visibility = View.VISIBLE
-            Log.d("Ads", "Bắt đầu tải quảng cáo")
-            nativeSmallViewLight?.loadAds()
-        }
+//        // Tải quảng cáo
+//        if (nativeSmallViewLight != null) {
+//            binding.bannerAds.removeAllViews()
+//            binding.bannerAds.addView(nativeSmallViewLight)
+//            nativeSmallViewLight!!.keyAds = getString(R.string.key_ads_native_setting)
+//            nativeSmallViewLight!!.setAdListener(object : AdsAppListener {
+//                override fun onLoaded(isLoaded: Boolean) {
+//                    if (isLoaded) {
+//                        binding.itemLoading.mainAds.visibility = View.GONE
+//                    } else {
+//                        Log.e("Ads", "Quảng cáo không tải thành công")
+//                    }
+//                }
+//
+//
+//                override fun onClick() {}
+//            })
+//            binding.itemLoading.mainAds.visibility = View.VISIBLE
+//            Log.d("Ads", "Bắt đầu tải quảng cáo")
+//            nativeSmallViewLight?.loadAds()
+//        }
     }
 
 

@@ -226,7 +226,7 @@
             android:id="@+id/bannerAds"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:abv_key="@string/key_ads_banner"
+            app:abv_key="@string/key_ads_banner_edit"
             app:banner_load_before_ads="false"
             android:visibility="visible"/>
     </FrameLayout>

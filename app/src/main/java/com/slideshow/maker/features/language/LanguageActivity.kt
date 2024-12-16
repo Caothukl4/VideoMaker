@@ -65,7 +65,7 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
             if (nativeSmallViewLight != null) {
                 binding.bannerAds.removeAllViews()
                 binding.bannerAds.addView(nativeSmallViewLight)
-                nativeSmallViewLight!!.keyAds = getString(R.string.key_ads_native_setting)
+                nativeSmallViewLight!!.keyAds = getString(R.string.key_ads_native_language_high)
                 nativeSmallViewLight!!.setAdListener(object : AdsAppListener {
                     override fun onLoaded(isLoaded: Boolean) {
                         if (isLoaded) {

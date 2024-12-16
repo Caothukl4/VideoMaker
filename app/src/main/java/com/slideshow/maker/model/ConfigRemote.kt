@@ -9,6 +9,7 @@ class ConfigRemote {
     var isInterHome: Boolean = false
     var countInterHomeClick: String = ""
     var isInterSelectPhoto: Boolean = false
+    var isInterPickImg: Boolean = false
     var countInterSelectPhotoClick: String = ""
     var isInterSplash: Boolean = false
     var isInterSplashHigh: Boolean = false

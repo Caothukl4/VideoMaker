@@ -225,11 +225,11 @@
         android:layout_height="wrap_content"
         android:gravity="center">
 
-        <com.slideshow.maker.ads.banner.BannerNativeSmallLightView
-            android:id="@+id/bannerNative"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:banner_light_has_ads="true"
-            app:banner_light_key="@string/key_ads_native_result" />
+<!--        <com.slideshow.maker.ads.banner.BannerNativeSmallLightView-->
+<!--            android:id="@+id/bannerNative"-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            app:banner_light_has_ads="true"-->
+<!--            app:banner_light_key="@string/key_ads_native_result" />-->
     </FrameLayout>
 </LinearLayout>

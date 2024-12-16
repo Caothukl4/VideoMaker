@@ -79,7 +79,8 @@ class HomeActivity : BaseActivity<ActivityHomeBinding, HomeViewModel>() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        AdsManager.loadInterstitialAdHome()
+//        AdsManager.loadInterstitialAdHome()
+
 
         // Các logic khởi tạo khác nếu có
         initData()
@@ -122,11 +123,11 @@ class HomeActivity : BaseActivity<ActivityHomeBinding, HomeViewModel>() {
             createNewProject()
         }
         binding.myProject.setOnClickListener {
-            AdMobManage.getInstance().showAdsPopup(
-                interstitialAdSelectPhoto
-            ) {
+//            AdMobManage.getInstance().showAdsPopup(
+//                interstitialAdSelectPhoto
+//            ) {
                 createNewProject()
-            }
+//            }
         }
         binding.formatVd.setOnClickListener {
 
@@ -134,19 +135,19 @@ class HomeActivity : BaseActivity<ActivityHomeBinding, HomeViewModel>() {
 
         }
         binding.musicEd.setOnClickListener {
-            AdMobManage.getInstance().showAdsPopup(
-                interstitialAdSelectPhoto
-            ) {
+//            AdMobManage.getInstance().showAdsPopup(
+//                interstitialAdSelectPhoto
+//            ) {
                 createNewProject()
-            }
+//            }
         }
 
         binding.filterVideo.setOnClickListener {
-            AdMobManage.getInstance().showAdsPopup(
-                interstitialAdSelectPhoto
-            ) {
+//            AdMobManage.getInstance().showAdsPopup(
+//                interstitialAdSelectPhoto
+//            ) {
                 createNewProject()
-            }
+//            }
         }
 
         binding.btnCreateProject.setOnClickListener {

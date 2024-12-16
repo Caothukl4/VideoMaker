@@ -322,14 +322,14 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
         }
         if (remoteConfig.isRewardSaveVideo) {
             RewardManage.getInstance().onReset()
-            RewardManage.getInstance().loadVideoAds(this, getString(R.string.key_ads_reward_download))
+//            RewardManage.getInstance().loadVideoAds(this, getString(R.string.key_ads_reward_download))
         }
     }
 
     override fun onResume() {
         super.onResume()
         if (remoteConfig.isNativeResult) {
-            binding.nativeHomeView.loadAd(true)
+//            binding.nativeHomeView.loadAd(true)
         }
     }
 

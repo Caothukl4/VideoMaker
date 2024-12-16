@@ -169,14 +169,14 @@ class DownloadVideoActivity : BaseActivity<ActivityDownloadVideoBinding, NoneVie
         }
         if (remoteConfig.isRewardSaveVideo) {
             RewardManage.getInstance().onReset()
-            RewardManage.getInstance().loadVideoAds(this, getString(R.string.key_ads_reward_download))
+//            RewardManage.getInstance().loadVideoAds(this, getString(R.string.key_ads_reward_download))
         }
     }
 
     override fun onResume() {
         super.onResume()
         if (remoteConfig.isNativeResult) {
-            binding.bannerNative.loadAds()
+//            binding.bannerNative.loadAds()
         }
     }
 

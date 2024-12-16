@@ -177,11 +177,11 @@
                 android:layout_width="0dp"
                 android:layout_height="@dimen/_15sdp" />
 
-            <com.slideshow.maker.ads.natip.NativeHomeView
-                android:id="@+id/nativeHomeView"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:native_home_view_key="@string/native_home" />
+<!--            <com.slideshow.maker.ads.natip.NativeHomeView-->
+<!--                android:id="@+id/nativeHomeView"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                app:native_home_view_key="@string/native_home" />-->
 
             <View
                 android:layout_width="0dp"

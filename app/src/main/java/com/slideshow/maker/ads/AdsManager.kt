@@ -10,24 +10,42 @@ import com.triple.photo.video.maker.R
 object AdsManager {
     var interstitialAdHome: InterstitialAd? = null
     var interstitialAdSelectPhoto: InterstitialAd? = null
+    var loadInterstitialAdPickImg: InterstitialAd? = null
 
 
-    fun loadInterstitialAdHome() {
-        if (remoteConfig.isInterHome) {
+//    fun loadInterstitialAdHome() {
+//        if (remoteConfig.isInterHome) {
+//            val context = VideoMakerApp.getInstance().applicationContext
+//            AdMobManage.getInstance()
+//                .loadPopupAds(context.getString(R.string.key_ads_inter_home), object : AdCallback {
+//                    override fun onInterstitialLoad(interstitialAd: InterstitialAd?) {
+//                        super.onInterstitialLoad(interstitialAd)
+//                        interstitialAdHome = interstitialAd
+//                    }
+//
+//                    override fun onAdFailedToLoad(adError: AdError?) {
+//                        super.onAdFailedToLoad(adError)
+//                        interstitialAdHome = null
+//                    }
+//                })
+//        }
+//    }
+    fun loadInterstitialAdPickImg() {
+//        if (remoteConfig.isInterPickImg) {
             val context = VideoMakerApp.getInstance().applicationContext
             AdMobManage.getInstance()
-                .loadPopupAds(context.getString(R.string.key_ads_inter_home), object : AdCallback {
+                .loadPopupAds(context.getString(R.string.key_ads_native_select_photo_view_high), object : AdCallback {
                     override fun onInterstitialLoad(interstitialAd: InterstitialAd?) {
                         super.onInterstitialLoad(interstitialAd)
-                        interstitialAdHome = interstitialAd
+                        loadInterstitialAdPickImg = interstitialAd
                     }
 
                     override fun onAdFailedToLoad(adError: AdError?) {
                         super.onAdFailedToLoad(adError)
-                        interstitialAdHome = null
+                        loadInterstitialAdPickImg = null
                     }
                 })
-        }
+//        }
     }
 
     fun loadInterstitialAdSelectPhoto() {

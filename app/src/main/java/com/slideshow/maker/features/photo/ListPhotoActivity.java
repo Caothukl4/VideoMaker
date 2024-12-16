@@ -445,6 +445,7 @@ public class ListPhotoActivity extends BaseActivity<ActivityMatisseCustomerBindi
             getBinding().itemAds.removeAllViews();
         }
         AdsManager.INSTANCE.loadInterstitialAdSelectPhoto();
+
     }
 
     @Override
