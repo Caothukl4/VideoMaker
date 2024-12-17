@@ -56,9 +56,9 @@
                         android:layout_gravity="center"
                         android:layout_weight="1"
                         app:datumRatio="datumWidth"
-                        app:heightRatio="1.0"
-                        app:widthRatio="1.0">
-
+                        app:heightRatio="1"
+                        android:layout_marginTop="50dp"
+                        app:widthRatio="1">
                         <com.slideshow.video.render.GLTextureView
                             android:id="@+id/gl_texture"
                             android:layout_width="match_parent"
@@ -67,7 +67,8 @@
                             android:id="@+id/overlayFrame"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:visibility="gone" />
+                            android:visibility="gone"
+                            android:scaleType="fitXY"/>
 
                     </com.slideshow.maker.viewsvideo.VideoMaker_radioview.VideoMaker_RatioFrameLayout>
 
@@ -172,8 +173,7 @@
                     <androidx.viewpager.widget.ViewPager
                         android:id="@+id/viewpagerMovie"
                         android:layout_width="match_parent"
-                        android:layout_height="0dp"
-                        android:layout_weight="1" />
+                        android:layout_height="150dp" />
 
                     <RelativeLayout
                         android:layout_width="match_parent"

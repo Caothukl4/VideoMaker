@@ -72,22 +72,23 @@ public class FrameFragment extends Fragment {
         return inflate;
     }
 
-    private void prewedding_setRecyclerFrame(ArrayList<FrameItem> data) {
-        this.prewedding_recyclerFrame.setHasFixedSize(true);
-        this.prewedding_recyclerFrame.setLayoutManager(new LinearLayoutManager(getActivity(), RecyclerView.HORIZONTAL, false));
+        private void prewedding_setRecyclerFrame(ArrayList<FrameItem> data) {
+            this.prewedding_recyclerFrame.setHasFixedSize(true);
+            this.prewedding_recyclerFrame.setLayoutManager(new LinearLayoutManager(getActivity(), RecyclerView.HORIZONTAL, false));
 
-        FrameAdapter frameAdapter = new FrameAdapter(data, getActivity(), new FrameAdapter.FrameAdapterListener() {
-            public void onFrameSelected(FrameItem frameItem) {
-                if (FrameFragment.this.prewedding_mframeFragmentListener != null) {
-                    FrameFragment.this.prewedding_mframeFragmentListener.onFrame(frameItem);
-                } else {
-                    Toast.makeText(FrameFragment.this.getActivity(), FrameFragment.this.getString(R.string.try_again), Toast.LENGTH_SHORT).show();
-                }
-            }
-        });
-        this.prewedding_adapter = frameAdapter;
-        this.prewedding_recyclerFrame.setAdapter(frameAdapter);
-    }
+            FrameAdapter frameAdapter = new FrameAdapter(data, getActivity(), new FrameAdapter.FrameAdapterListener() {
+                public void onFrameSelected(FrameItem frameItem) {
+                    if (FrameFragment.this.prewedding_mframeFragmentListener != null) {
+                        if (frameItem.getImgRes() == R.drawable.ic_clear_24) {
+                            FrameFragment.this.prewedding_mframeFragmentListener.onFrame(null);
+                        } else {
+                            FrameFragment.this.prewedding_mframeFragmentListener.onFrame(frameItem);
+                        }
+                    }}
+            });
+            this.prewedding_adapter = frameAdapter;
+            this.prewedding_recyclerFrame.setAdapter(frameAdapter);
+        }
 
     private void handleButtonClick(int buttonIndex) {
         // Đặt lại màu sắc mặc định cho tất cả các nút
@@ -136,6 +137,7 @@ public class FrameFragment extends Fragment {
     private void initializeDataSets() {
         // Khởi tạo các bộ dữ liệu cho mỗi nút
         dataSet1 = new ArrayList<>();
+        dataSet1.add(new FrameItem(R.drawable.ic_clear_24));
         dataSet1.add(new FrameItem(R.drawable.frdaily1));
         dataSet1.add(new FrameItem(R.drawable.frdaily2));
         dataSet1.add(new FrameItem(R.drawable.frdaily3));
@@ -177,6 +179,7 @@ public class FrameFragment extends Fragment {
 
 
         dataSet2 = new ArrayList<>();
+        dataSet2.add(new FrameItem(R.drawable.ic_clear_24));
         dataSet2.add(new FrameItem(R.drawable.frbirthday1));
         dataSet2.add(new FrameItem(R.drawable.frbirthday2));
         dataSet2.add(new FrameItem(R.drawable.frbirthday3));
@@ -240,6 +243,7 @@ public class FrameFragment extends Fragment {
 
 
         dataSet3 = new ArrayList<>();
+        dataSet3.add(new FrameItem(R.drawable.ic_clear_24));
         dataSet3.add(new FrameItem(R.drawable.frlove1));
         dataSet3.add(new FrameItem(R.drawable.frlove2));
         dataSet3.add(new FrameItem(R.drawable.frlove3));
@@ -282,6 +286,7 @@ public class FrameFragment extends Fragment {
 
 
         dataSet4 = new ArrayList<>();
+        dataSet4.add(new FrameItem(R.drawable.ic_clear_24));
         dataSet4.add(new FrameItem(R.drawable.frhallo1));
         dataSet4.add(new FrameItem(R.drawable.frhallo2));
         dataSet4.add(new FrameItem(R.drawable.frhallo3));
@@ -325,6 +330,7 @@ public class FrameFragment extends Fragment {
 
 
         dataSet5 = new ArrayList<>();
+        dataSet5.add(new FrameItem(R.drawable.ic_clear_24));
         dataSet5.add(new FrameItem(R.drawable.frchrist1));
         dataSet5.add(new FrameItem(R.drawable.frchrist2));
         dataSet5.add(new FrameItem(R.drawable.frchrist3));
@@ -371,6 +377,7 @@ public class FrameFragment extends Fragment {
 
 
         dataSet6 = new ArrayList<>();
+        dataSet6.add(new FrameItem(R.drawable.ic_clear_24));
         dataSet6.add(new FrameItem(R.drawable.frnewy1));
         dataSet6.add(new FrameItem(R.drawable.frnewy2));
         dataSet6.add(new FrameItem(R.drawable.frnewy3));
