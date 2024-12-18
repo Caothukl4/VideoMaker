@@ -19,7 +19,7 @@ object FbRemoteConfig {
     private const val INTER_HOME_CLICK = "inter_home_show"
     private const val INTER_SELECT_PHOTO = "inter_select_photo"
     private const val INTER_SELECT_PHOTO_CLICK = "inter_select_photo_show"
-    private const val INTER_SPLASH = "inter_splash"
+    private const val INTER_SPLASH = "key_ads_inter_splash"
     private const val INTER_SPLASH_HIGH = "inter_splash_high"
     private const val NATIVE_ARRANGE_PHOTO = "native_arrange_photo"
     private const val NATIVE_LANGUAGE = "native_language"

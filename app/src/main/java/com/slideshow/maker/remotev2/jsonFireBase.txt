@@ -1,0 +1,203 @@
+{
+  "listTempleNative": [
+    "Normal_full",
+    "Normal",
+    "Normal_cta_top",
+    "Normal_logoicon_topmiddle",
+    "Normal_small_cta_bot",
+    "Medium_cta_bot",
+    "Medium_cta_bot",
+    "Small_cta_right",
+    "Only_cta"
+  ],
+  "des": "temp native view",
+  "listConfig": [
+    {
+      "nameConfig": "app_open_resume",
+      "isOn": true,
+      "type": "native",
+      "ctaColor": "#03a5fc",
+      "layoutTemplate": "",
+      "backGroundColor": "#e6e6e6",
+      "textContentColor": "#2e2e2e",
+      "textCTAColor": "#FFFFFF",
+      "des": "mo ta kich ban"
+    },
+    {
+      "nameConfig": "home_native",
+      "isOn": true,
+      "type": "native",
+      "ctaColor": "#03a5fc",
+      "layoutTemplate": "Normal_logoicon_topmiddle",
+      "backGroundColor": "#e6e6e6",
+      "textContentColor": "#2e2e2e",
+      "textCTAColor": "#FFFFFF",
+      "des": "mo ta kich ban"
+    },
+    {
+      "nameConfig": "native_language",
+      "isOn": true,
+      "type": "native",
+      "ctaColor": "#03a5fc",
+      "layoutTemplate": "Normal",
+      "backGroundColor": "#e6e6e6",
+      "textContentColor": "#2e2e2e",
+      "textCTAColor": "#FFFFFF",
+      "des": "mo ta kich ban"
+    },
+    {
+      "nameConfig": "nativeob_full",
+      "isOn": true,
+      "type": "native",
+      "ctaColor": "#03a5fc",
+      "layoutTemplate": "Normal_full",
+      "backGroundColor": "#e6e6e6",
+      "textContentColor": "#FFFFFF",
+      "textCTAColor": "#FFFFFF",
+      "des": "mo ta kich ban"
+    },
+    {
+      "nameConfig": "inter_body_shape",
+      "isOn": true,
+      "type": "interstitial",
+      "ctaColor": "",
+      "layoutTemplate": "",
+      "backGroundColor": "",
+      "textContentColor": "",
+      "textCTAColor": "",
+      "des": "mo ta kich ban"
+    },
+    {
+      "nameConfig": "inter_collage",
+      "isOn": true,
+      "type": "interstitial",
+      "ctaColor": "",
+      "layoutTemplate": "",
+      "backGroundColor": "",
+      "textContentColor": "",
+      "textCTAColor": "",
+      "des": "mo ta kich ban"
+    },
+    {
+      "nameConfig": "inter_edit",
+      "isOn": true,
+      "type": "interstitial",
+      "ctaColor": "",
+      "layoutTemplate": "",
+      "backGroundColor": "",
+      "textContentColor": "",
+      "textCTAColor": "",
+      "des": "mo ta kich ban"
+    },
+    {
+      "nameConfig": "inter_edit_effect",
+      "isOn": true,
+      "type": "interstitial",
+      "ctaColor": "",
+      "layoutTemplate": "",
+      "backGroundColor": "",
+      "textContentColor": "",
+      "textCTAColor": "",
+      "des": "mo ta kich ban"
+    },
+    {
+      "nameConfig": "inter_edit_filter",
+      "isOn": true,
+      "type": "interstitial",
+      "ctaColor": "",
+      "layoutTemplate": "",
+      "backGroundColor": "",
+      "textContentColor": "",
+      "textCTAColor": "",
+      "des": "mo ta kich ban"
+    },
+    {
+      "nameConfig": "inter_filter",
+      "isOn": true,
+      "type": "interstitial",
+      "ctaColor": "",
+      "layoutTemplate": "",
+      "backGroundColor": "",
+      "textContentColor": "",
+      "textCTAColor": "",
+      "des": "mo ta kich ban"
+    },
+    {
+      "nameConfig": "inter_home",
+      "isOn": true,
+      "type": "interstitial",
+      "ctaColor": "",
+      "layoutTemplate": "",
+      "backGroundColor": "",
+      "textContentColor": "",
+      "textCTAColor": "",
+      "des": "mo ta kich ban"
+    },
+    {
+      "nameConfig": "inter_image_selection",
+      "isOn": true,
+      "type": "interstitial",
+      "ctaColor": "",
+      "layoutTemplate": "",
+      "backGroundColor": "",
+      "textContentColor": "",
+      "textCTAColor": "",
+      "des": "mo ta kich ban"
+    },
+    {
+      "nameConfig": "inter_makeup",
+      "isOn": true,
+      "type": "interstitial",
+      "ctaColor": "",
+      "layoutTemplate": "",
+      "backGroundColor": "",
+      "textContentColor": "",
+      "textCTAColor": "",
+      "des": "mo ta kich ban"
+    },
+    {
+      "nameConfig": "inter_my_project",
+      "isOn": true,
+      "type": "interstitial",
+      "ctaColor": "",
+      "layoutTemplate": "",
+      "backGroundColor": "",
+      "textContentColor": "",
+      "textCTAColor": "",
+      "des": "mo ta kich ban"
+    },
+    {
+      "nameConfig": "inter_splash",
+      "isOn": true,
+      "type": "interstitial",
+      "ctaColor": "",
+      "layoutTemplate": "",
+      "backGroundColor": "",
+      "textContentColor": "",
+      "textCTAColor": "",
+      "des": "mo ta kich ban"
+    },
+    {
+      "nameConfig": "reward_dowload",
+      "isOn": true,
+      "type": "reward",
+      "ctaColor": "",
+      "layoutTemplate": "",
+      "backGroundColor": "",
+      "textContentColor": "",
+      "textCTAColor": "",
+      "des": "mo ta kich ban"
+    },
+    {
+      "nameConfig": "reward_save",
+      "isOn": true,
+      "type": "reward",
+      "ctaColor": "",
+      "layoutTemplate": "",
+      "backGroundColor": "",
+      "textContentColor": "",
+      "textCTAColor": "",
+      "des": "mo ta kich ban"
+    }
+  ]
+}
