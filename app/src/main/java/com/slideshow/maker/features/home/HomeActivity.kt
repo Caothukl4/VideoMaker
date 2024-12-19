@@ -7,7 +7,6 @@ import android.os.Bundle
 import android.os.Looper
 import android.util.Log
 import android.view.View
-import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.Observer
 import com.google.android.play.core.review.ReviewManagerFactory
 import com.karumi.dexter.Dexter
@@ -18,7 +17,6 @@ import com.karumi.dexter.listener.multi.MultiplePermissionsListener
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
 import com.slideshow.maker.ads.AdMobManage
 import com.slideshow.maker.ads.AdsManager
-import com.slideshow.maker.ads.AdsManager.interstitialAdSelectPhoto
 import com.slideshow.maker.ads.natip.NativeVideoCreationView
 import com.slideshow.maker.ads.popup.PopupManage
 import com.slideshow.maker.base.BaseActivity

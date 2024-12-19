@@ -48,8 +48,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
     private var disposable: Disposable? = null
     private var countTimeSplash = 0
 
-    private var loadAdsInterHighFail = false
-    private var loadAdsInterFail = false
 
     companion object {
         private const val MAX_TIME_SPLASH = 30L
@@ -58,6 +56,8 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
 
     override fun initData() {
         Handler(Looper.getMainLooper()).postDelayed({
+            AppOpenController.getInstance().init(VideoMakerApp.getInstance())
+            AppOpenController.getInstance().fetchAdWithId("ca-app-pub-9407055650066012/9234007168","ca-app-pub-9407055650066012/6824402025","ca-app-pub-9407055650066012/8217374747")
             AdsConsentManager.getInstance()
                 .init(this@SplashActivity, object : AdsConsentManager.OnReloadAds {
                     override fun reloadAds(canRequestAds: Boolean) {
@@ -78,7 +78,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
         AudienceNetworkInitializeHelper.initialize(applicationContext, BuildConfig.DEBUG)
         FbRemoteConfig.requestRemoteConfig {
             this@SplashActivity.runOnUiThread {
-                AppOpenController.getInstance().init(VideoMakerApp.getInstance())
                 if (FbRemoteConfig.remoteConfig.isBannerSplash) {
                     binding.banner.loadAd()
                 }
@@ -93,43 +92,12 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                 } else if (isIntro == false) {
                     AdsIntroUtils.instance.loadAll()
                 }
-                println("XXXXXXX_interstitialAdHigh" + FbRemoteConfig.remoteConfig.isInterSplashHigh)
-                if (FbRemoteConfig.remoteConfig.isInterSplashHigh) {
-                    PopupSplashManage.getInstance().loadPopupAdsHigh(
-                        getString(R.string.key_ads_inter_splash_high)
-                    ) { isAds ->
-                        if (!isAds) {
-                            loadAdsInterHighFail = true
-                        } else {
-                            println("PopupSplashManage" + PopupSplashManage.getInstance().interstitialAdHigh)
-                            gotoShowWithAds(PopupSplashManage.getInstance().interstitialAdHigh)
-                        }
-                    }
-                }
 
-                if (FbRemoteConfig.remoteConfig.isInterSplash) {
-                    PopupSplashManage.getInstance().loadPopupAds(
-                        getString(R.string.key_ads_inter_splash)
-                    ) { isAds ->
-                        if (!isAds) {
-                            loadAdsInterFail = true
-                        }
-                    }
-                }
 
                 loadSplashTimer()
             }
 
         }
-    }
-
-    private fun gotoShowWithAds(ad: InterstitialAd) {
-        disposable?.dispose()
-        Handler(Looper.getMainLooper()).postDelayed({
-            PopupSplashManage.getInstance().showAdsPopup(this, ad) {
-                gotoMain()
-            }
-        }, 200L)
     }
 
     private fun loadSplashTimer() {
@@ -140,50 +108,11 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                         synchronized(this) {
                             countTimeSplash++
                             val holdUserIn4Seconds = countTimeSplash > 3L
-                            val isInterSplashHigh = FbRemoteConfig.remoteConfig.isInterSplashHigh
-                            val isInterSplash = FbRemoteConfig.remoteConfig.isInterSplash
-
-                            if (!isInterSplashHigh && !isInterSplash && countTimeSplash >= MIN_TIME_SPLASH) {
-                                if (holdUserIn4Seconds) {
-                                    disposable?.dispose()
-                                    gotoMain()
-                                }
-                            } else if (isInterSplashHigh && isInterSplash) {
-                                if (loadAdsInterFail && loadAdsInterHighFail) {
-                                    if (holdUserIn4Seconds) {
-                                        disposable?.dispose()
-                                        gotoMain()
-                                    }
-                                }
-                                if (loadAdsInterHighFail && PopupSplashManage.getInstance().isCheckInter) {
-                                    if (holdUserIn4Seconds) {
-                                        gotoShowWithAds(PopupSplashManage.getInstance().interstitialAd)
-                                    }
-                                }
-                            } else if (isInterSplashHigh) {
-                                if (loadAdsInterHighFail) {
-                                    if (holdUserIn4Seconds) {
-                                        disposable?.dispose()
-                                        gotoMain()
-                                    }
-                                }
-                            } else if (isInterSplash) {
-                                if (loadAdsInterFail) {
-                                    if (holdUserIn4Seconds) {
-                                        disposable?.dispose()
-                                        gotoMain()
-                                    }
-                                }
-                                if (PopupSplashManage.getInstance().isCheckInter) {
-                                    if (holdUserIn4Seconds) {
-                                        gotoShowWithAds(PopupSplashManage.getInstance().interstitialAd)
-                                    }
-                                }
-                            } else if (this.countTimeSplash >= MAX_TIME_SPLASH) {
-                                if (holdUserIn4Seconds) {
-                                    gotoMain()
-                                }
+                            if (this.countTimeSplash >= MAX_TIME_SPLASH) {
+                            if (holdUserIn4Seconds) {
+                                gotoMain()
                             }
+                        }
                         }
                     }
                 }

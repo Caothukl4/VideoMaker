@@ -63,7 +63,6 @@ public class MainActivity extends BaseSplitActivity implements View.OnClickListe
         });
         this.rate.setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {
-
                 rateApp();
 
             }
@@ -151,8 +150,6 @@ public class MainActivity extends BaseSplitActivity implements View.OnClickListe
     }
 
     public void prewedding_showGoodBye() {
-
-
         MainActivity.this.startActivity(new Intent(MainActivity.this, Activity_Exit.class));
         MainActivity.this.finish();
 
