@@ -26,6 +26,9 @@ import com.google.android.gms.ads.LoadAdError;
 import com.google.android.gms.ads.appopen.AppOpenAd;
 import com.triple.photo.video.maker.R;
 
+import java.util.LinkedList;
+import java.util.Queue;
+
 import javax.annotation.Nullable;
 
 public class AppOpenController implements Application.ActivityLifecycleCallbacks, LifecycleObserver {
@@ -103,6 +106,66 @@ public class AppOpenController implements Application.ActivityLifecycleCallbacks
         AppOpenAd.load(VideoMakerApp.getInstance().getApplicationContext(), key, request, loadCallback);
     }
 
+    public void fetchAdWithId(String key, String key2, String key3) {
+        if (isAdAvailable() || EmptyUtils.isEmpty(key) || !FbRemoteConfig.getRemoteConfig().isAppOpenResume()) {
+            isLoadAds = false;
+            return;
+        }
+
+        Queue<String> adKeysQueue = new LinkedList<>();
+        if (FbRemoteConfig.getRemoteConfig().isSplashAppOpen1()) {
+            adKeysQueue.add(key);
+        }
+        if (FbRemoteConfig.getRemoteConfig().isSplashAppOpen1()) {
+            adKeysQueue.add(key2);
+        }
+        if (FbRemoteConfig.getRemoteConfig().isSplashAppOpen1()) {
+            adKeysQueue.add(key3);
+        }
+        adKeysQueue.add(key);
+        adKeysQueue.add(key2);
+        adKeysQueue.add(key3);
+
+
+        loadNextAd(adKeysQueue);
+    }
+
+    private void loadNextAd(Queue<String> adKeysQueue) {
+        if (adKeysQueue.isEmpty()) {
+            System.out.println("DKMMMM_ADS_OPEN: No more ads to load.");
+            isLoadAds = false;
+            return;
+        }
+
+        String adKey = adKeysQueue.poll();
+        System.out.println("DKMMMM_ADS_OPEN: Loading ad with key: " + adKey);
+
+        AppOpenAd.AppOpenAdLoadCallback loadCallback = new AppOpenAd.AppOpenAdLoadCallback() {
+            @Override
+            public void onAdLoaded(@Nullable AppOpenAd ad) {
+                System.out.println("DKMMMM_ADS_OPEN: Ad loaded successfully with key: " + adKey);
+                if (ad != null) {
+                    ad.setOnPaidEventListener(LogFirebase::logFromAdmob);
+                    appOpenAd = ad;
+                    appOpenAd.show(currentActivity);
+                }
+                isLoadAds = false;
+            }
+
+            @Override
+            public void onAdFailedToLoad(@Nullable LoadAdError loadAdError) {
+                System.out.println("DKMMMM_ADS_OPEN: Failed to load ad with key: " + adKey + ". Error: " + loadAdError);
+                // Attempt to load the next ad
+                loadNextAd(adKeysQueue);
+            }
+        };
+
+        AdRequest request = AdMobManage.getInstance().getAdsRequest();
+        AppOpenAd.load(VideoMakerApp.getInstance().getApplicationContext(), adKey, request, loadCallback);
+    }
+
+
+
 
     public void showAdIfAvailable() {
         if (currentActivity.getClass().getSimpleName().equals("ImagePickerActivity")) {
@@ -125,16 +188,16 @@ public class AppOpenController implements Application.ActivityLifecycleCallbacks
                     appOpenAd.setFullScreenContentCallback(new FullScreenContentCallback() {
                         @Override
                         public void onAdDismissedFullScreenContent() {
+                            FullScreenDialogManager.getInstance().hideDialog();
                             appOpenAd = null;
                             isDisableShow = false;
-                            FullScreenDialogManager.getInstance().hideDialog();
                         }
 
                         @Override
                         public void onAdFailedToShowFullScreenContent(@Nullable AdError adError) {
+                            FullScreenDialogManager.getInstance().hideDialog();
                             appOpenAd = null;
                             isDisableShow = false;
-                            FullScreenDialogManager.getInstance().hideDialog();
                         }
 
                         @Override
@@ -144,13 +207,13 @@ public class AppOpenController implements Application.ActivityLifecycleCallbacks
                     });
                     appOpenAd.show(currentActivity);
                 } else {
-                    isDisableShow = false; // Reset if the activity is not valid
                     FullScreenDialogManager.getInstance().hideDialog();
+                    isDisableShow = false;
                 }
             }
         });
 
-        new Handler().postDelayed(() -> ThreadUtils.runOnMainThread(() -> FullScreenDialogManager.getInstance().handleShowAd()), 2000L);
+        new Handler().postDelayed(() -> ThreadUtils.runOnMainThread(() -> FullScreenDialogManager.getInstance().handleShowAd()), 200L);
     }
 
 

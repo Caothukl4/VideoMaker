@@ -1,6 +1,4 @@
 package com.slideshow.maker.local;
-
-
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
@@ -19,9 +17,7 @@ public class SplashActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         getWindow().setFlags(1024, 1024);
         setContentView(R.layout.activity_splash);
-
         new Handler().postDelayed(() -> {
-
             Intent mainIntent = new Intent(SplashActivity.this, LanguageActivity.class);
             startActivity(mainIntent);
         }, 3000);

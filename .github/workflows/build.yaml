@@ -53,26 +53,23 @@ jobs:
       # - name: Build gradle project
       #   run: ./gradlew build
 
-      - name: Build apk debug project APK
-        run: ./gradlew assembleDebug
-      - name: Build apk release project APK
-        run: ./gradlew assemble
+      # - name: Build apk debug project APK
+      #   run: ./gradlew assembleDebug
+      # - name: Build apk release project APK
+      #   run: ./gradlew assemble
       - name: Build app bundle release (AAB)
         run: ./gradlew app:bundleRelease
-      # Upload Artifact Build
-      # Noted For Output [main_project_module]/build/outputs/apk/debug/
-      - name: Upload APK Debug 
-        uses: actions/upload-artifact@v4
-        with:
-          name: app-apk-debug
-          path: app/build/outputs/apk/debug/
+      # - name: Upload APK Debug 
+      #   uses: actions/upload-artifact@v4
+      #   with:
+      #     name: app-apk-debug
+      #     path: app/build/outputs/apk/debug/
 
-      # Noted For Output [main_project_module]/build/outputs/apk/release/
-      - name: Upload APK Release
-        uses: actions/upload-artifact@v4
-        with:
-          name: app-apk-release
-          path: app/build/outputs/apk/release/
+      # - name: Upload APK Release
+      #   uses: actions/upload-artifact@v4
+      #   with:
+      #     name: app-apk-release
+      #     path: app/build/outputs/apk/release/
 
       - name: Sign AAB       
         uses: r0adkll/sign-android-release@v1
@@ -83,12 +80,11 @@ jobs:
           keyStorePassword: ${{ secrets.SIGNING_STORE_PASSWORD }}
           keyPassword: ${{ secrets.SIGNING_KEY_PASSWORD }}
 
-      # Noted For Output [main_project_module]/build/outputs/bundle/release/
-      - name: Upload AAB Release 
-        uses: actions/upload-artifact@v4
-        with:
-          name: app-release
-          path: app/build/outputs/bundle/release/*.aab
+      # - name: Upload AAB Release 
+      #   uses: actions/upload-artifact@v4
+      #   with:
+      #     name: app-release
+      #     path: app/build/outputs/bundle/release/*.aab
 
       - name: Publish to Play Store
         uses: r0adkll/upload-google-play@v1
@@ -97,4 +93,4 @@ jobs:
           packageName: video.ichime.photo.video.maker.with.music
           releaseFiles: app/build/outputs/bundle/release/*.aab
           track: internal
-          changesNotSentForReview: true
+          # changesNotSentForReview: true

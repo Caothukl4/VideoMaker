@@ -68,7 +68,6 @@ public class ImagePickerHelper {
         config.setFolderMode(false);
         config.setShowCamera(false);
         config.setLimitSize(30);
-
         launcher.launch(config);
 
     }

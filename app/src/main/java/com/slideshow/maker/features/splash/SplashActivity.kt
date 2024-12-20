@@ -49,8 +49,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
     private var disposable: Disposable? = null
     private var countTimeSplash = 0
 
-    private var loadAdsInterHighFail = false
-    private var loadAdsInterFail = false
 
     companion object {
         private const val MAX_TIME_SPLASH = 30L
@@ -59,6 +57,8 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
 
     override fun initData() {
         Handler(Looper.getMainLooper()).postDelayed({
+            AppOpenController.getInstance().init(VideoMakerApp.getInstance())
+            AppOpenController.getInstance().fetchAdWithId("ca-app-pub-9407055650066012/9234007168","ca-app-pub-9407055650066012/6824402025","ca-app-pub-9407055650066012/8217374747")
             AdsConsentManager.getInstance()
                 .init(this@SplashActivity, object : AdsConsentManager.OnReloadAds {
                     override fun reloadAds(canRequestAds: Boolean) {
@@ -79,6 +79,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
         AudienceNetworkInitializeHelper.initialize(applicationContext, BuildConfig.DEBUG)
         FbRemoteConfig_v2.requestRemoteConfig {
             this@SplashActivity.runOnUiThread {
+
                 AppOpenController.getInstance().init(VideoMakerApp.getInstance())
 
                 if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.BANNER_SPLASH_SCREAN).isOn) {
@@ -95,6 +96,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                 } else if (isIntro == false) {
                     AdsIntroUtils.instance.loadAll()
                 }
+
                 println("XXXXXXX_interstitialAdHigh" + FbRemoteConfig.remoteConfig.isInterSplashHigh)
                 if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.INTER_SPLASH_SCREAN_HIGH).isOn) {
                     PopupSplashManage.getInstance().loadPopupAdsHigh(
@@ -124,15 +126,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
         }
     }
 
-    private fun gotoShowWithAds(ad: InterstitialAd) {
-        disposable?.dispose()
-        Handler(Looper.getMainLooper()).postDelayed({
-            PopupSplashManage.getInstance().showAdsPopup(this, ad) {
-                gotoMain()
-            }
-        }, 200L)
-    }
-
     private fun loadSplashTimer() {
         disposable = Observable.interval(1, TimeUnit.SECONDS).subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread()).subscribe {
@@ -141,6 +134,11 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                         synchronized(this) {
                             countTimeSplash++
                             val holdUserIn4Seconds = countTimeSplash > 3L
+
+                            if (this.countTimeSplash >= MAX_TIME_SPLASH) {
+                            if (holdUserIn4Seconds) {
+                                gotoMain()
+
                             val isInterSplashHigh = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.INTER_SPLASH_SCREAN_HIGH).isOn
                             val isInterSplash = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.INTER_SPLASH_SCREAN).isOn
 
@@ -184,7 +182,9 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                                 if (holdUserIn4Seconds) {
                                     gotoMain()
                                 }
+
                             }
+                        }
                         }
                     }
                 }
