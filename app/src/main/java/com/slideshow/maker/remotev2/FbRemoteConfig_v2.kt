@@ -11,24 +11,26 @@ import com.slideshow.maker.remotev2.Config_data_ad
 import com.triple.photo.video.maker.R
 
 enum class AdConfig(val configName: String) {
-    APP_OPEN_RESUME("app_open_resume"),
-    BANNER_HOME("banner_home"),
-    HOME_NATIVE("home_native"),
-    NATIVE_LANGUAGE("native_language"),
-    NATIVEOB_FULL("nativeob_full"),
-    INTER_BODY_SHAPE("inter_body_shape"),
-    INTER_COLLAGE("inter_collage"),
-    INTER_EDIT("inter_edit"),
-    INTER_EDIT_EFFECT("inter_edit_effect"),
-    INTER_EDIT_FILTER("inter_edit_filter"),
-    INTER_FILTER("inter_filter"),
-    INTER_HOME("inter_home"),
-    INTER_IMAGE_SELECTION("inter_image_selection"),
-    INTER_MAKEUP("inter_makeup"),
-    INTER_MY_PROJECT("inter_my_project"),
-    INTER_SPLASH("inter_splash"),
-    REWARD_DOWNLOAD("reward_dowload"),
-    REWARD_SAVE("reward_save");
+    OPEN_APP("open_app"),
+    BANNER_HOME("collapsible_banner"),
+    ONBOARDING1("native_onboard_1"),
+    ONBOARDING2("native_onboard_2"),
+    ONBOARDING_FULL_SCREAN("native_onboard_full_screan"),
+    ONBOARDING3("native_onboard_3"),
+    INTER_SPLASH_SCREAN("inter_splash"),
+    INTER_SPLASH_SCREAN_HIGH("inter_splash_high"),
+    BANNER_SPLASH_SCREAN("banner_splash"),
+    INTER_SELECT_PHOTO("inter_select_photo"),
+    NATIVE_SELECT_PHOTO("native_select_photo"),
+    NATIVE_LANGUE("native_language"),
+    NATIVE_LANGUE_HIGH("native_language_high"),
+    NATIVE_LANGUE_DUP("native_language_dup"),
+    NATIVE_LANGUE_DUP_HIGH("native_language_dup_high"),
+    BANNER_EDIT_IMG("banner_edit_img"),
+    BANNER_EDIT_MOVIE("banner_edit_movie"),
+    RESUME_APP("resume"),
+    NATIVE_MY_PROJECT("native_my_project"),
+    REWARD_SAVE_VIDEO("reward_save_video");
 
     // Constructor to get the configName
     companion object {

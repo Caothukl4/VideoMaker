@@ -1,11 +1,20 @@
 package com.slideshow.maker.features.splash
 
+//import com.inmobi.sdk.InMobiSdk
+//import com.inmobi.sdk.SdkInitializationListener
+//import com.vungle.ads.InitializationListener
+//import com.vungle.ads.VungleAds
+//import com.vungle.ads.VungleError
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import android.widget.Toast
+import com.facebook.appevents.AppEventsLogger
+import com.google.android.gms.ads.interstitial.InterstitialAd
+import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.slideshow.maker.AudienceNetworkInitializeHelper
 import com.slideshow.maker.VideoMakerApp
 import com.slideshow.maker.ads.AdMobManage
@@ -23,22 +32,14 @@ import com.slideshow.maker.remote.FbRemoteConfig
 import com.slideshow.maker.storage.data.StorageLocal
 import com.slideshow.maker.utils.KeyUtils
 import com.slideshow.maker.utils.LanguageUtils
-import com.facebook.appevents.AppEventsLogger
-import com.google.android.gms.ads.interstitial.InterstitialAd
-//import com.inmobi.sdk.InMobiSdk
-//import com.inmobi.sdk.SdkInitializationListener
+import com.slideshow.maker.utils.NetworkUtils.isNetworkAvailable
 import com.triple.photo.video.maker.BuildConfig
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ActivitySplashBinding
-//import com.vungle.ads.InitializationListener
-//import com.vungle.ads.VungleAds
-//import com.vungle.ads.VungleError
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.disposables.Disposable
 import io.reactivex.rxjava3.schedulers.Schedulers
-import org.json.JSONException
-import org.json.JSONObject
 import java.util.concurrent.TimeUnit
 
 
@@ -76,10 +77,11 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
         KeyUtils.printHashKey(this)
         AdMobManage.getInstance().onDestroy()
         AudienceNetworkInitializeHelper.initialize(applicationContext, BuildConfig.DEBUG)
-        FbRemoteConfig.requestRemoteConfig {
+        FbRemoteConfig_v2.requestRemoteConfig {
             this@SplashActivity.runOnUiThread {
                 AppOpenController.getInstance().init(VideoMakerApp.getInstance())
-                if (FbRemoteConfig.remoteConfig.isBannerSplash) {
+
+                if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.BANNER_SPLASH_SCREAN).isOn) {
                     binding.banner.loadAd()
                 }
                 val lang: Lang? = LanguageUtils.getLanguageModel(
@@ -94,7 +96,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                     AdsIntroUtils.instance.loadAll()
                 }
                 println("XXXXXXX_interstitialAdHigh" + FbRemoteConfig.remoteConfig.isInterSplashHigh)
-                if (FbRemoteConfig.remoteConfig.isInterSplashHigh) {
+                if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.INTER_SPLASH_SCREAN_HIGH).isOn) {
                     PopupSplashManage.getInstance().loadPopupAdsHigh(
                         getString(R.string.key_ads_inter_splash_high)
                     ) { isAds ->
@@ -107,7 +109,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                     }
                 }
 
-                if (FbRemoteConfig.remoteConfig.isInterSplash) {
+                if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.INTER_SPLASH_SCREAN).isOn) {
                     PopupSplashManage.getInstance().loadPopupAds(
                         getString(R.string.key_ads_inter_splash)
                     ) { isAds ->
@@ -116,7 +118,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                         }
                     }
                 }
-
                 loadSplashTimer()
             }
 
@@ -140,8 +141,8 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                         synchronized(this) {
                             countTimeSplash++
                             val holdUserIn4Seconds = countTimeSplash > 3L
-                            val isInterSplashHigh = FbRemoteConfig.remoteConfig.isInterSplashHigh
-                            val isInterSplash = FbRemoteConfig.remoteConfig.isInterSplash
+                            val isInterSplashHigh = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.INTER_SPLASH_SCREAN_HIGH).isOn
+                            val isInterSplash = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.INTER_SPLASH_SCREAN).isOn
 
                             if (!isInterSplashHigh && !isInterSplash && countTimeSplash >= MIN_TIME_SPLASH) {
                                 if (holdUserIn4Seconds) {

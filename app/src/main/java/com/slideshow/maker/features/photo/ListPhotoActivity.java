@@ -33,6 +33,8 @@ import android.widget.TextView;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
 import com.slideshow.maker.Activitie.SelectedPhotoActivity;
 import com.slideshow.maker.ads.AdsManager;
 import com.slideshow.maker.base.BaseActivity;
@@ -441,7 +443,7 @@ public class ListPhotoActivity extends BaseActivity<ActivityMatisseCustomerBindi
     @Override
     public void onAttachedToWindow() {
         super.onAttachedToWindow();
-        if (!FbRemoteConfig.getRemoteConfig().isNativeSelectPhoto()) {
+        if (!FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.NATIVE_SELECT_PHOTO).isOn()) {
             getBinding().itemAds.removeAllViews();
         }
         AdsManager.INSTANCE.loadInterstitialAdSelectPhoto();
@@ -451,7 +453,7 @@ public class ListPhotoActivity extends BaseActivity<ActivityMatisseCustomerBindi
     @Override
     protected void onResume() {
         super.onResume();
-        if (FbRemoteConfig.getRemoteConfig().isNativeSelectPhoto()) {
+        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.NATIVE_SELECT_PHOTO).isOn()) {
             getBinding().bannerNative.loadAds();
         }
     }

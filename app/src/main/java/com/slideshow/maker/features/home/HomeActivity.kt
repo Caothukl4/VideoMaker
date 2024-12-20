@@ -10,6 +10,8 @@ import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.Observer
 import com.google.android.play.core.review.ReviewManagerFactory
+import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.karumi.dexter.Dexter
 import com.karumi.dexter.MultiplePermissionsReport
 import com.karumi.dexter.PermissionToken
@@ -104,7 +106,7 @@ class HomeActivity : BaseActivity<ActivityHomeBinding, HomeViewModel>() {
         super.onResume()
 //        AdsManager.loadInterstitialAdHome()
 //        loadVideo()
-        if(FbRemoteConfig.remoteConfig.isBannerHome){
+        if(FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.BANNER_HOME).isOn){
             binding.bottomAds.visibility = View.VISIBLE
         }
         else{

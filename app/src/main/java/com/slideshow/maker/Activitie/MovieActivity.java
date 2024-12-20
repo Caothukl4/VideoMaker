@@ -35,6 +35,8 @@ import com.arthenica.ffmpegkit.ReturnCode;
 import com.bumptech.glide.Glide;
 import com.google.android.gms.common.util.GmsVersion;
 import com.google.android.material.tabs.TabLayout;
+import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
 import com.slideshow.maker.VideoMaker_UriUtil;
 import com.slideshow.maker.adaper.ViewPagerAdapter;
 import com.slideshow.maker.ads.AdsAppListener;
@@ -1045,7 +1047,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         if (!FbRemoteConfig.getRemoteConfig().isBanner()) {
             binding.itemAds.removeAllViews();
         }
-        if (FbRemoteConfig.getRemoteConfig().isRewardSaveVideo()) {
+        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.REWARD_SAVE_VIDEO).isOn()) {
             RewardManage.getInstance().onReset();
             RewardManage.getInstance().loadVideoAds(this, getString(R.string.key_ads_reward_save_video));
         }
@@ -1054,7 +1056,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     @Override
     protected void onResume() {
         super.onResume();
-        if (FbRemoteConfig.getRemoteConfig().isBanner()) {
+        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.BANNER_EDIT_MOVIE).isOn()) {
             binding.bannerAds.loadAd();
         }
         if (nativeProgress != null && binding.frVideoProcessing.getVisibility() == View.VISIBLE) {
