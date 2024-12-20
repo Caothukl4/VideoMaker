@@ -10,6 +10,7 @@ import android.widget.LinearLayout
 import android.widget.MediaController
 import android.widget.SeekBar
 import android.widget.Toast
+import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.slideshow.maker.ads.reward.RewardManage
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.base.WorkingManager
@@ -19,6 +20,8 @@ import com.slideshow.maker.ex.getParcelable
 import com.slideshow.maker.features.widget.cropvideoview.MediaPlayerListener
 import com.slideshow.maker.model.VideoModel
 import com.slideshow.maker.remote.FbRemoteConfig.remoteConfig
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.find_remoteConfig_ad
+
 import com.slideshow.maker.utils.FileUtils
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ActivityDownloadVideoBinding
@@ -167,7 +170,7 @@ class DownloadVideoActivity : BaseActivity<ActivityDownloadVideoBinding, NoneVie
         if (!remoteConfig.isNativeResult) {
             binding.itemAds.removeAllViews()
         }
-        if (remoteConfig.isRewardSaveVideo) {
+        if (find_remoteConfig_ad(AdConfig.REWARD_SAVE_VIDEO).isOn) {
             RewardManage.getInstance().onReset()
 //            RewardManage.getInstance().loadVideoAds(this, getString(R.string.key_ads_reward_download))
         }

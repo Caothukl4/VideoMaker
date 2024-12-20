@@ -14,6 +14,8 @@ import android.widget.SeekBar
 import android.widget.Toast
 import androidx.core.content.FileProvider
 import androidx.lifecycle.ViewModelProvider
+import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.slideshow.maker.ads.reward.RewardManage
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.base.WorkingManager
@@ -320,7 +322,7 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
         if (!remoteConfig.isNativeResult) {
             binding.banner.removeAllViews()
         }
-        if (remoteConfig.isRewardSaveVideo) {
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.REWARD_SAVE_VIDEO).isOn) {
             RewardManage.getInstance().onReset()
 //            RewardManage.getInstance().loadVideoAds(this, getString(R.string.key_ads_reward_download))
         }

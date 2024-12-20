@@ -7,6 +7,7 @@ import android.os.Handler;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.slideshow.maker.features.language.LanguageActivity;
+import com.slideshow.maker.utils.NetworkUtils;
 import com.triple.photo.video.maker.R;
 
 @SuppressLint("CustomSplashScreen")

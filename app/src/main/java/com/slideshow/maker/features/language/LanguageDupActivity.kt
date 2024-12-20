@@ -5,6 +5,8 @@ import android.os.Handler
 import android.os.Looper
 import android.view.View
 import android.view.ViewGroup
+import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.features.intro.AdsIntroUtils
 import com.slideshow.maker.features.intro.IntroActivity
@@ -79,7 +81,7 @@ class LanguageDupActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMo
             }
         }
 
-        if (FbRemoteConfig.remoteConfig.isNativeLanguageDup || FbRemoteConfig.remoteConfig.isNativeLanguageDupHigh) {
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_LANGUE_DUP).isOn || FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_LANGUE_DUP_HIGH).isOn) {
             startCheckPreloadNative()
         } else {
             binding.bannerAds.visibility = View.GONE
@@ -131,7 +133,7 @@ class LanguageDupActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMo
 
             return true
         }
-        if ((AdsIntroUtils.instance.nativeLanguageDupHigh?.isAdLoadedFailed == true || !FbRemoteConfig.remoteConfig.isNativeLanguageDupHigh || checkCount >= maxCheckCount) && AdsIntroUtils.instance.nativeLanguageDup?.isAdLoaded == true && AdsIntroUtils.instance.nativeLanguageDup?.isAdShowed != true) {
+        if ((AdsIntroUtils.instance.nativeLanguageDupHigh?.isAdLoadedFailed == true || !FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_LANGUE_DUP_HIGH).isOn || checkCount >= maxCheckCount) && AdsIntroUtils.instance.nativeLanguageDup?.isAdLoaded == true && AdsIntroUtils.instance.nativeLanguageDup?.isAdShowed != true) {
             this@LanguageDupActivity.runOnUiThread {
                 val parent =
                     AdsIntroUtils.instance.nativeLanguageDup!!.parent as? ViewGroup
@@ -143,7 +145,7 @@ class LanguageDupActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMo
 
             return true
         }
-        if ((AdsIntroUtils.instance.nativeLanguageDupHigh?.isAdLoadedFailed == true || !FbRemoteConfig.remoteConfig.isNativeLanguageDupHigh) && (AdsIntroUtils.instance.nativeLanguageDup?.isAdLoadedFailed == true || !FbRemoteConfig.remoteConfig.isNativeLanguageDup)) {
+        if ((AdsIntroUtils.instance.nativeLanguageDupHigh?.isAdLoadedFailed == true || !FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_LANGUE_DUP_HIGH).isOn) && (AdsIntroUtils.instance.nativeLanguageDup?.isAdLoadedFailed == true || !FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_LANGUE_DUP).isOn)) {
             this@LanguageDupActivity.runOnUiThread {
                 binding.bannerAds.visibility = View.GONE
             }

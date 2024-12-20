@@ -19,6 +19,8 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
 import com.slideshow.maker.adaper.PhotoAdapter;
 import com.slideshow.maker.ads.AdMobManage;
 import com.slideshow.maker.ads.AdsManager;
@@ -476,7 +478,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
     @Override
     public void onAttachedToWindow() {
         super.onAttachedToWindow();
-        if (!FbRemoteConfig.getRemoteConfig().isNativeArrangePhoto()) {
+        if (!FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.NATIVE_SELECT_PHOTO).isOn()) {
 
             getBinding().itemAds.removeAllViews();
         }

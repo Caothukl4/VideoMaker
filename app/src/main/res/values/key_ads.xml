@@ -7,9 +7,9 @@
     <string name="key_ads_inter_splash_high" translatable="false">ca-app-pub-9407055650066012/9234007168</string>//done
 <!--    <string name="key_ads_inter_home" translatable="false">ca-app-pub-9678478338298312/5282262241</string>//-->
     <string name="key_ads_inter_select_photo" translatable="false">ca-app-pub-9407055650066012/7304981851</string>//done
-    <string name="key_ads_native_language" translatable="false">ca-app-pub-9407055650066012/7743965558</string>//done
+    <string name="key_ads_native_language" translatable="false">a-app-pub-3940256099942544/2247696110</string>//done
 <!--    <string name="key_ads_native_setting" translatable="false">ca-app-pub-9678478338298312/9889792917</string>-->
-    <string name="key_ads_native_language_high" translatable="false">ca-app-pub-9407055650066012/8809635214</string>//done
+    <string name="key_ads_native_language_high" translatable="false">ca-app-pub-3940256099942544/2247696110</string>//done
     <string name="key_ads_native_language_dup" translatable="false">ca-app-pub-9407055650066012/7307617757</string>//done
     <string name="key_ads_native_language_dup_high" translatable="false">ca-app-pub-9407055650066012/1777656148</string>//done
     <string name="key_ads_native_onboard_1" translatable="false">ca-app-pub-9407055650066012/4478807261</string>//done
@@ -20,10 +20,12 @@
     <string name="key_ads_banner_editM" translatable="false">ca-app-pub-9407055650066012/6349759305</string>//done
     <string name="key_ads_collapsible_banner" translatable="false">ca-app-pub-9407055650066012/8861606100</string>//done
     <string name="key_ads_resume" translatable="false">ca-app-pub-9407055650066012/1097432628</string>//done
-<!--        add new id-->
+
     <string name="splash_app_open_1" translatable="false">ca-app-pub-9407055650066012/9234007168</string>//done
     <string name="splash_app_open_2" translatable="false">ca-app-pub-9407055650066012/6824402025</string>//done
     <string name="splash_app_open_3" translatable="false">ca-app-pub-9407055650066012/8217374747</string>//done
+
+    <string name="key_ads_inter_open_app" translatable="false">ca-app-pub-9407055650066012/9234007168</string>//done
 
     <string name="key_ads_native_select_photo_view" translatable="false">ca-app-pub-9407055650066012/4287235573</string>//done
 

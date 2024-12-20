@@ -11,7 +11,7 @@ object AdsManager {
     var interstitialAdHome: InterstitialAd? = null
     var interstitialAdSelectPhoto: InterstitialAd? = null
     var loadInterstitialAdPickImg: InterstitialAd? = null
-
+    var loadInterOpenApp: InterstitialAd? = null
 
 //    fun loadInterstitialAdHome() {
 //        if (remoteConfig.isInterHome) {
@@ -45,6 +45,23 @@ object AdsManager {
                         loadInterstitialAdPickImg = null
                     }
                 })
+//        }
+    }
+    fun loadInterOpenApp() {
+//        if (remoteConfig.isInterPickImg) {
+        val context = VideoMakerApp.getInstance().applicationContext
+        AdMobManage.getInstance()
+            .loadPopupAds(context.getString(R.string.key_ads_inter_open_app), object : AdCallback {
+                override fun onInterstitialLoad(interstitialAd: InterstitialAd?) {
+                    super.onInterstitialLoad(interstitialAd)
+                    loadInterOpenApp = interstitialAd
+                }
+
+                override fun onAdFailedToLoad(adError: AdError?) {
+                    super.onAdFailedToLoad(adError)
+                    loadInterOpenApp = null
+                }
+            })
 //        }
     }
 

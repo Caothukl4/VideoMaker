@@ -22,6 +22,8 @@ import com.slideshow.maker.utils.RecyclerUtils
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ActivityLanguageBinding
 import com.google.android.material.snackbar.Snackbar
+import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.slideshow.maker.Activitie.MainActivity
 import com.slideshow.maker.base.WorkingManager
 import com.slideshow.maker.features.home.HomeActivity
@@ -44,6 +46,11 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
                 nativeSmallViewLight?.isLoadBeforeAds = false
             }
         }
+        nativeSmallViewLight = NativeSmallViewLight(
+            this,
+            R.layout.layout_native_preview_light,
+            R.layout.layout_native_meta_1
+        )
     }
 
     override fun onDestroy() {
@@ -68,17 +75,17 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
                 nativeSmallViewLight!!.keyAds = getString(R.string.key_ads_native_language_high)
                 nativeSmallViewLight!!.setAdListener(object : AdsAppListener {
                     override fun onLoaded(isLoaded: Boolean) {
-                        if (isLoaded) {
+
                             binding.itemLoading.mainAds.visibility = View.GONE
-                        } else {
-                            Log.e("Ads", "Quảng cáo không tải thành công")
-                        }
+
                     }
 
                     override fun onClick() {}
                 })
                 binding.itemLoading.mainAds.visibility = View.VISIBLE
                 Log.d("Ads", "Bắt đầu tải quảng cáo")
+                val configAd = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_LANGUE)
+                nativeSmallViewLight?.setConfig_ad(configAd)
                 nativeSmallViewLight?.loadAds()
             }
         } else {
@@ -108,7 +115,7 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
         // Kiểm tra kết nối mạng
         if (isNetworkAvailable()) {
             // Kiểm tra xem có cần tải quảng cáo không
-            if (FbRemoteConfig.remoteConfig.isNativeLanguage || FbRemoteConfig.remoteConfig.isNativeLanguageHigh) {
+            if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_LANGUE).isOn || FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_LANGUE_HIGH).isOn) {
                 try {
                     if (binding.back.visibility == View.VISIBLE) {
                         if (nativeSmallViewLight != null) {
@@ -181,7 +188,7 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
             }
             return true
         }
-        if ((AdsIntroUtils.instance.nativeLanguageHigh?.isAdLoadedFailed == true || !FbRemoteConfig.remoteConfig.isNativeLanguageHigh || checkCount >= maxCheckCount) && AdsIntroUtils.instance.nativeLanguage?.isAdLoaded == true && AdsIntroUtils.instance.nativeLanguage?.isAdShowed != true) {
+        if ((AdsIntroUtils.instance.nativeLanguageHigh?.isAdLoadedFailed == true || !FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_LANGUE_HIGH).isOn || checkCount >= maxCheckCount) && AdsIntroUtils.instance.nativeLanguage?.isAdLoaded == true && AdsIntroUtils.instance.nativeLanguage?.isAdShowed != true) {
             this@LanguageActivity.runOnUiThread {
                 val parent = AdsIntroUtils.instance.nativeLanguage!!.parent as? ViewGroup
                 parent?.removeView(AdsIntroUtils.instance.nativeLanguage) // Remove it from its current parent
@@ -191,7 +198,7 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
             }
             return true
         }
-        if ((AdsIntroUtils.instance.nativeLanguageHigh?.isAdLoadedFailed == true || !FbRemoteConfig.remoteConfig.isNativeLanguageHigh) && (AdsIntroUtils.instance.nativeLanguage?.isAdLoadedFailed == true || !FbRemoteConfig.remoteConfig.isNativeLanguage)) {
+        if ((AdsIntroUtils.instance.nativeLanguageHigh?.isAdLoadedFailed == true || !FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_LANGUE_HIGH).isOn) && (AdsIntroUtils.instance.nativeLanguage?.isAdLoadedFailed == true || !FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_LANGUE).isOn)) {
             this@LanguageActivity.runOnUiThread {
                 binding.bannerAds.visibility = View.GONE
             }
