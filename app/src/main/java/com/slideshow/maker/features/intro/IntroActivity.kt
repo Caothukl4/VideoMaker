@@ -37,7 +37,7 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
     }
 
     private fun initAdapterAds() {
-        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING1).isOn || FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING2).isOn || FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING3).isOn ) {
+//        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING1).isOn || FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING2).isOn || FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING3).isOn ) {
             val adsViewAdapter = AdsViewAdapter(this@IntroActivity)
             adsViewAdapter.addFragment(0)
             adsViewAdapter.addFragment(1)
@@ -66,7 +66,7 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
 
             });
         }
-    }
+//    }
 
     private fun updateUIAds(position: Int) {
         var needTimeout = false
@@ -98,11 +98,11 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
                 binding.viewPagerAds.visibility = View.GONE
             } else if (AdsIntroUtils.instance?.isLoadNativeIntroOne != null) {
                 binding.viewPagerAds.visibility =
-                    if (AdsIntroUtils.instance?.isLoadNativeIntroOne == true) View.VISIBLE else View.GONE
+                    if (AdsIntroUtils.instance?.isLoadNativeIntroOne == true) View.VISIBLE else View.VISIBLE
             }
         }
         if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING2).isOn  && position == 1) {
-            if (AdsIntroUtils.instance?.bannerNativeSmallViewOne == null) {
+            if (AdsIntroUtils.instance?.bannerNativeSmallViewTwo == null) {
                 binding.viewPagerAds.visibility = View.GONE
             } else if (AdsIntroUtils.instance?.isLoadNativeIntroTwo != null) {
                 binding.viewPagerAds.visibility =
@@ -150,7 +150,8 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
                         if (position == 2) {
                             binding.viewPagerAds.visibility = View.GONE
                             binding.bottomHeader.visibility = View.GONE
-                        } else {
+                        }
+                        else {
                             val pos = if (position == 3) 2 else position
                             binding.titleIntro.text = titleArray[pos]
                             binding.contentIntro.text = contentArray[pos]
@@ -263,6 +264,7 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
             notifyDataChanged()
         }
     }
+
 
 
     override fun onDestroy() {

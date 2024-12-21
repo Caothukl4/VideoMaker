@@ -1,12 +1,11 @@
 package com.slideshow.maker.ads.natip;
 
-import static android.graphics.Color.parseColor;
-
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.content.res.TypedArray;
 import android.graphics.Color;
 import android.util.AttributeSet;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Button;
@@ -22,7 +21,6 @@ import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
 import com.slideshow.maker.ads.AdMobManage;
 import com.slideshow.maker.ads.AdsAppListener;
 import com.slideshow.maker.remotev2.Config_ad;
-import com.slideshow.maker.remotev2.Config_data_ad;
 import com.slideshow.maker.utils.EmptyUtils;
 import com.slideshow.maker.utils.NetworkUtils;
 import com.google.android.gms.ads.AdListener;
@@ -33,6 +31,8 @@ import com.google.android.gms.ads.nativead.NativeAdView;
 import com.google.gson.Gson;
 import com.triple.photo.video.maker.R;
 import com.triple.photo.video.maker.databinding.LayoutBannerNativeAdsLightBinding;
+
+import java.util.Objects;
 
 public class NativeSmallViewLight extends RelativeLayout {
 
@@ -118,51 +118,49 @@ public class NativeSmallViewLight extends RelativeLayout {
         isAdLoaded = false;
         isAdLoadedFailed = false;
         isAdShowed = false;
-        AdLoader adLoader = new AdLoader.Builder(context, keyNative).forNativeAd(nativeAd -> {
+        AdLoader adLoader = new AdLoader.Builder(context, keyAds).forNativeAd(nativeAd -> {
             NativeAdView adView;
             if (nativeAd.getResponseInfo() != null && nativeAd.getResponseInfo().getMediationAdapterClassName() != null && nativeAd.getResponseInfo().getMediationAdapterClassName().contains("facebook")) {
-                adView = (NativeAdView) LayoutInflater.from(context).inflate(metaLayoutId, null);
+                adView = (NativeAdView) LayoutInflater.from(context).inflate(config_ad.getLayoutTemplate(), null);
             } else {
-                adView = (NativeAdView) LayoutInflater.from(context).inflate(defaultLayoutId, null);
+                adView = (NativeAdView) LayoutInflater.from(context).inflate(config_ad.getLayoutTemplate(), null);
             }
 
-            binding.mainAds.removeAllViews();
             binding.mainAds.addView(adView);
-            binding.mainAds.setVisibility(VISIBLE);
-
-
-            //Config_ad config_ad = FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.NATIVE_LANGUE_HIGH);
             adView = (NativeAdView) LayoutInflater.from(context).inflate(config_ad.getLayoutTemplate(), null);
 
             pushAdsToViewCustom(nativeAd, adView);
 
-
-
             int contentColor, ctabackgroundColor, ctaTextColor, backgroundColor;
             try{
                 contentColor = Color.parseColor(config_ad.getTextContentColor()); } catch (IllegalArgumentException e){
+                Log.d("NativeSmallViewLight", Objects.requireNonNull(e.getMessage()));
                 contentColor = Color.BLUE;
             }try{
                 ctabackgroundColor = Color.parseColor(config_ad.getCtaColor());} catch (IllegalArgumentException e) {
                 ctabackgroundColor = Color.BLUE;
+                Log.d("NativeSmallViewLight", Objects.requireNonNull(e.getMessage()));
             }try{
                 ctaTextColor = Color.parseColor (config_ad.getTextCTAColor());} catch (IllegalArgumentException e) {
                 ctaTextColor = Color.BLUE; // Fallback to a default color
+                Log.d("NativeSmallViewLight", Objects.requireNonNull(e.getMessage()));
             }try {
                 backgroundColor = Color.parseColor(config_ad.getBackGroundColor());} catch (IllegalArgumentException e) {
                 backgroundColor = Color.BLUE;
+                Log.d("NativeSmallViewLight", Objects.requireNonNull(e.getMessage()));
             }
             TextView headLine = adView.findViewById(R.id.ad_headline);
             TextView bodyLine = adView.findViewById(R.id.ad_body);
             TextView ad_advertiser = adView.findViewById(R.id.ad_advertiser);
             headLine.setTextColor(contentColor);
-            bodyLine. setTextColor (contentColor); ad_advertiser.setTextColor (contentColor);
+            bodyLine.setTextColor (contentColor); ad_advertiser.setTextColor (contentColor);
             Button cta_btn = adView.findViewById(R.id.ad_call_to_action);
             cta_btn.setBackgroundTintList(ColorStateList.valueOf(ctabackgroundColor));
             cta_btn.setTextColor (ctaTextColor);
             setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
-
-
+            binding.mainAds.removeAllViews();
+            binding.mainAds.addView(adView);
+            binding.mainAds.setVisibility(VISIBLE);
             setVisibility(VISIBLE);
         }).withAdListener(new AdListener() {
 
@@ -173,6 +171,7 @@ public class NativeSmallViewLight extends RelativeLayout {
                 isAdLoaded = false;
                 isAdLoadedFailed = true;
                 isAdShowed = false;
+                Log.d("Native", loadAdError.getMessage());
                 if (adListener != null) adListener.onLoaded(false);
                 setVisibility(GONE);
             }
@@ -185,6 +184,7 @@ public class NativeSmallViewLight extends RelativeLayout {
                 isAdLoadedFailed = false;
                 if (adListener != null) adListener.onLoaded(true);
                 binding.itemLoading.mainAds.setVisibility(View.GONE);
+                Log.d("Native", "Ad loaded");
             }
 
             @Override

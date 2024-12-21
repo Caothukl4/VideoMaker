@@ -49,6 +49,8 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
     private var disposable: Disposable? = null
     private var countTimeSplash = 0
 
+    private var loadAdsInterHighFail = false
+    private var loadAdsInterFail = false
 
     companion object {
         private const val MAX_TIME_SPLASH = 30L
@@ -58,7 +60,11 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
     override fun initData() {
         Handler(Looper.getMainLooper()).postDelayed({
             AppOpenController.getInstance().init(VideoMakerApp.getInstance())
-            AppOpenController.getInstance().fetchAdWithId("ca-app-pub-9407055650066012/9234007168","ca-app-pub-9407055650066012/6824402025","ca-app-pub-9407055650066012/8217374747")
+            AppOpenController.getInstance().fetchAdWithId(
+                "ca-app-pub-9407055650066012/9234007168",
+                "ca-app-pub-9407055650066012/6824402025",
+                "ca-app-pub-9407055650066012/8217374747"
+            )
             AdsConsentManager.getInstance()
                 .init(this@SplashActivity, object : AdsConsentManager.OnReloadAds {
                     override fun reloadAds(canRequestAds: Boolean) {
@@ -126,6 +132,15 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
         }
     }
 
+    private fun gotoShowWithAds(ad: InterstitialAd) {
+        disposable?.dispose()
+        Handler(Looper.getMainLooper()).postDelayed({
+            PopupSplashManage.getInstance().showAdsPopup(this, ad) {
+                gotoMain()
+            }
+        }, 200L)
+    }
+
     private fun loadSplashTimer() {
         disposable = Observable.interval(1, TimeUnit.SECONDS).subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread()).subscribe {
@@ -136,61 +151,63 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                             val holdUserIn4Seconds = countTimeSplash > 3L
 
                             if (this.countTimeSplash >= MAX_TIME_SPLASH) {
-                            if (holdUserIn4Seconds) {
-                                gotoMain()
-
-                            val isInterSplashHigh = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.INTER_SPLASH_SCREAN_HIGH).isOn
-                            val isInterSplash = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.INTER_SPLASH_SCREAN).isOn
-
-                            if (!isInterSplashHigh && !isInterSplash && countTimeSplash >= MIN_TIME_SPLASH) {
-                                if (holdUserIn4Seconds) {
-                                    disposable?.dispose()
-                                    gotoMain()
-                                }
-                            } else if (isInterSplashHigh && isInterSplash) {
-                                if (loadAdsInterFail && loadAdsInterHighFail) {
-                                    if (holdUserIn4Seconds) {
-                                        disposable?.dispose()
-                                        gotoMain()
-                                    }
-                                }
-                                if (loadAdsInterHighFail && PopupSplashManage.getInstance().isCheckInter) {
-                                    if (holdUserIn4Seconds) {
-                                        gotoShowWithAds(PopupSplashManage.getInstance().interstitialAd)
-                                    }
-                                }
-                            } else if (isInterSplashHigh) {
-                                if (loadAdsInterHighFail) {
-                                    if (holdUserIn4Seconds) {
-                                        disposable?.dispose()
-                                        gotoMain()
-                                    }
-                                }
-                            } else if (isInterSplash) {
-                                if (loadAdsInterFail) {
-                                    if (holdUserIn4Seconds) {
-                                        disposable?.dispose()
-                                        gotoMain()
-                                    }
-                                }
-                                if (PopupSplashManage.getInstance().isCheckInter) {
-                                    if (holdUserIn4Seconds) {
-                                        gotoShowWithAds(PopupSplashManage.getInstance().interstitialAd)
-                                    }
-                                }
-                            } else if (this.countTimeSplash >= MAX_TIME_SPLASH) {
                                 if (holdUserIn4Seconds) {
                                     gotoMain()
-                                }
 
+                                    val isInterSplashHigh =
+                                        FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.INTER_SPLASH_SCREAN_HIGH).isOn
+                                    val isInterSplash =
+                                        FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.INTER_SPLASH_SCREAN).isOn
+
+                                    if (!isInterSplashHigh && !isInterSplash && countTimeSplash >= MIN_TIME_SPLASH) {
+                                        if (holdUserIn4Seconds) {
+                                            disposable?.dispose()
+                                            gotoMain()
+                                        }
+                                    } else if (isInterSplashHigh && isInterSplash) {
+                                        if (loadAdsInterFail && loadAdsInterHighFail) {
+                                            if (holdUserIn4Seconds) {
+                                                disposable?.dispose()
+                                                gotoMain()
+                                            }
+                                        }
+                                        if (loadAdsInterHighFail && PopupSplashManage.getInstance().isCheckInter) {
+                                            if (holdUserIn4Seconds) {
+                                                gotoShowWithAds(PopupSplashManage.getInstance().interstitialAd)
+                                            }
+                                        }
+                                    } else if (isInterSplashHigh) {
+                                        if (loadAdsInterHighFail) {
+                                            if (holdUserIn4Seconds) {
+                                                disposable?.dispose()
+                                                gotoMain()
+                                            }
+                                        }
+                                    } else if (isInterSplash) {
+                                        if (loadAdsInterFail) {
+                                            if (holdUserIn4Seconds) {
+                                                disposable?.dispose()
+                                                gotoMain()
+                                            }
+                                        }
+                                        if (PopupSplashManage.getInstance().isCheckInter) {
+                                            if (holdUserIn4Seconds) {
+                                                gotoShowWithAds(PopupSplashManage.getInstance().interstitialAd)
+                                            }
+                                        }
+                                    } else if (this.countTimeSplash >= MAX_TIME_SPLASH) {
+                                        if (holdUserIn4Seconds) {
+                                            gotoMain()
+                                        }
+
+                                    }
+                                }
                             }
-                        }
                         }
                     }
                 }
             }
     }
-
     override fun initListener() {
 
     }
@@ -213,26 +230,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
             Log.e("InitView", "Error logging Facebook event", e) // Ghi log lỗi
         }
     }
-
-
-    /*
-    phần nguyên bản
-
-    override fun initView() {
-        if (BuildConfig.DEBUG) {
-            try {
-                //Event fb_success
-                val facebookLogger = AppEventsLogger.newLogger(this)
-                val params = Bundle()
-                params.putString("SPLASH", "DONE")
-                facebookLogger.logEvent("SPLASH", params)
-                Toast.makeText(this, getString(R.string.facebook_success), Toast.LENGTH_SHORT).show()
-            } catch (e: Exception) {
-                Toast.makeText(this, getString(R.string.facebook_error), Toast.LENGTH_SHORT).show()
-            }
-        }
-    }
-     */
 
     private fun gotoMain() {
         val lang: Lang? = LanguageUtils.getLanguageModel(

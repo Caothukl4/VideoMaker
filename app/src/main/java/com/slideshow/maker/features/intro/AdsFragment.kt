@@ -1,5 +1,7 @@
 package com.slideshow.maker.features.intro
 
+import android.os.Handler
+import android.os.Looper
 import android.view.View
 import android.view.ViewGroup
 import com.slideshow.maker.ads.AdsAppListener
@@ -50,91 +52,96 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
 
     fun loadAds() {
         if (isInitAds) {
-            AdsIntroUtils.instance?.loadWithPos(position)
+//            AdsIntroUtils.instance?.loadWithPos(position)
             setAdsListener(position)
         }
         isInitAds = true
     }
 
     private fun setAdsListener(position: Int) {
-        when (position) {
-            0 -> {
-                AdsIntroUtils.instance?.bannerNativeSmallViewOne?.setAdListener(object :
-                    AdsAppListener {
-                    override fun onLoaded(isLoaded: Boolean) {
-                        if (isLoaded) {
-                            if (AdsIntroUtils.instance?.bannerNativeSmallViewOne != null) {
-                                AdsIntroUtils.instance?.bannerNativeSmallViewOne?.let { view ->
-                                    val parentNative = view as? ViewGroup
-                                    parentNative?.removeView(view) // Remove it from its current parent
-                                    binding.bannerAds.removeAllViews()
-                                    // Ensure that it doesn't have a parent before adding it to the new ViewGroup
-                                    binding.bannerAds.addView(view)
+        Handler(Looper.getMainLooper()).postDelayed({
 
+            when (position) {
+                0 -> {
+                    AdsIntroUtils.instance?.bannerNativeSmallViewOne?.let { view ->
+                        val parentNative = view as? ViewGroup
+                        parentNative?.removeView(view) // Remove it from its current parent
+                        binding.bannerAds.removeAllViews()
+                        // Ensure that it doesn't have a parent before adding it to the new ViewGroup
+                        binding.bannerAds.addView(view)
+
+                    }
+//                AdsIntroUtils.instance?.bannerNativeSmallViewOne?.setAdListener(object :
+//                    AdsAppListener {
+//                    override fun onLoaded(isLoaded: Boolean) {
+//                        if (isLoaded) {
+//                            if (AdsIntroUtils.instance?.bannerNativeSmallViewOne != null) {
+//
+//                            }
+//                        }
+//
+//                    }
+
+//                    override fun onClick() {
+//
+//                    }
+
+//                })
+                }
+
+                1 -> {
+                    AdsIntroUtils.instance?.bannerNativeSmallViewTwo?.setAdListener(object :
+                        AdsAppListener {
+                        override fun onLoaded(isLoaded: Boolean) {
+                            if (isLoaded) {
+                                if (AdsIntroUtils.instance?.bannerNativeSmallViewTwo != null) {
+                                    AdsIntroUtils.instance?.bannerNativeSmallViewTwo?.let { view ->
+                                        val parentNative = view as? ViewGroup
+                                        parentNative?.removeView(view) // Remove it from its current parent
+                                        binding.bannerAds.removeAllViews()
+                                        // Ensure that it doesn't have a parent before adding it to the new ViewGroup
+                                        binding.bannerAds.addView(view)
+
+                                    }
+                                }
+                            }
+
+                        }
+
+                        override fun onClick() {
+
+                        }
+
+                    })
+                }
+
+                2 -> {
+                    AdsIntroUtils.instance?.bannerNativeSmallViewThree?.setAdListener(object :
+                        AdsAppListener {
+                        override fun onLoaded(isLoaded: Boolean) {
+
+                            if (isLoaded) {
+                                if (AdsIntroUtils.instance?.bannerNativeSmallViewThree != null) {
+                                    AdsIntroUtils.instance?.bannerNativeSmallViewThree?.let { view ->
+                                        val parentNative = view as? ViewGroup
+                                        parentNative?.removeView(view) // Remove it from its current parent
+                                        binding.bannerAds.removeAllViews()
+                                        // Ensure that it doesn't have a parent before adding it to the new ViewGroup
+                                        binding.bannerAds.addView(view)
+
+                                    }
                                 }
                             }
                         }
 
-                    }
+                        override fun onClick() {
 
-                    override fun onClick() {
-
-                    }
-
-                })
-            }
-            1 -> {
-                AdsIntroUtils.instance?.bannerNativeSmallViewTwo?.setAdListener(object :
-                    AdsAppListener {
-                    override fun onLoaded(isLoaded: Boolean) {
-                        if (isLoaded) {
-                            if (AdsIntroUtils.instance?.bannerNativeSmallViewTwo != null) {
-                                AdsIntroUtils.instance?.bannerNativeSmallViewTwo?.let { view ->
-                                    val parentNative = view as? ViewGroup
-                                    parentNative?.removeView(view) // Remove it from its current parent
-                                    binding.bannerAds.removeAllViews()
-                                    // Ensure that it doesn't have a parent before adding it to the new ViewGroup
-                                    binding.bannerAds.addView(view)
-
-                                }
-                            }
                         }
 
-                    }
-
-                    override fun onClick() {
-
-                    }
-
-                })
+                    })
+                }
             }
-            2 -> {
-                AdsIntroUtils.instance?.bannerNativeSmallViewThree?.setAdListener(object :
-                    AdsAppListener {
-                    override fun onLoaded(isLoaded: Boolean) {
-
-                        if (isLoaded) {
-                            if (AdsIntroUtils.instance?.bannerNativeSmallViewThree != null) {
-                                AdsIntroUtils.instance?.bannerNativeSmallViewThree?.let { view ->
-                                    val parentNative = view as? ViewGroup
-                                    parentNative?.removeView(view) // Remove it from its current parent
-                                    binding.bannerAds.removeAllViews()
-                                    // Ensure that it doesn't have a parent before adding it to the new ViewGroup
-                                    binding.bannerAds.addView(view)
-
-                                }
-                            }
-                        }
-                    }
-
-                    override fun onClick() {
-
-                    }
-
-                })
-            }
-        }
-
+        },3000L)
     }
 
     companion object {

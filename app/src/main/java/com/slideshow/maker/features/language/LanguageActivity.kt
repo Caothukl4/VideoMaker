@@ -46,11 +46,6 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
                 nativeSmallViewLight?.isLoadBeforeAds = false
             }
         }
-        nativeSmallViewLight = NativeSmallViewLight(
-            this,
-            R.layout.layout_native_preview_light,
-            R.layout.layout_native_meta_1
-        )
     }
 
     override fun onDestroy() {
@@ -75,16 +70,18 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
                 nativeSmallViewLight!!.keyAds = getString(R.string.key_ads_native_language_high)
                 nativeSmallViewLight!!.setAdListener(object : AdsAppListener {
                     override fun onLoaded(isLoaded: Boolean) {
-
+                        if (isLoaded) {
                             binding.itemLoading.mainAds.visibility = View.GONE
-
+                        } else {
+                            Log.e("Ads", "Quảng cáo không tải thành công")
+                        }
                     }
 
                     override fun onClick() {}
                 })
                 binding.itemLoading.mainAds.visibility = View.VISIBLE
                 Log.d("Ads", "Bắt đầu tải quảng cáo")
-                val configAd = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_LANGUE)
+                val configAd = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_LANGUE_HIGH)
                 nativeSmallViewLight?.setConfig_ad(configAd)
                 nativeSmallViewLight?.loadAds()
             }

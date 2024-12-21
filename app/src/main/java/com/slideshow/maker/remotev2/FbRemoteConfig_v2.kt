@@ -62,8 +62,7 @@ object FbRemoteConfig_v2 {
 
     fun requestRemoteConfig(listener: RemoteConfigListener) {
         val remoteConfig = FirebaseRemoteConfig.getInstance()
-        val configSettings =
-            FirebaseRemoteConfigSettings.Builder().setMinimumFetchIntervalInSeconds(0).build()
+        val configSettings = FirebaseRemoteConfigSettings.Builder().setMinimumFetchIntervalInSeconds(0).build()
         remoteConfig.setConfigSettingsAsync(configSettings)
         remoteConfig.fetchAndActivate().addOnCanceledListener {}
             .addOnCompleteListener { task: Task<Boolean?> ->

@@ -1,5 +1,7 @@
 package com.slideshow.maker.features.intro
 
+import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.slideshow.maker.VideoMakerApp
 import com.slideshow.maker.ads.AdsAppListener
 import com.slideshow.maker.ads.natip.NativeAdsPool
@@ -124,7 +126,7 @@ class AdsIntroUtils {
         val context = VideoMakerApp.getInstance().applicationContext
 
 
-        if (FbRemoteConfig.remoteConfig.isNativeOnboarding1) {
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING1).isOn) {
             bannerNativeSmallViewOne = NativeSmallViewLight(
                 context,
                 R.layout.layout_native_preview_light,
@@ -132,6 +134,7 @@ class AdsIntroUtils {
             )
             bannerNativeSmallViewOne?.keyAds = context.getString(R.string.key_ads_native_onboard_1)
             bannerNativeSmallViewOne?.isLoadBeforeAds = false
+            bannerNativeSmallViewOne!!.loadAds()
             bannerNativeSmallViewOne?.setAdListener(object : AdsAppListener {
                 override fun onLoaded(isLoaded: Boolean) {
                     isLoadNativeIntroOne = isLoaded
@@ -144,11 +147,12 @@ class AdsIntroUtils {
                 }
 
             })
+            bannerNativeSmallViewOne?.setConfig_ad(FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING1))
             bannerNativeSmallViewOne?.loadAds()
 
 
         }
-        if (FbRemoteConfig.remoteConfig.isNativeOnboarding2) {
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING2).isOn) {
             bannerNativeSmallViewTwo = NativeSmallViewLight(
                 context,
                 R.layout.layout_native_preview_light,
@@ -168,10 +172,11 @@ class AdsIntroUtils {
                 }
 
             })
+            bannerNativeSmallViewTwo?.setConfig_ad(FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING2))
             bannerNativeSmallViewTwo?.loadAds()
 
         }
-        if (FbRemoteConfig.remoteConfig.isNativeOnboarding3) {
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING3).isOn) {
             bannerNativeSmallViewThree = NativeSmallViewLight(
                 context,
                 R.layout.layout_native_preview_light,
@@ -192,10 +197,11 @@ class AdsIntroUtils {
                 }
 
             })
+            bannerNativeSmallViewThree?.setConfig_ad(FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING3))
             bannerNativeSmallViewThree?.loadAds()
 
         }
-        if (FbRemoteConfig.remoteConfig.isNativeOnboardingFull) {
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING_FULL_SCREAN).isOn) {
             nativeAdsPool = NativeAdsPool(context)
             nativeAdsPool?.init { nativeAdsPool?.pop() }
             nativeAdsPool?.refresh(1)
@@ -203,7 +209,7 @@ class AdsIntroUtils {
     }
 
     fun loadWithPos(position: Int) {
-        runBlocking {
+//        runBlocking {
             when (position) {
                 0 -> {
                     bannerNativeSmallViewOne?.loadAds()
@@ -219,7 +225,7 @@ class AdsIntroUtils {
 
                 else -> {}
             }
-        }
+//        }
     }
 
     fun onDestroy() {
