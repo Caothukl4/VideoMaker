@@ -94,7 +94,6 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
 
 
     override fun initData() {
-        AdsIntroUtils.instance.loadAll()
         RecyclerUtils.setLinearLayoutManager(this, binding.rcvLang, languageAdapter)
         languageAdapter.setOnClickItemRecyclerView { lang, pos ->
             if (binding.back.visibility == View.VISIBLE) {

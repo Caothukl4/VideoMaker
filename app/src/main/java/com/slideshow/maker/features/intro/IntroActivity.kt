@@ -1,11 +1,15 @@
 package com.slideshow.maker.features.intro
 
 import android.content.Intent
+import android.os.Bundle
 import android.os.Looper
 import android.view.View
 import androidx.viewpager2.widget.ViewPager2
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
+import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadOnBoarding1
+import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadOnBoarding2
+import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadOnBoarding3
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.base.viewmodel.NoneViewModel
 import com.slideshow.maker.eventbus.EventBusData
@@ -32,12 +36,17 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
     }
 
     override fun initData() {
+//        initIntroAdapter()
+//        initAdapterAds()
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
         initIntroAdapter()
         initAdapterAds()
     }
-
     private fun initAdapterAds() {
-//        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING1).isOn || FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING2).isOn || FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING3).isOn ) {
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING1).isOn || FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING2).isOn || FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING3).isOn ) {
             val adsViewAdapter = AdsViewAdapter(this@IntroActivity)
             adsViewAdapter.addFragment(0)
             adsViewAdapter.addFragment(1)
@@ -66,56 +75,61 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
 
             });
         }
-//    }
+    }
 
     private fun updateUIAds(position: Int) {
-        var needTimeout = false
-        if (position == 0
-            && AdsIntroUtils.instance?.isLoadNativeIntroOne != true
-        ) {
-            needTimeout = true
-        } else if (position == 1
-            && AdsIntroUtils.instance?.isLoadNativeIntroTwo != true
-        ) {
-            needTimeout = true
-        } else if (position == 2
-            && AdsIntroUtils.instance?.isLoadNativeIntroThree != true
-        ) {
-            needTimeout = true
-        }
-        if (needTimeout) {
-            binding.next.isEnabled = false
-            binding.tvSkip.isEnabled = false
-//            binding.next.setTextColor(Color.RED)
-            handleRelease()
-        } else {
+//        var needTimeout = false
+//        if (position == 0
+//            && NativeUtils_PreloadOnBoarding1.instance?.native1Loaded != true
+//        ) {
+//            needTimeout = true
+//        } else if (position == 1
+//            && NativeUtils_PreloadOnBoarding1.instance?.native2Loaded != true
+//        ) {
+//            needTimeout = true
+//        } else if (position == 2
+//            && NativeUtils_PreloadOnBoarding1.instance?.native3Loaded != true
+//        ) {
+//            needTimeout = true
+//        }
+//        if (needTimeout) {
+//            binding.next.isEnabled = false
+//            binding.tvSkip.isEnabled = false
+////            binding.next.setTextColor(Color.RED)
+//            handleRelease()
+//        } else {
             binding.next.isEnabled = true
             binding.tvSkip.isEnabled = true
 //            binding.next.setTextColor(Color.BLACK)
-        }
+//        }
         if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING1).isOn  && position == 0) {
-            if (AdsIntroUtils.instance?.bannerNativeSmallViewOne == null) {
-                binding.viewPagerAds.visibility = View.GONE
-            } else if (AdsIntroUtils.instance?.isLoadNativeIntroOne != null) {
-                binding.viewPagerAds.visibility =
-                    if (AdsIntroUtils.instance?.isLoadNativeIntroOne == true) View.VISIBLE else View.VISIBLE
-            }
+            View.VISIBLE
+//            if (NativeUtils_PreloadOnBoarding1.instance?.nativeCustom1 == null) {
+//                binding.viewPagerAds.visibility = View.GONE
+//            } else if (NativeUtils_PreloadOnBoarding1.instance?.nativeCustom1 != null) {
+//                binding.viewPagerAds.visibility =
+//                    if (NativeUtils_PreloadOnBoarding1.instance?.native1Loaded == true) View.VISIBLE else View.GONE
+//            }
         }
         if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING2).isOn  && position == 1) {
-            if (AdsIntroUtils.instance?.bannerNativeSmallViewTwo == null) {
-                binding.viewPagerAds.visibility = View.GONE
-            } else if (AdsIntroUtils.instance?.isLoadNativeIntroTwo != null) {
-                binding.viewPagerAds.visibility =
-                    if (AdsIntroUtils.instance?.isLoadNativeIntroTwo == true) View.VISIBLE else View.GONE
-            }
+//            if (NativeUtils_PreloadOnBoarding2.instance?.nativeCustom1 == null) {
+//                binding.viewPagerAds.visibility = View.GONE
+//            } else if (NativeUtils_PreloadOnBoarding2.instance?.nativeCustom1 != null) {
+//                binding.viewPagerAds.visibility =
+//                    if (NativeUtils_PreloadOnBoarding2.instance?.native1Loaded == true) View.VISIBLE else View.GONE
+//            }
+            View.VISIBLE
+
         }
         if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING3).isOn  && position == 2) {
-            if (AdsIntroUtils.instance?.bannerNativeSmallViewThree == null) {
-                binding.viewPagerAds.visibility = View.GONE
-            } else if (AdsIntroUtils.instance?.isLoadNativeIntroThree != null) {
-                binding.viewPagerAds.visibility =
-                    if (AdsIntroUtils.instance?.isLoadNativeIntroThree == true) View.VISIBLE else View.GONE
-            }
+//            if (NativeUtils_PreloadOnBoarding3.instance?.nativeCustom1 == null) {
+//                binding.viewPagerAds.visibility = View.GONE
+//            } else if (NativeUtils_PreloadOnBoarding3.instance?.nativeCustom1 != null) {
+//                binding.viewPagerAds.visibility =
+//                    if (NativeUtils_PreloadOnBoarding3.instance?.native1Loaded == true) View.VISIBLE else View.GONE
+//            }
+            View.VISIBLE
+
         }
     }
 

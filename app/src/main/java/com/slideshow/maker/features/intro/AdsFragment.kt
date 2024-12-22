@@ -1,14 +1,19 @@
 package com.slideshow.maker.features.intro
 
-import android.os.Handler
-import android.os.Looper
+import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import com.slideshow.maker.ads.AdsAppListener
+import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
+import com.slideshow.maker.ads.natip.NativeSmallViewLight
+import com.slideshow.maker.ads.nativev2.AdsNativeListener
+import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadOnBoarding1
+import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadOnBoarding2
+import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadOnBoarding3
 import com.slideshow.maker.base.BaseFragment
 import com.slideshow.maker.base.viewmodel.NoneViewModel
-import com.slideshow.maker.remote.FbRemoteConfig
 import com.slideshow.maker.utils.ThreadUtils
+import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.FragmentAdsBinding
 
 class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
@@ -21,27 +26,53 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
 
     override fun initData() {
         ThreadUtils.runOnMainThread {
+            val parentNative = view as? ViewGroup
+            parentNative?.removeView(view)
             binding.bannerAds.removeAllViews()
             when (position) {
                 0 -> {
-                    if (FbRemoteConfig.remoteConfig.isNativeOnboarding1) {
-                        binding.bannerAds.addView(AdsIntroUtils.instance?.bannerNativeSmallViewOne)
+                    if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING1).isOn) {
+                        val nativeView = NativeUtils_PreloadOnBoarding1.instance?.nativeCustom1
+                            ?: NativeUtils_PreloadOnBoarding1.instance?.nativeCustom2
+                            ?: NativeUtils_PreloadOnBoarding1.instance?.nativeCustom3
+
+                        if (nativeView == null) {
+                            binding.bannerAds.visibility = View.GONE
+                            return@runOnMainThread
+                        }
+                        binding.bannerAds.addView(nativeView)
                     } else {
                         binding.bannerAds.visibility = View.GONE
                     }
                 }
 
                 1 -> {
-                    if (FbRemoteConfig.remoteConfig.isNativeOnboarding2) {
-                        binding.bannerAds.addView(AdsIntroUtils.instance?.bannerNativeSmallViewTwo)
+                    if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING2).isOn) {
+                        val nativeView = NativeUtils_PreloadOnBoarding2.instance?.nativeCustom1
+                            ?: NativeUtils_PreloadOnBoarding2.instance?.nativeCustom2
+                            ?: NativeUtils_PreloadOnBoarding2.instance?.nativeCustom3
+
+                        if (nativeView == null) {
+                            binding.bannerAds.visibility = View.GONE
+                            return@runOnMainThread
+                        }
+                        binding.bannerAds.addView(nativeView)
                     } else {
                         binding.bannerAds.visibility = View.GONE
                     }
                 }
 
                 2 -> {
-                    if (FbRemoteConfig.remoteConfig.isNativeOnboarding3) {
-                        binding.bannerAds.addView(AdsIntroUtils.instance?.bannerNativeSmallViewThree)
+                    if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING3).isOn) {
+                        val nativeView = NativeUtils_PreloadOnBoarding3.instance?.nativeCustom1
+                            ?: NativeUtils_PreloadOnBoarding3.instance?.nativeCustom2
+                            ?: NativeUtils_PreloadOnBoarding3.instance?.nativeCustom3
+
+                        if (nativeView == null) {
+                            binding.bannerAds.visibility = View.GONE
+                            return@runOnMainThread
+                        }
+                        binding.bannerAds.addView(nativeView)
                     } else {
                         binding.bannerAds.visibility = View.GONE
                     }
@@ -52,96 +83,137 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
 
     fun loadAds() {
         if (isInitAds) {
-//            AdsIntroUtils.instance?.loadWithPos(position)
+            AdsIntroUtils.instance?.loadWithPos(position)
             setAdsListener(position)
         }
         isInitAds = true
     }
 
     private fun setAdsListener(position: Int) {
-        Handler(Looper.getMainLooper()).postDelayed({
 
-            when (position) {
-                0 -> {
-                    AdsIntroUtils.instance?.bannerNativeSmallViewOne?.let { view ->
-                        val parentNative = view as? ViewGroup
-                        parentNative?.removeView(view) // Remove it from its current parent
-                        binding.bannerAds.removeAllViews()
-                        // Ensure that it doesn't have a parent before adding it to the new ViewGroup
-                        binding.bannerAds.addView(view)
+        binding.bannerAds.removeAllViews()
+        binding.bannerAds.addView(
+            LayoutInflater.from(requireContext()).inflate(R.layout.item_loading_native_light, null)
+        )
+
+        when (position) {
+            0 -> {
+
+                NativeUtils_PreloadOnBoarding1.instance?.loadAdsCustomNativeNshow(getString(R.string.key_ads_native_onboard_1_1),
+                    getString(R.string.key_ads_native_onboard_1_2),
+                    getString(R.string.key_ads_native_onboard_1_3),object :
+                    AdsNativeListener {
+
+
+                        override fun onLoaded(
+                            isLoaded: Boolean,
+                            nativeCustom: NativeSmallViewLight?
+                        ) {
+                            if (isLoaded) {
+                                if (nativeCustom != null) {
+                                    if (nativeCustom.parent != null) {
+                                        (nativeCustom.parent as? ViewGroup)?.removeView(nativeCustom)
+                                    }
+                                    binding.bannerAds.removeAllViews()
+                                    binding.bannerAds.addView(nativeCustom)
+                                    // Ensure that it doesn't have a parent before adding it to the new ViewGroup
+                                }
+                            }   else{
+                                if (nativeCustom != null) {
+                                    if (nativeCustom.parent != null) {
+                                        (nativeCustom.parent as? ViewGroup)?.removeView(nativeCustom)
+                                    }
+                                    binding.bannerAds.removeAllViews()
+                                    // Ensure that it doesn't have a parent before adding it to the new ViewGroup
+                                }
+                                binding.bannerAds.visibility = View.GONE
+                            }
+                            }
+
+                        override fun onClick() {
 
                     }
-//                AdsIntroUtils.instance?.bannerNativeSmallViewOne?.setAdListener(object :
-//                    AdsAppListener {
-//                    override fun onLoaded(isLoaded: Boolean) {
-//                        if (isLoaded) {
-//                            if (AdsIntroUtils.instance?.bannerNativeSmallViewOne != null) {
-//
-//                            }
-//                        }
-//
-//                    }
 
-//                    override fun onClick() {
-//
-//                    }
-
-//                })
-                }
-
-                1 -> {
-                    AdsIntroUtils.instance?.bannerNativeSmallViewTwo?.setAdListener(object :
-                        AdsAppListener {
-                        override fun onLoaded(isLoaded: Boolean) {
-                            if (isLoaded) {
-                                if (AdsIntroUtils.instance?.bannerNativeSmallViewTwo != null) {
-                                    AdsIntroUtils.instance?.bannerNativeSmallViewTwo?.let { view ->
-                                        val parentNative = view as? ViewGroup
-                                        parentNative?.removeView(view) // Remove it from its current parent
-                                        binding.bannerAds.removeAllViews()
-                                        // Ensure that it doesn't have a parent before adding it to the new ViewGroup
-                                        binding.bannerAds.addView(view)
-
-                                    }
-                                }
-                            }
-
-                        }
-
-                        override fun onClick() {
-
-                        }
-
-                    })
-                }
-
-                2 -> {
-                    AdsIntroUtils.instance?.bannerNativeSmallViewThree?.setAdListener(object :
-                        AdsAppListener {
-                        override fun onLoaded(isLoaded: Boolean) {
-
-                            if (isLoaded) {
-                                if (AdsIntroUtils.instance?.bannerNativeSmallViewThree != null) {
-                                    AdsIntroUtils.instance?.bannerNativeSmallViewThree?.let { view ->
-                                        val parentNative = view as? ViewGroup
-                                        parentNative?.removeView(view) // Remove it from its current parent
-                                        binding.bannerAds.removeAllViews()
-                                        // Ensure that it doesn't have a parent before adding it to the new ViewGroup
-                                        binding.bannerAds.addView(view)
-
-                                    }
-                                }
-                            }
-                        }
-
-                        override fun onClick() {
-
-                        }
-
-                    })
-                }
+                })
             }
-        },3000L)
+
+            1 -> {
+                NativeUtils_PreloadOnBoarding2.instance?.loadAdsCustomNativeNshow(
+                    getString(R.string.key_ads_native_onboard_2_1),
+                    getString(R.string.key_ads_native_onboard_2_2),
+                    getString(R.string.key_ads_native_onboard_2_3),object :
+                        AdsNativeListener {
+
+
+                        override fun onLoaded(
+                            isLoaded: Boolean,
+                            nativeCustom: NativeSmallViewLight?
+                        ) {
+                            if (isLoaded) {
+                                if (nativeCustom != null) {
+                                    if (nativeCustom.parent != null) {
+                                        (nativeCustom.parent as? ViewGroup)?.removeView(nativeCustom)
+                                    }
+                                    binding.bannerAds.removeAllViews()
+                                    binding.bannerAds.addView(nativeCustom)
+                                    // Ensure that it doesn't have a parent before adding it to the new ViewGroup
+                                }
+                            }   else{
+                                if (nativeCustom != null) {
+                                    if (nativeCustom.parent != null) {
+                                        (nativeCustom.parent as? ViewGroup)?.removeView(nativeCustom)
+                                    }
+                                }
+                                binding.bannerAds.removeAllViews()
+                                binding.bannerAds.visibility = View.GONE
+                            }
+                        }
+
+                        override fun onClick() {
+
+                        }
+
+                    })
+            }
+
+            2 -> {
+                NativeUtils_PreloadOnBoarding3.instance?.loadAdsCustomNativeNshow(
+                    getString(R.string.key_ads_native_onboard_3_1),
+                    getString(R.string.key_ads_native_onboard_3_2),
+                    getString(R.string.key_ads_native_onboard_3_3),object :
+                        AdsNativeListener {
+                        override fun onLoaded(
+                            isLoaded: Boolean,
+                            nativeCustom: NativeSmallViewLight?
+                        ) {
+                            if (isLoaded) {
+                                if (nativeCustom != null) {
+                                    if (nativeCustom.parent != null) {
+                                        (nativeCustom.parent as? ViewGroup)?.removeView(nativeCustom)
+                                    }
+                                    binding.bannerAds.removeAllViews()
+                                    binding.bannerAds.addView(nativeCustom)
+                                    // Ensure that it doesn't have a parent before adding it to the new ViewGroup
+                                }
+                            }   else{
+                                if (nativeCustom != null) {
+                                    if (nativeCustom.parent != null) {
+                                        (nativeCustom.parent as? ViewGroup)?.removeView(nativeCustom)
+                                    }
+                                    binding.bannerAds.removeAllViews()
+                                    // Ensure that it doesn't have a parent before adding it to the new ViewGroup
+                                }
+                                binding.bannerAds.visibility = View.GONE
+                            }
+                        }
+
+                        override fun onClick() {
+
+                        }
+
+                    })
+            }
+        }
     }
 
     companion object {
