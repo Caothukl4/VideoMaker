@@ -40,14 +40,14 @@ class AdsIntroUtils {
 
     fun loadAdsLanguage() {
         val context = VideoMakerApp.getInstance().applicationContext
-        if (FbRemoteConfig.remoteConfig.isNativeLanguage) {
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_LANGUE).isOn) {
 
             nativeLanguage?.keyAds = context.getString(R.string.key_ads_native_language)
             println("nativeLanguage_Key:" + nativeLanguage?.keyAds)
             nativeLanguage?.loadAds()
         }
 
-        if (FbRemoteConfig.remoteConfig.isNativeLanguageHigh) {
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_LANGUE_HIGH).isOn) {
             nativeLanguageHigh?.keyAds =
                 context.getString(R.string.key_ads_native_language_high)
             println("nativeLanguageHigh_Key: " + nativeLanguageHigh?.keyAds)
@@ -57,14 +57,14 @@ class AdsIntroUtils {
 
     fun loadAdsLanguageDup() {
         val context = VideoMakerApp.getInstance().applicationContext
-        if (FbRemoteConfig.remoteConfig.isNativeLanguageDup) {
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_LANGUE_DUP).isOn) {
 
             nativeLanguageDup?.keyAds = context.getString(R.string.key_ads_native_language_dup)
             println("nativeLanguageDup_Key:" + nativeLanguageDup?.keyAds)
             nativeLanguageDup?.loadAds()
         }
 
-        if (FbRemoteConfig.remoteConfig.isNativeLanguageDupHigh) {
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_LANGUE_DUP_HIGH).isOn) {
             nativeLanguageDupHigh?.keyAds =
                 context.getString(R.string.key_ads_native_language_dup_high)
             println("nativeLanguageDupHigh_Key: " + nativeLanguageDupHigh?.keyAds)
@@ -72,14 +72,14 @@ class AdsIntroUtils {
         }
     }
 
-    fun loadAdsNormalLanguage() {
-        val context = VideoMakerApp.getInstance().applicationContext
-        if (FbRemoteConfig.remoteConfig.isNativeLanguage) {
-            nativeLanguage?.keyAds = context.getString(R.string.key_ads_native_language)
-            println("nativeLanguage_key: " + nativeLanguage?.keyAds)
-            nativeLanguage?.loadAds()
-        }
-    }
+//    fun loadAdsNormalLanguage() {
+//        val context = VideoMakerApp.getInstance().applicationContext
+//        if (FbRemoteConfig.remoteConfig.isNativeLanguage) {
+//            nativeLanguage?.keyAds = context.getString(R.string.key_ads_native_language)
+//            println("nativeLanguage_key: " + nativeLanguage?.keyAds)
+//            nativeLanguage?.loadAds()
+//        }
+//    }
 
     private fun init() {
         val context = VideoMakerApp.getInstance().applicationContext

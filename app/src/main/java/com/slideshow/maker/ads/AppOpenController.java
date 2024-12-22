@@ -12,6 +12,8 @@ import androidx.lifecycle.LifecycleEventObserver;
 import androidx.lifecycle.LifecycleObserver;
 import androidx.lifecycle.ProcessLifecycleOwner;
 
+import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
 import com.slideshow.maker.VideoMakerApp;
 import com.slideshow.maker.ads.log.LogFirebase;
 import com.slideshow.maker.features.splash.SplashActivity;
@@ -57,7 +59,7 @@ public class AppOpenController implements Application.ActivityLifecycleCallbacks
      * Request an ad
      */
     public void fetchAd(String key) {
-        if (isAdAvailable() || EmptyUtils.isEmpty(key) || !FbRemoteConfig.getRemoteConfig().isAppOpenResume()) {
+        if (isAdAvailable() || EmptyUtils.isEmpty(key) || !FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.RESUME_APP).isOn()) {
             isLoadAds = false;
             return;
         }
@@ -107,19 +109,19 @@ public class AppOpenController implements Application.ActivityLifecycleCallbacks
     }
 
     public void fetchAdWithId(String key, String key2, String key3) {
-        if (isAdAvailable() || EmptyUtils.isEmpty(key) || !FbRemoteConfig.getRemoteConfig().isAppOpenResume()) {
+        if (isAdAvailable() || EmptyUtils.isEmpty(key) || !FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.RESUME_APP).isOn()) {
             isLoadAds = false;
             return;
         }
 
         Queue<String> adKeysQueue = new LinkedList<>();
-        if (FbRemoteConfig.getRemoteConfig().isSplashAppOpen1()) {
+        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.RESUME_APP).isOn()) {
             adKeysQueue.add(key);
         }
-        if (FbRemoteConfig.getRemoteConfig().isSplashAppOpen1()) {
+        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.RESUME_APP).isOn()) {
             adKeysQueue.add(key2);
         }
-        if (FbRemoteConfig.getRemoteConfig().isSplashAppOpen1()) {
+        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.RESUME_APP).isOn()) {
             adKeysQueue.add(key3);
         }
         adKeysQueue.add(key);
@@ -172,7 +174,7 @@ public class AppOpenController implements Application.ActivityLifecycleCallbacks
             Log.d("AdMob", "Skipping ad display in ListPhotoActivity.");
             return; // Skip ad if we are in ListPhotoActivity
         }
-        if (!FbRemoteConfig.getRemoteConfig().isAppOpenResume() || currentActivity == null || isDisableShow || appOpenAd == null) {
+        if (!FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.RESUME_APP).isOn() || currentActivity == null || isDisableShow || appOpenAd == null) {
             return;
         }
 

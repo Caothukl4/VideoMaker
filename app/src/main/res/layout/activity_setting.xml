@@ -198,30 +198,30 @@
             android:layout_height="0dp"
             android:layout_weight="1"/>
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_gravity="bottom"
-            android:orientation="vertical">
+<!--        <LinearLayout-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_gravity="bottom"-->
+<!--            android:orientation="vertical">-->
 
 
-            <FrameLayout
-                android:id="@+id/bannerFr"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="#CCCCCC"
-                android:baselineAligned="false">
+<!--            <FrameLayout-->
+<!--                android:id="@+id/bannerFr"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:background="#CCCCCC"-->
+<!--                android:baselineAligned="false">-->
 
-                <FrameLayout
-                    android:id="@+id/bannerAds"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"></FrameLayout>
+<!--                <FrameLayout-->
+<!--                    android:id="@+id/bannerAds"-->
+<!--                    android:layout_width="match_parent"-->
+<!--                    android:layout_height="wrap_content"></FrameLayout>-->
 
-                <include
-                    android:id="@+id/itemLoading"
-                    layout="@layout/item_loading_native_light" />
-            </FrameLayout>
+<!--                <include-->
+<!--                    android:id="@+id/itemLoading"-->
+<!--                    layout="@layout/item_loading_native_light" />-->
+<!--            </FrameLayout>-->
 
-        </LinearLayout>
+<!--        </LinearLayout>-->
     </LinearLayout>
 </LinearLayout>

@@ -35,6 +35,7 @@ class SettingActivity : BaseActivity<ActivitySettingBinding, NoneViewModel>() {
         )
     }
 
+
 //    override fun onResume() {
 //        super.onResume()
 //        binding.nativeHomeView2.visibility = View.VISIBLE

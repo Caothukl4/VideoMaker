@@ -11,7 +11,9 @@ import com.slideshow.maker.remotev2.Config_data_ad
 import com.triple.photo.video.maker.R
 
 enum class AdConfig(val configName: String) {
-    OPEN_APP("open_app"),
+    OPEN_APP1("open_app1"),
+    OPEN_APP2("open_app2"),
+    OPEN_APP3("open_app3"),
     BANNER_HOME("collapsible_banner"),
     ONBOARDING1("native_onboard_1"),
     ONBOARDING2("native_onboard_2"),
