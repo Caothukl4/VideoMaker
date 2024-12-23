@@ -150,6 +150,12 @@ public class AppOpenController implements Application.ActivityLifecycleCallbacks
                     ad.setOnPaidEventListener(LogFirebase::logFromAdmob);
                     appOpenAd = ad;
                     appOpenAd.show(currentActivity);
+                    appOpenAd.setFullScreenContentCallback(new FullScreenContentCallback() {
+                                                               @Override
+                                                               public void onAdDismissedFullScreenContent() {
+                                                                   if(adsInterListener != null)   adsInterListener.onAdDismissed();
+                                                               }});
+
                 }
                 isLoadAds = false;
             }
@@ -167,18 +173,25 @@ public class AppOpenController implements Application.ActivityLifecycleCallbacks
     }
 
 
-
-
+    private AdsInterListener adsInterListener;
+public void SetAdsListener(AdsInterListener adsInterListener){
+        this.adsInterListener = adsInterListener;
+}
     public void showAdIfAvailable() {
         if (currentActivity.getClass().getSimpleName().equals("ImagePickerActivity")) {
             Log.d("AdMob", "Skipping ad display in ListPhotoActivity.");
             return; // Skip ad if we are in ListPhotoActivity
         }
-        if (!FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.RESUME_APP).isOn() || currentActivity == null || isDisableShow || appOpenAd == null) {
+        if (!FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.OPEN_APP1).isOn() || currentActivity == null || isDisableShow || appOpenAd == null) {
+            if(adsInterListener != null)   adsInterListener.onAdDismissed();
+
             return;
+
         }
 
         if (!ProcessLifecycleOwner.get().getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.STARTED)) {
+            if(adsInterListener != null)   adsInterListener.onAdDismissed();
+
             return;
         }
 
@@ -193,6 +206,7 @@ public class AppOpenController implements Application.ActivityLifecycleCallbacks
                             FullScreenDialogManager.getInstance().hideDialog();
                             appOpenAd = null;
                             isDisableShow = false;
+                         if(adsInterListener != null)   adsInterListener.onAdDismissed();
                         }
 
                         @Override
@@ -200,6 +214,8 @@ public class AppOpenController implements Application.ActivityLifecycleCallbacks
                             FullScreenDialogManager.getInstance().hideDialog();
                             appOpenAd = null;
                             isDisableShow = false;
+                            if(adsInterListener != null)   adsInterListener.onAdDismissed();
+
                         }
 
                         @Override
@@ -211,6 +227,8 @@ public class AppOpenController implements Application.ActivityLifecycleCallbacks
                 } else {
                     FullScreenDialogManager.getInstance().hideDialog();
                     isDisableShow = false;
+                    if(adsInterListener != null)   adsInterListener.onAdDismissed();
+
                 }
             }
         });
