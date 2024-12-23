@@ -252,25 +252,6 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
             case R.id.btnEditPhoto:
                 prewedding_gotoPhotoEditor();
                 return;
-//            case R.id.movie_add:
-//                prewedding_addPhoto();
-//                return;
-//            case R.id.movie_add_float:
-//
-//                ProgressDialog progressDialog2 = new ProgressDialog(SelectedPhotoActivity.this);
-//                SelectedPhotoActivity.this.prewedding_progressDialog = progressDialog2;
-//                progressDialog2.setMessage(getString(R.string.com_facebook_loading));
-//                SelectedPhotoActivity.this.prewedding_progressDialog.setCanceledOnTouchOutside(false);
-//                SelectedPhotoActivity.this.prewedding_progressDialog.show();
-//                SelectedPhotoActivity.this.prewedding_countAd++;
-//                SelectedPhotoActivity.this.prewedding_photoAdapter.notifyDataSetChanged();
-//                SelectedPhotoActivity.this.prewedding_sendPhotos.clear();
-//                for (int i = 0; i < SelectedPhotoActivity.this.prewedding_listPhoto.size(); i++) {
-//                    SelectedPhotoActivity.this.prewedding_sendPhotos.add(SelectedPhotoActivity.this.prewedding_listPhoto.get(i).paths);
-//                }
-//                prewedding_createMovie();
-//
-//                return;
             case R.id.photo_add_float:
                 prewedding_addPhoto();
                 return;

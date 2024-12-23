@@ -45,6 +45,8 @@ import com.slideshow.maker.imagepickerlib.ui.camera.CameraModule
 import com.slideshow.maker.imagepickerlib.ui.camera.OnImageReadyListener
 import com.slideshow.maker.remote.FbRemoteConfig.remoteConfig
 import com.google.android.material.imageview.ShapeableImageView
+import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
 import com.slideshow.maker.features.home.HomeActivity
 import com.triple.photo.video.maker.R
@@ -505,7 +507,7 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
 
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
-        if (!remoteConfig.isNativeSelectPhoto) {
+        if (!FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_SELECT_PHOTO).isOn) {
             binding.itemAds.removeAllViews()
         }
         loadInterstitialAdSelectPhoto()

@@ -29,5 +29,8 @@ class ConfigRemote {
     var isNativeOnboardingFull: Boolean = false
     var isNativeProgress: Boolean = true
     var isNativeVideoCreation: Boolean = true
+    var isSplashAppOpen1:Boolean = false
+    var isSplashAppOpen2:Boolean = false
+    var isSplashAppOpen3:Boolean = false
     var ratingDialogAppearingTimes = 0
 }

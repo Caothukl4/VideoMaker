@@ -35,6 +35,8 @@ import com.arthenica.ffmpegkit.ReturnCode;
 import com.bumptech.glide.Glide;
 import com.google.android.gms.common.util.GmsVersion;
 import com.google.android.material.tabs.TabLayout;
+import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
 import com.slideshow.maker.VideoMaker_UriUtil;
 import com.slideshow.maker.adaper.ViewPagerAdapter;
 import com.slideshow.maker.ads.AdsAppListener;
@@ -308,7 +310,6 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         this.prewedding_tabLayoutMovie.getTabAt(0).setCustomView((View) textView6);
         TextView textView = (TextView) LayoutInflater.from(this).inflate(R.layout.custom_tab, (ViewGroup) null);
         textView.setText(getString(R.string.str_filter));
-        textView.setTextColor(Color.parseColor("#FF6452"));
         textView.setCompoundDrawablesWithIntrinsicBounds(0, R.drawable.vb_ic_movie_filter, 0, 0);
         this.prewedding_tabLayoutMovie.getTabAt(1).setCustomView((View) textView);
         TextView textView2 = (TextView) LayoutInflater.from(this).inflate(R.layout.custom_tab, (ViewGroup) null);
@@ -831,16 +832,17 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     @Override
     public void onFrame(FrameItem frameItem) {
 
-        currentFrameId = frameItem.getImgRes();
         ImageView overlayFrame = findViewById(R.id.overlayFrame);
 
         if (frameItem != null) {
+            currentFrameId = frameItem.getImgRes();
             Glide.with(this)
                     .load(frameItem.getImgRes())
                     .into(overlayFrame);
             overlayFrame.setVisibility(View.VISIBLE);
         } else {
-            Toast.makeText(this, "Không thể tải ảnh. Vui lòng thử lại!", Toast.LENGTH_SHORT).show();
+            currentFrameId = -1;
+            overlayFrame.setVisibility(View.GONE);
         }
     }
 
@@ -1028,7 +1030,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 16.0f, 9.0f);
             createVideo(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType);
         } else if (i == 916) {
-            this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 9.0f, 16.0f);
+            this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 9.0f, 12.0f);
             createVideo(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType);
         }
     }
@@ -1042,10 +1044,10 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     @Override
     public void onAttachedToWindow() {
         super.onAttachedToWindow();
-        if (!FbRemoteConfig.getRemoteConfig().isBanner()) {
+        if (!FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.BANNER_EDIT_MOVIE).isOn()) {
             binding.itemAds.removeAllViews();
         }
-        if (FbRemoteConfig.getRemoteConfig().isRewardSaveVideo()) {
+        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.REWARD_SAVE_VIDEO).isOn()) {
             RewardManage.getInstance().onReset();
             RewardManage.getInstance().loadVideoAds(this, getString(R.string.key_ads_reward_save_video));
         }
@@ -1054,7 +1056,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     @Override
     protected void onResume() {
         super.onResume();
-        if (FbRemoteConfig.getRemoteConfig().isBanner()) {
+        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.BANNER_EDIT_MOVIE).isOn()) {
             binding.bannerAds.loadAd();
         }
         if (nativeProgress != null && binding.frVideoProcessing.getVisibility() == View.VISIBLE) {

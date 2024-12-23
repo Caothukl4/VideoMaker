@@ -12,6 +12,8 @@ import androidx.lifecycle.LifecycleEventObserver;
 import androidx.lifecycle.LifecycleObserver;
 import androidx.lifecycle.ProcessLifecycleOwner;
 
+import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
 import com.slideshow.maker.VideoMakerApp;
 import com.slideshow.maker.ads.log.LogFirebase;
 import com.slideshow.maker.features.splash.SplashActivity;
@@ -25,6 +27,9 @@ import com.google.android.gms.ads.FullScreenContentCallback;
 import com.google.android.gms.ads.LoadAdError;
 import com.google.android.gms.ads.appopen.AppOpenAd;
 import com.triple.photo.video.maker.R;
+
+import java.util.LinkedList;
+import java.util.Queue;
 
 import javax.annotation.Nullable;
 
@@ -54,7 +59,7 @@ public class AppOpenController implements Application.ActivityLifecycleCallbacks
      * Request an ad
      */
     public void fetchAd(String key) {
-        if (isAdAvailable() || EmptyUtils.isEmpty(key) || !FbRemoteConfig.getRemoteConfig().isAppOpenResume()) {
+        if (isAdAvailable() || EmptyUtils.isEmpty(key) || !FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.OPEN_APP1).isOn()) {
             isLoadAds = false;
             return;
         }
@@ -103,17 +108,90 @@ public class AppOpenController implements Application.ActivityLifecycleCallbacks
         AppOpenAd.load(VideoMakerApp.getInstance().getApplicationContext(), key, request, loadCallback);
     }
 
+    public void fetchAdWithId(String key, String key2, String key3) {
+        if (isAdAvailable() || EmptyUtils.isEmpty(key) || !FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.OPEN_APP1).isOn()) {
+            isLoadAds = false;
+            return;
+        }
 
+        Queue<String> adKeysQueue = new LinkedList<>();
+        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.OPEN_APP1).isOn()) {
+            adKeysQueue.add(key);
+        }
+        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.OPEN_APP2).isOn()) {
+            adKeysQueue.add(key2);
+        }
+        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.OPEN_APP3).isOn()) {
+            adKeysQueue.add(key3);
+        }
+        adKeysQueue.add(key);
+        adKeysQueue.add(key2);
+        adKeysQueue.add(key3);
+
+
+        loadNextAd(adKeysQueue);
+    }
+
+    private void loadNextAd(Queue<String> adKeysQueue) {
+        if (adKeysQueue.isEmpty()) {
+            System.out.println("DKMMMM_ADS_OPEN: No more ads to load.");
+            isLoadAds = false;
+            return;
+        }
+
+        String adKey = adKeysQueue.poll();
+        System.out.println("DKMMMM_ADS_OPEN: Loading ad with key: " + adKey);
+
+        AppOpenAd.AppOpenAdLoadCallback loadCallback = new AppOpenAd.AppOpenAdLoadCallback() {
+            @Override
+            public void onAdLoaded(@Nullable AppOpenAd ad) {
+                System.out.println("DKMMMM_ADS_OPEN: Ad loaded successfully with key: " + adKey);
+                if (ad != null) {
+                    ad.setOnPaidEventListener(LogFirebase::logFromAdmob);
+                    appOpenAd = ad;
+                    appOpenAd.show(currentActivity);
+                    appOpenAd.setFullScreenContentCallback(new FullScreenContentCallback() {
+                                                               @Override
+                                                               public void onAdDismissedFullScreenContent() {
+                                                                   if(adsInterListener != null)   adsInterListener.onAdDismissed();
+                                                               }});
+
+                }
+                isLoadAds = false;
+            }
+
+            @Override
+            public void onAdFailedToLoad(@Nullable LoadAdError loadAdError) {
+                System.out.println("DKMMMM_ADS_OPEN: Failed to load ad with key: " + adKey + ". Error: " + loadAdError);
+                // Attempt to load the next ad
+                loadNextAd(adKeysQueue);
+            }
+        };
+
+        AdRequest request = AdMobManage.getInstance().getAdsRequest();
+        AppOpenAd.load(VideoMakerApp.getInstance().getApplicationContext(), adKey, request, loadCallback);
+    }
+
+
+    private AdsInterListener adsInterListener;
+public void SetAdsListener(AdsInterListener adsInterListener){
+        this.adsInterListener = adsInterListener;
+}
     public void showAdIfAvailable() {
         if (currentActivity.getClass().getSimpleName().equals("ImagePickerActivity")) {
             Log.d("AdMob", "Skipping ad display in ListPhotoActivity.");
             return; // Skip ad if we are in ListPhotoActivity
         }
-        if (!FbRemoteConfig.getRemoteConfig().isAppOpenResume() || currentActivity == null || isDisableShow || appOpenAd == null) {
+        if (!FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.OPEN_APP1).isOn() || currentActivity == null || isDisableShow || appOpenAd == null) {
+            if(adsInterListener != null)   adsInterListener.onAdDismissed();
+
             return;
+
         }
 
         if (!ProcessLifecycleOwner.get().getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.STARTED)) {
+            if(adsInterListener != null)   adsInterListener.onAdDismissed();
+
             return;
         }
 
@@ -125,16 +203,19 @@ public class AppOpenController implements Application.ActivityLifecycleCallbacks
                     appOpenAd.setFullScreenContentCallback(new FullScreenContentCallback() {
                         @Override
                         public void onAdDismissedFullScreenContent() {
+                            FullScreenDialogManager.getInstance().hideDialog();
                             appOpenAd = null;
                             isDisableShow = false;
-                            FullScreenDialogManager.getInstance().hideDialog();
+                         if(adsInterListener != null)   adsInterListener.onAdDismissed();
                         }
 
                         @Override
                         public void onAdFailedToShowFullScreenContent(@Nullable AdError adError) {
+                            FullScreenDialogManager.getInstance().hideDialog();
                             appOpenAd = null;
                             isDisableShow = false;
-                            FullScreenDialogManager.getInstance().hideDialog();
+                            if(adsInterListener != null)   adsInterListener.onAdDismissed();
+
                         }
 
                         @Override
@@ -144,13 +225,15 @@ public class AppOpenController implements Application.ActivityLifecycleCallbacks
                     });
                     appOpenAd.show(currentActivity);
                 } else {
-                    isDisableShow = false; // Reset if the activity is not valid
                     FullScreenDialogManager.getInstance().hideDialog();
+                    isDisableShow = false;
+                    if(adsInterListener != null)   adsInterListener.onAdDismissed();
+
                 }
             }
         });
 
-        new Handler().postDelayed(() -> ThreadUtils.runOnMainThread(() -> FullScreenDialogManager.getInstance().handleShowAd()), 2000L);
+        new Handler().postDelayed(() -> ThreadUtils.runOnMainThread(() -> FullScreenDialogManager.getInstance().handleShowAd()), 200L);
     }
 
 
@@ -182,7 +265,7 @@ public class AppOpenController implements Application.ActivityLifecycleCallbacks
     public void loadAdsBackgrounded() {
         if (!isAdAvailable() && !isLoadAds) {
             isLoadAds = true;
-            String key = VideoMakerApp.getInstance().getApplicationContext().getString(R.string.key_ads_resume);
+            String key = VideoMakerApp.getInstance().getApplicationContext().getString(R.string.key_ads_inter_open_app);
             //if(EmptyUtils.isNotEmpty(co))
             fetchAd(key);
         }

@@ -59,7 +59,7 @@ public class NativeAdsPool {
 
     public void init(final OnPoolRefreshedListener listener) {
         System.out.println("NativeAdsPool" + 1);
-        AdLoader.Builder builder = new AdLoader.Builder(this.context, context.getString(R.string.key_native_onboard_full_src));
+        AdLoader.Builder builder = new AdLoader.Builder(this.context, context.getString(R.string.key_native_onboard_full_src_1));
         VideoOptions videoOptions = new VideoOptions.Builder().setStartMuted(false).setCustomControlsRequested(true).build();
         NativeAdOptions adOptions = new NativeAdOptions.Builder().setMediaAspectRatio(MediaAspectRatio.PORTRAIT).setVideoOptions(videoOptions).build();
         builder.withNativeAdOptions(adOptions);
@@ -78,11 +78,63 @@ public class NativeAdsPool {
             @Override
             public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
                 Log.d("NativeAdsPool", loadAdError.toString());
+                load2(listener);
             }
         });
         adLoader = builder.build();
     }
+public void load2(final OnPoolRefreshedListener listener){
+    System.out.println("NativeAdsPool" + 2);
+    AdLoader.Builder builder = new AdLoader.Builder(this.context, context.getString(R.string.key_native_onboard_full_src_2));
+    VideoOptions videoOptions = new VideoOptions.Builder().setStartMuted(false).setCustomControlsRequested(true).build();
+    NativeAdOptions adOptions = new NativeAdOptions.Builder().setMediaAspectRatio(MediaAspectRatio.PORTRAIT).setVideoOptions(videoOptions).build();
+    builder.withNativeAdOptions(adOptions);
+    builder.forNativeAd(new NativeAd.OnNativeAdLoadedListener() {
+        @Override
+        public void onNativeAdLoaded(final NativeAd nativeAd) {
+            System.out.println("NativeAdsPool" + nativeAd);
+            push(nativeAd);
+            listener.onPoolRefreshed();
+            if (onPoolRefreshedListener != null) {
+                onPoolRefreshedListener.onPoolRefreshed();
+            }
+        }
+    });
+    builder.withAdListener(new AdListener() {
+        @Override
+        public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
+            Log.d("NativeAdsPool", loadAdError.toString());
+            load3(listener);
 
+        }
+    });
+    adLoader = builder.build();
+}
+public void load3(final OnPoolRefreshedListener listener){
+    System.out.println("NativeAdsPool" + 3);
+    AdLoader.Builder builder = new AdLoader.Builder(this.context, context.getString(R.string.key_native_onboard_full_src_3));
+    VideoOptions videoOptions = new VideoOptions.Builder().setStartMuted(false).setCustomControlsRequested(true).build();
+    NativeAdOptions adOptions = new NativeAdOptions.Builder().setMediaAspectRatio(MediaAspectRatio.PORTRAIT).setVideoOptions(videoOptions).build();
+    builder.withNativeAdOptions(adOptions);
+    builder.forNativeAd(new NativeAd.OnNativeAdLoadedListener() {
+        @Override
+        public void onNativeAdLoaded(final NativeAd nativeAd) {
+            System.out.println("NativeAdsPool" + nativeAd);
+            push(nativeAd);
+            listener.onPoolRefreshed();
+            if (onPoolRefreshedListener != null) {
+                onPoolRefreshedListener.onPoolRefreshed();
+            }
+        }
+    });
+    builder.withAdListener(new AdListener() {
+        @Override
+        public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
+            Log.d("NativeAdsPool", loadAdError.toString());
+        }
+    });
+    adLoader = builder.build();
+}
     public void push(NativeAd ad) {
         this.nativeAd = ad;
     }

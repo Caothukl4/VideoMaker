@@ -19,6 +19,8 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
 import com.slideshow.maker.adaper.PhotoAdapter;
 import com.slideshow.maker.ads.AdMobManage;
 import com.slideshow.maker.ads.AdsManager;
@@ -60,7 +62,6 @@ import kotlin.Unit;
 
 
 public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBinding, NoneViewModel> implements View.OnClickListener {
-
     private final ImagePickerLauncher launcher = ImagePicker.registerImagePicker(
             this,
             new JvmContextProvider(this),
@@ -118,6 +119,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
     public VideoMaker_Photo prewedding_photoselected;
 
     public int prewedding_positionSelected = 0;
+    private  int countImageShowAds=0;
     private RecyclerView prewedding_recyclerPhoto;
     private ArrayList<String> prewedding_selectedPhotos = new ArrayList<>();
     private final ArrayList<String> prewedding_sendPhotos = new ArrayList<>();
@@ -127,6 +129,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
         super.onCreate(bundle);
         setContentView(getBinding().getRoot());
         AdsManager.INSTANCE.loadInterstitialAdPickImg();
+        AdsManager.INSTANCE.loadInterstitialAdSelectPhoto();
 //        AdAdmob adAdmob = new AdAdmob(this);
 //        adAdmob.FullscreenAd(this);
 //        adAdmob.BannerAd((RelativeLayout) findViewById(R.id.banner), this);
@@ -164,30 +167,41 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
         this.prewedding_recyclerPhoto.setLayoutManager(new LinearLayoutManager(this, RecyclerView.HORIZONTAL, false));
         PhotoAdapter photoAdapter2 = new PhotoAdapter(this.prewedding_listPhoto, this, new itemClickListener() {
             public void onItemClick(View view, int i) {
-                //AdsManager.INSTANCE.loadInterstitialAdPickImg();
-                if(AdsManager.INSTANCE.getLoadInterstitialAdPickImg() != null ){
-                AdMobManage.getInstance().showAdsPopup(AdsManager.INSTANCE.getLoadInterstitialAdPickImg(), () -> {
-                    AdsManager.INSTANCE.setLoadInterstitialAdPickImg(null);
-                    SelectedPhotoActivity.this.prewedding_positionSelected = i;
-                    SelectedPhotoActivity selectedPhotoActivity = SelectedPhotoActivity.this;
-                    selectedPhotoActivity.prewedding_photoselected = (VideoMaker_Photo) selectedPhotoActivity.prewedding_listPhoto.get(i);
-                    SelectedPhotoActivity selectedPhotoActivity2 = SelectedPhotoActivity.this;
-                    selectedPhotoActivity2.prewedding_pathSelected = selectedPhotoActivity2.prewedding_photoselected.paths;
-                    RequestOptions requestOptions = new RequestOptions();
-                    ((requestOptions.centerCrop()).placeholder((int) R.drawable.vb_picker_ic_photo_black_48dp)).error((int) R.drawable.vb_picker_ic_broken_image_black_48dp);
-                    Glide.with(SelectedPhotoActivity.this).load(SelectedPhotoActivity.this.prewedding_photoselected.paths).apply((BaseRequestOptions<?>) requestOptions).thumbnail(0.1f).into(SelectedPhotoActivity.this.prewedding_imgPhoto);
-                });}
-                else{
-                    SelectedPhotoActivity.this.prewedding_positionSelected = i;
-                    SelectedPhotoActivity selectedPhotoActivity = SelectedPhotoActivity.this;
-                    selectedPhotoActivity.prewedding_photoselected = (VideoMaker_Photo) selectedPhotoActivity.prewedding_listPhoto.get(i);
-                    SelectedPhotoActivity selectedPhotoActivity2 = SelectedPhotoActivity.this;
-                    selectedPhotoActivity2.prewedding_pathSelected = selectedPhotoActivity2.prewedding_photoselected.paths;
-                    RequestOptions requestOptions = new RequestOptions();
-                    ((requestOptions.centerCrop()).placeholder((int) R.drawable.vb_picker_ic_photo_black_48dp)).error((int) R.drawable.vb_picker_ic_broken_image_black_48dp);
-                    Glide.with(SelectedPhotoActivity.this).load(SelectedPhotoActivity.this.prewedding_photoselected.paths).apply((BaseRequestOptions<?>) requestOptions).thumbnail(0.1f).into(SelectedPhotoActivity.this.prewedding_imgPhoto);
 
-                }
+                SelectedPhotoActivity.this.prewedding_positionSelected = i;
+                        SelectedPhotoActivity selectedPhotoActivity = SelectedPhotoActivity.this;
+                        selectedPhotoActivity.prewedding_photoselected = (VideoMaker_Photo) selectedPhotoActivity.prewedding_listPhoto.get(i);
+                        SelectedPhotoActivity selectedPhotoActivity2 = SelectedPhotoActivity.this;
+                       selectedPhotoActivity2.prewedding_pathSelected = selectedPhotoActivity2.prewedding_photoselected.paths;
+                        RequestOptions requestOptions = new RequestOptions();
+                        ((requestOptions.centerCrop()).placeholder((int) R.drawable.vb_picker_ic_photo_black_48dp)).error((int) R.drawable.vb_picker_ic_broken_image_black_48dp);
+                        Glide.with(SelectedPhotoActivity.this).load(SelectedPhotoActivity.this.prewedding_photoselected.paths).apply((BaseRequestOptions<?>) requestOptions).thumbnail(0.1f).into(SelectedPhotoActivity.this.prewedding_imgPhoto);
+
+
+//                //AdsManager.INSTANCE.loadInterstitialAdPickImg();
+//                if(AdsManager.INSTANCE.getLoadInterstitialAdPickImg() != null ){
+//                    AdMobManage.getInstance().showAdsPopup(AdsManager.INSTANCE.getLoadInterstitialAdPickImg(), () -> {
+//                        AdsManager.INSTANCE.setLoadInterstitialAdPickImg(null);
+//                        SelectedPhotoActivity.this.prewedding_positionSelected = i;
+//                        SelectedPhotoActivity selectedPhotoActivity = SelectedPhotoActivity.this;
+//                        selectedPhotoActivity.prewedding_photoselected = (VideoMaker_Photo) selectedPhotoActivity.prewedding_listPhoto.get(i);
+//                        SelectedPhotoActivity selectedPhotoActivity2 = SelectedPhotoActivity.this;
+//                        selectedPhotoActivity2.prewedding_pathSelected = selectedPhotoActivity2.prewedding_photoselected.paths;
+//                        RequestOptions requestOptions = new RequestOptions();
+//                        ((requestOptions.centerCrop()).placeholder((int) R.drawable.vb_picker_ic_photo_black_48dp)).error((int) R.drawable.vb_picker_ic_broken_image_black_48dp);
+//                        Glide.with(SelectedPhotoActivity.this).load(SelectedPhotoActivity.this.prewedding_photoselected.paths).apply((BaseRequestOptions<?>) requestOptions).thumbnail(0.1f).into(SelectedPhotoActivity.this.prewedding_imgPhoto);
+//                    });}
+//                else{
+//                    SelectedPhotoActivity.this.prewedding_positionSelected = i;
+//                    SelectedPhotoActivity selectedPhotoActivity = SelectedPhotoActivity.this;
+//                    selectedPhotoActivity.prewedding_photoselected = (VideoMaker_Photo) selectedPhotoActivity.prewedding_listPhoto.get(i);
+//                    SelectedPhotoActivity selectedPhotoActivity2 = SelectedPhotoActivity.this;
+//                    selectedPhotoActivity2.prewedding_pathSelected = selectedPhotoActivity2.prewedding_photoselected.paths;
+//                    RequestOptions requestOptions = new RequestOptions();
+//                    ((requestOptions.centerCrop()).placeholder((int) R.drawable.vb_picker_ic_photo_black_48dp)).error((int) R.drawable.vb_picker_ic_broken_image_black_48dp);
+//                    Glide.with(SelectedPhotoActivity.this).load(SelectedPhotoActivity.this.prewedding_photoselected.paths).apply((BaseRequestOptions<?>) requestOptions).thumbnail(0.1f).into(SelectedPhotoActivity.this.prewedding_imgPhoto);
+//
+//                }
 
             }
 
@@ -414,19 +428,45 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
         runOnUiThread(() -> {
             loadingDialogApp = new LoadingDialogApp();
             loadingDialogApp.show(getSupportFragmentManager(), LoadingDialogApp.class.getName());
-            ArrayList<String> arrayList = new ArrayList<String>();
-            for (int i = 0; i < SelectedPhotoActivity.this.prewedding_listPhoto.size(); i++) {
-                arrayList.add(SelectedPhotoActivity.this.prewedding_listPhoto.get(i).paths);
-            }
-            new Handler().postDelayed(() -> {
-                Intent intent = new Intent(SelectedPhotoActivity.this, VideoMaker_PreWedding_EditPhotoActivity.class);
+            AdsManager.INSTANCE.loadInterstitialAdPickImg();
 
-                intent.putStringArrayListExtra("PHOTO", arrayList);
-                intent.putExtra("POSITION", SelectedPhotoActivity.this.prewedding_positionSelected);
-                if (SelectedPhotoActivity.this.prewedding_positionSelected < arrayList.size()) {
-                    startActivityForResult(intent, 113);
+            if(AdsManager.INSTANCE.getLoadInterstitialAdPickImg() != null && countImageShowAds==0 ){
+                AdMobManage.getInstance().showAdsPopup(AdsManager.INSTANCE.getLoadInterstitialAdPickImg(), () -> {
+                    AdsManager.INSTANCE.setLoadInterstitialAdPickImg(null);
+                    ArrayList<String> arrayList = new ArrayList<String>();
+                    for (int i = 0; i < SelectedPhotoActivity.this.prewedding_listPhoto.size(); i++) {
+                        arrayList.add(SelectedPhotoActivity.this.prewedding_listPhoto.get(i).paths);
+                    }
+                    new Handler().postDelayed(() -> {
+                        Intent intent = new Intent(SelectedPhotoActivity.this, VideoMaker_PreWedding_EditPhotoActivity.class);
+                        intent.putStringArrayListExtra("PHOTO", arrayList);
+                        intent.putExtra("POSITION", SelectedPhotoActivity.this.prewedding_positionSelected);
+                        if (SelectedPhotoActivity.this.prewedding_positionSelected < arrayList.size()) {
+                            loadingDialogApp.dismiss();
+                            countImageShowAds=1;
+                            startActivityForResult(intent, 113);
+                        }
+                    }, 10L);
+
+                });}
+
+            else {
+                ArrayList<String> arrayList = new ArrayList<String>();
+                for (int i = 0; i < SelectedPhotoActivity.this.prewedding_listPhoto.size(); i++) {
+                    arrayList.add(SelectedPhotoActivity.this.prewedding_listPhoto.get(i).paths);
                 }
-            }, 500L);
+                new Handler().postDelayed(() -> {
+                    Intent intent = new Intent(SelectedPhotoActivity.this, VideoMaker_PreWedding_EditPhotoActivity.class);
+                    intent.putStringArrayListExtra("PHOTO", arrayList);
+                    intent.putExtra("POSITION", SelectedPhotoActivity.this.prewedding_positionSelected);
+                    if (SelectedPhotoActivity.this.prewedding_positionSelected < arrayList.size()) {
+                        loadingDialogApp.dismiss();
+                        loadingDialogApp.dismiss();
+                        startActivityForResult(intent, 113);
+                    }
+                }, 10L);
+            }
+
         });
 
     }
@@ -439,7 +479,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
     @Override
     public void onAttachedToWindow() {
         super.onAttachedToWindow();
-        if (!FbRemoteConfig.getRemoteConfig().isNativeArrangePhoto()) {
+        if (!FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.NATIVE_SELECT_PHOTO).isOn()) {
 
             getBinding().itemAds.removeAllViews();
         }

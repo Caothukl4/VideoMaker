@@ -1,20 +1,25 @@
 package com.slideshow.maker.features.language
 
+import android.content.res.ColorStateList
 import android.net.ConnectivityManager
 import android.os.Handler
 import android.os.Looper
+import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
+import com.google.type.Color
+import com.slideshow.maker.ads.natip.NativeSmallViewLight
+import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadLanguage
 import com.slideshow.maker.base.BaseActivity
-import com.slideshow.maker.features.intro.AdsIntroUtils
 import com.slideshow.maker.features.intro.IntroActivity
 import com.slideshow.maker.model.Lang
-import com.slideshow.maker.remote.FbRemoteConfig
 import com.slideshow.maker.utils.LanguageUtils
 import com.slideshow.maker.utils.RecyclerUtils
 import com.triple.photo.video.maker.databinding.ActivityLanguageBinding
+import com.triple.photo.video.maker.databinding.ActivityLanguageDupBinding
 
-class LanguageDupActivity : BaseActivity<ActivityLanguageBinding, LanguageViewModel>() {
+class LanguageDupActivity : BaseActivity<ActivityLanguageDupBinding, LanguageViewModel>() {
     private val languageAdapter by lazy { LanguageAdapter() }
     private var reloadAds = false
     private var selectedLang: Int = -1
@@ -34,23 +39,10 @@ class LanguageDupActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMo
 
     override fun onDestroy() {
         super.onDestroy()
-        stopCheck()
     }
 
     override fun onResume() {
         super.onResume()
-        // Kiểm tra kết nối mạng
-        if (isNetworkAvailable()) {
-            if (reloadAds) {
-                startCheckPreloadNative()
-            }
-            binding.itemLoading.mainAds.visibility = View.VISIBLE // Hiển thị loading nếu có internet
-        } else {
-            binding.bannerAds.visibility = View.GONE // Ẩn quảng cáo nếu không có internet
-            binding.itemLoading.mainAds.visibility = View.GONE // Ẩn loading nếu không có internet
-            removeAds()
-        }
-        reloadAds = true
     }
 
     private fun removeAds() {
@@ -79,83 +71,34 @@ class LanguageDupActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMo
             }
         }
 
-        if (FbRemoteConfig.remoteConfig.isNativeLanguageDup || FbRemoteConfig.remoteConfig.isNativeLanguageDupHigh) {
-            startCheckPreloadNative()
-        } else {
+        try {
+            val nativeCustomView: NativeSmallViewLight? =
+                NativeUtils_PreloadLanguage.instance?.nativeCustom1 ?: NativeUtils_PreloadLanguage.instance?.nativeCustom2
+                ?: NativeUtils_PreloadLanguage.instance?.nativeCustom3
+            if (nativeCustomView == null) {
+                binding.bannerAds.visibility = View.GONE
+                return
+            }
+            try {
+                binding.bannerAds.removeAllViews()
+
+                if (nativeCustomView.getParent() != null) {
+                    (nativeCustomView.getParent() as ViewGroup).removeView(nativeCustomView)
+                }
+                binding.bannerAds.addView(nativeCustomView)
+            } catch (e: Exception) {
+                e.printStackTrace()
+                binding.bannerAds.visibility = View.GONE
+            }
+
+        } catch (e: Exception) {
+            e.printStackTrace()
             binding.bannerAds.visibility = View.GONE
         }
     }
 
-    private var maxCheckCount: Int = 20
-    private var checkCount: Int = 0
-    private var handler: Handler? = null
-    private val checkPreloadNativeRunnable = object : Runnable {
-        override fun run() {
-            if (handler == null) {
-                return
-            }
-            val result = checkPreloadNativeAds()
-            if (result) {
-                stopCheck()
-                return
-            }
-            handler!!.postDelayed(this, 500)
-        }
-    }
 
-    private fun stopCheck() {
-        handler?.removeCallbacks(checkPreloadNativeRunnable)
-        handler = null
-    }
 
-    private fun startCheckPreloadNative() {
-        if (handler != null) {
-            return
-        }
-
-        checkCount = 0
-        handler = Handler(Looper.getMainLooper())
-        handler!!.post(checkPreloadNativeRunnable)
-    }
-
-    private fun checkPreloadNativeAds(): Boolean {
-        if (AdsIntroUtils.instance.nativeLanguageDupHigh?.isAdLoaded == true && AdsIntroUtils.instance.nativeLanguageDupHigh?.isAdShowed != true) {
-            this@LanguageDupActivity.runOnUiThread {
-                val parent =
-                    AdsIntroUtils.instance.nativeLanguageDupHigh!!.parent as? ViewGroup
-                parent?.removeView(AdsIntroUtils.instance.nativeLanguageDupHigh) // Remove it from its current parent
-                binding.bannerAds.removeAllViews()
-                binding.bannerAds.addView(AdsIntroUtils.instance.nativeLanguageDupHigh!!)
-                binding.itemLoading.mainAds.visibility = View.GONE
-            }
-
-            return true
-        }
-        if ((AdsIntroUtils.instance.nativeLanguageDupHigh?.isAdLoadedFailed == true || !FbRemoteConfig.remoteConfig.isNativeLanguageDupHigh || checkCount >= maxCheckCount) && AdsIntroUtils.instance.nativeLanguageDup?.isAdLoaded == true && AdsIntroUtils.instance.nativeLanguageDup?.isAdShowed != true) {
-            this@LanguageDupActivity.runOnUiThread {
-                val parent =
-                    AdsIntroUtils.instance.nativeLanguageDup!!.parent as? ViewGroup
-                parent?.removeView(AdsIntroUtils.instance.nativeLanguageDup) // Remove it from its current parent
-                binding.bannerAds.removeAllViews()
-                binding.bannerAds.addView(AdsIntroUtils.instance.nativeLanguageDup!!)
-                binding.itemLoading.mainAds.visibility = View.GONE
-            }
-
-            return true
-        }
-        if ((AdsIntroUtils.instance.nativeLanguageDupHigh?.isAdLoadedFailed == true || !FbRemoteConfig.remoteConfig.isNativeLanguageDupHigh) && (AdsIntroUtils.instance.nativeLanguageDup?.isAdLoadedFailed == true || !FbRemoteConfig.remoteConfig.isNativeLanguageDup)) {
-            this@LanguageDupActivity.runOnUiThread {
-                binding.bannerAds.visibility = View.GONE
-            }
-
-            return true
-        }
-        if (checkCount >= maxCheckCount) {
-            return true
-        }
-        checkCount++
-        return false
-    }
 
     override fun initListener() {
         binding.btnChecked.setOnClickListener {

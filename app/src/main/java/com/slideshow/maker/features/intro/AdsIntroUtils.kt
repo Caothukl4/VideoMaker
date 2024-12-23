@@ -1,5 +1,7 @@
 package com.slideshow.maker.features.intro
 
+import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.slideshow.maker.VideoMakerApp
 import com.slideshow.maker.ads.AdsAppListener
 import com.slideshow.maker.ads.natip.NativeAdsPool
@@ -38,16 +40,16 @@ class AdsIntroUtils {
 
     fun loadAdsLanguage() {
         val context = VideoMakerApp.getInstance().applicationContext
-        if (FbRemoteConfig.remoteConfig.isNativeLanguage) {
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_LANGUE).isOn) {
 
             nativeLanguage?.keyAds = context.getString(R.string.key_ads_native_language)
             println("nativeLanguage_Key:" + nativeLanguage?.keyAds)
             nativeLanguage?.loadAds()
         }
 
-        if (FbRemoteConfig.remoteConfig.isNativeLanguageHigh) {
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_LANGUE_HIGH).isOn) {
             nativeLanguageHigh?.keyAds =
-                context.getString(R.string.key_ads_native_language_high)
+                context.getString(R.string.key_ads_native_language2)
             println("nativeLanguageHigh_Key: " + nativeLanguageHigh?.keyAds)
             nativeLanguageHigh?.loadAds()
         }
@@ -55,29 +57,29 @@ class AdsIntroUtils {
 
     fun loadAdsLanguageDup() {
         val context = VideoMakerApp.getInstance().applicationContext
-        if (FbRemoteConfig.remoteConfig.isNativeLanguageDup) {
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_LANGUE_DUP).isOn) {
 
             nativeLanguageDup?.keyAds = context.getString(R.string.key_ads_native_language_dup)
             println("nativeLanguageDup_Key:" + nativeLanguageDup?.keyAds)
             nativeLanguageDup?.loadAds()
         }
 
-        if (FbRemoteConfig.remoteConfig.isNativeLanguageDupHigh) {
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_LANGUE_DUP_HIGH).isOn) {
             nativeLanguageDupHigh?.keyAds =
-                context.getString(R.string.key_ads_native_language_dup_high)
+                context.getString(R.string.key_ads_native_language_dup2)
             println("nativeLanguageDupHigh_Key: " + nativeLanguageDupHigh?.keyAds)
             nativeLanguageDupHigh?.loadAds()
         }
     }
 
-    fun loadAdsNormalLanguage() {
-        val context = VideoMakerApp.getInstance().applicationContext
-        if (FbRemoteConfig.remoteConfig.isNativeLanguage) {
-            nativeLanguage?.keyAds = context.getString(R.string.key_ads_native_language)
-            println("nativeLanguage_key: " + nativeLanguage?.keyAds)
-            nativeLanguage?.loadAds()
-        }
-    }
+//    fun loadAdsNormalLanguage() {
+//        val context = VideoMakerApp.getInstance().applicationContext
+//        if (FbRemoteConfig.remoteConfig.isNativeLanguage) {
+//            nativeLanguage?.keyAds = context.getString(R.string.key_ads_native_language)
+//            println("nativeLanguage_key: " + nativeLanguage?.keyAds)
+//            nativeLanguage?.loadAds()
+//        }
+//    }
 
     private fun init() {
         val context = VideoMakerApp.getInstance().applicationContext
@@ -123,79 +125,83 @@ class AdsIntroUtils {
     fun loadAll() {
         val context = VideoMakerApp.getInstance().applicationContext
 
-
-        if (FbRemoteConfig.remoteConfig.isNativeOnboarding1) {
-            bannerNativeSmallViewOne = NativeSmallViewLight(
-                context,
-                R.layout.layout_native_preview_light,
-                R.layout.layout_native_meta_2
-            )
-            bannerNativeSmallViewOne?.keyAds = context.getString(R.string.key_ads_native_onboard_1)
-            bannerNativeSmallViewOne?.isLoadBeforeAds = false
-            bannerNativeSmallViewOne?.setAdListener(object : AdsAppListener {
-                override fun onLoaded(isLoaded: Boolean) {
-                    isLoadNativeIntroOne = isLoaded
-                    RxBus.getDefault()
-                        .postSticky(EventBusData(AdsIntroUtils::class.java.simpleName))
-                }
-
-                override fun onClick() {
-
-                }
-
-            })
-            bannerNativeSmallViewOne?.loadAds()
-
-
-        }
-        if (FbRemoteConfig.remoteConfig.isNativeOnboarding2) {
-            bannerNativeSmallViewTwo = NativeSmallViewLight(
-                context,
-                R.layout.layout_native_preview_light,
-                R.layout.layout_native_meta_2
-            )
-            bannerNativeSmallViewTwo?.keyAds = context.getString(R.string.key_ads_native_onboard_2)
-            bannerNativeSmallViewTwo?.isLoadBeforeAds = false
-            bannerNativeSmallViewTwo?.setAdListener(object : AdsAppListener {
-                override fun onLoaded(isLoaded: Boolean) {
-                    isLoadNativeIntroTwo = isLoaded
-                    RxBus.getDefault()
-                        .postSticky(EventBusData(AdsIntroUtils::class.java.simpleName))
-                }
-
-                override fun onClick() {
-
-                }
-
-            })
-            bannerNativeSmallViewTwo?.loadAds()
-
-        }
-        if (FbRemoteConfig.remoteConfig.isNativeOnboarding3) {
-            bannerNativeSmallViewThree = NativeSmallViewLight(
-                context,
-                R.layout.layout_native_preview_light,
-                R.layout.layout_native_meta_2
-            )
-            bannerNativeSmallViewThree?.keyAds =
-                context.getString(R.string.key_ads_native_onboard_3)
-            bannerNativeSmallViewThree?.isLoadBeforeAds = false
-            bannerNativeSmallViewThree?.setAdListener(object : AdsAppListener {
-                override fun onLoaded(isLoaded: Boolean) {
-                    isLoadNativeIntroThree = isLoaded
-                    RxBus.getDefault()
-                        .postSticky(EventBusData(AdsIntroUtils::class.java.simpleName))
-                }
-
-                override fun onClick() {
-
-                }
-
-            })
-            bannerNativeSmallViewThree?.loadAds()
-
-        }
-        if (FbRemoteConfig.remoteConfig.isNativeOnboardingFull) {
+//
+//        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING1).isOn) {
+//            bannerNativeSmallViewOne = NativeSmallViewLight(
+//                context,
+//                R.layout.layout_native_preview_light,
+//                R.layout.layout_native_meta_2
+//            )
+//            bannerNativeSmallViewOne?.keyAds = context.getString(R.string.key_ads_native_onboard_1)
+//            bannerNativeSmallViewOne?.isLoadBeforeAds = false
+//            bannerNativeSmallViewOne!!.loadAds()
+//            bannerNativeSmallViewOne?.setAdListener(object : AdsAppListener {
+//                override fun onLoaded(isLoaded: Boolean) {
+//                    isLoadNativeIntroOne = isLoaded
+//                    RxBus.getDefault()
+//                        .postSticky(EventBusData(AdsIntroUtils::class.java.simpleName))
+//                }
+//
+//                override fun onClick() {
+//
+//                }
+//
+//            })
+//            bannerNativeSmallViewOne?.setConfig_ad(FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING1))
+//            bannerNativeSmallViewOne?.loadAds()
+//
+//
+//        }
+//        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING2).isOn) {
+//            bannerNativeSmallViewTwo = NativeSmallViewLight(
+//                context,
+//                R.layout.layout_native_preview_light,
+//                R.layout.layout_native_meta_2
+//            )
+//            bannerNativeSmallViewTwo?.keyAds = context.getString(R.string.key_ads_native_onboard_2)
+//            bannerNativeSmallViewTwo?.isLoadBeforeAds = false
+//            bannerNativeSmallViewTwo?.setAdListener(object : AdsAppListener {
+//                override fun onLoaded(isLoaded: Boolean) {
+//                    isLoadNativeIntroTwo = isLoaded
+//                    RxBus.getDefault()
+//                        .postSticky(EventBusData(AdsIntroUtils::class.java.simpleName))
+//                }
+//
+//                override fun onClick() {
+//
+//                }
+//
+//            })
+//            bannerNativeSmallViewTwo?.setConfig_ad(FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING2))
+//            bannerNativeSmallViewTwo?.loadAds()
+//
+//        }
+//        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING3).isOn) {
+//            bannerNativeSmallViewThree = NativeSmallViewLight(
+//                context,
+//                R.layout.layout_native_preview_light,
+//                R.layout.layout_native_meta_2
+//            )
+//            bannerNativeSmallViewThree?.keyAds =
+//                context.getString(R.string.key_ads_native_onboard_3)
+//            bannerNativeSmallViewThree?.isLoadBeforeAds = false
+//            bannerNativeSmallViewThree?.setAdListener(object : AdsAppListener {
+//                override fun onLoaded(isLoaded: Boolean) {
+//                    isLoadNativeIntroThree = isLoaded
+//                    RxBus.getDefault()
+//                        .postSticky(EventBusData(AdsIntroUtils::class.java.simpleName))
+//                }
+//
+//                override fun onClick() {
+//
+//                }
+//
+//            })
+//            bannerNativeSmallViewThree?.setConfig_ad(FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING3))
+//            bannerNativeSmallViewThree?.loadAds()
+//
+//        }
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING_FULL_SCREAN).isOn) {
             nativeAdsPool = NativeAdsPool(context)
             nativeAdsPool?.init { nativeAdsPool?.pop() }
             nativeAdsPool?.refresh(1)
@@ -203,7 +209,7 @@ class AdsIntroUtils {
     }
 
     fun loadWithPos(position: Int) {
-        runBlocking {
+//        runBlocking {
             when (position) {
                 0 -> {
                     bannerNativeSmallViewOne?.loadAds()
@@ -219,7 +225,7 @@ class AdsIntroUtils {
 
                 else -> {}
             }
-        }
+//        }
     }
 
     fun onDestroy() {

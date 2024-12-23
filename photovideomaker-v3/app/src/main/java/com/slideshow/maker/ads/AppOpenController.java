@@ -53,7 +53,7 @@ public class AppOpenController implements Application.ActivityLifecycleCallbacks
      * Request an ad
      */
     public void fetchAd(String key) {
-        if (isAdAvailable() || EmptyUtils.isEmpty(key) || !FbRemoteConfig.getRemoteConfig().isAppOpenResume()) {
+        if (isAdAvailable() || EmptyUtils.isEmpty(key) || !FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.RESUME_APP).isOn()) {
             isLoadAds = false;
             return;
         }
@@ -104,7 +104,7 @@ public class AppOpenController implements Application.ActivityLifecycleCallbacks
 
 
     public void showAdIfAvailable() {
-        if (!FbRemoteConfig.getRemoteConfig().isAppOpenResume()) {
+        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.RESUME_APP).isOn()) {
             return;
         }
 

@@ -19,7 +19,7 @@ object FbRemoteConfig {
     private const val INTER_HOME_CLICK = "inter_home_show"
     private const val INTER_SELECT_PHOTO = "inter_select_photo"
     private const val INTER_SELECT_PHOTO_CLICK = "inter_select_photo_show"
-    private const val INTER_SPLASH = "inter_splash"
+    private const val INTER_SPLASH = "key_ads_inter_splash"
     private const val INTER_SPLASH_HIGH = "inter_splash_high"
     private const val NATIVE_ARRANGE_PHOTO = "native_arrange_photo"
     private const val NATIVE_LANGUAGE = "native_language"
@@ -36,6 +36,10 @@ object FbRemoteConfig {
     private const val REWARD_SAVE_VIDEO = "reward_save_video"
     private const val NATIVE_FULL_SRC = "native_onboarding_full_scr"
     private const val SHOW_POPUP = "show_popup"
+    private const val SPlASH_APP_OPEN_1 = "splash_app_open_1"
+    private const val SPlASH_APP_OPEN_2 = "splash_app_open_2"
+    private const val SPlASH_APP_OPEN_3 = "splash_app_open_3"
+
     fun requestRemoteConfig(listener: RemoteConfigListener) {
         val remoteConfig = FirebaseRemoteConfig.getInstance()
         val configSettings =
@@ -72,6 +76,9 @@ object FbRemoteConfig {
                     configRemote.isRewardSaveVideo = remoteConfig.getBoolean(REWARD_SAVE_VIDEO)
                     configRemote.isNativeOnboardingFull = remoteConfig.getBoolean(NATIVE_FULL_SRC)
                     configRemote.ratingDialogAppearingTimes = remoteConfig.getString(SHOW_POPUP).toInt()
+                    configRemote.isSplashAppOpen1= remoteConfig.getBoolean(SPlASH_APP_OPEN_1)
+                    configRemote.isSplashAppOpen2= remoteConfig.getBoolean(SPlASH_APP_OPEN_2)
+                    configRemote.isSplashAppOpen3= remoteConfig.getBoolean(SPlASH_APP_OPEN_3)
                     StorageLocal.put(ConfigRemote::class.java.name, configRemote)
                     val allKeys = remoteConfig.all.map { it.key }
                     allKeys.forEach { key ->
