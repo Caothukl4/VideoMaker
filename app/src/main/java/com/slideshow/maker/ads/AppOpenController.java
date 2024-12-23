@@ -59,7 +59,7 @@ public class AppOpenController implements Application.ActivityLifecycleCallbacks
      * Request an ad
      */
     public void fetchAd(String key) {
-        if (isAdAvailable() || EmptyUtils.isEmpty(key) || !FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.RESUME_APP).isOn()) {
+        if (isAdAvailable() || EmptyUtils.isEmpty(key) || !FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.OPEN_APP1).isOn()) {
             isLoadAds = false;
             return;
         }
@@ -109,19 +109,19 @@ public class AppOpenController implements Application.ActivityLifecycleCallbacks
     }
 
     public void fetchAdWithId(String key, String key2, String key3) {
-        if (isAdAvailable() || EmptyUtils.isEmpty(key) || !FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.RESUME_APP).isOn()) {
+        if (isAdAvailable() || EmptyUtils.isEmpty(key) || !FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.OPEN_APP1).isOn()) {
             isLoadAds = false;
             return;
         }
 
         Queue<String> adKeysQueue = new LinkedList<>();
-        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.RESUME_APP).isOn()) {
+        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.OPEN_APP1).isOn()) {
             adKeysQueue.add(key);
         }
-        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.RESUME_APP).isOn()) {
+        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.OPEN_APP2).isOn()) {
             adKeysQueue.add(key2);
         }
-        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.RESUME_APP).isOn()) {
+        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.OPEN_APP3).isOn()) {
             adKeysQueue.add(key3);
         }
         adKeysQueue.add(key);
@@ -247,7 +247,7 @@ public class AppOpenController implements Application.ActivityLifecycleCallbacks
     public void loadAdsBackgrounded() {
         if (!isAdAvailable() && !isLoadAds) {
             isLoadAds = true;
-            String key = VideoMakerApp.getInstance().getApplicationContext().getString(R.string.key_ads_resume);
+            String key = VideoMakerApp.getInstance().getApplicationContext().getString(R.string.key_ads_inter_open_app);
             //if(EmptyUtils.isNotEmpty(co))
             fetchAd(key);
         }

@@ -42,9 +42,9 @@
     <string name="key_ads_collapsible_banner" translatable="false">ca-app-pub-9407055650066012/8861606100</string>//done
     <string name="key_ads_resume" translatable="false">ca-app-pub-9407055650066012/1097432628</string>//done
 
-    <string name="splash_app_open_1" translatable="false">ca-app-pub-9407055650066012/9234007168</string>//done
-    <string name="splash_app_open_2" translatable="false">ca-app-pub-9407055650066012/6824402025</string>//done
-    <string name="splash_app_open_3" translatable="false">ca-app-pub-9407055650066012/8217374747</string>//done
+    <string name="open_app1" translatable="false">ca-app-pub-9407055650066012/9234007168</string>//done
+    <string name="open_app2" translatable="false">ca-app-pub-9407055650066012/6824402025</string>//done
+    <string name="open_app3" translatable="false">ca-app-pub-9407055650066012/8217374747</string>//done
 
     <string name="key_ads_inter_open_app" translatable="false">ca-app-pub-9407055650066012/9234007168</string>//done
 

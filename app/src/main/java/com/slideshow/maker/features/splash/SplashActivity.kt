@@ -83,6 +83,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
 
     }
 
+
     fun initDataX() {
         KeyUtils.printHashKey(this)
         AdMobManage.getInstance().onDestroy()
@@ -94,6 +95,33 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
 
                 if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.BANNER_SPLASH_SCREAN).isOn) {
                     binding.banner.loadAd()
+//                    if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.OPEN_APP1).isOn) {
+//                        PopupSplashManage.getInstance().loadPopupAds(
+//                            getString(R.string.splash_app_open_1)
+//                        ) { isAds ->
+//                            if (!isAds) {
+//                                loadAdsInterFail = true
+//                            }
+//                        }
+//                    }
+//                    if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.OPEN_APP2).isOn) {
+//                        PopupSplashManage.getInstance().loadPopupAds(
+//                            getString(R.string.splash_app_open_2)
+//                        ) { isAds ->
+//                            if (!isAds) {
+//                                loadAdsInterFail = true
+//                            }
+//                        }
+//                    }
+//                    if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.OPEN_APP3).isOn) {
+//                        PopupSplashManage.getInstance().loadPopupAds(
+//                            getString(R.string.splash_app_open_3)
+//                        ) { isAds ->
+//                            if (!isAds) {
+//                                loadAdsInterFail = true
+//                            }
+//                        }
+//                    }
                 }
                 val lang: Lang? = LanguageUtils.getLanguageModel(
                     this, Lang::class.java.simpleName, Lang::class.java

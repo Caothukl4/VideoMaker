@@ -5,6 +5,8 @@ import com.slideshow.maker.ads.callback.AdCallback
 import com.slideshow.maker.remote.FbRemoteConfig.remoteConfig
 import com.google.android.gms.ads.AdError
 import com.google.android.gms.ads.interstitial.InterstitialAd
+import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.triple.photo.video.maker.R
 
 object AdsManager {
@@ -66,13 +68,14 @@ object AdsManager {
     }
 
     fun loadInterstitialAdSelectPhoto() {
-        if (remoteConfig.isInterSelectPhoto) {
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.INTER_SELECT_PHOTO).isOn) {
             val context = VideoMakerApp.getInstance().applicationContext
             AdMobManage.getInstance()
                 .loadPopupAds(context.getString(R.string.key_ads_inter_select_photo),
                     object : AdCallback {
                         override fun onInterstitialLoad(interstitialAd: InterstitialAd?) {
                             super.onInterstitialLoad(interstitialAd)
+
                             interstitialAdSelectPhoto = interstitialAd
                         }
 

@@ -129,6 +129,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
         super.onCreate(bundle);
         setContentView(getBinding().getRoot());
         AdsManager.INSTANCE.loadInterstitialAdPickImg();
+        AdsManager.INSTANCE.loadInterstitialAdSelectPhoto();
 //        AdAdmob adAdmob = new AdAdmob(this);
 //        adAdmob.FullscreenAd(this);
 //        adAdmob.BannerAd((RelativeLayout) findViewById(R.id.banner), this);
@@ -445,7 +446,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
                             countImageShowAds=1;
                             startActivityForResult(intent, 113);
                         }
-                    }, 500L);
+                    }, 10L);
 
                 });}
 
@@ -463,7 +464,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
                         loadingDialogApp.dismiss();
                         startActivityForResult(intent, 113);
                     }
-                }, 500L);
+                }, 10L);
             }
 
         });
