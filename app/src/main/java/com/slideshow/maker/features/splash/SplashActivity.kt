@@ -96,7 +96,11 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                 "ca-app-pub-9407055650066012/6824402025",
                 "ca-app-pub-9407055650066012/8217374747"
             )
-            AppOpenController.getInstance().SetAdsListener { gotoMain() }
+            AppOpenController.getInstance().SetAdsListener { gotoMain()
+
+
+
+            }
             this@SplashActivity.runOnUiThread {
 
                 AppOpenController.getInstance().init(VideoMakerApp.getInstance())
@@ -325,7 +329,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
     }
 
     private fun gotoMain() {
-
+        AppOpenController.getInstance().DeleteAdsListener()
         val isIntro: Boolean? = StorageLocal.get(IntroActivity::class.java.simpleName, false)
 
         if (isIntro == true) {
@@ -349,6 +353,8 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
 
     override fun onDestroy() {
         super.onDestroy()
+        AppOpenController.getInstance().DeleteAdsListener()
+
 //        disposable?.dispose()
 //        if (loadAdsInterHome && FbRemoteConfig.remoteConfig.isInterHome) {
 //           // AdMobManage.getInstance().loadPopupAds(getString(R.string.key_ads_inter_home))

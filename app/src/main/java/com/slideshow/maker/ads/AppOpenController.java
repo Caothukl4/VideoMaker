@@ -177,6 +177,9 @@ public class AppOpenController implements Application.ActivityLifecycleCallbacks
 public void SetAdsListener(AdsInterListener adsInterListener){
         this.adsInterListener = adsInterListener;
 }
+public void DeleteAdsListener(){
+        this.adsInterListener = null;
+}
     public void showAdIfAvailable() {
         if (currentActivity.getClass().getSimpleName().equals("ImagePickerActivity")) {
             Log.d("AdMob", "Skipping ad display in ListPhotoActivity.");
