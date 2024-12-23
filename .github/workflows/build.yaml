@@ -45,7 +45,9 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Run gradle tests
-        run: ./gradlew test
+        run: |
+          export ANDROID_HOME=/usr/lib/android-sdk
+          ./gradlew test
       # - name: Run Lint
       #   run: ./gradlew lint
       #   continue-on-error: false
@@ -58,7 +60,9 @@ jobs:
       # - name: Build apk release project APK
       #   run: ./gradlew assemble
       - name: Build app bundle release (AAB)
-        run: ./gradlew app:bundleRelease
+        run: |
+          export ANDROID_HOME=/usr/lib/android-sdk
+          ./gradlew app:bundleRelease
       # - name: Upload APK Debug 
       #   uses: actions/upload-artifact@v4
       #   with:
