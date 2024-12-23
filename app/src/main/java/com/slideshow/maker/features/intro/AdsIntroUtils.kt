@@ -125,82 +125,82 @@ class AdsIntroUtils {
     fun loadAll() {
         val context = VideoMakerApp.getInstance().applicationContext
 
-
-        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING1).isOn) {
-            bannerNativeSmallViewOne = NativeSmallViewLight(
-                context,
-                R.layout.layout_native_preview_light,
-                R.layout.layout_native_meta_2
-            )
-            bannerNativeSmallViewOne?.keyAds = context.getString(R.string.key_ads_native_onboard_1)
-            bannerNativeSmallViewOne?.isLoadBeforeAds = false
-            bannerNativeSmallViewOne!!.loadAds()
-            bannerNativeSmallViewOne?.setAdListener(object : AdsAppListener {
-                override fun onLoaded(isLoaded: Boolean) {
-                    isLoadNativeIntroOne = isLoaded
-                    RxBus.getDefault()
-                        .postSticky(EventBusData(AdsIntroUtils::class.java.simpleName))
-                }
-
-                override fun onClick() {
-
-                }
-
-            })
-            bannerNativeSmallViewOne?.setConfig_ad(FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING1))
-            bannerNativeSmallViewOne?.loadAds()
-
-
-        }
-        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING2).isOn) {
-            bannerNativeSmallViewTwo = NativeSmallViewLight(
-                context,
-                R.layout.layout_native_preview_light,
-                R.layout.layout_native_meta_2
-            )
-            bannerNativeSmallViewTwo?.keyAds = context.getString(R.string.key_ads_native_onboard_2)
-            bannerNativeSmallViewTwo?.isLoadBeforeAds = false
-            bannerNativeSmallViewTwo?.setAdListener(object : AdsAppListener {
-                override fun onLoaded(isLoaded: Boolean) {
-                    isLoadNativeIntroTwo = isLoaded
-                    RxBus.getDefault()
-                        .postSticky(EventBusData(AdsIntroUtils::class.java.simpleName))
-                }
-
-                override fun onClick() {
-
-                }
-
-            })
-            bannerNativeSmallViewTwo?.setConfig_ad(FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING2))
-            bannerNativeSmallViewTwo?.loadAds()
-
-        }
-        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING3).isOn) {
-            bannerNativeSmallViewThree = NativeSmallViewLight(
-                context,
-                R.layout.layout_native_preview_light,
-                R.layout.layout_native_meta_2
-            )
-            bannerNativeSmallViewThree?.keyAds =
-                context.getString(R.string.key_ads_native_onboard_3)
-            bannerNativeSmallViewThree?.isLoadBeforeAds = false
-            bannerNativeSmallViewThree?.setAdListener(object : AdsAppListener {
-                override fun onLoaded(isLoaded: Boolean) {
-                    isLoadNativeIntroThree = isLoaded
-                    RxBus.getDefault()
-                        .postSticky(EventBusData(AdsIntroUtils::class.java.simpleName))
-                }
-
-                override fun onClick() {
-
-                }
-
-            })
-            bannerNativeSmallViewThree?.setConfig_ad(FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING3))
-            bannerNativeSmallViewThree?.loadAds()
-
-        }
+//
+//        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING1).isOn) {
+//            bannerNativeSmallViewOne = NativeSmallViewLight(
+//                context,
+//                R.layout.layout_native_preview_light,
+//                R.layout.layout_native_meta_2
+//            )
+//            bannerNativeSmallViewOne?.keyAds = context.getString(R.string.key_ads_native_onboard_1)
+//            bannerNativeSmallViewOne?.isLoadBeforeAds = false
+//            bannerNativeSmallViewOne!!.loadAds()
+//            bannerNativeSmallViewOne?.setAdListener(object : AdsAppListener {
+//                override fun onLoaded(isLoaded: Boolean) {
+//                    isLoadNativeIntroOne = isLoaded
+//                    RxBus.getDefault()
+//                        .postSticky(EventBusData(AdsIntroUtils::class.java.simpleName))
+//                }
+//
+//                override fun onClick() {
+//
+//                }
+//
+//            })
+//            bannerNativeSmallViewOne?.setConfig_ad(FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING1))
+//            bannerNativeSmallViewOne?.loadAds()
+//
+//
+//        }
+//        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING2).isOn) {
+//            bannerNativeSmallViewTwo = NativeSmallViewLight(
+//                context,
+//                R.layout.layout_native_preview_light,
+//                R.layout.layout_native_meta_2
+//            )
+//            bannerNativeSmallViewTwo?.keyAds = context.getString(R.string.key_ads_native_onboard_2)
+//            bannerNativeSmallViewTwo?.isLoadBeforeAds = false
+//            bannerNativeSmallViewTwo?.setAdListener(object : AdsAppListener {
+//                override fun onLoaded(isLoaded: Boolean) {
+//                    isLoadNativeIntroTwo = isLoaded
+//                    RxBus.getDefault()
+//                        .postSticky(EventBusData(AdsIntroUtils::class.java.simpleName))
+//                }
+//
+//                override fun onClick() {
+//
+//                }
+//
+//            })
+//            bannerNativeSmallViewTwo?.setConfig_ad(FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING2))
+//            bannerNativeSmallViewTwo?.loadAds()
+//
+//        }
+//        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING3).isOn) {
+//            bannerNativeSmallViewThree = NativeSmallViewLight(
+//                context,
+//                R.layout.layout_native_preview_light,
+//                R.layout.layout_native_meta_2
+//            )
+//            bannerNativeSmallViewThree?.keyAds =
+//                context.getString(R.string.key_ads_native_onboard_3)
+//            bannerNativeSmallViewThree?.isLoadBeforeAds = false
+//            bannerNativeSmallViewThree?.setAdListener(object : AdsAppListener {
+//                override fun onLoaded(isLoaded: Boolean) {
+//                    isLoadNativeIntroThree = isLoaded
+//                    RxBus.getDefault()
+//                        .postSticky(EventBusData(AdsIntroUtils::class.java.simpleName))
+//                }
+//
+//                override fun onClick() {
+//
+//                }
+//
+//            })
+//            bannerNativeSmallViewThree?.setConfig_ad(FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING3))
+//            bannerNativeSmallViewThree?.loadAds()
+//
+//        }
         if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING_FULL_SCREAN).isOn) {
             nativeAdsPool = NativeAdsPool(context)
             nativeAdsPool?.init { nativeAdsPool?.pop() }

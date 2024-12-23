@@ -146,7 +146,7 @@ dependencies {
     implementation("com.google.android.play:review-ktx:2.0.1")
     implementation 'de.hdodenhof:circleimageview:3.1.0'
     implementation 'com.airbnb.android:lottie:6.3.0'
-    implementation 'com.github.QuadFlask:colorpicker:0.0.15'
+    implementation 'com.github.QuadFlask:colorpicker:0.0.13'
     implementation 'com.intuit.sdp:sdp-android:1.1.0'
     implementation 'com.google.android.gms:play-services-ads:23.5.0'
 

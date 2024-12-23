@@ -15,11 +15,15 @@ import com.facebook.appevents.AppEventsLogger
 import com.google.android.gms.ads.interstitial.InterstitialAd
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.find_remoteConfig_ad
 import com.slideshow.maker.AudienceNetworkInitializeHelper
 import com.slideshow.maker.VideoMakerApp
 import com.slideshow.maker.ads.AdMobManage
 import com.slideshow.maker.ads.AdsConsentManager
 import com.slideshow.maker.ads.AppOpenController
+import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadOnBoarding1
+import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadOnBoarding2
+import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadOnBoarding3
 import com.slideshow.maker.ads.popup.PopupSplashManage
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.base.viewmodel.NoneViewModel
@@ -32,7 +36,6 @@ import com.slideshow.maker.remote.FbRemoteConfig
 import com.slideshow.maker.storage.data.StorageLocal
 import com.slideshow.maker.utils.KeyUtils
 import com.slideshow.maker.utils.LanguageUtils
-import com.slideshow.maker.utils.NetworkUtils.isNetworkAvailable
 import com.triple.photo.video.maker.BuildConfig
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ActivitySplashBinding
@@ -40,6 +43,7 @@ import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.disposables.Disposable
 import io.reactivex.rxjava3.schedulers.Schedulers
+import java.util.Objects
 import java.util.concurrent.TimeUnit
 
 
@@ -100,7 +104,41 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                     AdsIntroUtils.instance.loadAdsLanguage()
                     AdsIntroUtils.instance.loadAdsLanguageDup()
                 } else if (isIntro == false) {
-                    AdsIntroUtils.instance.loadAll()
+
+                    if (find_remoteConfig_ad(AdConfig.ONBOARDING1).isOn) {
+                        Objects.requireNonNull(NativeUtils_PreloadOnBoarding1.instance)
+                            ?.loadAdsCustomNative(
+                                getString(R.string.key_ads_native_onboard_1_1),
+                                getString(R.string.key_ads_native_onboard_1_2),
+                                getString(R.string.key_ads_native_onboard_1_3)
+
+                            )
+                    }
+                    if (find_remoteConfig_ad(AdConfig.ONBOARDING2).isOn) {
+                        Objects.requireNonNull(NativeUtils_PreloadOnBoarding2.instance)
+                            ?.loadAdsCustomNative(
+                                getString(R.string.key_ads_native_onboard_2_1),
+                                getString(R.string.key_ads_native_onboard_2_2),
+                                getString(R.string.key_ads_native_onboard_2_3),
+
+                                )
+                    }
+                    if (find_remoteConfig_ad(AdConfig.ONBOARDING3).isOn) {
+                        Objects.requireNonNull(NativeUtils_PreloadOnBoarding3.instance)
+                            ?.loadAdsCustomNative(
+                                getString(R.string.key_ads_native_onboard_3_1),
+                                getString(R.string.key_ads_native_onboard_3_2),
+                                getString(R.string.key_ads_native_onboard_3_3),
+                            )
+                    }
+                    if (find_remoteConfig_ad(AdConfig.ONBOARDING_FULL_SCREAN).isOn) {
+                        AdsIntroUtils.instance.loadAll()
+                    }
+
+
+
+
+
                 }
 
                 println("XXXXXXX_interstitialAdHigh" + FbRemoteConfig.remoteConfig.isInterSplashHigh)
@@ -126,6 +164,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                         }
                     }
                 }
+
                 loadSplashTimer()
             }
 
