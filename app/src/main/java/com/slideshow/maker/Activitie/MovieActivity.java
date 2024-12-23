@@ -1030,7 +1030,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 16.0f, 9.0f);
             createVideo(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType);
         } else if (i == 916) {
-            this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 9.0f, 16.0f);
+            this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 9.0f, 12.0f);
             createVideo(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType);
         }
     }
