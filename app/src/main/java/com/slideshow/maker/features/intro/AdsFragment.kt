@@ -23,9 +23,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
     override fun initView() {
 
     }
-
     override fun initData() {
-        ThreadUtils.runOnMainThread {
             val parentNative = view as? ViewGroup
             parentNative?.removeView(view)
             binding.bannerAds.removeAllViews()
@@ -38,7 +36,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
 
                         if (nativeView == null) {
                             binding.bannerAds.visibility = View.GONE
-                            return@runOnMainThread
+                            return
                         }
                         binding.bannerAds.addView(nativeView)
                     } else {
@@ -54,7 +52,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
 
                         if (nativeView == null) {
                             binding.bannerAds.visibility = View.GONE
-                            return@runOnMainThread
+                            return
                         }
                         binding.bannerAds.addView(nativeView)
                     } else {
@@ -70,14 +68,14 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
 
                         if (nativeView == null) {
                             binding.bannerAds.visibility = View.GONE
-                            return@runOnMainThread
+                            return
                         }
                         binding.bannerAds.addView(nativeView)
                     } else {
                         binding.bannerAds.visibility = View.GONE
                     }
                 }
-            }
+
         }
     }
 
@@ -90,11 +88,10 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
     }
 
     private fun setAdsListener(position: Int) {
-
         binding.bannerAds.removeAllViews()
-        binding.bannerAds.addView(
-            LayoutInflater.from(requireContext()).inflate(R.layout.item_loading_native_light, null)
-        )
+
+        binding.loadingad.visibility = View.VISIBLE
+
 
         when (position) {
             0 -> {
@@ -128,7 +125,9 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 }
                                 binding.bannerAds.visibility = View.GONE
                             }
-                            }
+                            binding.loadingad.visibility = View.GONE
+
+                        }
 
                         override fun onClick() {
 
@@ -167,6 +166,8 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 binding.bannerAds.removeAllViews()
                                 binding.bannerAds.visibility = View.GONE
                             }
+                            binding.loadingad.visibility = View.GONE
+
                         }
 
                         override fun onClick() {
@@ -205,6 +206,8 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 }
                                 binding.bannerAds.visibility = View.GONE
                             }
+                            binding.loadingad.visibility = View.GONE
+
                         }
 
                         override fun onClick() {

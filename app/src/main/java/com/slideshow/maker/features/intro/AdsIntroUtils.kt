@@ -49,7 +49,7 @@ class AdsIntroUtils {
 
         if (FbRemoteConfig.remoteConfig.isNativeLanguageHigh) {
             nativeLanguageHigh?.keyAds =
-                context.getString(R.string.key_ads_native_language_high)
+                context.getString(R.string.key_ads_native_language2)
             println("nativeLanguageHigh_Key: " + nativeLanguageHigh?.keyAds)
             nativeLanguageHigh?.loadAds()
         }
@@ -66,7 +66,7 @@ class AdsIntroUtils {
 
         if (FbRemoteConfig.remoteConfig.isNativeLanguageDupHigh) {
             nativeLanguageDupHigh?.keyAds =
-                context.getString(R.string.key_ads_native_language_dup_high)
+                context.getString(R.string.key_ads_native_language_dup2)
             println("nativeLanguageDupHigh_Key: " + nativeLanguageDupHigh?.keyAds)
             nativeLanguageDupHigh?.loadAds()
         }
