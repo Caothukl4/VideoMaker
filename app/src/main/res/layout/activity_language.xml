@@ -80,9 +80,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"></FrameLayout>
 
-            <include
-                android:id="@+id/itemLoading"
-                layout="@layout/item_loading_native_light" />
+
         </FrameLayout>
     </LinearLayout>
 </LinearLayout>

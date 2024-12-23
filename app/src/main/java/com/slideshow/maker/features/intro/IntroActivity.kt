@@ -36,15 +36,10 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
     }
 
     override fun initData() {
-//        initIntroAdapter()
-//        initAdapterAds()
-    }
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
         initIntroAdapter()
         initAdapterAds()
     }
+
     private fun initAdapterAds() {
         if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING1).isOn || FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING2).isOn || FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING3).isOn ) {
             val adsViewAdapter = AdsViewAdapter(this@IntroActivity)
@@ -63,17 +58,17 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
             binding.viewPagerAds.offscreenPageLimit = 3
             binding.viewPagerAds.isUserInputEnabled = false
 
-            RxBus.getDefault().subscribe(this, object : RxBus.Callback<EventBusData>() {
-                override fun onEvent(event: EventBusData?) {
-                    println("EventBusData$event")
-                    event?.let {
-                        if (event.key.equals(AdsIntroUtils::class.java.simpleName) && !isFinishing) {
-                            updateUIAds(binding.viewPager.currentItem)
-                        }
-                    }
-                }
-
-            });
+//            RxBus.getDefault().subscribe(this, object : RxBus.Callback<EventBusData>() {
+//                override fun onEvent(event: EventBusData?) {
+//                    println("EventBusData$event")
+//                    event?.let {
+//                        if (event.key.equals(pRE::class.java.simpleName) && !isFinishing) {
+//                            updateUIAds(binding.viewPager.currentItem)
+//                        }
+//                    }
+//                }
+//
+//            });
         }
     }
 

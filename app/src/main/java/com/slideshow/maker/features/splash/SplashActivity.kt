@@ -21,6 +21,8 @@ import com.slideshow.maker.VideoMakerApp
 import com.slideshow.maker.ads.AdMobManage
 import com.slideshow.maker.ads.AdsConsentManager
 import com.slideshow.maker.ads.AppOpenController
+import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadLanguage
+import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadLanguageDup
 import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadOnBoarding1
 import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadOnBoarding2
 import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadOnBoarding3
@@ -123,16 +125,29 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
 //                        }
 //                    }
                 }
-                val lang: Lang? = LanguageUtils.getLanguageModel(
-                    this, Lang::class.java.simpleName, Lang::class.java
-                )
+
                 val isIntro: Boolean? =
                     StorageLocal.get(IntroActivity::class.java.simpleName, false)
-                if (lang == null) {
-                    AdsIntroUtils.instance.loadAdsLanguage()
-                    AdsIntroUtils.instance.loadAdsLanguageDup()
-                } else if (isIntro == false) {
+                if (isIntro != true) {
 
+                    if (find_remoteConfig_ad(AdConfig.NATIVE_LANGUE).isOn) {
+                        Objects.requireNonNull(NativeUtils_PreloadLanguage.instance)
+                            ?.loadAdsCustomNative(
+                                getString(R.string.key_ads_native_language),
+                                getString(R.string.key_ads_native_language2),
+                                getString(R.string.key_ads_native_language3)
+
+                            )
+                    }
+                    if (find_remoteConfig_ad(AdConfig.NATIVE_LANGUE_DUP).isOn) {
+                        Objects.requireNonNull(NativeUtils_PreloadLanguageDup.instance)
+                            ?.loadAdsCustomNative(
+                                getString(R.string.key_ads_native_language_dup),
+                                getString(R.string.key_ads_native_language_dup2),
+                                getString(R.string.key_ads_native_language_dup3),
+
+                                )
+                    }
                     if (find_remoteConfig_ad(AdConfig.ONBOARDING1).isOn) {
                         Objects.requireNonNull(NativeUtils_PreloadOnBoarding1.instance)
                             ?.loadAdsCustomNative(
@@ -162,11 +177,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                     if (find_remoteConfig_ad(AdConfig.ONBOARDING_FULL_SCREAN).isOn) {
                         AdsIntroUtils.instance.loadAll()
                     }
-
-
-
-
-
                 }
 
                 println("XXXXXXX_interstitialAdHigh" + FbRemoteConfig.remoteConfig.isInterSplashHigh)
@@ -299,14 +309,12 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
     }
 
     private fun gotoMain() {
-        val lang: Lang? = LanguageUtils.getLanguageModel(
-            this, Lang::class.java.simpleName, Lang::class.java
-        )
+
         val isIntro: Boolean? = StorageLocal.get(IntroActivity::class.java.simpleName, false)
 
-        if (lang != null) {
+        if (isIntro == true) {
             openActivity(
-                if (isIntro == true) HomeActivity::class.java else IntroActivity::class.java, true
+                HomeActivity::class.java , true
             )
         } else {
             openActivity(LanguageActivity::class.java, true)
