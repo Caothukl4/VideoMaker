@@ -128,9 +128,6 @@ public class NativeSmallViewLight extends RelativeLayout {
 
             binding.mainAds.addView(adView);
             adView = (NativeAdView) LayoutInflater.from(context).inflate(config_ad.getLayoutTemplate(), null);
-
-            pushAdsToViewCustom(nativeAd, adView);
-
             int contentColor, ctabackgroundColor, ctaTextColor, backgroundColor;
             try{
                 contentColor = Color.parseColor(config_ad.getTextContentColor()); } catch (IllegalArgumentException e){
@@ -158,6 +155,8 @@ public class NativeSmallViewLight extends RelativeLayout {
             cta_btn.setBackgroundTintList(ColorStateList.valueOf(ctabackgroundColor));
             cta_btn.setTextColor (ctaTextColor);
             setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+            pushAdsToViewCustom(nativeAd, adView);
+
             binding.mainAds.removeAllViews();
             binding.mainAds.addView(adView);
             binding.mainAds.setVisibility(VISIBLE);

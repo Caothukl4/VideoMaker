@@ -69,7 +69,7 @@
             android:layout_height="wrap_content"
             android:visibility="visible"
                 app:abv_type="collapsible"
-            app:abv_key="@string/key_ads_native_select_photo_view" />
+            app:abv_key="@string/all_media_banner_collab" />
 
         </FrameLayout>
 

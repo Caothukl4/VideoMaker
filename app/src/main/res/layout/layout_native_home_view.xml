@@ -10,7 +10,7 @@
         android:id="@+id/nativeHome"
         style="@style/match_wrap"
         layout="@layout/layout_native_home"
-        android:visibility="invisible" />
+        android:visibility="visible" />
 
 
     <androidx.cardview.widget.CardView

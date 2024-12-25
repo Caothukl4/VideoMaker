@@ -45,7 +45,7 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
 
     override fun onDestroy() {
         super.onDestroy()
-        if (find_remoteConfig_ad(AdConfig.NATIVE_LANGUE_DUP).isOn) {
+        if (find_remoteConfig_ad(AdConfig.NATIVELANGUAGE_SELECT).isOn) {
             Objects.requireNonNull(NativeUtils_PreloadLanguageDup.instance)
                 ?.loadAdsCustomNative(
                     getString(R.string.key_ads_native_language_dup),

@@ -120,6 +120,7 @@ public class MusicFragment extends Fragment {
         prewedding_arrayList.add(new MusicType(R.drawable.vb_summer, "SUMMER"));
         prewedding_arrayList.add(new MusicType(R.drawable.vb_travel, "TRAVEL"));
         prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "HAPPY"));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "NEWSONG"));
         MusicAdapter musicAdapter = new MusicAdapter(prewedding_arrayList, getActivity(), new MusicAdapter.MusicAdapterListener() {
             public void onMusicSelected(int i) {
                 if (MusicFragment.this.prewedding_listener != null) {

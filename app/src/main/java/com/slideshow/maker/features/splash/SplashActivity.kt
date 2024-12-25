@@ -96,17 +96,13 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                 "ca-app-pub-9407055650066012/6824402025",
                 "ca-app-pub-9407055650066012/8217374747"
             )
-            AppOpenController.getInstance().SetAdsListener { gotoMain()
-
-
-
-            }
+            AppOpenController.getInstance().SetAdsListener { gotoMain()}
             this@SplashActivity.runOnUiThread {
 
                 AppOpenController.getInstance().init(VideoMakerApp.getInstance())
 
-                if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.BANNER_SPLASH_SCREAN).isOn) {
-                    binding.banner.loadAd()
+                if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.SPLASHBANNER).isOn) {
+                    binding.banner.loadAdSplash(this,true)
 //                    if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.OPEN_APP1).isOn) {
 //                        PopupSplashManage.getInstance().loadPopupAds(
 //                            getString(R.string.splash_app_open_1)
@@ -140,7 +136,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                     StorageLocal.get(IntroActivity::class.java.simpleName, false)
                 if (isIntro != true) {
 
-                    if (find_remoteConfig_ad(AdConfig.NATIVE_LANGUE).isOn) {
+                    if (find_remoteConfig_ad(AdConfig.NATIVELANGUAGE).isOn) {
                         Objects.requireNonNull(NativeUtils_PreloadLanguage.instance)
                             ?.loadAdsCustomNative(
                                 getString(R.string.key_ads_native_language),
@@ -149,7 +145,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
 
                             )
                     }
-                    if (find_remoteConfig_ad(AdConfig.NATIVE_LANGUE_DUP).isOn) {
+                    if (find_remoteConfig_ad(AdConfig.NATIVELANGUAGE_SELECT).isOn) {
                         Objects.requireNonNull(NativeUtils_PreloadLanguageDup.instance)
                             ?.loadAdsCustomNative(
                                 getString(R.string.key_ads_native_language_dup),
@@ -158,7 +154,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
 
                                 )
                     }
-                    if (find_remoteConfig_ad(AdConfig.ONBOARDING1).isOn) {
+                    if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_1).isOn) {
                         Objects.requireNonNull(NativeUtils_PreloadOnBoarding1.instance)
                             ?.loadAdsCustomNative(
                                 getString(R.string.key_ads_native_onboard_1_1),
@@ -167,7 +163,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
 
                             )
                     }
-                    if (find_remoteConfig_ad(AdConfig.ONBOARDING2).isOn) {
+                    if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_2).isOn) {
                         Objects.requireNonNull(NativeUtils_PreloadOnBoarding2.instance)
                             ?.loadAdsCustomNative(
                                 getString(R.string.key_ads_native_onboard_2_1),
@@ -176,7 +172,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
 
                                 )
                     }
-                    if (find_remoteConfig_ad(AdConfig.ONBOARDING3).isOn) {
+                    if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_3).isOn) {
                         Objects.requireNonNull(NativeUtils_PreloadOnBoarding3.instance)
                             ?.loadAdsCustomNative(
                                 getString(R.string.key_ads_native_onboard_3_1),
@@ -184,7 +180,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                                 getString(R.string.key_ads_native_onboard_3_3),
                             )
                     }
-                    if (find_remoteConfig_ad(AdConfig.ONBOARDING_FULL_SCREAN).isOn) {
+                    if (find_remoteConfig_ad(AdConfig.FULL_SCREEN_ONBOARDING).isOn) {
                         AdsIntroUtils.instance.loadAll()
                     }
                 }
@@ -224,85 +220,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
             }
 
         }
-    }
-
-    private fun gotoShowWithAds(ad: InterstitialAd) {
-        disposable?.dispose()
-        Handler(Looper.getMainLooper()).postDelayed({
-            PopupSplashManage.getInstance().showAdsPopup(this, ad) {
-                gotoMain()
-            }
-        }, 200L)
-    }
-
-    private fun loadSplashTimer() {
-        disposable = Observable.interval(1, TimeUnit.SECONDS).subscribeOn(Schedulers.io())
-            .observeOn(AndroidSchedulers.mainThread()).subscribe {
-                if (!isFinishing && isAlive) {
-                    runOnUiThread {
-                        synchronized(this) {
-                            countTimeSplash++
-                            val holdUserIn4Seconds = countTimeSplash > 3L
-
-                            if (this.countTimeSplash >= MAX_TIME_SPLASH) {
-                                if (holdUserIn4Seconds) {
-//                                    gotoMain()
-//
-////                                    val isInterSplashHigh =
-////                                        FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.INTER_SPLASH_SCREAN_HIGH).isOn
-////                                    val isInterSplash =
-////                                        FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.INTER_SPLASH_SCREAN).isOn
-//
-//                                    if (!isInterSplashHigh && !isInterSplash && countTimeSplash >= MIN_TIME_SPLASH) {
-//                                        if (holdUserIn4Seconds) {
-//                                            disposable?.dispose()
-//                                            gotoMain()
-//                                        }
-//                                    } else if (isInterSplashHigh && isInterSplash) {
-//                                        if (loadAdsInterFail && loadAdsInterHighFail) {
-//                                            if (holdUserIn4Seconds) {
-//                                                disposable?.dispose()
-//                                                gotoMain()
-//                                            }
-//                                        }
-//                                        if (loadAdsInterHighFail && PopupSplashManage.getInstance().isCheckInter) {
-//                                            if (holdUserIn4Seconds) {
-//                                                gotoShowWithAds(PopupSplashManage.getInstance().interstitialAd)
-//                                            }
-//                                        }
-//                                    } else if (isInterSplashHigh) {
-//                                        if (loadAdsInterHighFail) {
-//                                            if (holdUserIn4Seconds) {
-//                                                disposable?.dispose()
-//                                                gotoMain()
-//                                            }
-//                                        }
-//                                    } else if (isInterSplash) {
-//                                        if (loadAdsInterFail) {
-//                                            if (holdUserIn4Seconds) {
-//                                                disposable?.dispose()
-//                                                gotoMain()
-//                                            }
-//                                        }
-//                                        if (PopupSplashManage.getInstance().isCheckInter) {
-//                                            if (holdUserIn4Seconds) {
-//                                                gotoShowWithAds(PopupSplashManage.getInstance().interstitialAd)
-//                                            }
-//                                        }
-//                                    } else if (this.countTimeSplash >= MAX_TIME_SPLASH) {
-//                                        if (holdUserIn4Seconds) {
-//                                            gotoMain()
-//                                        }
-//
-//                                    }
-
-
-                                }
-                            }
-                        }
-                    }
-                }
-            }
     }
 
     override fun initListener() {

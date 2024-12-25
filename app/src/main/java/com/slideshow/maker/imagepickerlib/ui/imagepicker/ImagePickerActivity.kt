@@ -507,9 +507,10 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
 
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
-        if (!FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_SELECT_PHOTO).isOn) {
+        if (!FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ALL_MEDIA_BANNER_COLLAB).isOn) {
             binding.itemAds.removeAllViews()
         }
+
         loadInterstitialAdSelectPhoto()
     }
 

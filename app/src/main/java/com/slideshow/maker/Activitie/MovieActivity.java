@@ -61,6 +61,7 @@ import com.slideshow.maker.model.VideoModel;
 import com.slideshow.maker.remote.FbRemoteConfig;
 import com.slideshow.maker.storage.VideoStoreManager;
 import com.slideshow.maker.utils.EmptyUtils;
+import com.slideshow.maker.utils.FileUtils;
 import com.slideshow.maker.utils.GlideUtil;
 import com.slideshow.maker.utils.ImageUtil;
 import com.slideshow.maker.utils.ThreadUtils;
@@ -94,7 +95,10 @@ import java.util.Objects;
 import com.arthenica.ffmpegkit.FFmpegKit;
 import com.arthenica.ffmpegkit.FFmpegSession;
 
-public class MovieActivity extends BaseSplitActivity implements View.OnClickListener, IMovieTimer.MovieListener, FilterFragment.FilterFragmentListener,FrameFragment.FrameFragmentListener, TransferFragment.TransferFragmentListener, MusicFragment.MusicFragmentListener, DurationFragment.DurationFragmentListener, RatioFragment.RatioFragmentListener {
+import io.reactivex.Observable;
+import io.reactivex.schedulers.Schedulers;
+
+public class MovieActivity extends BaseSplitActivity implements View.OnClickListener, IMovieTimer.MovieListener, FilterFragment.FilterFragmentListener, FrameFragment.FrameFragmentListener, TransferFragment.TransferFragmentListener, MusicFragment.MusicFragmentListener, DurationFragment.DurationFragmentListener, RatioFragment.RatioFragmentListener {
     private static final int REQUEST_MUSIC = 234;
     private GLMovieRecorder gLMovieRecorder;
     private File initVideoFile;
@@ -146,7 +150,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     private TextView prewedding_tvControlCurrentTime;
     private TextView prewedding_tvControlTotalTime;
 
-    private   RelativeLayout createdNameVideoLayoutpa;
+    private RelativeLayout createdNameVideoLayoutpa;
 
 
     public TextView prewedding_tvSaving;
@@ -196,8 +200,8 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
 
         stringArrayList = getIntent().getExtras().getStringArrayList("PHOTO");
-        int[] iArr = {R.raw.song1, R.raw.song2, R.raw.song3, R.raw.song4, R.raw.song5, R.raw.song6, R.raw.song7, R.raw.song8, R.raw.song9, R.raw.song10, R.raw.song11, R.raw.song12, R.raw.song6};
-        for (int i = 0; i < 13; i++) {
+        int[] iArr = {R.raw.song1, R.raw.song2, R.raw.song3, R.raw.song4, R.raw.song5, R.raw.song6, R.raw.song7, R.raw.song8, R.raw.song9, R.raw.song10, R.raw.song11, R.raw.song12, R.raw.song6, R.raw.song13};
+        for (int i = 0; i < iArr.length; i++) {
             this.prewedding_path = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS).getAbsolutePath() + "/StoryMaker";
             File file = new File(this.prewedding_path);
             if (file.mkdirs() || file.isDirectory()) {
@@ -297,7 +301,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         this.prewedding_tvControlTotalTime = (TextView) findViewById(R.id.tv_control_total_time);
         this.prewedding_sbControl.setOnTouchListener((view, motionEvent) -> true);
         createdNameVideoLayout = findViewById(R.id.create_name_video);
-        createdNameVideoLayoutpa =findViewById(R.id.create_name_video_parent);
+        createdNameVideoLayoutpa = findViewById(R.id.create_name_video_parent);
         this.prewedding_tvSaving = (TextView) findViewById(R.id.tv_saving);
         hideControl();
     }
@@ -495,7 +499,15 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
         if (createdNameVideoLayoutpa.getVisibility() != View.VISIBLE) {
             createdNameVideoLayoutpa.setVisibility(View.VISIBLE);
-
+//            binding.createNameVideo.exitName.setOnClickListener(v -> {
+//                createdNameVideoLayoutpa.setVisibility(View.GONE);
+//                binding.createNameVideo.edName.setText("");
+//                findViewById(R.id.btnBack).setEnabled(true);
+//                // Kích hoạt lại các tab nếu người dùng hủy
+//                setTabsEnabled(true);
+//
+//
+//            });
             binding.createNameVideo.saveVideoWithName.setOnClickListener(v -> {
                 String nameVideo = Objects.requireNonNull(edName.getText()).toString();
                 if (EmptyUtils.isNotEmpty(nameVideo)) {
@@ -527,6 +539,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             });
         }
     }
+
     @SuppressLint("SetTextI18n")
     public void saveCreateVideo(String nameVideo) {
         // Hide soft keyboard if focused
@@ -583,14 +596,16 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         final GLMovieRecorder gLMovieRecorder2 = gLMovieRecorder;
         gLMovieRecorder.prewedding_startRecord(new GLMovieRecorder.OnRecordListener() {
             public void onRecordFinish(boolean z) {
-                if(currentFrameId == -1){
+                if (currentFrameId == -1) {
                     finishRecordVideo(gLMovieRecorder2, initVideoFile, nameVideo, z);
                     return;
                 }
-                VideoUtil.addOverlayImage(MovieActivity.this, initVideoFile, currentFrameId , new VideoUtil.VideoProcessorListener(){
+                VideoUtil.addOverlayImage(MovieActivity.this, initVideoFile, currentFrameId, new VideoUtil.VideoProcessorListener() {
                     @Override
                     public void onVideoProcessed(File outputVideo) {
                         ThreadUtils.runOnMainThread(() -> finishRecordVideo(gLMovieRecorder2, outputVideo, nameVideo, z));
+
+
                     }
 
                     @Override
@@ -614,12 +629,19 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         });
     }
 
-    private void finishRecordVideo(GLMovieRecorder gLMovieRecorder2, File file, String nameVideo, boolean z){
+    private void finishRecordVideo(GLMovieRecorder gLMovieRecorder2, File file, String nameVideo, boolean z) {
         long currentTimeMillis = System.currentTimeMillis();
         String access$100 = MovieActivity.TAG;
         _MLog.i(access$100, "onRecordFinish:" + (0L));
 
         if (z) {
+            moveFile(file).subscribe(aBoolean -> {
+                Toast.makeText(MovieActivity.this, "Download video successfully", Toast.LENGTH_SHORT)
+                        .show();
+            }, error -> {
+                Toast.makeText(MovieActivity.this, "Download video error", Toast.LENGTH_SHORT).show();
+
+            });
             MovieActivity.this.sendBroadcast(new Intent("android.intent.action.MEDIA_SCANNER_SCAN_FILE", Uri.fromFile(initVideoFile)));
             MovieActivity.this.binding.frVideoProcessing.setVisibility(View.GONE);
             MovieActivity.this.binding.frVideoSuccess.setVisibility(View.VISIBLE);
@@ -655,7 +677,16 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             Context applicationContext = MovieActivity.this.getApplicationContext();
             Toast.makeText(applicationContext, "record audio failed:" + gLMovieRecorder2.getAudioRecordException().toString(), Toast.LENGTH_LONG).show();
         }
+
         MovieActivity.this.binding.frVideoProcessing.setVisibility(View.GONE);
+    }
+
+    private Observable<Object> moveFile(File sourceFile) {
+        return Observable.create(emitter -> {
+            FileUtils.moveFileNew(sourceFile);
+            emitter.onNext(true); // Emit true if move was successful
+            emitter.onComplete();
+        }).subscribeOn(Schedulers.io());
     }
 
     private void addOverlayImageToVideo(File inputVideo, int resourceId) {
@@ -723,14 +754,17 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     }
 
 
-
-
     public void setMusic(Uri uri) {
         this.prewedding_mMusicUri = uri;
         createVideo(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType);
     }
 
     public void createVideo(PhotoSource photoSource, PhotoMovieFactory.PhotoMovieType photoMovieType) {
+        PhotoMoviePlayer photoMoviePlayer = this.prewedding_mPhotoMoviePlayer;
+
+        if (photoMoviePlayer != null) {
+            photoMoviePlayer.prewedding_pause();
+        }
         // Hiển thị dialog và vô hiệu hóa các thao tác hủy
         this.prewedding_progressDialog.show();
 
@@ -792,10 +826,8 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     }
 
 
-
     private void CopyRAWtoSDCard(int id, String path) throws IOException {
-        InputStream in = getResources().openRawResource(id)
-                ;
+        InputStream in = getResources().openRawResource(id);
         FileOutputStream out = new FileOutputStream(path);
         byte[] buff = new byte[1024];
         int read = 0;
@@ -829,6 +861,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     }
 
     private int currentFrameId = -1;
+
     @Override
     public void onFrame(FrameItem frameItem) {
 
@@ -918,6 +951,10 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             case 12:
                 this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song6);
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "12.m4r";
+                return;
+            case 13:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song13);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "13.m4r";
                 return;
 
             default:
@@ -1044,27 +1081,27 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     @Override
     public void onAttachedToWindow() {
         super.onAttachedToWindow();
-        if (!FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.BANNER_EDIT_MOVIE).isOn()) {
+        if (!FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.VIDEO_EDIT_BANNER).isOn()) {
             binding.itemAds.removeAllViews();
         }
-        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.REWARD_SAVE_VIDEO).isOn()) {
+        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SAVE_VIDEO_REWARD).isOn()) {
             RewardManage.getInstance().onReset();
-            RewardManage.getInstance().loadVideoAds(this, getString(R.string.key_ads_reward_save_video));
+            RewardManage.getInstance().loadVideoAds(this, getString(R.string.save_video_reward));
         }
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.BANNER_EDIT_MOVIE).isOn()) {
+        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.VIDEO_EDIT_BANNER).isOn()) {
             binding.bannerAds.loadAd();
         }
-        if (nativeProgress != null && binding.frVideoProcessing.getVisibility() == View.VISIBLE) {
-            nativeProgress.loadAd();
-        }
-        if (nativeCreateSuccess != null && binding.frVideoSuccess.getVisibility() == View.VISIBLE) {
-            nativeCreateSuccess.loadAd();
-        }
+//        if (nativeProgress != null && binding.frVideoProcessing.getVisibility() == View.VISIBLE) {
+//            nativeProgress.loadAd();
+//        }
+//        if (nativeCreateSuccess != null && binding.frVideoSuccess.getVisibility() == View.VISIBLE) {
+//            nativeCreateSuccess.loadAd();
+//        }
 
     }
 

@@ -443,18 +443,18 @@ public class ListPhotoActivity extends BaseActivity<ActivityMatisseCustomerBindi
     @Override
     public void onAttachedToWindow() {
         super.onAttachedToWindow();
-        if (!FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.NATIVE_SELECT_PHOTO).isOn()) {
+//        if (!FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.NATIVE_SELECT_PHOTO).isOn()) {
             getBinding().itemAds.removeAllViews();
-        }
-        AdsManager.INSTANCE.loadInterstitialAdSelectPhoto();
+//        }
+//        AdsManager.INSTANCE.loadInterstitialAdSelectPhoto();
 
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.NATIVE_SELECT_PHOTO).isOn()) {
-            getBinding().bannerNative.loadAds();
-        }
+//        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.NATIVE_SELECT_PHOTO).isOn()) {
+//            getBinding().bannerNative.loadAds();
+//        }
     }
 }

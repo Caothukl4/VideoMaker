@@ -195,6 +195,6 @@
             android:layout_height="70dp"
             android:background="@color/white"
             android:visibility="visible"
-            app:abv_key="@string/key_ads_collapsible_banner" />
+            app:abv_key="@string/key_ads_home_banner" />
     </LinearLayout>
 </FrameLayout>

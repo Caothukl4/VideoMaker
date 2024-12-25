@@ -59,7 +59,8 @@ public class AppOpenController implements Application.ActivityLifecycleCallbacks
      * Request an ad
      */
     public void fetchAd(String key) {
-        if (isAdAvailable() || EmptyUtils.isEmpty(key) || !FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.OPEN_APP1).isOn()) {
+        if (isAdAvailable() || EmptyUtils.isEmpty(key) || !FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.APP_RESUME_APP_OPEN).isOn()) {
+
             isLoadAds = false;
             return;
         }
@@ -109,21 +110,14 @@ public class AppOpenController implements Application.ActivityLifecycleCallbacks
     }
 
     public void fetchAdWithId(String key, String key2, String key3) {
-        if (isAdAvailable() || EmptyUtils.isEmpty(key) || !FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.OPEN_APP1).isOn()) {
+        if (isAdAvailable() || EmptyUtils.isEmpty(key) || !FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.APPOPENSPLASH).isOn()) {
+            if (adsInterListener != null) adsInterListener.onAdDismissed();
             isLoadAds = false;
             return;
         }
 
         Queue<String> adKeysQueue = new LinkedList<>();
-        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.OPEN_APP1).isOn()) {
-            adKeysQueue.add(key);
-        }
-        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.OPEN_APP2).isOn()) {
-            adKeysQueue.add(key2);
-        }
-        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.OPEN_APP3).isOn()) {
-            adKeysQueue.add(key3);
-        }
+
         adKeysQueue.add(key);
         adKeysQueue.add(key2);
         adKeysQueue.add(key3);
@@ -145,19 +139,27 @@ public class AppOpenController implements Application.ActivityLifecycleCallbacks
         AppOpenAd.AppOpenAdLoadCallback loadCallback = new AppOpenAd.AppOpenAdLoadCallback() {
             @Override
             public void onAdLoaded(@Nullable AppOpenAd ad) {
-                System.out.println("DKMMMM_ADS_OPEN: Ad loaded successfully with key: " + adKey);
-                if (ad != null) {
-                    ad.setOnPaidEventListener(LogFirebase::logFromAdmob);
-                    appOpenAd = ad;
-                    appOpenAd.show(currentActivity);
-                    appOpenAd.setFullScreenContentCallback(new FullScreenContentCallback() {
-                                                               @Override
-                                                               public void onAdDismissedFullScreenContent() {
-                                                                   if(adsInterListener != null)   adsInterListener.onAdDismissed();
-                                                               }});
 
-                }
-                isLoadAds = false;
+
+                new Handler().postDelayed(() -> ThreadUtils.runOnMainThread(() -> {
+
+                            System.out.println("DKMMMM_ADS_OPEN: Ad loaded successfully with key: " + adKey);
+                            if (ad != null) {
+                                ad.setOnPaidEventListener(LogFirebase::logFromAdmob);
+                                appOpenAd = ad;
+                                appOpenAd.show(currentActivity);
+                                appOpenAd.setFullScreenContentCallback(new FullScreenContentCallback() {
+                                    @Override
+                                    public void onAdDismissedFullScreenContent() {
+                                        if (adsInterListener != null) adsInterListener.onAdDismissed();
+                                    }
+                                });
+                            }
+                            isLoadAds = false;
+                        }
+                ), 3000L);
+
+
             }
 
             @Override
@@ -174,26 +176,29 @@ public class AppOpenController implements Application.ActivityLifecycleCallbacks
 
 
     private AdsInterListener adsInterListener;
-public void SetAdsListener(AdsInterListener adsInterListener){
+
+    public void SetAdsListener(AdsInterListener adsInterListener) {
         this.adsInterListener = adsInterListener;
-}
-public void DeleteAdsListener(){
+    }
+
+    public void DeleteAdsListener() {
         this.adsInterListener = null;
-}
+    }
+
     public void showAdIfAvailable() {
         if (currentActivity.getClass().getSimpleName().equals("ImagePickerActivity")) {
             Log.d("AdMob", "Skipping ad display in ListPhotoActivity.");
             return; // Skip ad if we are in ListPhotoActivity
         }
-        if (!FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.OPEN_APP1).isOn() || currentActivity == null || isDisableShow || appOpenAd == null) {
-            if(adsInterListener != null)   adsInterListener.onAdDismissed();
+        if (!FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.APP_RESUME_APP_OPEN).isOn() || currentActivity == null || isDisableShow || appOpenAd == null) {
+            if (adsInterListener != null) adsInterListener.onAdDismissed();
 
             return;
 
         }
 
         if (!ProcessLifecycleOwner.get().getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.STARTED)) {
-            if(adsInterListener != null)   adsInterListener.onAdDismissed();
+            if (adsInterListener != null) adsInterListener.onAdDismissed();
 
             return;
         }
@@ -209,7 +214,7 @@ public void DeleteAdsListener(){
                             FullScreenDialogManager.getInstance().hideDialog();
                             appOpenAd = null;
                             isDisableShow = false;
-                         if(adsInterListener != null)   adsInterListener.onAdDismissed();
+                            if (adsInterListener != null) adsInterListener.onAdDismissed();
                         }
 
                         @Override
@@ -217,7 +222,7 @@ public void DeleteAdsListener(){
                             FullScreenDialogManager.getInstance().hideDialog();
                             appOpenAd = null;
                             isDisableShow = false;
-                            if(adsInterListener != null)   adsInterListener.onAdDismissed();
+                            if (adsInterListener != null) adsInterListener.onAdDismissed();
 
                         }
 
@@ -230,7 +235,7 @@ public void DeleteAdsListener(){
                 } else {
                     FullScreenDialogManager.getInstance().hideDialog();
                     isDisableShow = false;
-                    if(adsInterListener != null)   adsInterListener.onAdDismissed();
+                    if (adsInterListener != null) adsInterListener.onAdDismissed();
 
                 }
             }
@@ -268,7 +273,7 @@ public void DeleteAdsListener(){
     public void loadAdsBackgrounded() {
         if (!isAdAvailable() && !isLoadAds) {
             isLoadAds = true;
-            String key = VideoMakerApp.getInstance().getApplicationContext().getString(R.string.key_ads_inter_open_app);
+            String key = VideoMakerApp.getInstance().getApplicationContext().getString(R.string.app_resume_app_open);
             //if(EmptyUtils.isNotEmpty(co))
             fetchAd(key);
         }

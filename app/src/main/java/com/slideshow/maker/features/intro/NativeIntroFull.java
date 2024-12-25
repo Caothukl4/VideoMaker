@@ -18,6 +18,8 @@ public class NativeIntroFull {
     public static void populateNativeAdView(NativeAd nativeAd, NativeAdView adView) {
         System.out.println("NativeIntroFull" +nativeAd );
         if (nativeAd == null) return;
+        adView.findViewById(R.id.ad_call_to_action).setVisibility(View.VISIBLE);
+        adView.findViewById(R.id.ad_badge).setVisibility(View.VISIBLE);
         ViewGroup nativeAdViewLoading = adView.findViewById(R.id.native_ad_view_loading);
         nativeAdViewLoading.setVisibility(View.GONE);
         MediaView mediaView = adView.findViewById(R.id.ad_media);

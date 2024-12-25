@@ -33,10 +33,10 @@ object AdsManager {
 //        }
 //    }
     fun loadInterstitialAdPickImg() {
-//        if (remoteConfig.isInterPickImg) {
+    if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.EDIT_IMAGE_INTER).isOn) {
             val context = VideoMakerApp.getInstance().applicationContext
             AdMobManage.getInstance()
-                .loadPopupAds(context.getString(R.string.key_ads_native_select_photo_view_high), object : AdCallback {
+                .loadPopupAds(context.getString(R.string.selected_image_inter), object : AdCallback {
                     override fun onInterstitialLoad(interstitialAd: InterstitialAd?) {
                         super.onInterstitialLoad(interstitialAd)
                         loadInterstitialAdPickImg = interstitialAd
@@ -47,13 +47,13 @@ object AdsManager {
                         loadInterstitialAdPickImg = null
                     }
                 })
-//        }
+        }
     }
     fun loadInterOpenApp() {
 //        if (remoteConfig.isInterPickImg) {
         val context = VideoMakerApp.getInstance().applicationContext
         AdMobManage.getInstance()
-            .loadPopupAds(context.getString(R.string.key_ads_inter_open_app), object : AdCallback {
+            .loadPopupAds(context.getString(R.string.selected_image_inter), object : AdCallback {
                 override fun onInterstitialLoad(interstitialAd: InterstitialAd?) {
                     super.onInterstitialLoad(interstitialAd)
                     loadInterOpenApp = interstitialAd
@@ -68,10 +68,10 @@ object AdsManager {
     }
 
     fun loadInterstitialAdSelectPhoto() {
-        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.INTER_SELECT_PHOTO).isOn) {
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.SELECT_IMAGE_INTER).isOn) {
             val context = VideoMakerApp.getInstance().applicationContext
             AdMobManage.getInstance()
-                .loadPopupAds(context.getString(R.string.key_ads_inter_select_photo),
+                .loadPopupAds(context.getString(R.string.selected_image_inter),
                     object : AdCallback {
                         override fun onInterstitialLoad(interstitialAd: InterstitialAd?) {
                             super.onInterstitialLoad(interstitialAd)

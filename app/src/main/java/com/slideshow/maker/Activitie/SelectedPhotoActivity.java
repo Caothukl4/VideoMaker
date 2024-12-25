@@ -479,10 +479,10 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
     @Override
     public void onAttachedToWindow() {
         super.onAttachedToWindow();
-        if (!FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.NATIVE_SELECT_PHOTO).isOn()) {
+//        if (!FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.Se).isOn()) {
 
             getBinding().itemAds.removeAllViews();
-        }
+//        }
     }
 
 

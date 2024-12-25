@@ -322,9 +322,9 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
         if (!remoteConfig.isNativeResult) {
             binding.banner.removeAllViews()
         }
-        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.REWARD_SAVE_VIDEO).isOn) {
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.SAVE_VIDEO_REWARD).isOn) {
             RewardManage.getInstance().onReset()
-//            RewardManage.getInstance().loadVideoAds(this, getString(R.string.key_ads_reward_download))
+            RewardManage.getInstance().loadVideoAds(this, getString(R.string.save_video_reward))
         }
     }
 

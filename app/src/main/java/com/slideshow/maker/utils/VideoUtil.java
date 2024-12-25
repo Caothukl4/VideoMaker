@@ -8,6 +8,7 @@ import android.os.Looper;
 import android.util.Log;
 
 import com.arthenica.ffmpegkit.FFmpegKit;
+import com.arthenica.ffmpegkit.FFmpegKitConfig;
 import com.arthenica.ffmpegkit.ReturnCode;
 
 import java.io.File;
@@ -28,11 +29,11 @@ public class VideoUtil {
             return;
         }
 
-        String ffmpegCommand = "-i " + inputVideoPath + " -i " + inputImagePath +
-                " -filter_complex \"[1][0]scale2ref=w=oh*mdar:h=ih[scaled_image][video];[video][scaled_image]overlay=0:0\" " +
-                outputVideoPath;
+        String command = "-loglevel error -i " + inputVideoPath + " -i " + inputImagePath +
+                " -filter_complex \"[0:v][1:v] overlay=(W-w)/2:(H-h)/2\" " + // Overlay tại trung tâm
+                "-c:a copy -c:v libx264 -pix_fmt yuv420p " + outputVideoPath;
 
-        FFmpegKit.executeAsync(ffmpegCommand, session -> {
+        FFmpegKit.executeAsync(command, session -> {
             if (ReturnCode.isSuccess(session.getReturnCode())) {
                 Log.d("VideoProcessor", "Video processing succeeded!");
                 new Handler(Looper.getMainLooper()).post(() -> {

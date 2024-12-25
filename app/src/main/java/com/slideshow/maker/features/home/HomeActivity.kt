@@ -104,11 +104,13 @@ class HomeActivity : BaseActivity<ActivityHomeBinding, HomeViewModel>() {
         super.onResume()
 //        AdsManager.loadInterstitialAdHome()
 //        loadVideo()
-        if(FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.BANNER_HOME).isOn){
+        if(FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_BANNER).isOn){
             binding.bottomAds.visibility = View.VISIBLE
         }
         else{
             binding.bottomAds.visibility = View.GONE
+            binding.bottomAds.removeAllViews()
+
         }
         Log.d("AdsDebug", "Loading ads in HomeActivity")
     }
@@ -189,13 +191,14 @@ class HomeActivity : BaseActivity<ActivityHomeBinding, HomeViewModel>() {
                 override fun onPermissionsChecked(multiplePermissionsReport: MultiplePermissionsReport) {
                     if (multiplePermissionsReport.areAllPermissionsGranted()) {
                         PopupManage.getInstance().countInterHomeClick += 1
-                        if (PopupManage.getInstance().checkShowHomeItemClick()) {
-                            AdMobManage.getInstance().showAdsPopup(AdsManager.interstitialAdHome) {
-                                gotoListPhoto()
-                            }
-                        } else {
-                            gotoListPhoto()
-                        }
+//                        if (PopupManage.getInstance().checkShowHomeItemClick()) {
+//                            AdMobManage.getInstance().showAdsPopup(AdsManager.interstitialAdHome) {
+                        gotoListPhoto()
+
+//                            }
+//                        } else {
+//                            gotoListPhoto()
+//                        }
                     }
                     if (multiplePermissionsReport.isAnyPermissionPermanentlyDenied) {
                         SettingDialog.prewedding_showSettingDialog(this@HomeActivity)

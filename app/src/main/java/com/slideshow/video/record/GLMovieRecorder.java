@@ -58,7 +58,7 @@ public class GLMovieRecorder {
     public void configOutput(int width, int height, int bitRate, int frameRate, int iFrameInterval, String outputPath) {
         prewedding_mWidth = width;
         prewedding_mHeight = height;
-        prewedding_mBitRate = bitRate;
+        prewedding_mBitRate = 10000000;
         prewedding_mFrameRate = frameRate;
         prewedding_mIFrameInterval = iFrameInterval;
         prewedding_mInited = true;
@@ -241,6 +241,7 @@ public class GLMovieRecorder {
         format.setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface);
         format.setInteger(MediaFormat.KEY_BIT_RATE, prewedding_mBitRate);
         format.setInteger(MediaFormat.KEY_FRAME_RATE, prewedding_mFrameRate);
+        format.setInteger(MediaFormat.KEY_QUALITY, 100);
         format.setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, prewedding_mIFrameInterval);
         if (VERBOSE) {
             Log.d(TAG, "format: " + format);

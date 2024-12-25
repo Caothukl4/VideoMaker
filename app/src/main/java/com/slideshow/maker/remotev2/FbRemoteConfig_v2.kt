@@ -11,28 +11,23 @@ import com.slideshow.maker.remotev2.Config_data_ad
 import com.triple.photo.video.maker.R
 
 enum class AdConfig(val configName: String) {
-    OPEN_APP1("open_app1"),
-    OPEN_APP2("open_app2"),
-    OPEN_APP3("open_app3"),
-    BANNER_HOME("collapsible_banner"),
-    ONBOARDING1("native_onboard_1"),
-    ONBOARDING2("native_onboard_2"),
-    ONBOARDING_FULL_SCREAN("native_onboard_full_screan"),
-    ONBOARDING3("native_onboard_3"),
-    INTER_SPLASH_SCREAN("inter_splash"),
-    INTER_SPLASH_SCREAN_HIGH("inter_splash_high"),
-    BANNER_SPLASH_SCREAN("banner_splash"),
-    INTER_SELECT_PHOTO("inter_select_photo"),
-    NATIVE_SELECT_PHOTO("native_select_photo"),
-    NATIVE_LANGUE("native_language"),
-    NATIVE_LANGUE_HIGH("native_language_high"),
-    NATIVE_LANGUE_DUP("native_language_dup"),
-    NATIVE_LANGUE_DUP_HIGH("native_language_dup_high"),
-    BANNER_EDIT_IMG("banner_edit_img"),
-    BANNER_EDIT_MOVIE("banner_edit_movie"),
-    RESUME_APP("resume"),
-    NATIVE_MY_PROJECT("native_my_project"),
-    REWARD_SAVE_VIDEO("reward_save_video");
+    APPOPENSPLASH("splash_app_open"),
+    SPLASHBANNER("splash_banner"),
+    NATIVELANGUAGE("language_native"),
+    NATIVELANGUAGE_SELECT("language_native_select"),
+    NATIVE_ONBOARDING_1("native_onboard_1"),
+    NATIVE_ONBOARDING_2("native_onboard_3"),
+    NATIVE_ONBOARDING_3("native_onboard_3"),
+    FULL_SCREEN_ONBOARDING("native_onboard_full_screen"),
+    HOME_BANNER("home_banner"),
+    ALL_MEDIA_BANNER_COLLAB("all_media_banner_collab"),
+    EDIT_IMAGE_INTER("edit_image_inter"),
+    SELECT_IMAGE_INTER("selected_image_inter"),
+    IMAGE_EDIT_BANNER("image_edit_banner"),
+    VIDEO_EDIT_BANNER("video_edit_banner"),
+    SAVE_VIDEO_REWARD("save_video_reward"),
+    STUIO_NATIVE("studio_native"),
+    APP_RESUME_APP_OPEN("app_resume_app_open");
 
     // Constructor to get the configName
     companion object {
