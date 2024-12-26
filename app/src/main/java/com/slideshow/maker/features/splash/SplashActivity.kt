@@ -6,14 +6,19 @@ package com.slideshow.maker.features.splash
 //import com.vungle.ads.VungleAds
 //import com.vungle.ads.VungleError
 import android.annotation.SuppressLint
+import android.app.Application
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import android.widget.Toast
+import com.facebook.FacebookSdk
 import com.facebook.appevents.AppEventsLogger
 import com.google.android.gms.ads.AdError
 import com.google.android.gms.ads.interstitial.InterstitialAd
+import com.google.firebase.Firebase
+import com.google.firebase.FirebaseApp
+import com.google.firebase.analytics.analytics
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.find_remoteConfig_ad
@@ -45,6 +50,7 @@ import com.slideshow.maker.utils.LanguageUtils
 import com.triple.photo.video.maker.BuildConfig
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ActivitySplashBinding
+
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.disposables.Disposable

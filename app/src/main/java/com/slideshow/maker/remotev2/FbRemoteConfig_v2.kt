@@ -8,6 +8,7 @@ import com.google.gson.Gson
 import com.slideshow.maker.callback.RemoteConfigListener
 import com.slideshow.maker.remotev2.Config_ad
 import com.slideshow.maker.remotev2.Config_data_ad
+import com.slideshow.maker.storage.data.StorageLocal
 import com.triple.photo.video.maker.R
 
 enum class AdConfig(val configName: String) {
@@ -55,7 +56,9 @@ enum class AdConfig(val configName: String) {
 
 object FbRemoteConfig_v2 {
     private const val AD_CONFIG = "config_ads"
+    private const val COUNTRY_LIST = "country_allow_home_ver_1"
     var configData: Config_data_ad? = null
+    var CountryCode: Array<String>? = null
 
     fun requestRemoteConfig(listener: RemoteConfigListener) {
         val remoteConfig = FirebaseRemoteConfig.getInstance()
@@ -68,11 +71,13 @@ object FbRemoteConfig_v2 {
                     val configRemote = ConfigRemote_V2()
 
                     configRemote.AD_CONFIG = remoteConfig.getString(AD_CONFIG)
+                    configRemote.COUNTRY_LIST = remoteConfig.getString(COUNTRY_LIST)
 
                     // Parse JSON thành đối tượng Java
                     val gson = Gson()
                     configData = gson.fromJson(configRemote.AD_CONFIG, Config_data_ad::class.java)
-//                    StorageLocal.put(Config_data_ad::class.java.name, data)
+                    CountryCode = gson.fromJson(configRemote.COUNTRY_LIST, Array<String>::class.java)
+                    StorageLocal.put("CountryCode", CountryCode)
                     println("WorkingController" + "runTimeSplash" + Gson().toJson(configRemote))
                 } else {
                     println("FirebaseApp" + "Fetch failed\"")
@@ -95,10 +100,10 @@ object FbRemoteConfig_v2 {
             )
     }
 
-//    @JvmStatic
-//    val remoteConfig: Config_data_ad
-//        get() {
-//            val configRemote = StorageLocal.get<Config_data_ad>(Config_data_ad::class.java.name)
-//            return configRemote ?: Config_data_ad()
-//        }
+    @JvmStatic
+    val remoteConfig: Array<String>
+        get() {
+            val configRemote = StorageLocal.get<Array<String>>("CountryCode")
+            return configRemote ?: emptyArray()
+        }
 }

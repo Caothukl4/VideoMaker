@@ -3,6 +3,8 @@ package com.slideshow.video.render;
 import android.opengl.GLES20;
 import android.opengl.GLSurfaceView;
 
+import java.io.File;
+import java.io.IOException;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import javax.microedition.khronos.egl.EGLConfig;
@@ -72,7 +74,6 @@ public class GLSurfaceMovieRenderer extends GLMovieRenderer implements GLSurface
         GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT);
         prewedding_drawMovieFrame(prewedding_mElapsedTime);
     }
-
 
     public void prewedding_prepare() {
         GLES20.glClearColor(0, 0, 0, 1);

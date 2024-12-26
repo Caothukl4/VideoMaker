@@ -492,7 +492,7 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
         val context = VideoMakerApp.getInstance().applicationContext
         if (remoteConfig.isNativeSelectPhotoHigh) {
             binding.bannerNative.keyAds =
-                context.getString(R.string.key_ads_native_select_photo_view_high)
+                context.getString(R.string.key_ads_native_onboard_1_1)
             println("loadAdsSelectPhoto [HIGH] NativeSmallViewLight_Key:" + binding.bannerNative.keyAds)
             binding.bannerNative.setAdListener(object : AdsAppListener {
                 override fun onLoaded(isLoaded: Boolean) {
@@ -515,7 +515,7 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
     private fun loadAdsSelectPhotoNormal(context: Context) {
         if (remoteConfig.isNativeSelectPhoto) {
             binding.bannerNative.keyAds =
-                context.getString(R.string.key_ads_native_select_photo_view)
+                context.getString(R.string.key_ads_native_onboard_1_2)
             println("loadAdsSelectPhoto NativeSmallViewLight_Key:" + binding.bannerNative.keyAds)
             binding.bannerNative.loadAds()
         }

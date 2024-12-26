@@ -81,13 +81,10 @@
         <activity
             android:name="com.slideshow.maker.Activitie.ResultActivity"
             android:exported="false" />
-        <activity
-            android:name="com.slideshow.maker.Activitie.ResultActivity1"
-            android:exported="false" />
-        <activity
-            android:name="com.slideshow.maker.Activitie.ResultActivity"
-            android:exported="false" />
 
+        <meta-data
+            android:name="com.yandex.metrica.AppMetricaConfig.AppKey"
+            android:value="@string/id_appmetriaca" />
         <meta-data
             android:name="com.facebook.sdk.ApplicationId"
             android:value="@string/facebook_app_id" />
@@ -195,6 +192,12 @@
             android:name="com.slideshow.maker.Activitie.MovieActivity"
             android:launchMode="singleTop"
             android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateHidden|adjustNothing"
+            tools:ignore="DiscouragedApi,LockedOrientationActivity" /> <!-- ImagePicker --> <activity
+            android:name="com.slideshow.maker.Activitie.MovieResuilt_Activity"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateHidden|adjustNothing"
             tools:ignore="DiscouragedApi,LockedOrientationActivity" /> <!-- ImagePicker -->
         <activity
             android:name="com.slideshow.maker.imagepickerlib.ui.imagepicker.ImagePickerActivity"

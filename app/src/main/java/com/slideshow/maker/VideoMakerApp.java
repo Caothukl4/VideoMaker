@@ -8,13 +8,19 @@ import androidx.annotation.NonNull;
 import androidx.multidex.MultiDex;
 import androidx.multidex.MultiDexApplication;
 
+import com.facebook.FacebookSdk;
+import com.facebook.appevents.AppEventsLogger;
+import com.google.firebase.FirebaseApp;
 import com.slideshow.maker.ads.AdsManager;
 import com.slideshow.maker.storage.data.StorageLocal;
-import com.facebook.FacebookSdk;
 import com.facebook.LoggingBehavior;
 import com.slideshow.maker.utils.LanguageUtils;
 import com.tiktok.TikTokBusinessSdk;
 import com.triple.photo.video.maker.R;
+
+import io.appmetrica.analytics.AppMetrica;
+import io.appmetrica.analytics.AppMetricaConfig;
+
 
 public class VideoMakerApp extends MultiDexApplication {
 
@@ -35,18 +41,17 @@ public class VideoMakerApp extends MultiDexApplication {
         LanguageUtils.getInstance().setLocale(this);
     }
 
-    @SuppressLint("CheckResult")
     public void onCreate() {
         super.onCreate();
         instance = this;
-        FacebookSdk.addLoggingBehavior(LoggingBehavior.APP_EVENTS);
-        FacebookSdk.setAutoLogAppEventsEnabled(true);
-        FacebookSdk.setAdvertiserIDCollectionEnabled(true);
-        FacebookSdk.setAutoInitEnabled(true);
-        FacebookSdk.fullyInitialize();
-        FacebookSdk.setIsDebugEnabled(true);
-        FacebookSdk.addLoggingBehavior(LoggingBehavior.APP_EVENTS);
-
+        // Khởi tạo Facebook SDK
+        FacebookSdk.sdkInitialize(this);
+        AppEventsLogger.activateApp(this);
+        FirebaseApp.initializeApp(this);
+        AppEventsLogger.activateApp(this);
+        AppMetricaConfig config = AppMetricaConfig.newConfigBuilder(getString(R.string.id_appmetriaca)).build();
+        AppMetrica.activate(this, config);
+        AppMetrica.enableActivityAutoTracking(this);
         if (!TikTokBusinessSdk.isInitialized()) {
 //            String correctToken = this.getResources().getString(R.string.correct_tiktok_business_app_access_token);
 
@@ -60,6 +65,7 @@ public class VideoMakerApp extends MultiDexApplication {
                             .setLogLevel(TikTokBusinessSdk.LogLevel.DEBUG);
             TikTokBusinessSdk.initializeSdk(ttConfig);
         }
+
         StorageLocal.init(this).build();
 
                             

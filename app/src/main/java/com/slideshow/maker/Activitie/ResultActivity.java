@@ -339,7 +339,7 @@ public class ResultActivity extends BaseSplitActivity implements View.OnClickLis
 
         // Configure video recorder with width, height, bitrate, and frame rate
         gLMovieRecorder.configOutput(this.prewedding_mGLTextureView.getWidth(), this.prewedding_mGLTextureView.getHeight(),
-                this.prewedding_mGLTextureView.getWidth() * this.prewedding_mGLTextureView.getHeight() > 1500000 ? GmsVersion.VERSION_SAGA : 4000000, 30, 1, initVideoFile.getAbsolutePath(),VideoUtil.createTempImageFile(this,currentFrameId));
+                this.prewedding_mGLTextureView.getWidth() * this.prewedding_mGLTextureView.getHeight() > 1500000 ? GmsVersion.VERSION_SAGA : 4000000, 30, 1, initVideoFile.getAbsolutePath());
 
         // Create and configure PhotoMovie
         PhotoMovie generatePhotoMovie = PhotoMovieFactory.generatePhotoMovie(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType, this.prewedding_duration);
@@ -369,7 +369,7 @@ public class ResultActivity extends BaseSplitActivity implements View.OnClickLis
                     finishRecordVideo(gLMovieRecorder2, initVideoFile, nameVideo, z);
                     return;
                 }
-                VideoUtil.addOverlayImage(ResultActivity.this, initVideoFile, currentFrameId , new VideoUtil.VideoProcessorListener(){
+                VideoUtil.addOverlayImage(ResultActivity.this, initVideoFile, currentFrameId ,prewedding_mGLTextureView.getWidth(),prewedding_mGLTextureView.getHeight(), new VideoUtil.VideoProcessorListener(){
                     @Override
                     public void onVideoProcessed(File outputVideo) {
                         ThreadUtils.runOnMainThread(() -> finishRecordVideo(gLMovieRecorder2, outputVideo, nameVideo, z));

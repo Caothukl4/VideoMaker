@@ -5,6 +5,7 @@ plugins {
     id 'kotlin-kapt'
     id 'com.google.gms.google-services'
     id 'com.google.firebase.crashlytics'
+    id 'com.google.firebase.firebase-perf'
 }
 
 android {
@@ -89,7 +90,6 @@ android {
             enableSplit = false
         }
     }
-
     android {
         lintOptions {
             checkReleaseBuilds false
@@ -131,6 +131,9 @@ dependencies {
 //    implementation project(path: ':imagepicker')
     implementation 'androidx.preference:preference-ktx:1.2.1'
     implementation 'androidx.activity:activity:1.9.2'
+    implementation 'com.google.firebase:firebase-perf:21.0.3'
+    implementation 'com.google.firebase:firebase-crashlytics:19.3.0'
+    implementation 'com.google.firebase:firebase-config:22.0.1'
     testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'androidx.test.ext:junit:1.1.5'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
@@ -182,7 +185,6 @@ dependencies {
     }
 
     api platform('com.google.firebase:firebase-bom:32.8.0')
-    api 'com.google.firebase:firebase-firestore-ktx'
     api 'com.google.firebase:firebase-crashlytics-ktx'
     api 'com.google.firebase:firebase-analytics-ktx'
     api 'com.google.firebase:firebase-messaging-ktx'
@@ -190,9 +192,11 @@ dependencies {
     api 'com.google.firebase:firebase-analytics'
     api 'com.google.firebase:firebase-messaging'
 
-    implementation 'com.facebook.android:audience-network-sdk:6.16.0'
-    implementation 'com.google.ads.mediation:facebook:6.16.0.0'
-    implementation 'com.facebook.android:facebook-android-sdk:16.1.3'
+    implementation 'com.facebook.android:audience-network-sdk:6.18.0'
+    implementation 'com.google.ads.mediation:facebook:6.18.0.0'
+    implementation 'com.facebook.android:facebook-android-sdk:17.0.2'
+//    implementation("io.appmetrica.analytics:analytics:7.2.2")
+    implementation("io.appmetrica.analytics:analytics:7.5.0")
 
     implementation("com.google.ads.mediation:applovin:12.4.2.0")
     implementation("com.google.ads.mediation:mintegral:16.7.21.0")
@@ -213,5 +217,5 @@ dependencies {
 
 
     // New lib picker
-//    implementation 'com.github.nguyenhoanglam:ImagePicker:1.6.3'
+
 }

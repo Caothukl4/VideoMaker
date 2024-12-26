@@ -11,18 +11,18 @@
 
 
 
-    <string name="key_ads_banner_edit" translatable="false">ca-app-pub-9407055650066012/5266841999</string>//done
-    <string name="key_ads_banner_editM" translatable="false">ca-app-pub-9407055650066012/6349759305</string>//done
-<!--    <string name="key_ads_collapsible_banner" translatable="false">ca-app-pub-9407055650066012/8861606100</string>//done-->
-<!--    <string name="key_ads_resume" translatable="false">ca-app-pub-9407055650066012/1097432628</string>//done-->
+<!--    <string name="key_ads_banner_edit" translatable="false">ca-app-pub-9407055650066012/5266841999</string>//done-->
+<!--    <string name="key_ads_banner_editM" translatable="false">ca-app-pub-9407055650066012/6349759305</string>//done-->
+<!--&lt;!&ndash;    <string name="key_ads_collapsible_banner" translatable="false">ca-app-pub-9407055650066012/8861606100</string>//done&ndash;&gt;-->
+<!--&lt;!&ndash;    <string name="key_ads_resume" translatable="false">ca-app-pub-9407055650066012/1097432628</string>//done&ndash;&gt;-->
 
 
-<!--    <string name="key_ads_inter_open_app" translatable="false">ca-app-pub-9407055650066012/9234007168</string>//done-->
+<!--&lt;!&ndash;    <string name="key_ads_inter_open_app" translatable="false">ca-app-pub-9407055650066012/9234007168</string>//done&ndash;&gt;-->
 
-    <string name="key_ads_native_select_photo_view" translatable="false">ca-app-pub-9407055650066012/4287235573</string>//done
+<!--    <string name="key_ads_native_select_photo_view" translatable="false">ca-app-pub-9407055650066012/4287235573</string>//done-->
 
-    <string name="key_ads_native_select_photo_view_high" translatable="false">ca-app-pub-9407055650066012/6319203246</string>//done
-<!--&lt;!&ndash;    <string name="key_ads_native_arrange_photo_view" translatable="false">ca-app-pub-9407055650066012/4287235573</string>//&ndash;&gt;-->
+<!--    <string name="key_ads_native_select_photo_view_high" translatable="false">ca-app-pub-9407055650066012/6319203246</string>//done-->
+<!--&lt;!&ndash;&lt;!&ndash;    <string name="key_ads_native_arrange_photo_view" translatable="false">ca-app-pub-9407055650066012/4287235573</string>//&ndash;&gt;&ndash;&gt;-->
 
 <!--&lt;!&ndash;    <string name="key_ads_native_result" translatable="false">ca-app-pub-9678478338298312/4491363672</string>//&ndash;&gt;-->
 
@@ -41,7 +41,9 @@
 
 
 <!--    new key ad-->
+
     <string name="id_ads_app" translatable="false">ca-app-pub-9407055650066012~9256357776</string>//done
+    <string name="id_appmetriaca" translatable="false">b35d0999-9fde-47c6-be53-d3a1648e4b75</string>//done
 
     <string name="open_app1" translatable="false">ca-app-pub-9407055650066012/9234007168</string>//done
     <string name="open_app2" translatable="false">ca-app-pub-9407055650066012/6824402025</string>//done

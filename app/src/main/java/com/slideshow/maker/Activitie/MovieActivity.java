@@ -499,15 +499,15 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
         if (createdNameVideoLayoutpa.getVisibility() != View.VISIBLE) {
             createdNameVideoLayoutpa.setVisibility(View.VISIBLE);
-//            binding.createNameVideo.exitName.setOnClickListener(v -> {
+            binding.createNameVideo.exitName.setOnClickListener(v -> {
 //                createdNameVideoLayoutpa.setVisibility(View.GONE);
 //                binding.createNameVideo.edName.setText("");
 //                findViewById(R.id.btnBack).setEnabled(true);
 //                // Kích hoạt lại các tab nếu người dùng hủy
 //                setTabsEnabled(true);
-//
-//
-//            });
+
+
+            });
             binding.createNameVideo.saveVideoWithName.setOnClickListener(v -> {
                 String nameVideo = Objects.requireNonNull(edName.getText()).toString();
                 if (EmptyUtils.isNotEmpty(nameVideo)) {
@@ -570,7 +570,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
         // Configure video recorder with width, height, bitrate, and frame rate
         gLMovieRecorder.configOutput(this.prewedding_mGLTextureView.getWidth(), this.prewedding_mGLTextureView.getHeight(),
-                this.prewedding_mGLTextureView.getWidth() * this.prewedding_mGLTextureView.getHeight() > 1500000 ? GmsVersion.VERSION_SAGA : 4000000, 30, 1, initVideoFile.getAbsolutePath(),VideoUtil.createTempImageFile(this,currentFrameId));
+                this.prewedding_mGLTextureView.getWidth() * this.prewedding_mGLTextureView.getHeight() > 1500000 ? GmsVersion.VERSION_SAGA : 4000000, 30, 1, initVideoFile.getAbsolutePath());
 
         // Create and configure PhotoMovie
         PhotoMovie generatePhotoMovie = PhotoMovieFactory.generatePhotoMovie(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType, this.prewedding_duration);
@@ -600,7 +600,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                     finishRecordVideo(gLMovieRecorder2, initVideoFile, nameVideo, z);
                     return;
                 }
-                VideoUtil.addOverlayImage(MovieActivity.this, initVideoFile, currentFrameId, new VideoUtil.VideoProcessorListener() {
+                VideoUtil.addOverlayImage(MovieActivity.this, initVideoFile, currentFrameId,prewedding_mGLTextureView.getWidth(),prewedding_mGLTextureView.getHeight(), new VideoUtil.VideoProcessorListener() {
                     @Override
                     public void onVideoProcessed(File outputVideo) {
                         ThreadUtils.runOnMainThread(() -> finishRecordVideo(gLMovieRecorder2, outputVideo, nameVideo, z));
@@ -840,13 +840,24 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             out.close();
         }
     }
-
+    private void gotoResuiltActivity() {
+        Intent intent = new Intent(MovieActivity.this, MovieResuilt_Activity.class);
+        Bundle bundle = new Bundle();
+        bundle.putStringArrayList("PHOTO", stringArrayList);
+        intent.putExtras(bundle);
+        startActivity(intent);
+        //finish();
+    }
     public void onClick(View view) {
         int id = view.getId();
         if (id == R.id.btnBack) {
             onBackPressed();
         } else if (id == R.id.btnFinish) {
-            saveVideo();
+            openActivity(MovieResuilt_Activity.class);
+            gotoResuiltActivity();
+
+
+//            saveVideo();
         } else if (id == R.id.gl_texture) {
             this.prewedding_handler.removeCallbacks(this.alphaRunnable);
             this.prewedding_controlContainer.setAlpha(1.0f);

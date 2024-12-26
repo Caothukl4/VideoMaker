@@ -55,7 +55,7 @@ public class GLMovieRecorder {
         prewedding_mAudioPath = audioPath;
     }
 
-    public void configOutput(int width, int height, int bitRate, int frameRate, int iFrameInterval, String outputPath,String imagePath) {
+    public void configOutput(int width, int height, int bitRate, int frameRate, int iFrameInterval, String outputPath) {
         prewedding_mWidth = width;
         prewedding_mHeight = height;
         prewedding_mBitRate = 10000000;
@@ -63,7 +63,6 @@ public class GLMovieRecorder {
         prewedding_mIFrameInterval = iFrameInterval;
         prewedding_mInited = true;
         prewedding_mOutputPath = outputPath;
-        prewedding_mImagePath = imagePath;
     }
 
     public void prewedding_startRecord(final OnRecordListener listener) {
@@ -215,7 +214,6 @@ public class GLMovieRecorder {
     private MediaCodec.BufferInfo prewedding_mBufferInfo;
 
     private String prewedding_mOutputPath;
-    private String prewedding_mImagePath;
 
     private int getEven(int n) {
         return n % 2 == 0 ? n : n + 1;

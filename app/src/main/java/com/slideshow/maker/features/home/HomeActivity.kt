@@ -17,8 +17,6 @@ import com.karumi.dexter.PermissionToken
 import com.karumi.dexter.listener.PermissionRequest
 import com.karumi.dexter.listener.multi.MultiplePermissionsListener
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
-import com.slideshow.maker.ads.AdMobManage
-import com.slideshow.maker.ads.AdsManager
 import com.slideshow.maker.ads.natip.NativeVideoCreationView
 import com.slideshow.maker.ads.popup.PopupManage
 import com.slideshow.maker.base.BaseActivity
@@ -36,7 +34,6 @@ import com.slideshow.maker.imagepickerlib.ui.imagepicker.registerImagePicker
 import com.slideshow.maker.listener.RatingDialogListener
 import com.slideshow.maker.model.AppFeatureModel
 import com.slideshow.maker.model.VideoModel
-import com.slideshow.maker.remote.FbRemoteConfig
 import com.slideshow.maker.storage.VideoStoreManager
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ActivityHomeBinding
@@ -47,10 +44,13 @@ class HomeActivity : BaseActivity<ActivityHomeBinding, HomeViewModel>() {
     private var ratingDialogAppearingTime = 1
     private lateinit var nativeCreateSuccess: NativeVideoCreationView
 
-    private val recentProjectImageAdapter : RecentProjectImageAdapter by lazy {
-        RecentProjectImageAdapter(this, VideoStoreManager.getListVideo().take(3), RecentProjectImageAdapter.OnItemClickListener { video ->
-            openVideo(video)
-        })
+    private val recentProjectImageAdapter: RecentProjectImageAdapter by lazy {
+        RecentProjectImageAdapter(
+            this,
+            VideoStoreManager.getListVideo().take(3),
+            RecentProjectImageAdapter.OnItemClickListener { video ->
+                openVideo(video)
+            })
     };
 
 //    private val appFeatureAdapter : AppFeatureAdapter by lazy {
@@ -78,7 +78,8 @@ class HomeActivity : BaseActivity<ActivityHomeBinding, HomeViewModel>() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
+        val locale: String = this.getResources().configuration.locale.country
+        Log.d("localeISO", locale)
 //        AdsManager.loadInterstitialAdHome()
 
 
@@ -104,10 +105,9 @@ class HomeActivity : BaseActivity<ActivityHomeBinding, HomeViewModel>() {
         super.onResume()
 //        AdsManager.loadInterstitialAdHome()
 //        loadVideo()
-        if(FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_BANNER).isOn){
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_BANNER).isOn) {
             binding.bottomAds.visibility = View.VISIBLE
-        }
-        else{
+        } else {
             binding.bottomAds.visibility = View.GONE
             binding.bottomAds.removeAllViews()
 
@@ -128,19 +128,19 @@ class HomeActivity : BaseActivity<ActivityHomeBinding, HomeViewModel>() {
 //            AdMobManage.getInstance().showAdsPopup(
 //                interstitialAdSelectPhoto
 //            ) {
-                createNewProject()
+            createNewProject()
 //            }
         }
         binding.formatVd.setOnClickListener {
 
-                createNewProject()
+            createNewProject()
 
         }
         binding.musicEd.setOnClickListener {
 //            AdMobManage.getInstance().showAdsPopup(
 //                interstitialAdSelectPhoto
 //            ) {
-                createNewProject()
+            createNewProject()
 //            }
         }
 
@@ -148,14 +148,14 @@ class HomeActivity : BaseActivity<ActivityHomeBinding, HomeViewModel>() {
 //            AdMobManage.getInstance().showAdsPopup(
 //                interstitialAdSelectPhoto
 //            ) {
-                createNewProject()
+            createNewProject()
 //            }
         }
 
         binding.btnCreateProject.setOnClickListener {
             openActivity(MyProjectActivity::class.java)
         }
-        
+
 
         RxBus.getDefault().subscribe(this, object : RxBus.Callback<EventBusData>() {
             override fun onEvent(event: EventBusData?) {
@@ -171,7 +171,7 @@ class HomeActivity : BaseActivity<ActivityHomeBinding, HomeViewModel>() {
 
         })
         PhotoDiscardDialog.getEvent().observe(this, Observer { isDiscard ->
-            if(isDiscard){
+            if (isDiscard) {
                 showRatingDialog()
                 ratingDialogAppearingTime = 0
             }
@@ -226,18 +226,18 @@ class HomeActivity : BaseActivity<ActivityHomeBinding, HomeViewModel>() {
     }
 
 
-    fun getListAppFeature() : List<AppFeatureModel> {
+    fun getListAppFeature(): List<AppFeatureModel> {
         return listOf(
-            AppFeatureModel(R.drawable.ic_filter,getString(R.string.filter_video)),
-            AppFeatureModel(R.drawable.ic_format,getString(R.string.format_video)),
-            AppFeatureModel(R.drawable.ic_mp3,getString(R.string.video_mp3)),
-            AppFeatureModel(R.drawable.ic_audio,getString(R.string.add_audio)),
-            AppFeatureModel(R.drawable.ic_adjust,getString(R.string.adjust_video)),
-            AppFeatureModel(R.drawable.ic_duration,getString(R.string.duration_video)),
-            )
+            AppFeatureModel(R.drawable.ic_filter, getString(R.string.filter_video)),
+            AppFeatureModel(R.drawable.ic_format, getString(R.string.format_video)),
+            AppFeatureModel(R.drawable.ic_mp3, getString(R.string.video_mp3)),
+            AppFeatureModel(R.drawable.ic_audio, getString(R.string.add_audio)),
+            AppFeatureModel(R.drawable.ic_adjust, getString(R.string.adjust_video)),
+            AppFeatureModel(R.drawable.ic_duration, getString(R.string.duration_video)),
+        )
     }
 
-    private fun showInAppReview(){
+    private fun showInAppReview() {
         val manager = ReviewManagerFactory.create(this)
         manager.requestReviewFlow()
             .addOnCompleteListener { task ->
