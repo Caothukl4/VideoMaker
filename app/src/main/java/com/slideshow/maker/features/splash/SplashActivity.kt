@@ -89,14 +89,15 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
         KeyUtils.printHashKey(this)
         AdMobManage.getInstance().onDestroy()
         AudienceNetworkInitializeHelper.initialize(applicationContext, BuildConfig.DEBUG)
+
         FbRemoteConfig_v2.requestRemoteConfig {
             AppOpenController.getInstance().init(VideoMakerApp.getInstance())
+            AppOpenController.getInstance().SetAdsListener { gotoMain()}
             AppOpenController.getInstance().fetchAdWithId(
                 "ca-app-pub-9407055650066012/9234007168",
                 "ca-app-pub-9407055650066012/6824402025",
                 "ca-app-pub-9407055650066012/8217374747"
             )
-            AppOpenController.getInstance().SetAdsListener { gotoMain()}
             this@SplashActivity.runOnUiThread {
 
                 AppOpenController.getInstance().init(VideoMakerApp.getInstance())

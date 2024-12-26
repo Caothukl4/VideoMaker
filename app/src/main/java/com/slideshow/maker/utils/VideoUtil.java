@@ -30,8 +30,8 @@ public class VideoUtil {
         }
 
         String command = "-loglevel error -i " + inputVideoPath + " -i " + inputImagePath +
-                " -filter_complex \"[0:v][1:v] overlay=(W-w)/2:(H-h)/2\" " + // Overlay tại trung tâm
-                "-c:a copy -c:v libx264 -pix_fmt yuv420p " + outputVideoPath;
+                " -filter_complex \"[1:v]scale=w=iw*min(1\\,ow/iw):h=ih*min(1\\,oh/ih)[scaled];[0:v][scaled]overlay=(W-w)/2:(H-h)/2\" " +
+                "-c:a copy -c:v h264 -pix_fmt yuv420p " + outputVideoPath;
 
         FFmpegKit.executeAsync(command, session -> {
             if (ReturnCode.isSuccess(session.getReturnCode())) {
@@ -47,7 +47,10 @@ public class VideoUtil {
 
     }
 
-    private static String createTempImageFile(Context context, int resourceId) {
+    public static String createTempImageFile(Context context, int resourceId) {
+        if(resourceId == -1){
+            return "";
+        }
         Bitmap bitmap = BitmapFactory.decodeResource(context.getResources(), resourceId);
 
         File storageDir = context.getExternalFilesDir(Environment.DIRECTORY_PICTURES);
