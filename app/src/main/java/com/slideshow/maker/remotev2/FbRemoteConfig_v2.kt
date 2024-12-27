@@ -101,7 +101,7 @@ object FbRemoteConfig_v2 {
     }
 
     @JvmStatic
-    val remoteConfig: Array<String>
+    val IsV1ListCountry: Array<String>
         get() {
             val configRemote = StorageLocal.get<Array<String>>("CountryCode")
             return configRemote ?: emptyArray()

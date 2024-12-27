@@ -18,6 +18,8 @@ import com.slideshow.maker.utils.LanguageUtils;
 import com.tiktok.TikTokBusinessSdk;
 import com.triple.photo.video.maker.R;
 
+import java.util.Locale;
+
 import io.appmetrica.analytics.AppMetrica;
 import io.appmetrica.analytics.AppMetricaConfig;
 
@@ -32,6 +34,7 @@ public class VideoMakerApp extends MultiDexApplication {
 
 
     public void attachBaseContext(Context context) {
+
         super.attachBaseContext(LanguageUtils.getInstance().setLocale(context));
         MultiDex.install(this);
     }
@@ -44,6 +47,7 @@ public class VideoMakerApp extends MultiDexApplication {
     public void onCreate() {
         super.onCreate();
         instance = this;
+
         // Khởi tạo Facebook SDK
         FacebookSdk.sdkInitialize(this);
         AppEventsLogger.activateApp(this);
@@ -65,10 +69,14 @@ public class VideoMakerApp extends MultiDexApplication {
                             .setLogLevel(TikTokBusinessSdk.LogLevel.DEBUG);
             TikTokBusinessSdk.initializeSdk(ttConfig);
         }
-
         StorageLocal.init(this).build();
+        if (StorageLocal.get("countryLocate") == null) {
+            Configuration locateConfig = getResources().getConfiguration();
+            Locale locale = locateConfig.getLocales().get(0); // Locale đầu tiên
+            String country = locale.getCountry();
+            StorageLocal.put("countryLocate", country);
+        }
 
-                            
 
         //        RxAppStateMonitor.monitor(this).subscribe(appState -> {
 //            switch (appState) {
@@ -98,5 +106,5 @@ public class VideoMakerApp extends MultiDexApplication {
          *         appStateMonitor.start();
          */
     }
-    
+
 }

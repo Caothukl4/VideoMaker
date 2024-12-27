@@ -35,11 +35,15 @@ import com.slideshow.maker.listener.RatingDialogListener
 import com.slideshow.maker.model.AppFeatureModel
 import com.slideshow.maker.model.VideoModel
 import com.slideshow.maker.storage.VideoStoreManager
+import com.slideshow.maker.storage.data.StorageLocal
 import com.triple.photo.video.maker.R
+import com.triple.photo.video.maker.databinding.ActactivityMainBinding
 import com.triple.photo.video.maker.databinding.ActivityHomeBinding
+import com.triple.photo.video.maker.databinding.ActivityHomeV2Binding
+import com.triple.photo.video.maker.databinding.ActivitySplashBinding
 
 
-class HomeActivity : BaseActivity<ActivityHomeBinding, HomeViewModel>() {
+class HomeActivity : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
 
     private var ratingDialogAppearingTime = 1
     private lateinit var nativeCreateSuccess: NativeVideoCreationView
@@ -78,12 +82,14 @@ class HomeActivity : BaseActivity<ActivityHomeBinding, HomeViewModel>() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val locale: String = this.getResources().configuration.locale.country
-        Log.d("localeISO", locale)
-//        AdsManager.loadInterstitialAdHome()
+        // Chuyển đổi sang binding khác
+        val locate = StorageLocal.get<String>("countryLocate")
+        if(FbRemoteConfig_v2.IsV1ListCountry.contains(locate.lowercase())){
+            changeBinding(ActivityHomeBinding::class.java)
+        }
 
 
-        // Các logic khởi tạo khác nếu có
+        // Các logi khởi tạo khác nếu có
         initData()
     }
 
