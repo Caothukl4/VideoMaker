@@ -351,7 +351,7 @@ app:layout_constraintBottom_toTopOf="@+id/trending_header"
             >
 
             <FrameLayout
-                android:id="@+id/filter_Video"
+                android:id="@+id/filter_Video_v2"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1">
@@ -446,7 +446,7 @@ android:maxLines="1"
             </FrameLayout>
 
             <FrameLayout
-                android:id="@+id/music_Ed"
+                android:id="@+id/music_Ed_1"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1">
@@ -471,17 +471,17 @@ android:maxLines="1"
                     android:clickable="false"
                     android:focusable="false"
                     android:focusableInTouchMode="false"
-                    android:textAlignment="center"
                     android:maxLines="1"
+                    android:text="@string/adjust_video"
 
-                    android:text="@string/studio"
+                    android:textAlignment="center"
                     android:textColor="@color/white"
                     android:textSize="@dimen/_8sdp"
                     android:textStyle="bold" />
             </FrameLayout>
 
             <FrameLayout
-                android:id="@+id/Music_Ed"
+                android:id="@+id/musictime"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1">
@@ -505,9 +505,9 @@ android:maxLines="1"
                     android:clickable="false"
                     android:focusable="false"
                     android:focusableInTouchMode="false"
-                    android:textAlignment="center"
                     android:maxLines="1"
-                    android:text="@string/studio"
+                    android:text="@string/duration_video"
+                    android:textAlignment="center"
                     android:textColor="@color/white"
                     android:textSize="@dimen/_8sdp"
                     android:textStyle="bold" />

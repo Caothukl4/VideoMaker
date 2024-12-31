@@ -35,7 +35,11 @@
                 android:orientation="vertical"
                 android:layout_gravity="center_vertical"
                 android:layout_marginStart="@dimen/_5sdp">
-
+<TextView
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:id="@+id/ad_body"
+    android:visibility="gone"/>
                 <TextView
                     android:id="@+id/ad_headline"
                     style="@style/match_wrap"

@@ -1,7 +1,9 @@
 package com.slideshow.maker.features.home
 
 import android.annotation.SuppressLint
+import android.app.Activity
 import android.app.AlertDialog
+import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.os.Looper
@@ -9,7 +11,9 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Observer
+import androidx.viewbinding.ViewBinding
 import com.google.android.play.core.review.ReviewManagerFactory
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
@@ -22,6 +26,7 @@ import com.slideshow.maker.Activitie.SelectedPhotoActivity
 import com.slideshow.maker.ads.natip.NativeSmallViewLight
 import com.slideshow.maker.ads.natip.NativeVideoCreationView
 import com.slideshow.maker.ads.nativev2.AdsNativeListener
+import com.slideshow.maker.ads.nativev2.NativeUtils_Home
 import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadOnBoarding1
 import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadOnBoarding3
 import com.slideshow.maker.ads.popup.PopupManage
@@ -47,11 +52,12 @@ import com.triple.photo.video.maker.databinding.ActivityHomeBinding
 import com.triple.photo.video.maker.databinding.ActivityHomeV2Binding
 
 
-class HomeActivity : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
+class HomeActivity : AppCompatActivity() {
 
     private var ratingDialogAppearingTime = 1
     private var locate = ""
     private lateinit var nativeCreateSuccess: NativeVideoCreationView
+    private lateinit var binding:ViewBinding
 
     private val recentProjectImageAdapter: RecentProjectImageAdapter by lazy {
         RecentProjectImageAdapter(
@@ -88,23 +94,28 @@ class HomeActivity : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Chuyển đổi sang binding khác
-         locate = StorageLocal.get<String>("countryLocate")
-        if(FbRemoteConfig_v2.IsV1ListCountry.contains(locate.lowercase())){
-            changeBinding(ActivityHomeBinding::class.java)
+        locate = StorageLocal.get<String>("countryLocate")
+        if (FbRemoteConfig_v2.IsV1ListCountry.contains(locate.lowercase())) {
+//            changeBinding(ActivityHomeBinding::class.java)
+
+          binding = ActivityHomeBinding.inflate(layoutInflater);
+        }else{
+            binding = ActivityHomeV2Binding.inflate(layoutInflater);
+
         }
 
 
         // Các logi khởi tạo khác nếu có
-        initData()
+//        initData()
     }
 
-    override fun initData() {
-        initAdapter()
-    }
-
-    private fun initAdapter() {
-
-    }
+//    override fun initData() {
+//        initAdapter()
+//    }
+//
+//    private fun initAdapter() {
+//
+//    }
 
     private fun openVideo(video: VideoModel) {
 
@@ -116,55 +127,58 @@ class HomeActivity : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
         super.onResume()
 //        AdsManager.loadInterstitialAdHome()
 //        loadVideo()
-        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_BANNER).isOn) {
-            binding.bottomAds.visibility = View.VISIBLE
-        } else {
-            binding.bottomAds.visibility = View.GONE
-            binding.bottomAds.removeAllViews()
+        if (!FbRemoteConfig_v2.IsV1ListCountry.contains(locate.lowercase())) {
+            if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
+                binding.bannerAds.addView(
+                    LayoutInflater.from(this).inflate(R.layout.item_loading_native_light, null)
+                )
+                binding.bannerAds.visibility = View.VISIBLE
 
-        }
-        if(!FbRemoteConfig_v2.IsV1ListCountry.contains(locate.lowercase()) && FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn){
-            binding.bannerAds.addView(
-                LayoutInflater.from(this).inflate(R.layout.item_loading_native_light, null)
-            )
-            binding.bannerAds.visibility = View.VISIBLE
+                NativeUtils_Home.instance?.loadAdsCustomNativeNshow(
+                    getString(R.string.AM_home_native_1),
+                    getString(R.string.AM_home_native_2),
+                    getString(R.string.AM_home_native_3), object :
+                        AdsNativeListener {
+                        override fun onLoaded(
+                            isLoaded: Boolean,
+                            nativeCustom: NativeSmallViewLight?
+                        ) {
+                            if (isLoaded) {
+                                if (nativeCustom != null) {
+                                    if (nativeCustom.parent != null) {
+                                        (nativeCustom.parent as? ViewGroup)?.removeView(nativeCustom)
+                                    }
+                                    binding.bannerAds.removeAllViews()
+                                    binding.bannerAds.addView(nativeCustom)
+                                    // Ensure that it doesn't have a parent before adding it to the new ViewGroup
+                                }
+                            } else {
+                                if (nativeCustom != null) {
+                                    if (nativeCustom.parent != null) {
+                                        (nativeCustom.parent as? ViewGroup)?.removeView(nativeCustom)
+                                    }
+                                    binding.bannerAds.removeAllViews()
+                                    // Ensure that it doesn't have a parent before adding it to the new ViewGroup
+                                }
+                                binding.bannerAds.visibility = View.GONE
+                            }
 
-            NativeUtils_PreloadOnBoarding1.instance?.loadAdsCustomNativeNshow(
-                getString(R.string.AM_home_native_1),
-                getString(R.string.AM_home_native_2),
-                getString(R.string.AM_home_native_3),object :
-                    AdsNativeListener {
-                    override fun onLoaded(
-                        isLoaded: Boolean,
-                        nativeCustom: NativeSmallViewLight?
-                    ) {
-                        if (isLoaded) {
-                            if (nativeCustom != null) {
-                                if (nativeCustom.parent != null) {
-                                    (nativeCustom.parent as? ViewGroup)?.removeView(nativeCustom)
-                                }
-                                binding.bannerAds.removeAllViews()
-                                binding.bannerAds.addView(nativeCustom)
-                                // Ensure that it doesn't have a parent before adding it to the new ViewGroup
-                            }
-                        }   else{
-                            if (nativeCustom != null) {
-                                if (nativeCustom.parent != null) {
-                                    (nativeCustom.parent as? ViewGroup)?.removeView(nativeCustom)
-                                }
-                                binding.bannerAds.removeAllViews()
-                                // Ensure that it doesn't have a parent before adding it to the new ViewGroup
-                            }
-                            binding.bannerAds.visibility = View.GONE
                         }
 
-                    }
+                        override fun onClick() {
 
-                    override fun onClick() {
+                        }
 
-                    }
+                    })
+            }
+        } else {
+            if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_BANNER).isOn) {
+                binding.bottomAds.visibility = View.VISIBLE
+            } else {
+                binding.bottomAds.visibility = View.GONE
+                binding.bottomAds.removeAllViews()
 
-                })
+            }
         }
         Log.d("AdsDebug", "Loading ads in HomeActivity")
     }
@@ -191,19 +205,54 @@ class HomeActivity : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
 
         }
         binding.musicEd?.setOnClickListener {
-    //            AdMobManage.getInstance().showAdsPopup(
-    //                interstitialAdSelectPhoto
-    //            ) {
+            //            AdMobManage.getInstance().showAdsPopup(
+            //                interstitialAdSelectPhoto
+            //            ) {
             createNewProject()
-    //            }
+            //            }
         }
 
         binding.filterVideo?.setOnClickListener {
-    //            AdMobManage.getInstance().showAdsPopup(
-    //                interstitialAdSelectPhoto
-    //            ) {
+            //            AdMobManage.getInstance().showAdsPopup(
+            //                interstitialAdSelectPhoto
+            //            ) {
             createNewProject()
-    //            }
+            //            }
+        }
+        binding.filterVideoV2?.setOnClickListener {
+            //            AdMobManage.getInstance().showAdsPopup(
+            //                interstitialAdSelectPhoto
+            //            ) {
+            createNewProject()
+            //            }
+        }
+        binding.musicEd1?.setOnClickListener {
+            //            AdMobManage.getInstance().showAdsPopup(
+            //                interstitialAdSelectPhoto
+            //            ) {
+            createNewProject()
+            //            }
+        }
+        binding.musicEd?.setOnClickListener {
+            //            AdMobManage.getInstance().showAdsPopup(
+            //                interstitialAdSelectPhoto
+            //            ) {
+            createNewProject()
+            //            }
+        }
+        binding.musictime?.setOnClickListener {
+            //            AdMobManage.getInstance().showAdsPopup(
+            //                interstitialAdSelectPhoto
+            //            ) {
+            createNewProject()
+            //            }
+        }
+        binding.trendingMain?.setOnClickListener {
+            //            AdMobManage.getInstance().showAdsPopup(
+            //                interstitialAdSelectPhoto
+            //            ) {
+            createNewProject()
+            //            }
         }
 
         binding.btnCreateProject.setOnClickListener {
@@ -268,9 +317,9 @@ class HomeActivity : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             }.onSameThread().check()
     }
 
-    override fun initView() {
-
-    }
+//    override fun initView() {
+//
+//    }
 
     @Deprecated("Deprecated in Java", ReplaceWith("finishAffinity()"))
     @SuppressLint("MissingSuperCall")
@@ -290,7 +339,24 @@ class HomeActivity : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             AppFeatureModel(R.drawable.ic_duration, getString(R.string.duration_video)),
         )
     }
+    fun openActivity(pClass: Class<out Activity>) {
+        openActivity(pClass, null)
+    }
 
+    fun openActivity(pClass: Class<out Activity>, isFinish: Boolean) {
+        openActivity(pClass)
+        if (isFinish) {
+            (this as Activity).finish()
+        }
+    }
+
+    fun openActivity(pClass: Class<out Activity>, bundle: Bundle?) {
+        val intent = Intent(this, pClass)
+        if (bundle != null) {
+            intent.putExtras(bundle)
+        }
+        startActivity(intent)
+    }
     private fun showInAppReview() {
         val manager = ReviewManagerFactory.create(this)
         manager.requestReviewFlow()

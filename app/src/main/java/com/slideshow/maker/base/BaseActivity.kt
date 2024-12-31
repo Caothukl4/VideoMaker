@@ -35,6 +35,7 @@ abstract class BaseActivity<VB : ViewBinding, VM : BaseViewModel> : MakerActivit
         val method = newBindingClass.getMethod("inflate", LayoutInflater::class.java)
         val newBinding = method.invoke(null, layoutInflater) as ViewBinding
         setContentView(newBinding.root)
+
     }
     override fun onCreate(savedInstanceState: Bundle?) {
 

@@ -19,7 +19,11 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Optional;
 
+import com.slideshow.maker.adaper.ButtonAdapter;
 import com.triple.photo.video.maker.R;
 import com.slideshow.maker.adaper.MusicAdapter;
 import com.slideshow.maker.model.MusicType;
@@ -56,14 +60,25 @@ public class MusicFragment extends Fragment {
         this.prewedding_currentMusicName = (TextView) inflate.findViewById(R.id.currentMusicName);
         prewedding_recyclerMusic = inflate.findViewById(R.id.recyclerMusic);
         prewedding_setRecyclerMusic();
+
+
         this.prewedding_btnDefaultMusic.setOnClickListener(new View.OnClickListener(){
             public void onClick(View view) {
+
                 AlertDialog.Builder builder = new AlertDialog.Builder(getActivity(), android.R.style.Theme_DeviceDefault_NoActionBar_Fullscreen);
                 View dialogView = getLayoutInflater().inflate(R.layout.recycler_view_musics, null);
                 builder.setView(dialogView);
                 RecyclerView music_recycler_view = dialogView.findViewById(R.id.music_recyler_view);
+                RecyclerView recyclerView = dialogView.findViewById(R.id.recyclerViewHorizontal);
+
+
+
+
                 music_recycler_view.setLayoutManager(new LinearLayoutManager(getActivity(), RecyclerView.VERTICAL, false));
                 music_recycler_view.setAdapter(prewedding_adapter);
+
+
+
                 LinearLayout music_dialog_bar = dialogView.findViewById(R.id.music_dialog_bar);
                 ImageView close_music_dialog_btn = music_dialog_bar.findViewById(R.id.close_music_dialog_btn);
                 AlertDialog dialog = builder.create();
@@ -83,6 +98,18 @@ public class MusicFragment extends Fragment {
                         dialog.dismiss();
                     }
                 });
+                List<String> buttonTexts = Arrays.asList("All","Trending", "Love", "Birthday", "New Year","Chills","Ceremony");
+                // Khởi tạo Adapter và truyền callback
+                ButtonAdapter adapter = new ButtonAdapter(buttonTexts, position -> {
+                    prewedding_adapter.updateData(position); // Cập nhật dữ liệu của music adapter.
+                    music_recycler_view.scrollToPosition(0);
+                });
+                recyclerView.setAdapter(adapter);
+// Sử dụng LinearLayoutManager với hướng ngang
+                LinearLayoutManager layoutManager = new LinearLayoutManager(getActivity(), LinearLayoutManager.HORIZONTAL, false);
+                recyclerView.setLayoutManager(layoutManager);
+                prewedding_adapter.updateData(0); // Cập nhật dữ liệu của music adapter.
+                music_recycler_view.scrollToPosition(0);
             }
         });
 
@@ -101,32 +128,42 @@ public class MusicFragment extends Fragment {
         return inflate;
     }
 
+    ArrayList prewedding_arrayList = new ArrayList();
 
     @SuppressLint("WrongConstant")
     private void prewedding_setRecyclerMusic() {
         this.prewedding_recyclerMusic.setHasFixedSize(true);
         this.prewedding_recyclerMusic.setLayoutManager(new LinearLayoutManager(getActivity(),RecyclerView.VERTICAL, false));
-        ArrayList prewedding_arrayList = new ArrayList();
-        prewedding_arrayList.add(new MusicType(R.drawable.avb_bg_birth1, "Love"));
-        prewedding_arrayList.add(new MusicType(R.drawable.avb_bg_birth2, "Happy"));
-        prewedding_arrayList.add(new MusicType(R.drawable.avb_bg_birth3, "TRAVEL"));
-        prewedding_arrayList.add(new MusicType(R.drawable.vb_bg_birth4, "SUMMER"));
-        prewedding_arrayList.add(new MusicType(R.drawable.vb_love, "LOVE"));
-        prewedding_arrayList.add(new MusicType(R.drawable.vb_friendship, "FRIEND"));
-        prewedding_arrayList.add(new MusicType(R.drawable.vb_christmas, "CHRISTMAS"));
-        prewedding_arrayList.add(new MusicType(R.drawable.vb_positive, "POSITIVE"));
-        prewedding_arrayList.add(new MusicType(R.drawable.vb_movie, "MOVIE"));
-        prewedding_arrayList.add(new MusicType(R.drawable.vb_beach, "BEACH"));
-        prewedding_arrayList.add(new MusicType(R.drawable.vb_summer, "SUMMER"));
-        prewedding_arrayList.add(new MusicType(R.drawable.vb_travel, "TRAVEL"));
-        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "HAPPY"));
-        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "NEWSONG"));
+        prewedding_arrayList = new ArrayList();
+        prewedding_arrayList.add(new MusicType(R.drawable.avb_bg_birth1, "NONE","DEF",0));
+        prewedding_arrayList.add(new MusicType(R.drawable.avb_bg_birth1, "Love","DEF",1));
+        prewedding_arrayList.add(new MusicType(R.drawable.avb_bg_birth2, "Happy","DEF",2));
+        prewedding_arrayList.add(new MusicType(R.drawable.avb_bg_birth3, "TRAVEL","DEF",3));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_bg_birth4, "SUMMER","DEF",4));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_love, "LOVE","DEF",5));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_friendship, "FRIEND","DEF",6));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_christmas, "CHRISTMAS","DEF",7));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_positive, "POSITIVE","DEF",8));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_movie, "MOVIE","DEF",9));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_beach, "BEACH","DEF",10));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_summer, "SUMMER","DEF",11));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_travel, "TRAVEL","DEF",12));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "HAPPY","DEF",13));
+
+
+
+
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "NEWSONG","CEREMONY",14));
+
+
+
+
         MusicAdapter musicAdapter = new MusicAdapter(prewedding_arrayList, getActivity(), new MusicAdapter.MusicAdapterListener() {
             public void onMusicSelected(int i) {
                 if (MusicFragment.this.prewedding_listener != null) {
-                    MusicFragment.this.prewedding_listener.onTypeMusic(i);
                     MusicFragment.this.prewedding_btnMyMusicCheck.setImageResource(0);
                     var selectedMusic = (MusicType) prewedding_arrayList.get(i);
+                    MusicFragment.this.prewedding_listener.onTypeMusic(selectedMusic.getPos());
                     MusicFragment.this.prewedding_currentMusicName.setText(selectedMusic.getNameMusic());
                     MusicFragment.this.prewedding_select_music_dialog.dismiss();
                     return;
