@@ -4,8 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
     tools:context="com.slideshow.maker.Activitie.MovieActivity">
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -210,7 +210,7 @@
                 android:id="@+id/bannerAds"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:abv_key="@string/key_ads_banner_editM"
+                app:abv_key="@string/video_edit_banner"
                 app:banner_load_before_ads="false"
                 android:visibility="visible"/>
         </FrameLayout>
@@ -219,7 +219,6 @@
     <RelativeLayout
         android:id="@+id/create_name_video_parent"
         android:visibility="gone"
-        android:layout_marginTop="55dp"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 

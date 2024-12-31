@@ -9,6 +9,8 @@ import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.appcompat.widget.AppCompatImageView
 import androidx.lifecycle.Observer
+import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.karumi.dexter.Dexter
 import com.karumi.dexter.MultiplePermissionsReport
 import com.karumi.dexter.PermissionToken
@@ -103,8 +105,9 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
 
             // Quản lý hiển thị quảng cáo
            // if (recentProjectAdapter.itemCount >= 1) {
-                binding.nativeHomeView.visibility = View.VISIBLE
-                binding.nativeHomeView.loadAd(true)
+//                binding.nativeHomeView.visibility = View.VISIBLE
+//            binding.nativeHomeView.setConfig_ad(FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.STUIO_NATIVE))
+//                binding.nativeHomeView.loadAds()
           //  } else {
              //   binding.nativeHomeView.visibility = View.GONE
            // }
@@ -117,7 +120,8 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
         super.onResume()
         //if (recentProjectAdapter.itemCount >= 1) {
             binding.nativeHomeView.visibility = View.VISIBLE
-            binding.nativeHomeView.loadAd(true)
+        binding.nativeHomeView.setConfig_ad(FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.STUIO_NATIVE))
+        binding.nativeHomeView.loadAds()
         //} else {
            // binding.nativeHomeView.visibility = View.GONE
         // }

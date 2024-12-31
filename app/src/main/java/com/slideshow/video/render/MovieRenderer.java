@@ -46,7 +46,10 @@ public abstract class MovieRenderer<T> {
             }
             movieSegment.drawFrame(prewedding_mPainter, segmentProgress);
             prewedding_mCurrentSegment = movieSegment;
+
         }
+
+
         if(prewedding_mCoverSegment !=null && prewedding_mPainter instanceof GLESCanvas){
             prewedding_mCoverSegment.drawFrame(prewedding_mPainter,0);
         }

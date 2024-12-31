@@ -8,6 +8,7 @@ import android.os.Looper;
 import android.util.Log;
 
 import com.arthenica.ffmpegkit.FFmpegKit;
+import com.arthenica.ffmpegkit.FFmpegKitConfig;
 import com.arthenica.ffmpegkit.ReturnCode;
 
 import java.io.File;
@@ -15,7 +16,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 
 public class VideoUtil {
-    public static void addOverlayImage(Context context, File inputVideo, int resourceId, VideoProcessorListener listener) {
+    public static void addOverlayImage(Context context, File inputVideo, int resourceId,float width,float height, VideoProcessorListener listener) {
 
         File outputVideo = new File(context.getExternalFilesDir(Environment.DIRECTORY_MOVIES), "output_video" + System.currentTimeMillis() + ".mp4");
 
@@ -27,12 +28,23 @@ public class VideoUtil {
             listener.onVideoProcessingFailed();
             return;
         }
+        // Resize the image to a suitable size before passing it to FFmpeg
+        try {
+            int intWidth = Math.round(width);  // Rounds 3.7 to 4
+            int intHeight = Math.round(height);  // Rounds 3.7 to 4
 
-        String ffmpegCommand = "-i " + inputVideoPath + " -i " + inputImagePath +
-                " -filter_complex \"[1][0]scale2ref=w=oh*mdar:h=ih[scaled_image][video];[video][scaled_image]overlay=0:0\" " +
-                outputVideoPath;
+            resizeImage(context, inputImagePath, intWidth, intHeight); // Resize to 640x360 or any other desired size
+        } catch (IOException e) {
+            Log.e("VideoProcessor", "Error resizing image: " + e.getMessage());
+            listener.onVideoProcessingFailed();
+            return;
+        }
+        // Create FFmpeg command with resized image
+        String command = "-loglevel error -i " + inputVideoPath + " -i " + inputImagePath +
+                " -filter_complex \"[0:v][1:v]overlay=(W-w)/2:(H-h)/2\" " +
+                "-c:a copy -c:v h264 -pix_fmt yuv420p " + outputVideoPath;
 
-        FFmpegKit.executeAsync(ffmpegCommand, session -> {
+        FFmpegKit.executeAsync(command, session -> {
             if (ReturnCode.isSuccess(session.getReturnCode())) {
                 Log.d("VideoProcessor", "Video processing succeeded!");
                 new Handler(Looper.getMainLooper()).post(() -> {
@@ -45,8 +57,25 @@ public class VideoUtil {
         });
 
     }
+    /**
+     * Resize the image to a specific width and height before overlay.
+     */
+    private static void resizeImage(Context context, String imagePath, int targetWidth, int targetHeight) throws IOException {
+        // Create a new bitmap from the original image
+        Bitmap bitmap = BitmapFactory.decodeFile(imagePath);
 
+        // Resize the bitmap
+        Bitmap resizedBitmap = Bitmap.createScaledBitmap(bitmap, targetWidth, targetHeight, true);
+
+        // Save the resized image back to the file
+        FileOutputStream outStream = new FileOutputStream(imagePath);
+        resizedBitmap.compress(Bitmap.CompressFormat.PNG, 100, outStream);
+        outStream.close();
+    }
     private static String createTempImageFile(Context context, int resourceId) {
+        if(resourceId == -1){
+            return "";
+        }
         Bitmap bitmap = BitmapFactory.decodeResource(context.getResources(), resourceId);
 
         File storageDir = context.getExternalFilesDir(Environment.DIRECTORY_PICTURES);

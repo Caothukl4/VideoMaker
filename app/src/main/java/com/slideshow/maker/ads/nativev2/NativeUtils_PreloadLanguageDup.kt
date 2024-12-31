@@ -175,7 +175,7 @@ class NativeUtils_PreloadLanguageDup {
                         if (manage == null) {
                             manage = NativeUtils_PreloadLanguageDup()
                             manage?.init()
-                            ConfigAd = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_LANGUE_DUP)
+                            ConfigAd = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVELANGUAGE_SELECT)
                         }
                     }
                 }

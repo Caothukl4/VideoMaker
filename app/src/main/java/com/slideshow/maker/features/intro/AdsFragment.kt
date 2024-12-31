@@ -24,52 +24,66 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
 
     }
     override fun initData() {
-            val parentNative = view as? ViewGroup
-            parentNative?.removeView(view)
-            binding.bannerAds.removeAllViews()
+
             when (position) {
                 0 -> {
-                    if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING1).isOn) {
+                    if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_1).isOn) {
                         val nativeView = NativeUtils_PreloadOnBoarding1.instance?.nativeCustom1
                             ?: NativeUtils_PreloadOnBoarding1.instance?.nativeCustom2
-                            ?: NativeUtils_PreloadOnBoarding1.instance?.nativeCustom3
+                            ?: NativeUtils_PreloadOnBoarding1.instance?.nativeCustom3?:
+                        null
 
                         if (nativeView == null) {
+
                             binding.bannerAds.visibility = View.GONE
                             return
                         }
+                        if (nativeView.parent != null) {
+                            (nativeView.parent as? ViewGroup)?.removeView(nativeView)
+                        }
+                        binding.bannerAds.removeAllViews()
                         binding.bannerAds.addView(nativeView)
+                        // Ensure that it doesn't have a parent before adding it to the new ViewGroup
                     } else {
                         binding.bannerAds.visibility = View.GONE
                     }
                 }
 
                 1 -> {
-                    if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING2).isOn) {
+                    if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_2).isOn) {
                         val nativeView = NativeUtils_PreloadOnBoarding2.instance?.nativeCustom1
                             ?: NativeUtils_PreloadOnBoarding2.instance?.nativeCustom2
-                            ?: NativeUtils_PreloadOnBoarding2.instance?.nativeCustom3
+                            ?: NativeUtils_PreloadOnBoarding2.instance?.nativeCustom3?:
+                            null
 
                         if (nativeView == null) {
                             binding.bannerAds.visibility = View.GONE
                             return
                         }
-                        binding.bannerAds.addView(nativeView)
-                    } else {
+                        if (nativeView.parent != null) {
+                            (nativeView.parent as? ViewGroup)?.removeView(nativeView)
+                        }
+                        binding.bannerAds.removeAllViews()
+                        binding.bannerAds.addView(nativeView)                    } else {
                         binding.bannerAds.visibility = View.GONE
                     }
                 }
 
                 2 -> {
-                    if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING3).isOn) {
+                    if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_3).isOn) {
                         val nativeView = NativeUtils_PreloadOnBoarding3.instance?.nativeCustom1
                             ?: NativeUtils_PreloadOnBoarding3.instance?.nativeCustom2
-                            ?: NativeUtils_PreloadOnBoarding3.instance?.nativeCustom3
+                            ?: NativeUtils_PreloadOnBoarding3.instance?.nativeCustom3?:
+                        null
 
                         if (nativeView == null) {
                             binding.bannerAds.visibility = View.GONE
                             return
                         }
+                        if (nativeView.parent != null) {
+                            (nativeView.parent as? ViewGroup)?.removeView(nativeView)
+                        }
+                        binding.bannerAds.removeAllViews()
                         binding.bannerAds.addView(nativeView)
                     } else {
                         binding.bannerAds.visibility = View.GONE
@@ -81,7 +95,6 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
 
     fun loadAds() {
         if (isInitAds) {
-            AdsIntroUtils.instance?.loadWithPos(position)
             setAdsListener(position)
         }
         isInitAds = true

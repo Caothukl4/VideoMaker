@@ -32,6 +32,8 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager.widget.ViewPager;
 
+import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
 import com.slideshow.maker.Activitie.BaseSplitActivity;
 import com.slideshow.maker.helper.ColorFilterGenerator;
 import com.slideshow.maker.model.FrameItem;
@@ -871,7 +873,7 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
     @Override
     protected void onResume() {
         super.onResume();
-        if (FbRemoteConfig.getRemoteConfig().isBanner()) {
+        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.IMAGE_EDIT_BANNER).isOn()) {
             binding.bannerAds.loadAd();
         }
     }
@@ -879,7 +881,7 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
     @Override
     public void onAttachedToWindow() {
         super.onAttachedToWindow();
-        if (!FbRemoteConfig.getRemoteConfig().isBanner()) {
+        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.IMAGE_EDIT_BANNER).isOn()) {
             binding.itemAds.removeAllViews();
         }
     }

@@ -369,7 +369,7 @@ public class ResultActivity extends BaseSplitActivity implements View.OnClickLis
                     finishRecordVideo(gLMovieRecorder2, initVideoFile, nameVideo, z);
                     return;
                 }
-                VideoUtil.addOverlayImage(ResultActivity.this, initVideoFile, currentFrameId , new VideoUtil.VideoProcessorListener(){
+                VideoUtil.addOverlayImage(ResultActivity.this, initVideoFile, currentFrameId ,prewedding_mGLTextureView.getWidth(),prewedding_mGLTextureView.getHeight(), new VideoUtil.VideoProcessorListener(){
                     @Override
                     public void onVideoProcessed(File outputVideo) {
                         ThreadUtils.runOnMainThread(() -> finishRecordVideo(gLMovieRecorder2, outputVideo, nameVideo, z));

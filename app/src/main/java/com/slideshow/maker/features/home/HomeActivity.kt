@@ -1,13 +1,19 @@
 package com.slideshow.maker.features.home
 
 import android.annotation.SuppressLint
+import android.app.Activity
 import android.app.AlertDialog
+import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.os.Looper
 import android.util.Log
+import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
+import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Observer
+import androidx.viewbinding.ViewBinding
 import com.google.android.play.core.review.ReviewManagerFactory
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
@@ -17,9 +23,12 @@ import com.karumi.dexter.PermissionToken
 import com.karumi.dexter.listener.PermissionRequest
 import com.karumi.dexter.listener.multi.MultiplePermissionsListener
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
-import com.slideshow.maker.ads.AdMobManage
-import com.slideshow.maker.ads.AdsManager
+import com.slideshow.maker.ads.natip.NativeSmallViewLight
 import com.slideshow.maker.ads.natip.NativeVideoCreationView
+import com.slideshow.maker.ads.nativev2.AdsNativeListener
+import com.slideshow.maker.ads.nativev2.NativeUtils_Home
+import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadOnBoarding1
+import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadOnBoarding3
 import com.slideshow.maker.ads.popup.PopupManage
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.dialog.PhotoDiscardDialog
@@ -36,21 +45,26 @@ import com.slideshow.maker.imagepickerlib.ui.imagepicker.registerImagePicker
 import com.slideshow.maker.listener.RatingDialogListener
 import com.slideshow.maker.model.AppFeatureModel
 import com.slideshow.maker.model.VideoModel
-import com.slideshow.maker.remote.FbRemoteConfig
 import com.slideshow.maker.storage.VideoStoreManager
+import com.slideshow.maker.storage.data.StorageLocal
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ActivityHomeBinding
+import com.triple.photo.video.maker.databinding.ActivityHomeV2Binding
 
 
 class HomeActivity : BaseActivity<ActivityHomeBinding, HomeViewModel>() {
 
     private var ratingDialogAppearingTime = 1
+    private var locate = ""
     private lateinit var nativeCreateSuccess: NativeVideoCreationView
 
-    private val recentProjectImageAdapter : RecentProjectImageAdapter by lazy {
-        RecentProjectImageAdapter(this, VideoStoreManager.getListVideo().take(3), RecentProjectImageAdapter.OnItemClickListener { video ->
-            openVideo(video)
-        })
+    private val recentProjectImageAdapter: RecentProjectImageAdapter by lazy {
+        RecentProjectImageAdapter(
+            this,
+            VideoStoreManager.getListVideo().take(3),
+            RecentProjectImageAdapter.OnItemClickListener { video ->
+                openVideo(video)
+            })
     };
 
 //    private val appFeatureAdapter : AppFeatureAdapter by lazy {
@@ -78,13 +92,13 @@ class HomeActivity : BaseActivity<ActivityHomeBinding, HomeViewModel>() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Chuyển đổi sang binding khác
 
-//        AdsManager.loadInterstitialAdHome()
 
-
-        // Các logic khởi tạo khác nếu có
-        initData()
+        // Các logi khởi tạo khác nếu có
+//        initData()
     }
+
 
     override fun initData() {
         initAdapter()
@@ -104,13 +118,15 @@ class HomeActivity : BaseActivity<ActivityHomeBinding, HomeViewModel>() {
         super.onResume()
 //        AdsManager.loadInterstitialAdHome()
 //        loadVideo()
-        if(FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.BANNER_HOME).isOn){
-            binding.bottomAds.visibility = View.VISIBLE
-        }
-        else{
-            binding.bottomAds.visibility = View.GONE
-        }
-        Log.d("AdsDebug", "Loading ads in HomeActivity")
+
+            if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_BANNER).isOn) {
+                binding.bottomAds.visibility = View.VISIBLE
+            } else {
+                binding.bottomAds.visibility = View.GONE
+                binding.bottomAds.removeAllViews()
+
+            }
+
     }
 
 
@@ -126,34 +142,42 @@ class HomeActivity : BaseActivity<ActivityHomeBinding, HomeViewModel>() {
 //            AdMobManage.getInstance().showAdsPopup(
 //                interstitialAdSelectPhoto
 //            ) {
-                createNewProject()
+            createNewProject()
 //            }
         }
         binding.formatVd.setOnClickListener {
 
-                createNewProject()
+            createNewProject()
 
         }
-        binding.musicEd.setOnClickListener {
-//            AdMobManage.getInstance().showAdsPopup(
-//                interstitialAdSelectPhoto
-//            ) {
-                createNewProject()
-//            }
+        binding.musicEd?.setOnClickListener {
+            //            AdMobManage.getInstance().showAdsPopup(
+            //                interstitialAdSelectPhoto
+            //            ) {
+            createNewProject()
+            //            }
         }
 
-        binding.filterVideo.setOnClickListener {
-//            AdMobManage.getInstance().showAdsPopup(
-//                interstitialAdSelectPhoto
-//            ) {
-                createNewProject()
-//            }
+        binding.filterVideo?.setOnClickListener {
+            //            AdMobManage.getInstance().showAdsPopup(
+            //                interstitialAdSelectPhoto
+            //            ) {
+            createNewProject()
+            //            }
+        }
+
+        binding.musicEd?.setOnClickListener {
+            //            AdMobManage.getInstance().showAdsPopup(
+            //                interstitialAdSelectPhoto
+            //            ) {
+            createNewProject()
+            //            }
         }
 
         binding.btnCreateProject.setOnClickListener {
             openActivity(MyProjectActivity::class.java)
         }
-        
+
 
         RxBus.getDefault().subscribe(this, object : RxBus.Callback<EventBusData>() {
             override fun onEvent(event: EventBusData?) {
@@ -169,11 +193,14 @@ class HomeActivity : BaseActivity<ActivityHomeBinding, HomeViewModel>() {
 
         })
         PhotoDiscardDialog.getEvent().observe(this, Observer { isDiscard ->
-            if(isDiscard){
+            if (isDiscard) {
                 showRatingDialog()
                 ratingDialogAppearingTime = 0
             }
         })
+    }
+
+    override fun initView() {
     }
 
     private fun gotoListPhoto() {
@@ -189,13 +216,14 @@ class HomeActivity : BaseActivity<ActivityHomeBinding, HomeViewModel>() {
                 override fun onPermissionsChecked(multiplePermissionsReport: MultiplePermissionsReport) {
                     if (multiplePermissionsReport.areAllPermissionsGranted()) {
                         PopupManage.getInstance().countInterHomeClick += 1
-                        if (PopupManage.getInstance().checkShowHomeItemClick()) {
-                            AdMobManage.getInstance().showAdsPopup(AdsManager.interstitialAdHome) {
-                                gotoListPhoto()
-                            }
-                        } else {
-                            gotoListPhoto()
-                        }
+//                        if (PopupManage.getInstance().checkShowHomeItemClick()) {
+//                            AdMobManage.getInstance().showAdsPopup(AdsManager.interstitialAdHome) {
+                        gotoListPhoto()
+
+//                            }
+//                        } else {
+//                            gotoListPhoto()
+//                        }
                     }
                     if (multiplePermissionsReport.isAnyPermissionPermanentlyDenied) {
                         SettingDialog.prewedding_showSettingDialog(this@HomeActivity)
@@ -211,9 +239,9 @@ class HomeActivity : BaseActivity<ActivityHomeBinding, HomeViewModel>() {
             }.onSameThread().check()
     }
 
-    override fun initView() {
-
-    }
+//    override fun initView() {
+//
+//    }
 
     @Deprecated("Deprecated in Java", ReplaceWith("finishAffinity()"))
     @SuppressLint("MissingSuperCall")
@@ -223,18 +251,18 @@ class HomeActivity : BaseActivity<ActivityHomeBinding, HomeViewModel>() {
     }
 
 
-    fun getListAppFeature() : List<AppFeatureModel> {
+    fun getListAppFeature(): List<AppFeatureModel> {
         return listOf(
-            AppFeatureModel(R.drawable.ic_filter,getString(R.string.filter_video)),
-            AppFeatureModel(R.drawable.ic_format,getString(R.string.format_video)),
-            AppFeatureModel(R.drawable.ic_mp3,getString(R.string.video_mp3)),
-            AppFeatureModel(R.drawable.ic_audio,getString(R.string.add_audio)),
-            AppFeatureModel(R.drawable.ic_adjust,getString(R.string.adjust_video)),
-            AppFeatureModel(R.drawable.ic_duration,getString(R.string.duration_video)),
-            )
+            AppFeatureModel(R.drawable.ic_filter, getString(R.string.filter_video)),
+            AppFeatureModel(R.drawable.ic_format, getString(R.string.format_video)),
+            AppFeatureModel(R.drawable.ic_mp3, getString(R.string.video_mp3)),
+            AppFeatureModel(R.drawable.ic_audio, getString(R.string.add_audio)),
+            AppFeatureModel(R.drawable.ic_adjust, getString(R.string.adjust_video)),
+            AppFeatureModel(R.drawable.ic_duration, getString(R.string.duration_video)),
+        )
     }
 
-    private fun showInAppReview(){
+    private fun showInAppReview() {
         val manager = ReviewManagerFactory.create(this)
         manager.requestReviewFlow()
             .addOnCompleteListener { task ->

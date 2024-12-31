@@ -188,6 +188,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:banner_light_has_ads="true"
-            app:banner_light_key="@string/key_ads_native_select_photo_view" />
-    </FrameLayout>
+            app:banner_light_key="@string/key_ads_native_onboard_1_1" />
+    </FrameLayout>x
 </RelativeLayout>

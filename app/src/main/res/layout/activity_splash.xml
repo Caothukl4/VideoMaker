@@ -40,12 +40,12 @@
         <ProgressBar
             android:id="@+id/progress"
             style="@style/CustomerHorizontal"
-            android:layout_width="@dimen/_180sdp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_5sdp"
             android:layout_marginBottom="@dimen/_20sdp"
             android:indeterminate="true"
-            android:indeterminateTint="@color/imagepicker_snack_bar_message"
+            android:indeterminateTint="@color/black"
             android:indeterminateTintMode="src_in" />
 
         <com.slideshow.maker.ads.banner.AdsBannerView

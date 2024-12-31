@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/music_list"
     android:layout_width="fill_parent"
     android:layout_height="match_parent"
@@ -34,9 +35,24 @@
     </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerViewHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="5dp"
+        android:layout_marginBottom="@dimen/_5sdp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        />
+
+    <androidx.recyclerview.widget.RecyclerView
         android:paddingHorizontal="@dimen/_17sdp"
         android:id="@+id/music_recyler_view"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        android:layout_height="match_parent"
+        android:minHeight="@dimen/_400sdp"
+        tools:listitem="@layout/item_music"
+        android:background="@color/white"/>
+
 
 </LinearLayout>

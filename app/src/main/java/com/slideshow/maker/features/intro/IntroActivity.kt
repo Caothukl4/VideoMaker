@@ -15,6 +15,7 @@ import com.slideshow.maker.base.viewmodel.NoneViewModel
 import com.slideshow.maker.eventbus.EventBusData
 import com.slideshow.maker.eventbus.RxBus
 import com.slideshow.maker.features.home.HomeActivity
+import com.slideshow.maker.features.home.HomeActivityV2
 import com.slideshow.maker.model.SliderItem
 import com.slideshow.maker.remote.FbRemoteConfig
 import com.slideshow.maker.storage.data.StorageLocal
@@ -41,7 +42,7 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
     }
 
     private fun initAdapterAds() {
-        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING1).isOn || FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING2).isOn || FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING3).isOn ) {
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_1).isOn || FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_2).isOn || FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_3).isOn ) {
             val adsViewAdapter = AdsViewAdapter(this@IntroActivity)
             adsViewAdapter.addFragment(0)
             adsViewAdapter.addFragment(1)
@@ -97,7 +98,7 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
             binding.tvSkip.isEnabled = true
 //            binding.next.setTextColor(Color.BLACK)
 //        }
-        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING1).isOn  && position == 0) {
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_1).isOn  && position == 0) {
             View.VISIBLE
 //            if (NativeUtils_PreloadOnBoarding1.instance?.nativeCustom1 == null) {
 //                binding.viewPagerAds.visibility = View.GONE
@@ -106,7 +107,7 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
 //                    if (NativeUtils_PreloadOnBoarding1.instance?.native1Loaded == true) View.VISIBLE else View.GONE
 //            }
         }
-        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING2).isOn  && position == 1) {
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_2).isOn  && position == 1) {
 //            if (NativeUtils_PreloadOnBoarding2.instance?.nativeCustom1 == null) {
 //                binding.viewPagerAds.visibility = View.GONE
 //            } else if (NativeUtils_PreloadOnBoarding2.instance?.nativeCustom1 != null) {
@@ -116,7 +117,7 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
             View.VISIBLE
 
         }
-        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING3).isOn  && position == 2) {
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_3).isOn  && position == 2) {
 //            if (NativeUtils_PreloadOnBoarding3.instance?.nativeCustom1 == null) {
 //                binding.viewPagerAds.visibility = View.GONE
 //            } else if (NativeUtils_PreloadOnBoarding3.instance?.nativeCustom1 != null) {
@@ -133,7 +134,7 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
         val titleArray = resources.getStringArray(R.array.title_intro)
         val contentArray = resources.getStringArray(R.array.content_intro)
         val list = mutableListOf<SliderItem>()
-        if (!FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING_FULL_SCREAN).isOn ) {
+        if (!FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.FULL_SCREEN_ONBOARDING).isOn ) {
             list.add(SliderItem(R.drawable.bg_intro_four))
             list.add(SliderItem(R.drawable.bg_intro_five))
             list.add(SliderItem(R.drawable.bg_intro_six))
@@ -155,7 +156,7 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
             ) {
                 super.onPageScrolled(position, positionOffset, positionOffsetPixels)
                 if (positionOffset == 0f) {
-                    if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING_FULL_SCREAN).isOn ) {
+                    if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.FULL_SCREEN_ONBOARDING).isOn ) {
                         if (position == 2) {
                             binding.viewPagerAds.visibility = View.GONE
                             binding.bottomHeader.visibility = View.GONE
@@ -220,7 +221,6 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
 
     private fun reloadNativeAd() {
         AdsIntroUtils.instance?.nativeAdsPool?.setOnPoolRefreshedListener {
-            System.out.println("XXXXXXXX_1" + AdsIntroUtils.instance?.nativeAdsPool?.pop())
 //                list[2].nativeAd = AdsIntroUtils.instance?.nativeAdsPool?.pop()
 //                introAdapter.notifyItemChanged(2)
 //                introAdapter.notifyItemChanged(2, list[2])
@@ -257,7 +257,16 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
 
     private fun gotoMain() {
         StorageLocal.put(IntroActivity::class.java.simpleName, true)
-        openActivity(HomeActivity::class.java, true)
+        val locate = StorageLocal.get<String>("countryLocate")
+        if (FbRemoteConfig_v2.IsV1ListCountry.contains(locate.lowercase())) {
+            openActivity(
+                HomeActivity::class.java, true
+            )
+        }else{
+            openActivity(
+                HomeActivityV2::class.java, true
+            )
+        }
     }
 
     private fun setupRoundRectIndicator() {

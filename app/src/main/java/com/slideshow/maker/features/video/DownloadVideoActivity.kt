@@ -170,9 +170,9 @@ class DownloadVideoActivity : BaseActivity<ActivityDownloadVideoBinding, NoneVie
         if (!remoteConfig.isNativeResult) {
             binding.itemAds.removeAllViews()
         }
-        if (find_remoteConfig_ad(AdConfig.REWARD_SAVE_VIDEO).isOn) {
+        if (find_remoteConfig_ad(AdConfig.SAVE_VIDEO_REWARD).isOn) {
             RewardManage.getInstance().onReset()
-//            RewardManage.getInstance().loadVideoAds(this, getString(R.string.key_ads_reward_download))
+            RewardManage.getInstance().loadVideoAds(this, getString(R.string.save_video_reward))
         }
     }
 

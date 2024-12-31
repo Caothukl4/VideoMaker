@@ -205,7 +205,7 @@ class NativeUtils_PreloadOnBoarding3 {
                 if (manage == null) {
                     synchronized(NativeUtils_PreloadOnBoarding3::class.java) {
                         if (manage == null) {
-                            ConfigAd = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ONBOARDING3)
+                            ConfigAd = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_3)
                             manage = NativeUtils_PreloadOnBoarding3()
                             manage?.init()
                         }

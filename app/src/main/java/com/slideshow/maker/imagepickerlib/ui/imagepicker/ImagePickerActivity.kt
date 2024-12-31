@@ -49,6 +49,8 @@ import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
 import com.slideshow.maker.features.home.HomeActivity
+import com.slideshow.maker.features.home.HomeActivityV2
+import com.slideshow.maker.storage.data.StorageLocal
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ImagepickerActivityImagepickerBinding
 
@@ -216,9 +218,17 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
             finishPickImages(config.selectedImages)
         }
         // đoạn này cmt lại được
-        val intent = Intent(this, HomeActivity::class.java)
-        startActivity(intent)
-        finish()
+        val locate = StorageLocal.get<String>("countryLocate")
+        if (FbRemoteConfig_v2.IsV1ListCountry.contains(locate.lowercase())) {
+            val intent = Intent(this, HomeActivity::class.java)
+            startActivity(intent)
+            finish()
+        }else{
+            val intent = Intent(this, HomeActivityV2::class.java)
+            startActivity(intent)
+            finish()
+        }
+
     }
 
     private fun fetchDataWithPermission() {
@@ -507,9 +517,10 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
 
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
-        if (!FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_SELECT_PHOTO).isOn) {
+        if (!FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ALL_MEDIA_BANNER_COLLAB).isOn) {
             binding.itemAds.removeAllViews()
         }
+
         loadInterstitialAdSelectPhoto()
     }
 
