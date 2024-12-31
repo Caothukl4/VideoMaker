@@ -6,13 +6,16 @@ import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import android.view.View
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.slideshow.maker.ads.AdsAppListener
 import com.slideshow.maker.ads.natip.NativeSmallViewLight
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.base.viewmodel.NoneViewModel
 import com.slideshow.maker.features.home.HomeActivity
+import com.slideshow.maker.features.home.HomeActivityV2
 import com.slideshow.maker.features.language.LanguageActivity
 import com.slideshow.maker.remote.FbRemoteConfig
+import com.slideshow.maker.storage.data.StorageLocal
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ActivitySettingBinding
 
@@ -100,9 +103,22 @@ class SettingActivity : BaseActivity<ActivitySettingBinding, NoneViewModel>() {
 //        }
 
         binding.back.setOnClickListener {
-            val intent = Intent(this,HomeActivity::class.java);
-            startActivity(intent)
-            finish()
+
+            val locate = StorageLocal.get<String>("countryLocate")
+            if (FbRemoteConfig_v2.IsV1ListCountry.contains(locate.lowercase())) {
+                openActivity(
+                    HomeActivity::class.java, true
+                )
+            }else{
+                openActivity(
+                    HomeActivityV2::class.java, true
+                )
+            }
+
+
+//            val intent = Intent(this,HomeActivity::class.java);
+//            startActivity(intent)
+//            finish()
         }
     }
 

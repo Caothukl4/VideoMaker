@@ -114,6 +114,11 @@
             android:screenOrientation="portrait"
             tools:ignore="DiscouragedApi,LockedOrientationActivity" />
         <activity
+            android:name="com.slideshow.maker.features.home.HomeActivityV2"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+        <activity
             android:name="com.slideshow.maker.features.setting.SettingActivity"
             android:exported="true"
             android:screenOrientation="portrait"

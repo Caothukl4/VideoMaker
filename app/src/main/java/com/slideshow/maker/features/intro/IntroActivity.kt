@@ -15,6 +15,7 @@ import com.slideshow.maker.base.viewmodel.NoneViewModel
 import com.slideshow.maker.eventbus.EventBusData
 import com.slideshow.maker.eventbus.RxBus
 import com.slideshow.maker.features.home.HomeActivity
+import com.slideshow.maker.features.home.HomeActivityV2
 import com.slideshow.maker.model.SliderItem
 import com.slideshow.maker.remote.FbRemoteConfig
 import com.slideshow.maker.storage.data.StorageLocal
@@ -256,7 +257,16 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
 
     private fun gotoMain() {
         StorageLocal.put(IntroActivity::class.java.simpleName, true)
-        openActivity(HomeActivity::class.java, true)
+        val locate = StorageLocal.get<String>("countryLocate")
+        if (FbRemoteConfig_v2.IsV1ListCountry.contains(locate.lowercase())) {
+            openActivity(
+                HomeActivity::class.java, true
+            )
+        }else{
+            openActivity(
+                HomeActivityV2::class.java, true
+            )
+        }
     }
 
     private fun setupRoundRectIndicator() {

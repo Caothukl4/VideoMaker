@@ -39,6 +39,7 @@ import com.slideshow.maker.ads.popup.PopupSplashManage
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.base.viewmodel.NoneViewModel
 import com.slideshow.maker.features.home.HomeActivity
+import com.slideshow.maker.features.home.HomeActivityV2
 import com.slideshow.maker.features.intro.AdsIntroUtils
 import com.slideshow.maker.features.intro.IntroActivity
 import com.slideshow.maker.features.language.LanguageActivity
@@ -257,9 +258,18 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
         val isIntro: Boolean? = StorageLocal.get(IntroActivity::class.java.simpleName, false)
 
         if (isIntro == true) {
-            openActivity(
-                HomeActivity::class.java, true
-            )
+           val locate = StorageLocal.get<String>("countryLocate")
+            if (FbRemoteConfig_v2.IsV1ListCountry.contains(locate.lowercase())) {
+                openActivity(
+                    HomeActivity::class.java, true
+                )
+            }else{
+                openActivity(
+                    HomeActivityV2::class.java, true
+                )
+            }
+
+
         } else {
             openActivity(LanguageActivity::class.java, true)
         }

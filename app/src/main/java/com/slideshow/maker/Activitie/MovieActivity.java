@@ -200,12 +200,19 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
 
         stringArrayList = getIntent().getExtras().getStringArrayList("PHOTO");
-        int[] iArr = {R.raw.song1, R.raw.song2, R.raw.song3, R.raw.song4, R.raw.song5, R.raw.song6, R.raw.song7, R.raw.song8, R.raw.song9, R.raw.song10, R.raw.song11, R.raw.song12, R.raw.song6, R.raw.song13};
+        int[] iArr = {R.raw.song1, R.raw.song2, R.raw.song3, R.raw.song4, R.raw.song5, R.raw.song6, R.raw.song7, R.raw.song8, R.raw.song9, R.raw.song10, R.raw.song11, R.raw.song12,
+                R.raw.cere8,R.raw.cere1,R.raw.cere2,R.raw.cere3,R.raw.cere4,R.raw.cere5,R.raw.cere6,R.raw.cere7,
+                R.raw.birth1,R.raw.birth2,R.raw.birth3,R.raw.birth4,R.raw.birth5,R.raw.birth6,
+                R.raw.trend1,R.raw.trend2,R.raw.trend3,R.raw.trend4,R.raw.trend5,R.raw.trend6,R.raw.trend7,R.raw.trend8,R.raw.trend9,R.raw.trend10,R.raw.trend11,R.raw.trend12,
+                R.raw.new1,R.raw.new2,R.raw.new3,R.raw.new4,
+                R.raw.chill1,R.raw.chill2,R.raw.chill3,R.raw.chill4,R.raw.chill5,R.raw.chill6,R.raw.chill7,R.raw.chill8,
+                R.raw.love1, R.raw.love2, R.raw.love3, R.raw.love4, R.raw.love5, R.raw.love6
+        };
         for (int i = 0; i < iArr.length; i++) {
             this.prewedding_path = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS).getAbsolutePath() + "/StoryMaker";
             File file = new File(this.prewedding_path);
             if (file.mkdirs() || file.isDirectory()) {
-                String str = i + ".m4r";
+                String str = (i+1) + ".m4r";
                 try {
                     CopyRAWtoSDCard(iArr[i], this.prewedding_path + File.separator + str);
                 } catch (IOException e) {
@@ -822,6 +829,8 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                     Log.d("onPrepare", "Music OK");
                 }
             });
+        }else {
+            this.prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer.pause();
         }
     }
 
@@ -853,11 +862,11 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         if (id == R.id.btnBack) {
             onBackPressed();
         } else if (id == R.id.btnFinish) {
-            openActivity(MovieResuilt_Activity.class);
-            gotoResuiltActivity();
+//            openActivity(MovieResuilt_Activity.class);
+//            gotoResuiltActivity();
 
 
-//            saveVideo();
+            saveVideo();
         } else if (id == R.id.gl_texture) {
             this.prewedding_handler.removeCallbacks(this.alphaRunnable);
             this.prewedding_controlContainer.setAlpha(1.0f);
@@ -912,60 +921,233 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         String packageName = getPackageName();
         switch (i) {
             case 0:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song1);
-                this.prewedding_musicPath = this.prewedding_path + File.separator + "0.m4r";
+                this.prewedding_mMusicUri = null;
+                this.prewedding_musicPath =null;
                 return;
             case 1:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song2);
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song1);
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "1.m4r";
                 return;
             case 2:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song3);
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song2);
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "2.m4r";
                 return;
             case 3:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song4);
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song3);
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "3.m4r";
                 return;
             case 4:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song5);
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song4);
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "4.m4r";
                 return;
             case 5:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song6);
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song5);
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "5.m4r";
                 return;
             case 6:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song7);
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song6);
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "6.m4r";
                 return;
             case 7:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song8);
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song7);
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "7.m4r";
                 return;
             case 8:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song9);
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song8);
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "8.m4r";
                 return;
             case 9:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song10);
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song9);
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "9.m4r";
                 return;
             case 10:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song11);
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song10);
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "10.m4r";
                 return;
             case 11:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song12);
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song11);
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "11.m4r";
                 return;
             case 12:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song6);
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song12);
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "12.m4r";
                 return;
+
             case 13:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song13);
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.cere8);
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "13.m4r";
+                return;
+            case 14:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.cere1);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "14.m4r";
+                return;
+            case 15:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.cere2);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "15.m4r";
+                return;
+            case 16:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.cere3);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "16.m4r";
+                return;
+            case 17:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.cere4);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "17.m4r";
+                return;
+            case 18:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.cere5);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "18.m4r";
+                return;
+            case 19:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.cere6);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "19.m4r";
+                return;
+            case 20:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.cere7);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "20.m4r";
+                return;
+            case 21:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.birth1);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "21.m4r";
+                return;
+            case 22:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.birth2);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "22.m4r";
+                return;
+            case 23:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.birth3);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "23.m4r";
+                return;
+            case 24:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.birth4);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "24.m4r";
+                return;
+            case 25:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.birth5);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "25.m4r";
+                return;
+            case 26:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.birth6);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "26.m4r";
+                return;
+            case 27:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.trend1);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "27.m4r";
+                return;
+            case 28:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.trend2);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "28.m4r";
+                return;
+            case 29:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.trend3);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "29.m4r";
+                return;
+            case 30:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.trend4);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "30.m4r";
+                return;
+            case 31:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.trend5);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "31.m4r";
+                return;
+            case 32:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.trend6);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "32.m4r";
+                return;
+            case 33:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.trend7);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "33.m4r";
+                return;
+            case 34:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.trend8);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "34.m4r";
+                return;
+            case 35:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.trend9);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "35.m4r";
+                return;
+            case 36:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.trend10);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "36.m4r";
+                return;
+            case 37:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.trend11);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "37.m4r";
+                return;
+            case 38:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.trend12);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "38.m4r";
+                return;
+            case 39:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.new1);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "39.m4r";
+                return;
+            case 40:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.new2);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "40.m4r";
+                return;
+            case 41:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.new3);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "41.m4r";
+                return;
+            case 42:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.new4);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "42.m4r";
+                return;
+            case 43:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.chill1);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "43.m4r";
+                return;
+            case 44:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.chill2);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "44.m4r";
+                return;
+            case 45:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.chill3);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "45.m4r";
+                return;
+            case 46:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.chill4);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "46.m4r";
+                return;
+            case 47:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.chill5);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "47.m4r";
+                return;
+            case 48:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.chill6);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "48.m4r";
+                return;
+            case 49:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.chill7);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "49.m4r";
+                return;
+            case 50:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.chill8);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "50.m4r";
+                return;
+            case 51:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.love1);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "51.m4r";
+                return;
+            case 52:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.love2);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "52.m4r";
+                return;
+            case 53:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.love3);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "53.m4r";
+                return;
+            case 54:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.love4);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "54.m4r";
+                return;
+            case 55:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.love5);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "55.m4r";
+                return;
+            case 56:
+                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.love6);
+                this.prewedding_musicPath = this.prewedding_path + File.separator + "56.m4r";
                 return;
 
             default:

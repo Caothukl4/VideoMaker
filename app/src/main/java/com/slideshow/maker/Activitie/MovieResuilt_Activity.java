@@ -199,7 +199,7 @@ public class MovieResuilt_Activity extends BaseSplitActivity implements View.OnC
 
 
         stringArrayList = getIntent().getExtras().getStringArrayList("PHOTO");
-        int[] iArr = {R.raw.song1, R.raw.song2, R.raw.song3, R.raw.song4, R.raw.song5, R.raw.song6, R.raw.song7, R.raw.song8, R.raw.song9, R.raw.song10, R.raw.song11, R.raw.song12, R.raw.song6, R.raw.song13};
+        int[] iArr = {R.raw.song1, R.raw.song2, R.raw.song3, R.raw.song4, R.raw.song5, R.raw.song6, R.raw.song7, R.raw.song8, R.raw.song9, R.raw.song10, R.raw.song11, R.raw.song12, R.raw.song6};
         for (int i = 0; i < iArr.length; i++) {
             this.prewedding_path = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS).getAbsolutePath() + "/StoryMaker";
             File file = new File(this.prewedding_path);
@@ -954,10 +954,7 @@ public class MovieResuilt_Activity extends BaseSplitActivity implements View.OnC
                 this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song6);
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "12.m4r";
                 return;
-            case 13:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song13);
-                this.prewedding_musicPath = this.prewedding_path + File.separator + "13.m4r";
-                return;
+
 
             default:
         }

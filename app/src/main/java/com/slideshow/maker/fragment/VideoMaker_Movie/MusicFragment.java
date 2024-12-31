@@ -148,13 +148,63 @@ public class MusicFragment extends Fragment {
         prewedding_arrayList.add(new MusicType(R.drawable.vb_beach, "BEACH","DEF",10));
         prewedding_arrayList.add(new MusicType(R.drawable.vb_summer, "SUMMER","DEF",11));
         prewedding_arrayList.add(new MusicType(R.drawable.vb_travel, "TRAVEL","DEF",12));
-        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "HAPPY","DEF",13));
+//        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "HAPPY","DEF",13));
 
+//new song
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Shinning","CEREMONY",13));
 
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Winner","CEREMONY",14));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Award","CEREMONY",15));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Celebrate","CEREMONY",16));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Your time","CEREMONY",17));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Moment","CEREMONY",18));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Champion","CEREMONY",19));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Happy","CEREMONY",20));
+// BIRTHDAY
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Your day","BIRTHDAY",21));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Happy Birthday","BIRTHDAY",22));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Let's celebrate","BIRTHDAY",23));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "It's your birthday","BIRTHDAY",24));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Happy Birthday to you","BIRTHDAY",25));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Birthday Song","BIRTHDAY",26));
 
+// TRENDING
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Something cute","TRENDING",27));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Cute Song","TRENDING",28));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Please Please Please","TRENDING",29));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Look What You Made Me Do","TRENDING",30));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Look What You Made Me Do 2","TRENDING",31));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Espresso","TRENDING",32));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Die With A Smile","TRENDING",33));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Build a B","TRENDING",34));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Bird of Feather","TRENDING",35));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "APT","TRENDING",36));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "APT2","TRENDING",37));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "We cant be friends","TRENDING",38));
 
-        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "NEWSONG","CEREMONY",14));
+// NEWYEAR
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Most beautiful time of the year","NEWYEAR",39));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "New Begin","NEWYEAR",40));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "New Year's Day","NEWYEAR",41));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Happy New Year","NEWYEAR",42));
 
+// CHILLS
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Chill song","CHILLS",43));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Night","CHILLS",44));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Sunny","CHILLS",45));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Lofi","CHILLS",46));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Rainy day","CHILLS",47));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "On a date","CHILLS",48));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Glass","CHILLS",49));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Cute Song","CHILLS",50));
+
+// LOVE
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Too Sweet","LOVE",51));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Sweet but Psycho","LOVE",52));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Die With A Smile","LOVE",53));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Bird of Feather","LOVE",54));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "At My Worst","LOVE",55));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "At My Worst2","LOVE",56));
 
 
 
