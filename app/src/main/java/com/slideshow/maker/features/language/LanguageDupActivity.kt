@@ -74,7 +74,7 @@ class LanguageDupActivity : BaseActivity<ActivityLanguageDupBinding, LanguageVie
         try {
             val nativeCustomView: NativeSmallViewLight? =
                 NativeUtils_PreloadLanguage.instance?.nativeCustom1 ?: NativeUtils_PreloadLanguage.instance?.nativeCustom2
-                ?: NativeUtils_PreloadLanguage.instance?.nativeCustom3
+                ?: NativeUtils_PreloadLanguage.instance?.nativeCustom3?:null
             if (nativeCustomView == null) {
                 binding.bannerAds.visibility = View.GONE
                 return

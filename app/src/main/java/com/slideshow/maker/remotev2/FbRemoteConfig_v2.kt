@@ -28,7 +28,9 @@ enum class AdConfig(val configName: String) {
     VIDEO_EDIT_BANNER("video_edit_banner"),
     SAVE_VIDEO_REWARD("save_video_reward"),
     STUIO_NATIVE("studio_native"),
-    APP_RESUME_APP_OPEN("app_resume_app_open");
+    APP_RESUME_APP_OPEN("app_resume_app_open"),
+    HOME_NATIVE("home_native"),
+    SAVE_NATIVE("Popup_Save_native");
 
     // Constructor to get the configName
     companion object {

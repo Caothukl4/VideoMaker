@@ -6,7 +6,9 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Looper
 import android.util.Log
+import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import androidx.lifecycle.Observer
 import com.google.android.play.core.review.ReviewManagerFactory
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
@@ -17,7 +19,11 @@ import com.karumi.dexter.PermissionToken
 import com.karumi.dexter.listener.PermissionRequest
 import com.karumi.dexter.listener.multi.MultiplePermissionsListener
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
+import com.slideshow.maker.ads.natip.NativeSmallViewLight
 import com.slideshow.maker.ads.natip.NativeVideoCreationView
+import com.slideshow.maker.ads.nativev2.AdsNativeListener
+import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadOnBoarding1
+import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadOnBoarding3
 import com.slideshow.maker.ads.popup.PopupManage
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.dialog.PhotoDiscardDialog
@@ -37,15 +43,14 @@ import com.slideshow.maker.model.VideoModel
 import com.slideshow.maker.storage.VideoStoreManager
 import com.slideshow.maker.storage.data.StorageLocal
 import com.triple.photo.video.maker.R
-import com.triple.photo.video.maker.databinding.ActactivityMainBinding
 import com.triple.photo.video.maker.databinding.ActivityHomeBinding
 import com.triple.photo.video.maker.databinding.ActivityHomeV2Binding
-import com.triple.photo.video.maker.databinding.ActivitySplashBinding
 
 
 class HomeActivity : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
 
     private var ratingDialogAppearingTime = 1
+    private var locate = ""
     private lateinit var nativeCreateSuccess: NativeVideoCreationView
 
     private val recentProjectImageAdapter: RecentProjectImageAdapter by lazy {
@@ -83,7 +88,7 @@ class HomeActivity : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Chuyển đổi sang binding khác
-        val locate = StorageLocal.get<String>("countryLocate")
+         locate = StorageLocal.get<String>("countryLocate")
         if(FbRemoteConfig_v2.IsV1ListCountry.contains(locate.lowercase())){
             changeBinding(ActivityHomeBinding::class.java)
         }
@@ -118,6 +123,49 @@ class HomeActivity : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             binding.bottomAds.removeAllViews()
 
         }
+        if(!FbRemoteConfig_v2.IsV1ListCountry.contains(locate.lowercase()) && FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn){
+            binding.bannerAds.addView(
+                LayoutInflater.from(this).inflate(R.layout.item_loading_native_light, null)
+            )
+            binding.bannerAds.visibility = View.VISIBLE
+
+            NativeUtils_PreloadOnBoarding1.instance?.loadAdsCustomNativeNshow(
+                getString(R.string.AM_home_native_1),
+                getString(R.string.AM_home_native_2),
+                getString(R.string.AM_home_native_3),object :
+                    AdsNativeListener {
+                    override fun onLoaded(
+                        isLoaded: Boolean,
+                        nativeCustom: NativeSmallViewLight?
+                    ) {
+                        if (isLoaded) {
+                            if (nativeCustom != null) {
+                                if (nativeCustom.parent != null) {
+                                    (nativeCustom.parent as? ViewGroup)?.removeView(nativeCustom)
+                                }
+                                binding.bannerAds.removeAllViews()
+                                binding.bannerAds.addView(nativeCustom)
+                                // Ensure that it doesn't have a parent before adding it to the new ViewGroup
+                            }
+                        }   else{
+                            if (nativeCustom != null) {
+                                if (nativeCustom.parent != null) {
+                                    (nativeCustom.parent as? ViewGroup)?.removeView(nativeCustom)
+                                }
+                                binding.bannerAds.removeAllViews()
+                                // Ensure that it doesn't have a parent before adding it to the new ViewGroup
+                            }
+                            binding.bannerAds.visibility = View.GONE
+                        }
+
+                    }
+
+                    override fun onClick() {
+
+                    }
+
+                })
+        }
         Log.d("AdsDebug", "Loading ads in HomeActivity")
     }
 
@@ -142,20 +190,20 @@ class HomeActivity : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             createNewProject()
 
         }
-        binding.musicEd.setOnClickListener {
-//            AdMobManage.getInstance().showAdsPopup(
-//                interstitialAdSelectPhoto
-//            ) {
+        binding.musicEd?.setOnClickListener {
+    //            AdMobManage.getInstance().showAdsPopup(
+    //                interstitialAdSelectPhoto
+    //            ) {
             createNewProject()
-//            }
+    //            }
         }
 
-        binding.filterVideo.setOnClickListener {
-//            AdMobManage.getInstance().showAdsPopup(
-//                interstitialAdSelectPhoto
-//            ) {
+        binding.filterVideo?.setOnClickListener {
+    //            AdMobManage.getInstance().showAdsPopup(
+    //                interstitialAdSelectPhoto
+    //            ) {
             createNewProject()
-//            }
+    //            }
         }
 
         binding.btnCreateProject.setOnClickListener {

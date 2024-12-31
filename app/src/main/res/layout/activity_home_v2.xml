@@ -43,7 +43,7 @@
             android:id="@+id/btn_chucnang"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_25sdp"
+            android:layout_marginTop="@dimen/_10sdp"
             android:clipChildren="false"
             android:clipToPadding="false"
             android:gravity="bottom"
@@ -57,7 +57,6 @@
                 android:layout_width="@dimen/_285sdp"
                 android:layout_height="@dimen/_120sdp"
                 android:layout_gravity="center_horizontal"
-                android:layout_marginBottom="@dimen/_10sdp"
                 android:background="@drawable/color_btnplus_home"
                 android:clipChildren="false"
                 android:clipToPadding="false">
@@ -69,7 +68,8 @@
 
                     android:clipChildren="false"
                     android:clipToPadding="false"
-                    android:paddingBottom="@dimen/_5sdp">
+                    android:paddingBottom="@dimen/_5sdp"
+                    >
 
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:id="@+id/iconCreate"
@@ -171,7 +171,6 @@
                 android:layout_width="@dimen/_285sdp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:layout_marginBottom="@dimen/_10sdp"
                 android:gravity="center"
 
                 android:orientation="horizontal"
@@ -180,7 +179,7 @@
                 <FrameLayout
                     android:id="@+id/filterVideo"
                     android:layout_width="0dp"
-                    android:layout_height="@dimen/_90sdp"
+                    android:layout_height="@dimen/_80sdp"
                     android:layout_marginEnd="@dimen/_5sdp"
                     android:layout_weight="3"
                     android:background="@drawable/color_btn_blink">
@@ -247,8 +246,7 @@
                 <FrameLayout
                     android:id="@+id/btnCreateProject"
                     android:layout_width="0dp"
-                    android:layout_height="@dimen/_90sdp"
-                    android:layout_marginEnd="@dimen/_5sdp"
+                    android:layout_height="@dimen/_80sdp"
                     android:layout_weight="2"
                     android:background="@drawable/color_btn">
 
@@ -329,13 +327,15 @@
 
         <FrameLayout
             android:id="@+id/bannerAds"
-            android:layout_width="match_parent"
-
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/_10sdp"
+            android:layout_width="@dimen/_285sdp"
+            android:layout_height="0dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/btn_chucnang" />
+            android:layout_marginBottom="5dp"
+            android:visibility="gone"
+            app:layout_constraintTop_toBottomOf="@+id/btn_chucnang"
+            app:layout_constraintBottom_toTopOf="@+id/btn_chucnang2"
+            />
 
         <LinearLayout
             android:id="@+id/btn_chucnang2"
@@ -343,10 +343,12 @@
             android:layout_height="@dimen/_60sdp"
             android:background="@drawable/clolor_btn_long"
             android:weightSum="5"
+            android:layout_marginTop="@dimen/_10sdp"
+            app:layout_constraintTop_toBottomOf="@+id/bannerAds"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-
-            app:layout_constraintTop_toBottomOf="@+id/bannerAds">
+app:layout_constraintBottom_toTopOf="@+id/trending_header"
+            >
 
             <FrameLayout
                 android:id="@+id/filter_Video"
@@ -373,6 +375,8 @@
                     android:focusable="false"
                     android:focusableInTouchMode="false"
                     android:text="@string/filter_video"
+                    android:textAlignment="center"
+android:maxLines="1"
                     android:textColor="@color/white"
                     android:textSize="@dimen/_8sdp"
                     android:textStyle="bold" />
@@ -403,7 +407,8 @@
                     android:focusable="false"
                     android:focusableInTouchMode="false"
                     android:text="@string/format_video"
-                    android:textColor="@color/white"
+                    android:textAlignment="center"
+                    android:maxLines="1"                    android:textColor="@color/white"
                     android:textSize="@dimen/_8sdp"
                     android:textStyle="bold" />
             </FrameLayout>
@@ -432,7 +437,8 @@
                     android:clickable="false"
                     android:focusable="false"
                     android:focusableInTouchMode="false"
-
+                    android:textAlignment="center"
+                    android:maxLines="1"
                     android:text="@string/music_edit"
                     android:textColor="@color/white"
                     android:textSize="@dimen/_8sdp"
@@ -465,6 +471,8 @@
                     android:clickable="false"
                     android:focusable="false"
                     android:focusableInTouchMode="false"
+                    android:textAlignment="center"
+                    android:maxLines="1"
 
                     android:text="@string/studio"
                     android:textColor="@color/white"
@@ -497,7 +505,8 @@
                     android:clickable="false"
                     android:focusable="false"
                     android:focusableInTouchMode="false"
-
+                    android:textAlignment="center"
+                    android:maxLines="1"
                     android:text="@string/studio"
                     android:textColor="@color/white"
                     android:textSize="@dimen/_8sdp"
@@ -513,7 +522,9 @@
             android:layout_marginBottom="@dimen/_10sdp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-app:layout_constraintBottom_toTopOf="@+id/trending_main">
+            app:layout_constraintBottom_toTopOf="@+id/trending_main"
+            >
+
             <ImageView
                 android:id="@+id/trendingblock"
                 android:layout_width="wrap_content"
@@ -535,95 +546,110 @@ app:layout_constraintBottom_toTopOf="@+id/trending_main">
         </RelativeLayout>
 
         <LinearLayout
-            android:id="@id/trending_main"
+            android:id="@+id/trending_main"
+
             android:layout_width="@dimen/_285sdp"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_10sdp"
             android:weightSum="4"
-            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/trending_header">
+            app:layout_constraintBottom_toBottomOf="parent">
+
 
             <RelativeLayout
                 android:layout_width="0dp"
-                android:layout_height="@dimen/_120sdp"
+                android:layout_height="wrap_content"
                 android:layout_margin="@dimen/_5sdp"
                 android:layout_weight="1">
 
                 <ImageView
+                    android:id="@+id/trending_img1"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-
+                    android:layout_height="@dimen/_70sdp"
+                    android:scaleType="centerCrop"
                     android:src="@drawable/trending1" />
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_below="@+id/trending_img1"
+                    android:layout_centerInParent="true"
                     android:text="Snow"
                     android:textColor="@color/colorPrimary"
                     android:textSize="@dimen/_15sdp"
-                    android:layout_alignParentBottom="true"
-                    android:layout_centerInParent="true"
                     android:textStyle="bold" />
-            </RelativeLayout>       <RelativeLayout
+            </RelativeLayout>
+
+            <RelativeLayout
                 android:layout_width="0dp"
-                android:layout_height="@dimen/_120sdp"
+                android:layout_height="wrap_content"
                 android:layout_margin="@dimen/_5sdp"
                 android:layout_weight="1">
 
                 <ImageView
+                    android:id="@+id/trending_img2"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="@dimen/_70sdp"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/trending2" />
 
-                    android:src="@drawable/trending1" />
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Snow"
+                    android:layout_below="@+id/trending_img2"
+                    android:layout_centerInParent="true"
+                    android:text="Walden"
                     android:textColor="@color/colorPrimary"
                     android:textSize="@dimen/_15sdp"
-                    android:layout_alignParentBottom="true"
-                    android:layout_centerInParent="true"
                     android:textStyle="bold" />
-            </RelativeLayout>       <RelativeLayout
+            </RelativeLayout>
+
+            <RelativeLayout
                 android:layout_width="0dp"
-                android:layout_height="@dimen/_120sdp"
+                android:layout_height="wrap_content"
                 android:layout_margin="@dimen/_5sdp"
                 android:layout_weight="1">
 
                 <ImageView
+                    android:id="@+id/trending_img3"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="@dimen/_70sdp"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/trending3" />
 
-                    android:src="@drawable/trending1" />
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Snow"
+                    android:layout_below="@+id/trending_img3"
+                    android:layout_centerInParent="true"
+                    android:text="Lut 2"
                     android:textColor="@color/colorPrimary"
                     android:textSize="@dimen/_15sdp"
-                    android:layout_alignParentBottom="true"
-                    android:layout_centerInParent="true"
                     android:textStyle="bold" />
-            </RelativeLayout>       <RelativeLayout
+            </RelativeLayout>
+
+            <RelativeLayout
                 android:layout_width="0dp"
-                android:layout_height="@dimen/_120sdp"
+                android:layout_height="wrap_content"
                 android:layout_margin="@dimen/_5sdp"
                 android:layout_weight="1">
 
                 <ImageView
+                    android:id="@+id/trending_img4"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="@dimen/_70sdp"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/trending4" />
 
-                    android:src="@drawable/trending1" />
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Snow"
+                    android:layout_below="@+id/trending_img4"
+                    android:layout_centerInParent="true"
+                    android:text="Lut 5"
                     android:textColor="@color/colorPrimary"
                     android:textSize="@dimen/_15sdp"
-                    android:layout_alignParentBottom="true"
-                    android:layout_centerInParent="true"
                     android:textStyle="bold" />
             </RelativeLayout>
 

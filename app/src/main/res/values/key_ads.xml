@@ -91,6 +91,12 @@
     <string name="app_resume_app_open" translatable="false">ca-app-pub-9407055650066012/1097432628</string>//done
 
 
+    <string name="AM_home_native_1" translatable="false">ca-app-pub-9407055650066012/9877192340</string>//done
+    <string name="AM_home_native_2" translatable="false">ca-app-pub-9407055650066012/8280173674</string>//done
+    <string name="AM_home_native_3" translatable="false">ca-app-pub-9407055650066012/9108967781</string>//done
+    <string name="AM_Popup_Save_native" translatable="false">ca-app-pub-9407055650066012/3311783991</string>//done
+
+
 </resources>
 
 
