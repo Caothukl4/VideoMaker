@@ -135,7 +135,21 @@ public class MusicFragment extends Fragment {
         this.prewedding_recyclerMusic.setHasFixedSize(true);
         this.prewedding_recyclerMusic.setLayoutManager(new LinearLayoutManager(getActivity(),RecyclerView.VERTICAL, false));
         prewedding_arrayList = new ArrayList();
+        prewedding_arrayList.add(new MusicType(R.drawable.avb_bg_birth1, "NONE","DEF",0));
 
+// TRENDING
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Something cute","TRENDING",27));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Cute Song","TRENDING",28));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Please Please Please","TRENDING",29));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Look What You Made Me Do","TRENDING",30));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Look What You Made Me Do 2","TRENDING",31));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Espresso","TRENDING",32));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Die With A Smile","TRENDING",33));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Build a B","TRENDING",34));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Bird of Feather","TRENDING",35));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "APT","TRENDING",36));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "APT2","TRENDING",37));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "We cant be friends","TRENDING",38));
 //new song
         prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Shinning","CEREMONY",13));
 
@@ -154,21 +168,7 @@ public class MusicFragment extends Fragment {
         prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Happy Birthday to you","BIRTHDAY",25));
         prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Birthday Song","BIRTHDAY",26));
 
-// TRENDING
-        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Something cute","TRENDING",27));
-        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Cute Song","TRENDING",28));
-        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Please Please Please","TRENDING",29));
-        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Look What You Made Me Do","TRENDING",30));
-        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Look What You Made Me Do 2","TRENDING",31));
-        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Espresso","TRENDING",32));
-        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Die With A Smile","TRENDING",33));
-        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Build a B","TRENDING",34));
-        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Bird of Feather","TRENDING",35));
-        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "APT","TRENDING",36));
-        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "APT2","TRENDING",37));
-        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "We cant be friends","TRENDING",38));
 //An do
-        prewedding_arrayList.add(new MusicType(R.drawable.avb_bg_birth1, "NONE","DEF",0));
         prewedding_arrayList.add(new MusicType(R.drawable.avb_bg_birth1, "Love","DEF",1));
         prewedding_arrayList.add(new MusicType(R.drawable.avb_bg_birth2, "Happy","DEF",2));
         prewedding_arrayList.add(new MusicType(R.drawable.avb_bg_birth3, "TRAVEL","DEF",3));
