@@ -505,6 +505,8 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         setTabsEnabled(false);
 
         if (createdNameVideoLayoutpa.getVisibility() != View.VISIBLE) {
+            binding.bannerAds.setVisibility(View.GONE);
+
             createdNameVideoLayoutpa.setVisibility(View.VISIBLE);
             binding.createNameVideo.exitName.setOnClickListener(v -> {
 //                createdNameVideoLayoutpa.setVisibility(View.GONE);
@@ -528,6 +530,8 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                         findViewById(R.id.btnBack).setEnabled(true);
                         // Kích hoạt lại các tab sau khi lưu xong
                         setTabsEnabled(true);
+                        binding.bannerAds.setVisibility(View.VISIBLE);
+
                     });
 
                 } else {
@@ -544,6 +548,27 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 // Kích hoạt lại các tab nếu người dùng hủy
                 setTabsEnabled(true);
             });
+            binding.createNameVideo.bannerAds.setConfig_ad(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SAVE_NATIVE));
+//            binding.createNameVideo.bannerAds.keyAds = getString(R.string.AM_Popup_Save_native);
+            binding.createNameVideo.bannerAds.loadAds();
+            binding.createNameVideo.bannerAds.setAdListener(new AdsAppListener(){
+
+                @Override
+                public void onLoaded(boolean isLoaded) {
+                    if(!isLoaded){
+                        binding.createNameVideo.bannerAds.setVisibility(View.GONE);
+                    }else{
+                        binding.bannerAds.setVisibility(View.VISIBLE);
+
+                    }
+                }
+
+                @Override
+                public void onClick() {
+
+                }
+            });
+
         }
     }
 

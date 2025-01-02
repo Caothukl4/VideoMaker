@@ -75,8 +75,16 @@ class NativeUtils_Home {
 
 
     }
-    fun loadAdsCustomNativeNshow(key1: String, key2: String, key3: String,adListener: AdsNativeListener) {
 
+    var isLoading = false
+    fun loadAdsCustomNativeNshow(
+        key1: String,
+        key2: String,
+        key3: String,
+        adListener: AdsNativeListener
+    ) {
+        if(!isLoading)
+            isLoading = true
         nativeCustom1?.keyAds = key1
         nativeCustom1?.loadAds()
         nativeCustom1?.setAdListener(object : AdsAppListener {
@@ -152,9 +160,8 @@ class NativeUtils_Home {
             native1Loaded = false
             native2Loaded = false
             native3Loaded = false
-
+            isLoading = false
         }, 4000L)
-
 
 
     }
@@ -163,17 +170,17 @@ class NativeUtils_Home {
     private fun init() {
         val context = VideoMakerApp.getInstance().applicationContext
 
-        nativeCustom1 =  NativeSmallViewLight(
+        nativeCustom1 = NativeSmallViewLight(
             context,
             R.layout.layout_native_preview_light,
             R.layout.layout_native_meta_1
         )
-        nativeCustom2 =  NativeSmallViewLight(
+        nativeCustom2 = NativeSmallViewLight(
             context,
             R.layout.layout_native_preview_light,
             R.layout.layout_native_meta_1
         )
-        nativeCustom3 =  NativeSmallViewLight(
+        nativeCustom3 = NativeSmallViewLight(
             context,
             R.layout.layout_native_preview_light,
             R.layout.layout_native_meta_1

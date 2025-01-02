@@ -33,19 +33,37 @@
             android:padding="@dimen/_30sdp"
             tools:ignore="UselessParent">
 
-            <com.makeramen.roundedimageview.RoundedImageView
-                android:layout_width="@dimen/_150sdp"
-                android:layout_height="@dimen/_150sdp"
-                android:layout_marginBottom="8.0dip"
-                android:src="@drawable/ic_bg_name_video"
-                app:riv_corner_radius="@dimen/_10sdp" />
+<!--            <com.makeramen.roundedimageview.RoundedImageView-->
+<!--                android:layout_width="@dimen/_150sdp"-->
+<!--                android:layout_height="@dimen/_150sdp"-->
+<!--                android:layout_marginBottom="8.0dip"-->
+<!--                android:src="@drawable/ic_bg_name_video"-->
+<!--                app:riv_corner_radius="@dimen/_10sdp" />-->
+<!--            <FrameLayout-->
+<!--                android:id="@+id/bannerAds"-->
+<!--                android:layout_width="@dimen/_285sdp"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                app:layout_constraintEnd_toEndOf="parent"-->
+<!--                app:layout_constraintStart_toStartOf="parent"-->
+<!--                android:layout_marginBottom="5dp"-->
+<!--                android:visibility="gone"-->
+<!--                app:layout_constraintTop_toBottomOf="@+id/btn_chucnang"-->
+<!--                app:layout_constraintBottom_toTopOf="@+id/btn_chucnang2"-->
+<!--                />-->
+            <com.slideshow.maker.ads.natip.NativeSmallViewLight
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/bannerAds"
+                app:load_before_ads="false"
+                app:bnv_key_ads="@string/AM_Popup_Save_native"
+                />
+
 
             <com.slideshow.maker.features.widget.TextViewApp
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="-20dp"
                 android:text="@string/label_project_s_name"
-                android:textColor="@color/white"
+                android:textColor="@color/black"
                 android:textSize="14.0sp"
                 android:textStyle="bold" />
 
