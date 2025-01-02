@@ -120,6 +120,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                             nativeCustom: NativeSmallViewLight?
                         ) {
                             if (isLoaded) {
+
                                 if (nativeCustom != null) {
                                     if (nativeCustom.parent != null) {
                                         (nativeCustom.parent as? ViewGroup)?.removeView(nativeCustom)

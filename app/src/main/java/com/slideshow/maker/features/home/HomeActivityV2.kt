@@ -134,6 +134,9 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                             isLoaded: Boolean,
                             nativeCustom: NativeSmallViewLight?
                         ) {
+                            if (isFinishing || isDestroyed) {
+                                return;
+                            }
                             if (isLoaded) {
                                 if (nativeCustom != null) {
                                     if (nativeCustom.parent != null) {

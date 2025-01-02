@@ -3,6 +3,8 @@ package com.slideshow.maker;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.res.Configuration;
+import android.os.Build;
+import android.webkit.WebView;
 
 import androidx.annotation.NonNull;
 import androidx.multidex.MultiDex;
@@ -68,6 +70,13 @@ public class VideoMakerApp extends MultiDexApplication {
 //                            .setAccessToken(correctToken)
                             .setLogLevel(TikTokBusinessSdk.LogLevel.DEBUG);
             TikTokBusinessSdk.initializeSdk(ttConfig);
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            String processName = getProcessName();
+            String packageName = this.getPackageName();
+            if (!packageName.equals(processName)) {
+                WebView.setDataDirectorySuffix(processName);
+            }
         }
         StorageLocal.init(this).build();
         if (StorageLocal.get("countryLocate") == null) {
