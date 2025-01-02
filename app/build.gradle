@@ -32,7 +32,7 @@ android {
         applicationId "video.ichime.photo.video.maker.with.music"
         minSdk 24
         targetSdk 34
-        versionCode 31
+        versionCode 32
         versionName "1.0.30"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -51,9 +51,6 @@ android {
 
     buildTypes {
         release {
-            //com.triple.photo.video.maker
-            //pass: 123456
-            //alias : com.triple.photo.video.maker
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }

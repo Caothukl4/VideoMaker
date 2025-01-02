@@ -135,20 +135,6 @@ public class MusicFragment extends Fragment {
         this.prewedding_recyclerMusic.setHasFixedSize(true);
         this.prewedding_recyclerMusic.setLayoutManager(new LinearLayoutManager(getActivity(),RecyclerView.VERTICAL, false));
         prewedding_arrayList = new ArrayList();
-        prewedding_arrayList.add(new MusicType(R.drawable.avb_bg_birth1, "NONE","DEF",0));
-        prewedding_arrayList.add(new MusicType(R.drawable.avb_bg_birth1, "Love","DEF",1));
-        prewedding_arrayList.add(new MusicType(R.drawable.avb_bg_birth2, "Happy","DEF",2));
-        prewedding_arrayList.add(new MusicType(R.drawable.avb_bg_birth3, "TRAVEL","DEF",3));
-        prewedding_arrayList.add(new MusicType(R.drawable.vb_bg_birth4, "SUMMER","DEF",4));
-        prewedding_arrayList.add(new MusicType(R.drawable.vb_love, "LOVE","DEF",5));
-        prewedding_arrayList.add(new MusicType(R.drawable.vb_friendship, "FRIEND","DEF",6));
-        prewedding_arrayList.add(new MusicType(R.drawable.vb_christmas, "CHRISTMAS","DEF",7));
-        prewedding_arrayList.add(new MusicType(R.drawable.vb_positive, "POSITIVE","DEF",8));
-        prewedding_arrayList.add(new MusicType(R.drawable.vb_movie, "MOVIE","DEF",9));
-        prewedding_arrayList.add(new MusicType(R.drawable.vb_beach, "BEACH","DEF",10));
-        prewedding_arrayList.add(new MusicType(R.drawable.vb_summer, "SUMMER","DEF",11));
-        prewedding_arrayList.add(new MusicType(R.drawable.vb_travel, "TRAVEL","DEF",12));
-//        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "HAPPY","DEF",13));
 
 //new song
         prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Shinning","CEREMONY",13));
@@ -181,6 +167,21 @@ public class MusicFragment extends Fragment {
         prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "APT","TRENDING",36));
         prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "APT2","TRENDING",37));
         prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "We cant be friends","TRENDING",38));
+//An do
+        prewedding_arrayList.add(new MusicType(R.drawable.avb_bg_birth1, "NONE","DEF",0));
+        prewedding_arrayList.add(new MusicType(R.drawable.avb_bg_birth1, "Love","DEF",1));
+        prewedding_arrayList.add(new MusicType(R.drawable.avb_bg_birth2, "Happy","DEF",2));
+        prewedding_arrayList.add(new MusicType(R.drawable.avb_bg_birth3, "TRAVEL","DEF",3));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_bg_birth4, "SUMMER","DEF",4));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_love, "LOVE","DEF",5));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_friendship, "FRIEND","DEF",6));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_christmas, "CHRISTMAS","DEF",7));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_positive, "POSITIVE","DEF",8));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_movie, "MOVIE","DEF",9));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_beach, "BEACH","DEF",10));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_summer, "SUMMER","DEF",11));
+        prewedding_arrayList.add(new MusicType(R.drawable.vb_travel, "TRAVEL","DEF",12));
+//        prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "HAPPY","DEF",13));
 
 // NEWYEAR
         prewedding_arrayList.add(new MusicType(R.drawable.vb_happy, "Most beautiful time of the year","NEWYEAR",39));
