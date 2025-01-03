@@ -66,6 +66,8 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
             if (binding.back.visibility == View.VISIBLE) {
                 languageAdapter.setSelectLang(lang)
                 viewModel.lang = lang
+
+
             } else {
                 val bundle = Bundle()
                 bundle.putInt("selectedLang", pos)

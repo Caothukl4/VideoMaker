@@ -154,7 +154,7 @@ public class NativeSmallViewLight extends RelativeLayout {
             Button cta_btn = adView.findViewById(R.id.ad_call_to_action);
             cta_btn.setBackgroundTintList(ColorStateList.valueOf(ctabackgroundColor));
             cta_btn.setTextColor (ctaTextColor);
-            setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+            adView.findViewById(R.id.ad_unit_content).setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
             pushAdsToViewCustom(nativeAd, adView);
 
             binding.mainAds.removeAllViews();
