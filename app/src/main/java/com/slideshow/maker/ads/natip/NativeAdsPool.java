@@ -29,6 +29,7 @@ import com.google.android.gms.ads.MediaAspectRatio;
 import com.google.android.gms.ads.VideoOptions;
 import com.google.android.gms.ads.nativead.NativeAd;
 import com.google.android.gms.ads.nativead.NativeAdOptions;
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
 import com.triple.photo.video.maker.R;
 
 /**
@@ -59,6 +60,10 @@ public class NativeAdsPool {
 
     public void init(final OnPoolRefreshedListener listener) {
         System.out.println("NativeAdsPool" + 1);
+        if(!FbRemoteConfig_v2.INSTANCE.findKeyConfig(context.getString(R.string.key_native_onboard_full_src_1))){
+            load2(listener);
+            return;
+        }
         AdLoader.Builder builder = new AdLoader.Builder(this.context, context.getString(R.string.key_native_onboard_full_src_1));
         VideoOptions videoOptions = new VideoOptions.Builder().setStartMuted(false).setCustomControlsRequested(true).build();
         NativeAdOptions adOptions = new NativeAdOptions.Builder().setMediaAspectRatio(MediaAspectRatio.PORTRAIT).setVideoOptions(videoOptions).build();
@@ -85,6 +90,10 @@ public class NativeAdsPool {
     }
 public void load2(final OnPoolRefreshedListener listener){
     System.out.println("NativeAdsPool" + 2);
+    if(!FbRemoteConfig_v2.INSTANCE.findKeyConfig(context.getString(R.string.key_native_onboard_full_src_3))){
+        load3(listener);
+        return;
+    }
     AdLoader.Builder builder = new AdLoader.Builder(this.context, context.getString(R.string.key_native_onboard_full_src_2));
     VideoOptions videoOptions = new VideoOptions.Builder().setStartMuted(false).setCustomControlsRequested(true).build();
     NativeAdOptions adOptions = new NativeAdOptions.Builder().setMediaAspectRatio(MediaAspectRatio.PORTRAIT).setVideoOptions(videoOptions).build();
@@ -112,6 +121,9 @@ public void load2(final OnPoolRefreshedListener listener){
 }
 public void load3(final OnPoolRefreshedListener listener){
     System.out.println("NativeAdsPool" + 3);
+    if(!FbRemoteConfig_v2.INSTANCE.findKeyConfig(context.getString(R.string.key_native_onboard_full_src_3))){
+        return;
+    }
     AdLoader.Builder builder = new AdLoader.Builder(this.context, context.getString(R.string.key_native_onboard_full_src_3));
     VideoOptions videoOptions = new VideoOptions.Builder().setStartMuted(false).setCustomControlsRequested(true).build();
     NativeAdOptions adOptions = new NativeAdOptions.Builder().setMediaAspectRatio(MediaAspectRatio.PORTRAIT).setVideoOptions(videoOptions).build();

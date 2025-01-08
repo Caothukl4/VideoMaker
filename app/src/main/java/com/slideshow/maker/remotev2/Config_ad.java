@@ -4,6 +4,8 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.ichime.photo.editor.collage.maker.remote_v2.LayoutTemplateTypeAdapter;
 
+import java.util.List;
+
 public class Config_ad {
     @SerializedName("nameConfig")
     private String nameConfig;
@@ -103,13 +105,21 @@ public class Config_ad {
     public String getDes() {
         return des;
     }
+    private List<KeyAd> keyAds;
 
+    public List<KeyAd> getKeyAds() {
+        return keyAds;
+    }
+
+    public void setKeyAds(List<KeyAd> keyAds) {
+        this.keyAds = keyAds;
+    }
     public void setDes(String des) {
         this.des = des;
     }
     public Config_ad(String nameConfig, boolean isOn, String type, String ctaColor,
-                  int layoutTemplate, String backGroundColor,
-                     String textContentColor, String textCTAColor, String des) {
+                     int layoutTemplate, String backGroundColor,
+                     String textContentColor, String textCTAColor, String des, List<KeyAd> keyAds) {
         this.nameConfig = nameConfig;
         this.isOn = isOn;
         this.type = type;
@@ -119,6 +129,7 @@ public class Config_ad {
         this.textContentColor = textContentColor;
         this.textCTAColor = textCTAColor;
         this.des = des;
+        this.keyAds = keyAds;
     }
 
 }

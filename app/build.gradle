@@ -32,8 +32,8 @@ android {
         applicationId "video.ichime.photo.video.maker.with.music"
         minSdk 24
         targetSdk 34
-        versionCode 36
-        versionName "1.0.30"
+        versionCode 37
+        versionName "1.0.31"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -41,7 +41,7 @@ android {
         }
 
         def formattedDate = new Date().format('yyyy_MM_dd_HH_mm')
-        archivesBaseName = "Marker-${versionName}(${versionCode})_${formattedDate}"
+        archivesBaseName = "Marker-${versionName}(${versionCode})"
 
         ndk {
             abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'

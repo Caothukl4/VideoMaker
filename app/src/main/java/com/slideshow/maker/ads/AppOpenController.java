@@ -117,10 +117,18 @@ public class AppOpenController implements Application.ActivityLifecycleCallbacks
         }
 
         Queue<String> adKeysQueue = new LinkedList<>();
+        if (FbRemoteConfig_v2.INSTANCE.findKeyConfig(key)) {
+            adKeysQueue.add(key);
 
-        adKeysQueue.add(key);
-        adKeysQueue.add(key2);
-        adKeysQueue.add(key3);
+        }
+        if (FbRemoteConfig_v2.INSTANCE.findKeyConfig(key2)) {
+            adKeysQueue.add(key2);
+
+        }
+        if (FbRemoteConfig_v2.INSTANCE.findKeyConfig(key3)) {
+            adKeysQueue.add(key3);
+
+        }
 
 
         loadNextAd(adKeysQueue);
@@ -130,6 +138,8 @@ public class AppOpenController implements Application.ActivityLifecycleCallbacks
         if (adKeysQueue.isEmpty()) {
             System.out.println("DKMMMM_ADS_OPEN: No more ads to load.");
             isLoadAds = false;
+            if (adsInterListener != null) adsInterListener.onAdDismissed();
+
             return;
         }
 
@@ -205,40 +215,40 @@ public class AppOpenController implements Application.ActivityLifecycleCallbacks
 
         isDisableShow = true;
 //        FullScreenDialogManager.getInstance().showDialog(() -> {
-            if (appOpenAd != null && currentActivity != null) {
-                // Only show the ad if the activity is in a valid state
-                if (!currentActivity.isFinishing() && !currentActivity.isDestroyed()) {
-                    appOpenAd.setFullScreenContentCallback(new FullScreenContentCallback() {
-                        @Override
-                        public void onAdDismissedFullScreenContent() {
+        if (appOpenAd != null && currentActivity != null) {
+            // Only show the ad if the activity is in a valid state
+            if (!currentActivity.isFinishing() && !currentActivity.isDestroyed()) {
+                appOpenAd.setFullScreenContentCallback(new FullScreenContentCallback() {
+                    @Override
+                    public void onAdDismissedFullScreenContent() {
 //                            FullScreenDialogManager.getInstance().hideDialog();
-                            appOpenAd = null;
-                            isDisableShow = false;
-                            if (adsInterListener != null) adsInterListener.onAdDismissed();
-                        }
+                        appOpenAd = null;
+                        isDisableShow = false;
+                        if (adsInterListener != null) adsInterListener.onAdDismissed();
+                    }
 
-                        @Override
-                        public void onAdFailedToShowFullScreenContent(@Nullable AdError adError) {
+                    @Override
+                    public void onAdFailedToShowFullScreenContent(@Nullable AdError adError) {
 //                            FullScreenDialogManager.getInstance().hideDialog();
-                            appOpenAd = null;
-                            isDisableShow = false;
-                            if (adsInterListener != null) adsInterListener.onAdDismissed();
+                        appOpenAd = null;
+                        isDisableShow = false;
+                        if (adsInterListener != null) adsInterListener.onAdDismissed();
 
-                        }
+                    }
 
-                        @Override
-                        public void onAdShowedFullScreenContent() {
-                            isDisableShow = true; // Prevent showing again until dismissed
-                        }
-                    });
-                    appOpenAd.show(currentActivity);
-                } else {
+                    @Override
+                    public void onAdShowedFullScreenContent() {
+                        isDisableShow = true; // Prevent showing again until dismissed
+                    }
+                });
+                appOpenAd.show(currentActivity);
+            } else {
 //                    FullScreenDialogManager.getInstance().hideDialog();
-                    isDisableShow = false;
-                    if (adsInterListener != null) adsInterListener.onAdDismissed();
+                isDisableShow = false;
+                if (adsInterListener != null) adsInterListener.onAdDismissed();
 
-                }
             }
+        }
 //        });
 
 //        new Handler().postDelayed(() -> ThreadUtils.runOnMainThread(() -> FullScreenDialogManager.getInstance().handleShowAd()), 200L);

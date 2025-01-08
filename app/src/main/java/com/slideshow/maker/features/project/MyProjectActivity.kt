@@ -121,9 +121,14 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
     override fun onResume() {
         super.onResume()
         //if (recentProjectAdapter.itemCount >= 1) {
+        if(FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.STUIO_NATIVE).isOn){
             binding.nativeHomeView.visibility = View.VISIBLE
-        binding.nativeHomeView.setConfig_ad(FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.STUIO_NATIVE))
-        binding.nativeHomeView.loadAds()
+            binding.nativeHomeView.setConfig_ad(FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.STUIO_NATIVE))
+            binding.nativeHomeView.loadAds()
+        }else{
+            binding.nativeHomeView.keyAds = ""
+        }
+
         //} else {
            // binding.nativeHomeView.visibility = View.GONE
         // }

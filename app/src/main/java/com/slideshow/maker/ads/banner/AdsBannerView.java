@@ -19,6 +19,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
 import com.slideshow.maker.ads.AdMobManage;
 import com.slideshow.maker.ads.log.LogFirebase;
 import com.slideshow.maker.utils.EmptyUtils;
@@ -273,7 +274,12 @@ public class AdsBannerView extends LinearLayout {
             key = keyAds;
             System.out.println("AdsBannerView_Key:" + key);
         }
-        if (EmptyUtils.isNotEmpty(key)) {
+        if(!FbRemoteConfig_v2.INSTANCE.findKeyConfig(key)){
+            loadAd2(ctx);
+return;
+        }
+
+            if (EmptyUtils.isNotEmpty(key)) {
             setVisibility(View.VISIBLE);
             loadingAds.setVisibility(View.VISIBLE);
             if (containerAds != null) containerAds.setVisibility(View.GONE);
@@ -362,7 +368,10 @@ public class AdsBannerView extends LinearLayout {
 //            adView.setVisibility(GONE);
 //            adView = null;
 //        }
-
+        if(!FbRemoteConfig_v2.INSTANCE.findKeyConfig(ctx.getString(R.string.key_ads_banner_splash_2))){
+            loadAd3(ctx);
+            return;
+        }
             setVisibility(View.VISIBLE);
             loadingAds.setVisibility(View.VISIBLE);
             if (containerAds != null) containerAds.setVisibility(View.GONE);
@@ -376,7 +385,9 @@ public class AdsBannerView extends LinearLayout {
             AdSize adSize = getAdSize();
             adView.setAdSize(adSize);
             adView.setAdUnitId(ctx.getString(R.string.key_ads_banner_splash_2));
+
             containerAds.setClickable(false);
+
             adView.setAdListener(new com.google.android.gms.ads.AdListener() {
 
 
@@ -447,7 +458,10 @@ public class AdsBannerView extends LinearLayout {
 //            adView.setVisibility(GONE);
 //            adView = null;
 //        }
-
+        if(!FbRemoteConfig_v2.INSTANCE.findKeyConfig(ctx.getString(R.string.key_ads_banner_splash_3))){
+            loadAd3(ctx);
+            return;
+        }
             setVisibility(View.VISIBLE);
             loadingAds.setVisibility(View.VISIBLE);
             if (containerAds != null) containerAds.setVisibility(View.GONE);

@@ -173,11 +173,12 @@
                     <androidx.viewpager.widget.ViewPager
                         android:id="@+id/viewpagerMovie"
                         android:layout_width="match_parent"
-                        android:layout_height="150dp" />
+                        android:layout_height="140dp" />
 
                     <RelativeLayout
                         android:layout_width="match_parent"
-                        android:layout_height="@dimen/_56sdp"
+                        android:layout_height="@dimen/_60sdp"
+                        android:layout_marginBottom="@dimen/_5sdp"
                         android:background="#24243E">
 
                         <com.google.android.material.tabs.TabLayout
@@ -193,7 +194,7 @@
                             app:tabIndicatorColor="@color/tab_indicator_dark"
                             app:tabIndicatorHeight="0dp"
                             android:background="@color/toolbar_edit_video"
-                            app:tabMode="fixed" />
+                            app:tabMode="scrollable" />
                     </RelativeLayout>
                 </LinearLayout>
             </RelativeLayout>
@@ -235,7 +236,6 @@
         android:name="com.slideshow.maker.fragment.VideoProcessingFragment"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginTop="55dp"
         android:visibility="gone" />
 
     <androidx.fragment.app.FragmentContainerView
@@ -243,6 +243,5 @@
         android:name="com.slideshow.maker.fragment.VideoSuccessFragment"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginTop="55dp"
         android:visibility="gone"/>
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -8,6 +8,7 @@ import com.google.gson.Gson
 import com.slideshow.maker.callback.RemoteConfigListener
 import com.slideshow.maker.remotev2.Config_ad
 import com.slideshow.maker.remotev2.Config_data_ad
+import com.slideshow.maker.remotev2.KeyAd
 import com.slideshow.maker.storage.data.StorageLocal
 import com.triple.photo.video.maker.R
 
@@ -98,7 +99,8 @@ object FbRemoteConfig_v2 {
                 "#FFFFFF",
                 "#000000",
                 "#FF00FF",
-                "Default description"
+                "Default description",
+                null
             )
     }
 
@@ -108,4 +110,16 @@ object FbRemoteConfig_v2 {
             val configRemote = StorageLocal.get<Array<String>>("CountryCode")
             return configRemote ?: emptyArray()
         }
+    fun findKeyConfig(adId: String):Boolean {
+        val keyIsOn = configData?.listConfig?.stream()
+            ?.flatMap { config ->
+                config.keyAds?.stream() ?: java.util.stream.Stream.empty() // Nếu keyAds là null, trả về stream rỗng
+            } // Duyệt qua tất cả keyAds trong từng AppConfig
+            ?.filter { keyAd -> keyAd.key.equals(adId) } // Lọc theo key cần tìm
+            ?.map(KeyAd::isOn) // Lấy giá trị isOn
+            ?.findFirst() // Lấy phần tử đầu tiên tìm được (nếu có)
+            ?.orElse(false)?: false; // Trả về false nếu không tìm thấy
+
+        return keyIsOn;
+    }
 }

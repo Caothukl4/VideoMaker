@@ -42,7 +42,10 @@ public class VideoUtil {
         // Create FFmpeg command with resized image
         String command = "-loglevel error -i " + inputVideoPath + " -i " + inputImagePath +
                 " -filter_complex \"[0:v][1:v]overlay=(W-w)/2:(H-h)/2\" " +
-                "-c:a copy -c:v h264 -pix_fmt yuv420p " + outputVideoPath;
+                "-c:a copy -c:v mpeg4 -qscale:v 2 " + outputVideoPath;
+
+
+
 
         FFmpegKit.executeAsync(command, session -> {
             if (ReturnCode.isSuccess(session.getReturnCode())) {
