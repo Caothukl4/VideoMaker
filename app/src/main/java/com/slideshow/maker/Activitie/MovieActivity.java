@@ -547,6 +547,10 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 findViewById(R.id.btnBack).setEnabled(true);
                 // Kích hoạt lại các tab nếu người dùng hủy
                 setTabsEnabled(true);
+                PhotoMoviePlayer photoMoviePlayer = this.prewedding_mPhotoMoviePlayer;
+                if (photoMoviePlayer != null) {
+                    photoMoviePlayer.prewedding_start();
+                }
             });
             binding.createNameVideo.bannerAds.setConfig_ad(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SAVE_NATIVE));
 //            binding.createNameVideo.bannerAds.keyAds = getString(R.string.AM_Popup_Save_native);
@@ -890,7 +894,10 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 //            openActivity(MovieResuilt_Activity.class);
 //            gotoResuiltActivity();
 
-
+            PhotoMoviePlayer photoMoviePlayer = this.prewedding_mPhotoMoviePlayer;
+            if (photoMoviePlayer != null) {
+                photoMoviePlayer.prewedding_pause();
+            }
             saveVideo();
         } else if (id == R.id.gl_texture) {
             this.prewedding_handler.removeCallbacks(this.alphaRunnable);

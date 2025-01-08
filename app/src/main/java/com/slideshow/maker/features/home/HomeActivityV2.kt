@@ -94,7 +94,55 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
         super.onCreate(savedInstanceState)
         // Chuyển đổi sang binding khác
 
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
+            binding.bannerAds.addView(
+                LayoutInflater.from(this).inflate(R.layout.item_loading_native_ads_small_light, null)
+            )
+            binding.bannerAds.visibility = View.VISIBLE
 
+            NativeUtils_Home.instance?.loadAdsCustomNativeNshow(
+                getString(R.string.AM_home_native_1),
+                getString(R.string.AM_home_native_2),
+                getString(R.string.AM_home_native_3), object :
+                    AdsNativeListener {
+                    override fun onLoaded(
+                        isLoaded: Boolean,
+                        nativeCustom: NativeSmallViewLight?
+                    ) {
+
+                        if (isFinishing || isDestroyed) {
+                            return;
+                        }
+                        if (isLoaded) {
+                            if (nativeCustom != null) {
+                                if (nativeCustom.parent != null) {
+                                    (nativeCustom.parent as? ViewGroup)?.removeView(nativeCustom)
+                                }
+                                binding.bannerAds.removeAllViews()
+                                binding.bannerAds.addView(nativeCustom)
+                                // Ensure that it doesn't have a parent before adding it to the new ViewGroup
+                            }
+                        } else {
+                            if (nativeCustom != null) {
+                                if (nativeCustom.parent != null) {
+                                    (nativeCustom.parent as? ViewGroup)?.removeView(nativeCustom)
+                                }
+                                binding.bannerAds.removeAllViews()
+                                // Ensure that it doesn't have a parent before adding it to the new ViewGroup
+                            }
+                            binding.bannerAds.visibility = View.GONE
+                        }
+
+                    }
+
+                    override fun onClick() {
+
+                    }
+
+                })
+        }
+
+        Log.d("AdsDebug", "Loading ads in HomeActivity")
 
         // Các logi khởi tạo khác nếu có
 //        initData()
@@ -119,54 +167,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
         super.onResume()
 //        AdsManager.loadInterstitialAdHome()
 //        loadVideo()
-            if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
-                binding.bannerAds.addView(
-                    LayoutInflater.from(this).inflate(R.layout.item_loading_native_light, null)
-                )
-                binding.bannerAds.visibility = View.VISIBLE
 
-                NativeUtils_Home.instance?.loadAdsCustomNativeNshow(
-                    getString(R.string.AM_home_native_1),
-                    getString(R.string.AM_home_native_2),
-                    getString(R.string.AM_home_native_3), object :
-                        AdsNativeListener {
-                        override fun onLoaded(
-                            isLoaded: Boolean,
-                            nativeCustom: NativeSmallViewLight?
-                        ) {
-                            if (isFinishing || isDestroyed) {
-                                return;
-                            }
-                            if (isLoaded) {
-                                if (nativeCustom != null) {
-                                    if (nativeCustom.parent != null) {
-                                        (nativeCustom.parent as? ViewGroup)?.removeView(nativeCustom)
-                                    }
-                                    binding.bannerAds.removeAllViews()
-                                    binding.bannerAds.addView(nativeCustom)
-                                    // Ensure that it doesn't have a parent before adding it to the new ViewGroup
-                                }
-                            } else {
-                                if (nativeCustom != null) {
-                                    if (nativeCustom.parent != null) {
-                                        (nativeCustom.parent as? ViewGroup)?.removeView(nativeCustom)
-                                    }
-                                    binding.bannerAds.removeAllViews()
-                                    // Ensure that it doesn't have a parent before adding it to the new ViewGroup
-                                }
-                                binding.bannerAds.visibility = View.GONE
-                            }
-
-                        }
-
-                        override fun onClick() {
-
-                        }
-
-                    })
-            }
-
-        Log.d("AdsDebug", "Loading ads in HomeActivity")
     }
 
 
@@ -226,13 +227,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             createNewProject()
             //            }
         }
-        binding.musictime?.setOnClickListener {
-            //            AdMobManage.getInstance().showAdsPopup(
-            //                interstitialAdSelectPhoto
-            //            ) {
-            createNewProject()
-            //            }
-        }
+
         binding.trendingMain?.setOnClickListener {
             //            AdMobManage.getInstance().showAdsPopup(
             //                interstitialAdSelectPhoto

@@ -68,12 +68,12 @@
 
                     android:clipChildren="false"
                     android:clipToPadding="false"
-                    android:paddingBottom="@dimen/_5sdp"
+
                     >
 
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:id="@+id/iconCreate"
-                        android:layout_width="@dimen/_170sdp"
+                        android:layout_width="@dimen/_180sdp"
                         android:layout_height="wrap_content"
                         android:padding="@dimen/_10sdp"
                         app:layout_constraintEnd_toStartOf="@+id/createicon"
@@ -158,6 +158,7 @@
                         android:src="@drawable/crreatemask"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
+                        android:translationY="-6dp"
                         app:layout_constraintStart_toEndOf="@+id/iconCreate">
 
                     </ImageView>
@@ -172,7 +173,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:gravity="center"
-
+android:layout_marginTop="@dimen/_5sdp"
                 android:orientation="horizontal"
                 android:weightSum="5">
 
@@ -332,22 +333,20 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             android:layout_marginBottom="5dp"
-            android:visibility="gone"
+            android:visibility="visible"
             app:layout_constraintTop_toBottomOf="@+id/btn_chucnang"
-            app:layout_constraintBottom_toTopOf="@+id/btn_chucnang2"
             />
 
         <LinearLayout
             android:id="@+id/btn_chucnang2"
             android:layout_width="@dimen/_285sdp"
-            android:layout_height="@dimen/_60sdp"
+            android:layout_height="@dimen/_80sdp"
             android:background="@drawable/clolor_btn_long"
-            android:weightSum="5"
+            android:weightSum="4"
             android:layout_marginTop="@dimen/_10sdp"
             app:layout_constraintTop_toBottomOf="@+id/bannerAds"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-app:layout_constraintBottom_toTopOf="@+id/trending_header"
             >
 
             <FrameLayout
@@ -357,8 +356,8 @@ app:layout_constraintBottom_toTopOf="@+id/trending_header"
                 android:layout_weight="1">
 
                 <ImageButton
-                    android:layout_width="@dimen/_25sdp"
-                    android:layout_height="@dimen/_25sdp"
+                    android:layout_width="@dimen/_40sdp"
+                    android:layout_height="@dimen/_40sdp"
                     android:layout_gravity="center"
                     android:layout_marginBottom="16dp"
                     android:background="@drawable/btn5_home"
@@ -389,8 +388,8 @@ android:maxLines="1"
                 android:layout_weight="1">
 
                 <ImageButton
-                    android:layout_width="@dimen/_25sdp"
-                    android:layout_height="@dimen/_25sdp"
+                    android:layout_width="@dimen/_40sdp"
+                    android:layout_height="@dimen/_40sdp"
                     android:layout_gravity="center"
                     android:layout_marginBottom="16dp"
                     android:background="@drawable/btn6_home"
@@ -420,8 +419,8 @@ android:maxLines="1"
                 android:layout_weight="1">
 
                 <ImageButton
-                    android:layout_width="@dimen/_25sdp"
-                    android:layout_height="@dimen/_25sdp"
+                    android:layout_width="@dimen/_40sdp"
+                    android:layout_height="@dimen/_40sdp"
                     android:layout_gravity="center"
                     android:layout_marginBottom="16dp"
                     android:background="@drawable/btn7_home"
@@ -452,8 +451,8 @@ android:maxLines="1"
                 android:layout_weight="1">
 
                 <ImageButton
-                    android:layout_width="@dimen/_20sdp"
-                    android:layout_height="@dimen/_20sdp"
+                    android:layout_width="@dimen/_40sdp"
+                    android:layout_height="@dimen/_40sdp"
                     android:layout_gravity="center"
                     android:layout_marginBottom="16dp"
                     android:background="@drawable/ic_adjust"
@@ -480,38 +479,7 @@ android:maxLines="1"
                     android:textStyle="bold" />
             </FrameLayout>
 
-            <FrameLayout
-                android:id="@+id/musictime"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1">
 
-                <ImageButton
-                    android:layout_width="@dimen/_20sdp"
-                    android:layout_height="@dimen/_20sdp"
-                    android:layout_gravity="center"
-                    android:layout_marginBottom="16dp"
-                    android:background="@drawable/ic_duration"
-                    android:backgroundTint="@color/white"
-                    android:clickable="false"
-                    android:focusable="false"
-                    android:focusableInTouchMode="false" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center|bottom"
-                    android:layout_marginBottom="@dimen/_12sdp"
-                    android:clickable="false"
-                    android:focusable="false"
-                    android:focusableInTouchMode="false"
-                    android:maxLines="1"
-                    android:text="@string/duration_video"
-                    android:textAlignment="center"
-                    android:textColor="@color/white"
-                    android:textSize="@dimen/_8sdp"
-                    android:textStyle="bold" />
-            </FrameLayout>
         </LinearLayout>
         <!-- AppCompatImageView nằm ở góc trên bên phải và đè lên viewPg1 -->
         <RelativeLayout
@@ -522,7 +490,7 @@ android:maxLines="1"
             android:layout_marginBottom="@dimen/_10sdp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintBottom_toTopOf="@+id/trending_main"
+            app:layout_constraintTop_toBottomOf="@+id/btn_chucnang2"
             >
 
             <ImageView
@@ -554,7 +522,8 @@ android:maxLines="1"
             android:weightSum="4"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent">
+            app:layout_constraintTop_toBottomOf="@+id/trending_header"
+            >
 
 
             <RelativeLayout

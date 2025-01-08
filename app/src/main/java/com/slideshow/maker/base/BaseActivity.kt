@@ -1,22 +1,19 @@
 package com.slideshow.maker.base
 
+//import com.mbridge.msdk.dycreator.viewmodel.BaseViewModel
+//import com.slideshow.maker.base.viewmodel.BaseViewModel
 import android.content.Context
 import android.content.res.Configuration
 import android.os.Bundle
-import android.util.Log
-import android.view.LayoutInflater
 import android.view.View
 import android.view.Window
 import android.view.WindowManager
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.viewbinding.ViewBinding
-import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.slideshow.maker.base.viewmodel.BaseViewModel
-//import com.mbridge.msdk.dycreator.viewmodel.BaseViewModel
-//import com.slideshow.maker.base.viewmodel.BaseViewModel
 import com.slideshow.maker.ex.getGenericSuperclass
-import com.slideshow.maker.model.Lang
+import com.slideshow.maker.features.intro.IntroActivity
 import com.slideshow.maker.storage.data.StorageLocal
 import com.slideshow.maker.utils.LanguageUtils
 import kotlinx.coroutines.launch
@@ -31,12 +28,7 @@ abstract class BaseActivity<VB : ViewBinding, VM : BaseViewModel> : MakerActivit
     protected val binding: VB by lazy(mode = LazyThreadSafetyMode.NONE) {
         BindingReflex.reflexViewBinding(javaClass, layoutInflater)
     }
-    fun changeBinding(newBindingClass: Class<out ViewBinding>) {
-        val method = newBindingClass.getMethod("inflate", LayoutInflater::class.java)
-        val newBinding = method.invoke(null, layoutInflater) as ViewBinding
-        setContentView(newBinding.root)
 
-    }
     override fun onCreate(savedInstanceState: Bundle?) {
 
 
@@ -90,5 +82,6 @@ abstract class BaseActivity<VB : ViewBinding, VM : BaseViewModel> : MakerActivit
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         LanguageUtils.getInstance().setLocale(this)
+
     }
 }

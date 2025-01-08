@@ -17,6 +17,7 @@ import com.slideshow.maker.base.WorkingManager
 import com.slideshow.maker.features.intro.IntroActivity
 import com.slideshow.maker.features.setting.SettingActivity
 import com.slideshow.maker.model.Lang
+import com.slideshow.maker.storage.data.StorageLocal
 import com.slideshow.maker.utils.LanguageUtils
 import com.slideshow.maker.utils.RecyclerUtils
 import com.triple.photo.video.maker.R
@@ -62,6 +63,8 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
 
     override fun initData() {
         RecyclerUtils.setLinearLayoutManager(this, binding.rcvLang, languageAdapter)
+
+
         languageAdapter.setOnClickItemRecyclerView { lang, pos ->
             if (binding.back.visibility == View.VISIBLE) {
                 languageAdapter.setSelectLang(lang)

@@ -25,12 +25,14 @@ import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.dialog.SettingDialog
 import com.slideshow.maker.ex.pushBundle
 import com.slideshow.maker.features.home.HomeActivity
+import com.slideshow.maker.features.home.HomeActivityV2
 import com.slideshow.maker.features.home.adapter.RecentProjectAdapter
 import com.slideshow.maker.features.video.FinalVideoActivity
 import com.slideshow.maker.helper.ImagePickerHelper
 import com.slideshow.maker.imagepickerlib.listener.OnDeleteMode
 import com.slideshow.maker.imagepickerlib.ui.imagepicker.registerImagePicker
 import com.slideshow.maker.model.VideoModel
+import com.slideshow.maker.storage.data.StorageLocal
 import com.slideshow.maker.utils.EmptyUtils
 import com.slideshow.maker.utils.RecyclerUtils
 import com.triple.photo.video.maker.R
@@ -162,9 +164,17 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
         })
 
         binding.backMyProjectBtn.setOnClickListener {
-            val intent = Intent(this, HomeActivity::class.java)
-            startActivity(intent)
-            finish() // Đóng activity
+            val locate = StorageLocal.get<String>("countryLocate")
+            if (FbRemoteConfig_v2.IsV1ListCountry.contains(locate.lowercase())) {
+                val intent = Intent(this, HomeActivity::class.java)
+                startActivity(intent)
+                finish() // Đóng activity
+            }else{
+                val intent = Intent(this, HomeActivityV2::class.java)
+                startActivity(intent)
+                finish() // Đóng activity
+            }
+
         }
     }
 

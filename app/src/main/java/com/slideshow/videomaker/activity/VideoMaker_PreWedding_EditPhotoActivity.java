@@ -881,7 +881,7 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
     @Override
     public void onAttachedToWindow() {
         super.onAttachedToWindow();
-        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.IMAGE_EDIT_BANNER).isOn()) {
+        if (!FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.IMAGE_EDIT_BANNER).isOn()) {
             binding.itemAds.removeAllViews();
         }
     }

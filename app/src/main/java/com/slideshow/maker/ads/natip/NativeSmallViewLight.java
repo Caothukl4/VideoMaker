@@ -119,6 +119,11 @@ public class NativeSmallViewLight extends RelativeLayout {
         isAdLoadedFailed = false;
         isAdShowed = false;
         AdLoader adLoader = new AdLoader.Builder(context, keyAds).forNativeAd(nativeAd -> {
+            nativeAd.setOnPaidEventListener(value->{
+                Log.d("NativeSmallViewLight", value.getCurrencyCode());
+
+
+            });
             NativeAdView adView;
             if (nativeAd.getResponseInfo() != null && nativeAd.getResponseInfo().getMediationAdapterClassName() != null && nativeAd.getResponseInfo().getMediationAdapterClassName().contains("facebook")) {
                 adView = (NativeAdView) LayoutInflater.from(context).inflate(config_ad.getLayoutTemplate(), null);
@@ -220,6 +225,7 @@ public class NativeSmallViewLight extends RelativeLayout {
                 headerLine.setText(nativeAd.getHeadline());
             }
         } catch (Exception e) {
+            Log.d("SaiNative",e.getMessage());
             e.printStackTrace();
         }
 
@@ -235,6 +241,8 @@ public class NativeSmallViewLight extends RelativeLayout {
                 ((TextView) adView.getBodyView()).setText(nativeAd.getBody());
             }
         } catch (Exception e) {
+            Log.d("SaiNative",e.getMessage());
+
             e.printStackTrace();
         }
 
@@ -248,6 +256,8 @@ public class NativeSmallViewLight extends RelativeLayout {
                 }
             }
         } catch (Exception e) {
+            Log.d("SaiNative",e.getMessage());
+
             e.printStackTrace();
         }
 
@@ -261,6 +271,8 @@ public class NativeSmallViewLight extends RelativeLayout {
                 }
             }
         } catch (Exception e) {
+            Log.d("SaiNative",e.getMessage());
+
             e.printStackTrace();
         }
 
@@ -274,6 +286,8 @@ public class NativeSmallViewLight extends RelativeLayout {
                 }
             }
         } catch (Exception e) {
+            Log.d("SaiNative",e.getMessage());
+
             e.printStackTrace();
         }
 
@@ -288,6 +302,8 @@ public class NativeSmallViewLight extends RelativeLayout {
                 }
             }
         } catch (Exception e) {
+            Log.d("SaiNative",e.getMessage());
+
             e.printStackTrace();
         }
 
@@ -320,6 +336,7 @@ public class NativeSmallViewLight extends RelativeLayout {
 
         try {
             if (adView.getStoreView() != null) {
+
                 if (nativeAd.getStore() == null) {
                     adView.getStoreView().setVisibility(View.GONE);
                 } else {
@@ -329,6 +346,8 @@ public class NativeSmallViewLight extends RelativeLayout {
                 }
             }
         } catch (Exception e) {
+            Log.d("SaiNative",e.getMessage());
+
             e.printStackTrace();
         }
 
@@ -341,6 +360,8 @@ public class NativeSmallViewLight extends RelativeLayout {
                 view.setVisibility(View.VISIBLE);
             }
         } catch (Exception e) {
+            Log.d("SaiNative",e.getMessage());
+
             e.printStackTrace();
         }
 

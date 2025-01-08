@@ -14,6 +14,7 @@ import com.facebook.FacebookSdk;
 import com.facebook.appevents.AppEventsLogger;
 import com.google.firebase.FirebaseApp;
 import com.slideshow.maker.ads.AdsManager;
+import com.slideshow.maker.features.intro.IntroActivity;
 import com.slideshow.maker.storage.data.StorageLocal;
 import com.facebook.LoggingBehavior;
 import com.slideshow.maker.utils.LanguageUtils;
