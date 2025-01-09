@@ -235,6 +235,13 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             createNewProject()
             //            }
         }
+        binding.trendingFrameMain?.setOnClickListener {
+            //            AdMobManage.getInstance().showAdsPopup(
+            //                interstitialAdSelectPhoto
+            //            ) {
+            createNewProject()
+            //            }
+        }
 
         binding.btnCreateProject.setOnClickListener {
             openActivity(MyProjectActivity::class.java)
