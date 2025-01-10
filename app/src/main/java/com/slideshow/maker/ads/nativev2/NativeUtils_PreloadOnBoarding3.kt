@@ -43,7 +43,7 @@ if(FbRemoteConfig_v2.findKeyConfig(key1)){
 
     })
 }
-    if(FbRemoteConfig_v2.findKeyConfig(key1)){
+    if(FbRemoteConfig_v2.findKeyConfig(key2)){
         nativeCustom2?.keyAds = key2
         nativeCustom2?.loadAds()
         nativeCustom2?.setAdListener(object : AdsAppListener {
@@ -60,7 +60,7 @@ if(FbRemoteConfig_v2.findKeyConfig(key1)){
 
         })
 }
-    if(FbRemoteConfig_v2.findKeyConfig(key1)){
+    if(FbRemoteConfig_v2.findKeyConfig(key3)){
         nativeCustom3?.keyAds = key3
         nativeCustom3?.loadAds()
         nativeCustom3?.setAdListener(object : AdsAppListener {
