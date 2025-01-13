@@ -101,6 +101,9 @@ class NativeUtils_Home {
                 }
 
             })
+        }else{
+            nativeCustom1 = null
+
         }
          if(FbRemoteConfig_v2.findKeyConfig(key2)){
              nativeCustom2?.keyAds = key2
@@ -118,7 +121,10 @@ class NativeUtils_Home {
                  }
 
              })
-        }
+        }else{
+             nativeCustom2 = null
+
+         }
          if(FbRemoteConfig_v2.findKeyConfig(key3)){
 
              nativeCustom3?.keyAds = key3
@@ -136,7 +142,10 @@ class NativeUtils_Home {
                  }
 
              })
-        }
+        }else{
+             nativeCustom3 = null
+
+         }
 
 
 

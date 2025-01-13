@@ -104,8 +104,6 @@ public class NativeAdsPool {
 
             if(!FbRemoteConfig_v2.INSTANCE.findKeyConfig(context.getString(R.string.key_native_onboard_full_src_2))){
                 init3(listener);
-                System.out.println("NativeAdsPool" + 3);
-
                 return;
             }
 

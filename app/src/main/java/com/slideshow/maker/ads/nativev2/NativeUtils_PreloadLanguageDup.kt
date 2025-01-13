@@ -49,6 +49,9 @@ class NativeUtils_PreloadLanguageDup {
                 }
 
             })
+        }else{
+            nativeCustom1 = null
+
         }
         if(FbRemoteConfig_v2.findKeyConfig(key2)){
 
@@ -72,6 +75,9 @@ class NativeUtils_PreloadLanguageDup {
                 }
 
             })
+        }else{
+            nativeCustom2 = null
+
         }
         if(FbRemoteConfig_v2.findKeyConfig(key3)){
 
@@ -94,6 +100,9 @@ class NativeUtils_PreloadLanguageDup {
                 }
 
             })
+        }else{
+            nativeCustom3 = null
+
         }
 
 
