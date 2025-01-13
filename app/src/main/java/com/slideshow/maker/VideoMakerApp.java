@@ -23,9 +23,6 @@ import com.triple.photo.video.maker.R;
 
 import java.util.Locale;
 
-import io.appmetrica.analytics.AppMetrica;
-import io.appmetrica.analytics.AppMetricaConfig;
-
 
 public class VideoMakerApp extends MultiDexApplication {
 
@@ -56,9 +53,9 @@ public class VideoMakerApp extends MultiDexApplication {
         AppEventsLogger.activateApp(this);
         FirebaseApp.initializeApp(this);
         AppEventsLogger.activateApp(this);
-        AppMetricaConfig config = AppMetricaConfig.newConfigBuilder(getString(R.string.id_appmetriaca)).build();
-        AppMetrica.activate(this, config);
-        AppMetrica.enableActivityAutoTracking(this);
+//        AppMetricaConfig config = AppMetricaConfig.newConfigBuilder(getString(R.string.id_appmetriaca)).build();
+//        AppMetrica.activate(this, config);
+//        AppMetrica.enableActivityAutoTracking(this);
         if (!TikTokBusinessSdk.isInitialized()) {
 //            String correctToken = this.getResources().getString(R.string.correct_tiktok_business_app_access_token);
 
