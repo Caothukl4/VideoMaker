@@ -199,6 +199,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             //            }
         }
 
+
         binding.filterVideo?.setOnClickListener {
             //            AdMobManage.getInstance().showAdsPopup(
             //                interstitialAdSelectPhoto
@@ -220,7 +221,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             createNewProject()
             //            }
         }
-        binding.musicEd?.setOnClickListener {
+        binding.duration1?.setOnClickListener {
             //            AdMobManage.getInstance().showAdsPopup(
             //                interstitialAdSelectPhoto
             //            ) {

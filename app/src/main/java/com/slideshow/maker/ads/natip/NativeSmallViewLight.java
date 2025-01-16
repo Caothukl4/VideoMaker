@@ -120,9 +120,7 @@ public class NativeSmallViewLight extends RelativeLayout {
         isAdShowed = false;
         AdLoader adLoader = new AdLoader.Builder(context, keyAds).forNativeAd(nativeAd -> {
             nativeAd.setOnPaidEventListener(value->{
-                Log.d("NativeSmallViewLight", value.getCurrencyCode());
-
-
+                Log.d("NativeAds normal", keyAds);
             });
             NativeAdView adView;
             if (nativeAd.getResponseInfo() != null && nativeAd.getResponseInfo().getMediationAdapterClassName() != null && nativeAd.getResponseInfo().getMediationAdapterClassName().contains("facebook")) {

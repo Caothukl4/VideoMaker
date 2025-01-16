@@ -87,6 +87,9 @@ public class NativeAdsPool {
                 if (onPoolRefreshedListener != null) {
                     onPoolRefreshedListener.onPoolRefreshed();
                 }
+                nativeAd.setOnPaidEventListener(v->{
+                    Log.d("NativeAds full", "onPaidEvent");
+                });
             }
         });
         builder.withAdListener(new AdListener() {

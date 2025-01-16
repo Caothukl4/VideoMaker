@@ -179,7 +179,7 @@
     <string name="facebook_success" translatable="false">Sent event facebook success.</string>
     <string name="facebook_error" translatable="false">Sent event facebook error</string>
 
-    <string name="create_your_own_story" translatable="false">Create Your Own Story</string>
+    <string name="create_your_own_story" translatable="false">Your Own Story</string>
     <string name="studio" translatable="false">Studio</string>
 
 

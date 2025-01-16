@@ -10,10 +10,21 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivSetting"
+            android:layout_width="?actionBarSize"
+            android:layout_height="?actionBarSize"
+            android:layout_gravity="top|end"
+            android:padding="@dimen/_12sdp"
+            android:src="@drawable/ic_mingcute_setting"
+            android:tint="@color/colorPrimary"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
         <RelativeLayout
             android:id="@+id/header_title"
-            android:layout_width="@dimen/_285sdp"
-            android:layout_height="wrap_content"
+            android:layout_width="match_parent"
+            android:layout_marginHorizontal="@dimen/_10sdp"            android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -42,9 +53,9 @@
         <ScrollView
             android:layout_width="match_parent"
             android:layout_height="0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
 
             app:layout_constraintTop_toBottomOf="@+id/header_title">
 
@@ -67,8 +78,8 @@
 
                     <FrameLayout
                         android:id="@+id/myProject"
-                        android:layout_width="@dimen/_285sdp"
-                        android:layout_height="@dimen/_120sdp"
+                        android:layout_width="match_parent"
+                        android:layout_marginHorizontal="@dimen/_10sdp"                        android:layout_height="@dimen/_100sdp"
                         android:layout_gravity="center_horizontal"
                         android:background="@drawable/color_btnplus_home"
                         android:clipChildren="false"
@@ -77,7 +88,7 @@
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/btn_home"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="@dimen/_100sdp"
 
                             android:clipChildren="false"
                             android:clipToPadding="false"
@@ -88,41 +99,63 @@
                                 android:id="@+id/iconCreate"
                                 android:layout_width="@dimen/_180sdp"
                                 android:layout_height="wrap_content"
-                                android:padding="@dimen/_10sdp"
+                                android:padding="@dimen/_5sdp"
+                                app:layout_constraintBottom_toTopOf="@+id/createbiotcard"
                                 app:layout_constraintEnd_toStartOf="@+id/createicon"
                                 app:layout_constraintStart_toStartOf="parent"
                                 app:layout_constraintTop_toTopOf="parent">
 
                                 <ImageButton
                                     android:id="@+id/btn_homev2"
-                                    android:layout_width="@dimen/_40sdp"
-                                    android:layout_height="@dimen/_40sdp"
+                                    android:layout_width="@dimen/_45sdp"
+                                    android:layout_height="@dimen/_44sdp"
                                     android:layout_gravity="start|center"
                                     android:background="@drawable/plus_btn"
                                     app:layout_constraintBottom_toBottomOf="parent"
                                     app:layout_constraintStart_toStartOf="parent"
                                     app:layout_constraintTop_toTopOf="parent" />
 
-
-                                <TextView
-                                    android:layout_width="0dp"
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:layout_marginStart="@dimen/_5sdp"
-                                    android:text="@string/create_your_own_story"
-                                    android:textColor="@color/white"
-                                    android:textSize="@dimen/_15sdp"
-                                    android:textStyle="bold"
+                                    android:orientation="vertical"
                                     app:layout_constraintBottom_toBottomOf="parent"
                                     app:layout_constraintEnd_toEndOf="parent"
                                     app:layout_constraintStart_toEndOf="@+id/btn_homev2"
-                                    app:layout_constraintTop_toTopOf="parent" />
+                                    app:layout_constraintTop_toTopOf="parent">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="@dimen/_5sdp"
+                                        android:fontFamily="@font/lato_bold"
+                                        android:maxLines="1"
+                                        android:text="Create"
+                                        android:textColor="@color/white"
+                                        android:textSize="@dimen/_13sdp" />
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="@dimen/_5sdp"
+                                        android:fontFamily="@font/lato_bold"
+                                        android:maxLines="1"
+                                        android:text="@string/create_your_own_story"
+                                        android:textColor="@color/white"
+                                        android:textSize="@dimen/_15sdp"
+
+                                        android:textStyle="bold" />
+                                </LinearLayout>
+
                             </androidx.constraintlayout.widget.ConstraintLayout>
 
                             <androidx.cardview.widget.CardView
+                                android:id="@+id/createbiotcard"
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="@dimen/_10sdp"
                                 android:layout_marginEnd="@dimen/_10sdp"
+                                android:layout_marginBottom="@dimen/_10sdp"
                                 android:backgroundTint="#FFD7C4"
                                 app:cardCornerRadius="@dimen/_15sdp"
                                 app:layout_constraintBottom_toBottomOf="parent"
@@ -182,21 +215,23 @@
 
                     <LinearLayout
                         android:id="@+id/featureRecyclerView"
-                        android:layout_width="@dimen/_285sdp"
-                        android:layout_height="wrap_content"
+                        android:layout_width="match_parent"
+                        android:layout_marginHorizontal="@dimen/_10sdp"                        android:layout_height="@dimen/_100sdp"
                         android:layout_gravity="center"
                         android:layout_marginTop="@dimen/_5sdp"
                         android:gravity="center"
                         android:orientation="horizontal"
                         android:weightSum="5">
 
-                        <FrameLayout
+                        <LinearLayout
                             android:id="@+id/filterVideo"
                             android:layout_width="0dp"
-                            android:layout_height="@dimen/_80sdp"
+                            android:layout_height="match_parent"
                             android:layout_marginEnd="@dimen/_5sdp"
                             android:layout_weight="3"
-                            android:background="@drawable/color_btn_blink">
+                            android:background="@drawable/color_btn_blink"
+                            android:gravity="center"
+                            android:orientation="vertical">
 
 
                             <TextView
@@ -204,7 +239,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_gravity="center"
-                                android:layout_marginBottom="22dp"
+                                android:layout_marginBottom="@dimen/_10sdp"
                                 android:clickable="false"
                                 android:focusable="false"
                                 android:focusableInTouchMode="false"
@@ -218,7 +253,6 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_gravity="center|bottom"
-                                android:layout_marginBottom="22dp"
                                 android:clickable="false"
                                 android:focusable="false"
                                 android:focusableInTouchMode="false"
@@ -226,7 +260,7 @@
                                 android:textColor="@color/white"
                                 android:textSize="@dimen/_13sdp"
                                 android:textStyle="bold" />
-                        </FrameLayout>
+                        </LinearLayout>
 
                         <!--                <FrameLayout-->
                         <!--                    android:id="@+id/formatVd"-->
@@ -260,13 +294,13 @@
                         <FrameLayout
                             android:id="@+id/btnCreateProject"
                             android:layout_width="0dp"
-                            android:layout_height="@dimen/_80sdp"
+                            android:layout_height="match_parent"
                             android:layout_weight="2"
                             android:background="@drawable/color_btn">
 
                             <ImageButton
-                                android:layout_width="@dimen/_50sdp"
-                                android:layout_height="@dimen/_50sdp"
+                                android:layout_width="@dimen/_60sdp"
+                                android:layout_height="@dimen/_60sdp"
                                 android:layout_gravity="center"
                                 android:layout_marginBottom="16dp"
                                 android:background="@drawable/btn7_home"
@@ -282,9 +316,10 @@
                                 android:clickable="false"
                                 android:focusable="false"
                                 android:focusableInTouchMode="false"
+                                android:fontFamily="@font/lato_bold"
                                 android:text="@string/studio"
                                 android:textColor="@color/white"
-                                android:textStyle="bold" />
+                                android:textSize="@dimen/_14sdp" />
                         </FrameLayout>
 
                     </LinearLayout>
@@ -328,16 +363,6 @@
                     <!--            </LinearLayout>-->
                 </LinearLayout>
 
-                <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/ivSetting"
-                    android:layout_width="?actionBarSize"
-                    android:layout_height="?actionBarSize"
-                    android:layout_gravity="top|end"
-                    android:padding="@dimen/_12sdp"
-                    android:src="@drawable/ic_mingcute_setting"
-                    android:tint="@color/colorPrimary"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
 
                 <FrameLayout
                     android:id="@+id/bannerAds"
@@ -351,26 +376,30 @@
 
                 <LinearLayout
                     android:id="@+id/btn_chucnang2"
-                    android:layout_width="@dimen/_285sdp"
-                    android:layout_height="@dimen/_80sdp"
+                    android:layout_width="match_parent"
+                    android:layout_marginHorizontal="@dimen/_10sdp"
+                    android:layout_height="@dimen/_70sdp"
                     android:layout_marginTop="@dimen/_10sdp"
                     android:background="@drawable/clolor_btn_long"
-                    android:weightSum="4"
+                    android:weightSum="5"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/bannerAds">
 
-                    <FrameLayout
+                    <LinearLayout
                         android:id="@+id/filter_Video_v2"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
-                        android:layout_weight="1">
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <ImageButton
-                            android:layout_width="@dimen/_40sdp"
-                            android:layout_height="@dimen/_40sdp"
+                            android:layout_width="@dimen/_25sdp"
+                            android:layout_height="@dimen/_25sdp"
                             android:layout_gravity="center"
-                            android:layout_marginBottom="16dp"
+                            android:layout_margin="@dimen/_4sdp"
+
                             android:background="@drawable/btn5_home"
                             android:clickable="false"
                             android:focusable="false"
@@ -380,29 +409,31 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center|bottom"
-                            android:layout_marginBottom="@dimen/_12sdp"
                             android:clickable="false"
                             android:focusable="false"
                             android:focusableInTouchMode="false"
-                            android:maxLines="1"
                             android:text="@string/filter_video"
+
                             android:textAlignment="center"
                             android:textColor="@color/white"
-                            android:textSize="@dimen/_8sdp"
+                            android:textSize="@dimen/_7sdp"
                             android:textStyle="bold" />
-                    </FrameLayout>
+                    </LinearLayout>
 
-                    <FrameLayout
+                    <LinearLayout
                         android:id="@+id/formatVd"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
-                        android:layout_weight="1">
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <ImageButton
-                            android:layout_width="@dimen/_40sdp"
-                            android:layout_height="@dimen/_40sdp"
+                            android:layout_margin="@dimen/_4sdp"
+
+                            android:layout_width="wrap_content"
+                            android:layout_height="@dimen/_25sdp"
                             android:layout_gravity="center"
-                            android:layout_marginBottom="16dp"
                             android:background="@drawable/btn6_home"
                             android:clickable="false"
                             android:focusable="false"
@@ -412,29 +443,30 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center|bottom"
-                            android:layout_marginBottom="@dimen/_12sdp"
                             android:clickable="false"
                             android:focusable="false"
                             android:focusableInTouchMode="false"
-                            android:maxLines="1"
                             android:text="@string/format_video"
                             android:textAlignment="center"
                             android:textColor="@color/white"
-                            android:textSize="@dimen/_8sdp"
+                            android:textSize="@dimen/_7sdp"
                             android:textStyle="bold" />
-                    </FrameLayout>
+                    </LinearLayout>
 
-                    <FrameLayout
+                    <LinearLayout
                         android:id="@+id/musicEd"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
-                        android:layout_weight="1">
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <ImageButton
-                            android:layout_width="@dimen/_40sdp"
-                            android:layout_height="@dimen/_40sdp"
+                            android:layout_margin="@dimen/_4sdp"
+
+                            android:layout_width="@dimen/_25sdp"
+                            android:layout_height="@dimen/_25sdp"
                             android:layout_gravity="center"
-                            android:layout_marginBottom="16dp"
                             android:background="@drawable/btn7_home"
                             android:clickable="false"
                             android:focusable="false"
@@ -444,29 +476,30 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center|bottom"
-                            android:layout_marginBottom="@dimen/_12sdp"
                             android:clickable="false"
                             android:focusable="false"
                             android:focusableInTouchMode="false"
-                            android:maxLines="1"
                             android:text="@string/music_edit"
                             android:textAlignment="center"
                             android:textColor="@color/white"
-                            android:textSize="@dimen/_8sdp"
+                            android:textSize="@dimen/_7sdp"
                             android:textStyle="bold" />
-                    </FrameLayout>
+                    </LinearLayout>
 
-                    <FrameLayout
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:gravity="center"
                         android:id="@+id/music_Ed_1"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_weight="1">
 
                         <ImageButton
-                            android:layout_width="@dimen/_40sdp"
-                            android:layout_height="@dimen/_40sdp"
+                            android:layout_margin="@dimen/_4sdp"
+
+                            android:layout_width="@dimen/_25sdp"
+                            android:layout_height="@dimen/_25sdp"
                             android:layout_gravity="center"
-                            android:layout_marginBottom="16dp"
                             android:background="@drawable/ic_adjust"
                             android:backgroundTint="@color/white"
                             android:clickable="false"
@@ -478,25 +511,56 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center|bottom"
-                            android:layout_marginBottom="@dimen/_12sdp"
                             android:clickable="false"
                             android:focusable="false"
                             android:focusableInTouchMode="false"
-                            android:maxLines="1"
                             android:text="@string/adjust_video"
+                            android:textAlignment="center"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/_7sdp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:id="@+id/duration_1"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1">
+
+                        <ImageButton
+                            android:layout_width="@dimen/_25sdp"
+                            android:layout_height="@dimen/_25sdp"
+                            android:layout_gravity="center"
+                            android:layout_margin="@dimen/_4sdp"
+                            android:background="@drawable/ic_duration"
+                            android:backgroundTint="@color/white"
+                            android:clickable="false"
+                            android:focusable="false"
+                            android:focusableInTouchMode="false"
+                            android:scaleType="centerInside" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center|bottom"
+                            android:clickable="false"
+                            android:focusable="false"
+                            android:focusableInTouchMode="false"
+                            android:text="@string/duration_video"
 
                             android:textAlignment="center"
                             android:textColor="@color/white"
-                            android:textSize="@dimen/_8sdp"
+                            android:textSize="@dimen/_7sdp"
                             android:textStyle="bold" />
-                    </FrameLayout>
+                    </LinearLayout>
 
 
                 </LinearLayout>
                 <!-- AppCompatImageView nằm ở góc trên bên phải và đè lên viewPg1 -->
                 <LinearLayout
-                    android:layout_width="@dimen/_285sdp"
-                    android:layout_height="wrap_content"
+                    android:layout_width="match_parent"
+                    android:layout_marginHorizontal="@dimen/_10sdp"                    android:layout_height="wrap_content"
                     android:orientation="vertical"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
@@ -643,6 +707,7 @@
 
                                     android:textStyle="bold" />
                             </RelativeLayout>
+
                             <RelativeLayout
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
@@ -812,6 +877,7 @@
 
                                     android:textStyle="bold" />
                             </RelativeLayout>
+
                             <RelativeLayout
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"

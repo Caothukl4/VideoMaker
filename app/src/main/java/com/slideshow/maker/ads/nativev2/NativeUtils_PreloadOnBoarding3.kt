@@ -84,7 +84,9 @@ class NativeUtils_PreloadOnBoarding3 {
         } else {
             nativeCustom3 = null
         }
-
+        Log.d("NativeAds3 ", key1)
+        Log.d("NativeAds3", key2)
+        Log.d("NativeAds3 ", key3)
 
     }
 
