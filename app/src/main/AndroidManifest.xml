@@ -64,6 +64,8 @@
     <application
         android:name="com.slideshow.maker.VideoMakerApp"
         android:allowBackup="false"
+        tools:replace="android:allowBackup"
+
         android:allowClearUserData="false"
         android:appComponentFactory="androidx.core.app.CoreComponentFactory"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -77,6 +79,7 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true"
+
         tools:targetApi="31">
         <activity
             android:name="com.slideshow.maker.Activitie.ResultActivity"
@@ -155,6 +158,9 @@
             android:exported="true"
             android:screenOrientation="portrait"
             tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+        <meta-data
+            android:name="com.inmobi.ads.appId"
+            android:value="@string/inmobi_account_id"/> <!-- Thay YOUR_ACCOUNT_ID bằng ID tài khoản của bạn -->
 
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"

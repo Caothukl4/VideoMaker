@@ -3,6 +3,8 @@ pluginManagement {
         gradlePluginPortal()
         google()
         mavenCentral()
+//        maven { url "https://artifactory.appodeal.com/appodeal" }
+
     }
 }
 dependencyResolutionManagement {
@@ -11,6 +13,8 @@ dependencyResolutionManagement {
         google()
         mavenCentral()
         maven { url 'https://maven.google.com' }
+//        maven { url "https://artifactory.appodeal.com/appodeal" }
+
         maven {
             url = uri("https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea")
         }

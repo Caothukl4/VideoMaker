@@ -7,12 +7,15 @@ import android.os.Build;
 import android.webkit.WebView;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.multidex.MultiDex;
 import androidx.multidex.MultiDexApplication;
 
 import com.facebook.FacebookSdk;
 import com.facebook.appevents.AppEventsLogger;
 import com.google.firebase.FirebaseApp;
+import com.inmobi.sdk.InMobiSdk;
+import com.inmobi.sdk.SdkInitializationListener;
 import com.slideshow.maker.ads.AdsManager;
 import com.slideshow.maker.features.intro.IntroActivity;
 import com.slideshow.maker.storage.data.StorageLocal;
@@ -20,6 +23,8 @@ import com.facebook.LoggingBehavior;
 import com.slideshow.maker.utils.LanguageUtils;
 import com.tiktok.TikTokBusinessSdk;
 import com.triple.photo.video.maker.R;
+
+import org.json.JSONObject;
 
 import java.util.Locale;
 
@@ -53,6 +58,21 @@ public class VideoMakerApp extends MultiDexApplication {
         AppEventsLogger.activateApp(this);
         FirebaseApp.initializeApp(this);
         AppEventsLogger.activateApp(this);
+        // Khởi tạo InMobi SDK
+        // Khởi tạo InMobi SDK
+        JSONObject config = new JSONObject();
+        InMobiSdk.init(this, getString(R.string.inmobi_account_id),config, new SdkInitializationListener() {
+            @Override
+            public void onInitializationComplete(@Nullable Error error) {
+                if (error == null) {
+                    // SDK đã khởi tạo thành công
+                    System.out.println("InMobi SDK initialized successfully.");
+                } else {
+                    // Có lỗi khi khởi tạo SDK
+                    System.err.println("InMobi SDK initialization failed: " + error.getMessage());
+                }
+            }
+        });
 //        AppMetricaConfig config = AppMetricaConfig.newConfigBuilder(getString(R.string.id_appmetriaca)).build();
 //        AppMetrica.activate(this, config);
 //        AppMetrica.enableActivityAutoTracking(this);

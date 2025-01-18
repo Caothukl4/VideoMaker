@@ -113,7 +113,7 @@ class NativeUtils_PreloadOnBoarding1 {
             native2Loaded = false
             native3Loaded = false
 
-        }, 4000L)
+        }, 2000L)
 
 
 

@@ -5,37 +5,32 @@ package com.slideshow.maker.features.splash
 //import com.vungle.ads.InitializationListener
 //import com.vungle.ads.VungleAds
 //import com.vungle.ads.VungleError
+
 import android.annotation.SuppressLint
-import android.app.Application
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import android.widget.Toast
-import com.facebook.FacebookSdk
 import com.facebook.appevents.AppEventsLogger
-import com.google.android.gms.ads.AdError
-import com.google.android.gms.ads.interstitial.InterstitialAd
-import com.google.firebase.Firebase
-import com.google.firebase.FirebaseApp
-import com.google.firebase.analytics.analytics
+import com.google.android.ump.ConsentInformation
+import com.google.android.ump.UserMessagingPlatform
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.find_remoteConfig_ad
+import com.inmobi.sdk.InMobiSdk
+import com.inmobi.sdk.SdkInitializationListener
 import com.slideshow.maker.AudienceNetworkInitializeHelper
 import com.slideshow.maker.VideoMakerApp
 import com.slideshow.maker.ads.AdMobManage
 import com.slideshow.maker.ads.AdsConsentManager
-import com.slideshow.maker.ads.AdsInterListener
-import com.slideshow.maker.ads.AdsManager.loadInterstitialAdPickImg
 import com.slideshow.maker.ads.AppOpenController
-import com.slideshow.maker.ads.callback.AdCallback
+import com.slideshow.maker.ads.nativev2.NativeUtils_Home
 import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadLanguage
 import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadLanguageDup
 import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadOnBoarding1
 import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadOnBoarding2
 import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadOnBoarding3
-import com.slideshow.maker.ads.popup.PopupSplashManage
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.base.viewmodel.NoneViewModel
 import com.slideshow.maker.features.home.HomeActivity
@@ -43,21 +38,15 @@ import com.slideshow.maker.features.home.HomeActivityV2
 import com.slideshow.maker.features.intro.AdsIntroUtils
 import com.slideshow.maker.features.intro.IntroActivity
 import com.slideshow.maker.features.language.LanguageActivity
-import com.slideshow.maker.model.Lang
-import com.slideshow.maker.remote.FbRemoteConfig
 import com.slideshow.maker.storage.data.StorageLocal
 import com.slideshow.maker.utils.KeyUtils
-import com.slideshow.maker.utils.LanguageUtils
 import com.triple.photo.video.maker.BuildConfig
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ActivitySplashBinding
-
-import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
-import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.disposables.Disposable
-import io.reactivex.rxjava3.schedulers.Schedulers
+import org.json.JSONException
+import org.json.JSONObject
 import java.util.Objects
-import java.util.concurrent.TimeUnit
 
 
 @SuppressLint("CustomSplashScreen")
@@ -92,6 +81,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
     }
 
 
+    @SuppressLint("Range")
     fun initDataX() {
         KeyUtils.printHashKey(this)
         AdMobManage.getInstance().onDestroy()
@@ -106,7 +96,10 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                 "ca-app-pub-9407055650066012/8217374747"
             )
             this@SplashActivity.runOnUiThread {
-
+//                Appodeal.initialize(this, getString(R.string.appodeal_id), Appodeal.INTERSTITIAL or Appodeal.REWARDED_VIDEO or Appodeal.NATIVE  or Appodeal.MREC
+//                ) {
+//                    // Appodeal initialization finished
+//                }
                 AppOpenController.getInstance().init(VideoMakerApp.getInstance())
 
                 if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.SPLASHBANNER).isOn) {
@@ -191,6 +184,15 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                     if (find_remoteConfig_ad(AdConfig.FULL_SCREEN_ONBOARDING).isOn) {
                         AdsIntroUtils.instance.loadAll()
                     }
+                    if (find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
+                        Objects.requireNonNull(NativeUtils_Home.instance)
+                            ?.loadAdsCustomNative(
+                                getString(R.string.AM_home_native_1),
+                                getString(R.string.AM_home_native_2),
+                                getString(R.string.AM_home_native_3),
+                            )
+                    }
+
                 }
 
 //                println("XXXXXXX_interstitialAdHigh" + FbRemoteConfig.remoteConfig.isInterSplashHigh)

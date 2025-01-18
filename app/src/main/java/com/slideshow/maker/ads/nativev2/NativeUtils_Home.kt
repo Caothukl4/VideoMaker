@@ -83,9 +83,9 @@ class NativeUtils_Home {
         key3: String,
         adListener: AdsNativeListener
     ) {
-        if(!isLoading)
+        if (!isLoading)
             isLoading = true
-        if(FbRemoteConfig_v2.findKeyConfig(key1)){
+        if (FbRemoteConfig_v2.findKeyConfig(key1)) {
             nativeCustom1?.keyAds = key1
             nativeCustom1?.loadAds()
             nativeCustom1?.setAdListener(object : AdsAppListener {
@@ -101,51 +101,51 @@ class NativeUtils_Home {
                 }
 
             })
-        }else{
+        } else {
             nativeCustom1 = null
 
         }
-         if(FbRemoteConfig_v2.findKeyConfig(key2)){
-             nativeCustom2?.keyAds = key2
-             nativeCustom2?.loadAds()
-             nativeCustom2?.setAdListener(object : AdsAppListener {
-                 override fun onLoaded(isLoaded: Boolean) {
-                     if (isLoaded) {
-                         native2Loaded = true
-                     } else {
-                         nativeCustom2 = null
-                     }
-                 }
+        if (FbRemoteConfig_v2.findKeyConfig(key2)) {
+            nativeCustom2?.keyAds = key2
+            nativeCustom2?.loadAds()
+            nativeCustom2?.setAdListener(object : AdsAppListener {
+                override fun onLoaded(isLoaded: Boolean) {
+                    if (isLoaded) {
+                        native2Loaded = true
+                    } else {
+                        nativeCustom2 = null
+                    }
+                }
 
-                 override fun onClick() {
-                 }
+                override fun onClick() {
+                }
 
-             })
-        }else{
-             nativeCustom2 = null
+            })
+        } else {
+            nativeCustom2 = null
 
-         }
-         if(FbRemoteConfig_v2.findKeyConfig(key3)){
+        }
+        if (FbRemoteConfig_v2.findKeyConfig(key3)) {
 
-             nativeCustom3?.keyAds = key3
-             nativeCustom3?.loadAds()
-             nativeCustom3?.setAdListener(object : AdsAppListener {
-                 override fun onLoaded(isLoaded: Boolean) {
-                     if (isLoaded) {
-                         native3Loaded = true
-                     } else {
-                         nativeCustom3 = null
-                     }
-                 }
+            nativeCustom3?.keyAds = key3
+            nativeCustom3?.loadAds()
+            nativeCustom3?.setAdListener(object : AdsAppListener {
+                override fun onLoaded(isLoaded: Boolean) {
+                    if (isLoaded) {
+                        native3Loaded = true
+                    } else {
+                        nativeCustom3 = null
+                    }
+                }
 
-                 override fun onClick() {
-                 }
+                override fun onClick() {
+                }
 
-             })
-        }else{
-             nativeCustom3 = null
+            })
+        } else {
+            nativeCustom3 = null
 
-         }
+        }
 
 
 
@@ -180,11 +180,47 @@ class NativeUtils_Home {
             native2Loaded = false
             native3Loaded = false
             isLoading = false
-        }, 4000L)
+        }, 2000L)
 
 
     }
+    fun showNative(adListener:AdsNativeListener){
+        if (native1Loaded) {
+            adListener.onLoaded(true, nativeCustom1)
+            Log.d("qq", "native1Loaded")
+            native1Loaded = false
+            native2Loaded = false
+            native3Loaded = false
+            nativeCustom1 = null
 
+            return
+        }
+        if (native2Loaded) {
+            Log.d("qq", "native2Loaded")
+            adListener.onLoaded(true, nativeCustom2)
+            native1Loaded = false
+            native2Loaded = false
+            native3Loaded = false
+            nativeCustom2 = null
+
+            return
+        }
+        if (native3Loaded) {
+            Log.d("qq", "native3Loaded")
+            adListener.onLoaded(true, nativeCustom3)
+            native1Loaded = false
+            native2Loaded = false
+            native3Loaded = false
+            nativeCustom3 = null
+
+            return
+        }
+        adListener.onLoaded(false, null)
+        native1Loaded = false
+        native2Loaded = false
+        native3Loaded = false
+        isLoading = false
+    }
 
     private fun init() {
         val context = VideoMakerApp.getInstance().applicationContext
