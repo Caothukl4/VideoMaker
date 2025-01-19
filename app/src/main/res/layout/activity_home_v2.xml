@@ -138,8 +138,8 @@
                                             android:maxLines="1"
                                             android:text="Create"
                                             android:textColor="@color/white"
-                                            android:textStyle="bold"
-                                            android:textSize="@dimen/_14sdp" />
+                                            android:textSize="@dimen/_14sdp"
+                                            android:textStyle="bold" />
 
                                         <TextView
                                             android:layout_width="wrap_content"
@@ -266,13 +266,13 @@
                                 android:layout_gravity="center|bottom"
                                 android:clickable="false"
                                 android:focusable="false"
-                                android:textStyle="bold"
-
                                 android:focusableInTouchMode="false"
+
                                 android:gravity="center|bottom"
                                 android:text="Make Your Video"
                                 android:textColor="@color/white"
-                                android:textSize="@dimen/_13sdp" />
+                                android:textSize="@dimen/_13sdp"
+                                android:textStyle="bold" />
                         </RelativeLayout>
 
                         <!--                <FrameLayout-->
@@ -334,12 +334,12 @@
                                 android:layout_gravity="center|bottom"
                                 android:clickable="false"
                                 android:focusable="false"
-                                android:textStyle="bold"
-
                                 android:focusableInTouchMode="false"
+
                                 android:text="@string/studio"
                                 android:textColor="@color/white"
-                                android:textSize="@dimen/_13sdp" />
+                                android:textSize="@dimen/_13sdp"
+                                android:textStyle="bold" />
                         </RelativeLayout>
 
                     </LinearLayout>
@@ -402,39 +402,41 @@
                     android:layout_marginTop="@dimen/_10sdp"
                     android:background="@drawable/clolor_btn_long"
                     android:gravity="center"
+                    android:weightSum="5"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/bannerAds">
 
                     <RelativeLayout
                         android:id="@+id/filter_Video_v2"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="match_parent"
-                        android:paddingHorizontal="@dimen/_5sdp"
-                        android:orientation="vertical">
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        >
 
                         <ImageButton
-                            android:layout_width="@dimen/_32sdp"
-                            android:layout_height="@dimen/_32sdp"
+                            android:layout_width="@dimen/_35sdp"
+                            android:layout_height="@dimen/_35sdp"
+                            android:layout_above="@+id/filtertext"
+                            android:layout_centerHorizontal="true"
                             android:background="@drawable/btn5_home"
                             android:clickable="false"
                             android:focusable="false"
-                            android:layout_centerHorizontal="true"
-                            android:layout_above="@+id/filtertext"
                             android:focusableInTouchMode="false" />
 
                         <TextView
                             android:id="@+id/filtertext"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_gravity="center|bottom"
-                            android:clickable="false"
                             android:layout_alignParentBottom="true"
+                            android:layout_centerInParent="true"
+                            android:layout_gravity="center|bottom"
                             android:layout_marginBottom="@dimen/_20sdp"
+                            android:clickable="false"
                             android:focusable="false"
                             android:focusableInTouchMode="false"
-                            android:text="@string/filter_video"
-
+                            android:text="Filter"
                             android:textAlignment="center"
                             android:textColor="@color/white"
                             android:textSize="@dimen/_7sdp"
@@ -443,21 +445,22 @@
 
                     <RelativeLayout
                         android:id="@+id/formatVd"
-                        android:layout_width="wrap_content"
-                        android:layout_height="match_parent"
-                        android:paddingHorizontal="@dimen/_5sdp"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
 
-                        android:orientation="vertical">
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        >
 
                         <ImageButton
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
+                            android:layout_width="@dimen/_32sdp"
+                            android:layout_height="@dimen/_32sdp"
                             android:layout_above="@+id/formatvideotext"
+                            android:layout_centerHorizontal="true"
                             android:layout_gravity="center"
                             android:layout_marginBottom="1dp"
                             android:background="@drawable/btn6_home"
                             android:clickable="false"
-                            android:layout_centerHorizontal="true"
 
                             android:focusable="false"
                             android:focusableInTouchMode="false" />
@@ -466,74 +469,74 @@
                             android:id="@+id/formatvideotext"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_alignParentBottom="true"
                             android:layout_gravity="center|bottom"
+                            android:layout_marginBottom="@dimen/_20sdp"
                             android:clickable="false"
                             android:focusable="false"
                             android:focusableInTouchMode="false"
                             android:text="@string/format_video"
+                            android:layout_centerInParent="true"
                             android:textAlignment="center"
                             android:textColor="@color/white"
                             android:textSize="@dimen/_7sdp"
-                            android:layout_marginBottom="@dimen/_20sdp"
-                            android:layout_alignParentBottom="true"
 
                             android:textStyle="bold" />
                     </RelativeLayout>
 
                     <RelativeLayout
                         android:id="@+id/musicEd"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="match_parent"
-                        android:paddingHorizontal="@dimen/_5sdp"
-
+                        android:layout_weight="1"
                         >
 
                         <ImageButton
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
+                            android:layout_width="@dimen/_32sdp"
+                            android:layout_height="@dimen/_32sdp"
+                            android:layout_above="@+id/musicedttext"
+                            android:layout_centerHorizontal="true"
                             android:background="@drawable/btn8_home"
                             android:clickable="false"
-                            android:focusable="false"
-                            android:layout_centerHorizontal="true"
 
-                            android:layout_above="@+id/musicedttext"
+                            android:focusable="false"
                             android:focusableInTouchMode="false" />
 
                         <TextView
                             android:id="@+id/musicedttext"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_alignParentBottom="true"
                             android:layout_gravity="center|bottom"
+                            android:layout_marginBottom="@dimen/_20sdp"
                             android:clickable="false"
                             android:focusable="false"
                             android:focusableInTouchMode="false"
-                            android:text="@string/music_edit"
+                            android:text="Music"
                             android:textAlignment="center"
+                            android:layout_centerInParent="true"
                             android:textColor="@color/white"
                             android:textSize="@dimen/_7sdp"
-                            android:layout_marginBottom="@dimen/_20sdp"
-                            android:layout_alignParentBottom="true"
                             android:textStyle="bold" />
                     </RelativeLayout>
 
                     <RelativeLayout
                         android:id="@+id/music_Ed_1"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="match_parent"
-                        android:paddingHorizontal="@dimen/_5sdp"
-
-                        >
+                        android:layout_weight="1"
+                        android:paddingHorizontal="@dimen/_5sdp">
 
                         <ImageButton
-                            android:layout_width="@dimen/_23sdp"
-                            android:layout_height="@dimen/_23sdp"
+                            android:layout_width="@dimen/_26sdp"
+                            android:layout_height="@dimen/_26sdp"
                             android:layout_above="@+id/ajustvdtext"
+                            android:layout_centerHorizontal="true"
+                            android:layout_marginBottom="@dimen/_4sdp"
                             android:background="@drawable/ic_adjust"
                             android:backgroundTint="@color/white"
                             android:clickable="false"
-                            android:layout_marginBottom="@dimen/_4sdp"
                             android:focusable="false"
-                            android:layout_centerHorizontal="true"
 
                             android:focusableInTouchMode="false"
                             android:scaleType="centerInside" />
@@ -542,57 +545,57 @@
                             android:id="@+id/ajustvdtext"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_alignParentBottom="true"
                             android:layout_gravity="center|bottom"
+                            android:layout_marginBottom="@dimen/_20sdp"
                             android:clickable="false"
                             android:focusable="false"
                             android:focusableInTouchMode="false"
-                            android:text="@string/adjust_video"
+                            android:text="Adjust"
                             android:textAlignment="center"
                             android:textColor="@color/white"
                             android:textSize="@dimen/_7sdp"
-                            android:layout_marginBottom="@dimen/_20sdp"
-                            android:layout_alignParentBottom="true"
+                            android:layout_centerInParent="true"
                             android:textStyle="bold" />
                     </RelativeLayout>
 
                     <RelativeLayout
                         android:id="@+id/duration_1"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="match_parent"
-                        android:paddingHorizontal="@dimen/_5sdp"
-
-                        >
+                        android:layout_weight="1"
+                        android:paddingHorizontal="@dimen/_5sdp">
 
                         <ImageButton
-                            android:layout_width="@dimen/_24sdp"
-                            android:layout_height="@dimen/_23sdp"
-                            android:layout_gravity="center"
+                            android:layout_width="@dimen/_27sdp"
+                            android:layout_height="@dimen/_26sdp"
+                            android:layout_above="@+id/durationtext"
 
+                            android:layout_centerHorizontal="true"
+                            android:layout_gravity="center"
                             android:layout_margin="@dimen/_4sdp"
                             android:background="@drawable/ic_duration"
                             android:backgroundTint="@color/white"
                             android:clickable="false"
-                            android:focusable="false"
-                            android:layout_centerHorizontal="true"
 
-                            android:focusableInTouchMode="false"
-                            android:layout_above="@+id/durationtext"
-                            />
+                            android:focusable="false"
+                            android:focusableInTouchMode="false" />
 
                         <TextView
                             android:id="@+id/durationtext"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_alignParentBottom="true"
                             android:layout_gravity="center|bottom"
+                            android:layout_marginBottom="@dimen/_20sdp"
                             android:clickable="false"
                             android:focusable="false"
                             android:focusableInTouchMode="false"
-                            android:text="@string/duration_video"
-                            android:layout_marginBottom="@dimen/_20sdp"
-                            android:layout_alignParentBottom="true"
+                            android:text="Duration"
                             android:textAlignment="center"
                             android:textColor="@color/white"
                             android:textSize="@dimen/_7sdp"
+                            android:layout_centerInParent="true"
                             android:textStyle="bold" />
                     </RelativeLayout>
 
