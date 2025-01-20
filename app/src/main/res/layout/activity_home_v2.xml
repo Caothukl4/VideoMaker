@@ -434,6 +434,8 @@
                             android:layout_gravity="center|bottom"
                             android:layout_marginBottom="@dimen/_20sdp"
                             android:clickable="false"
+                            android:translationX="-2dp"
+
                             android:focusable="false"
                             android:focusableInTouchMode="false"
                             android:text="Filter"
@@ -474,8 +476,10 @@
                             android:layout_marginBottom="@dimen/_20sdp"
                             android:clickable="false"
                             android:focusable="false"
+                            android:translationX="-3dp"
+
                             android:focusableInTouchMode="false"
-                            android:text="@string/format_video"
+                            android:text="Format"
                             android:layout_centerInParent="true"
                             android:textAlignment="center"
                             android:textColor="@color/white"
@@ -510,9 +514,11 @@
                             android:layout_gravity="center|bottom"
                             android:layout_marginBottom="@dimen/_20sdp"
                             android:clickable="false"
+                            android:translationX="@dimen/_2sdp"
                             android:focusable="false"
                             android:focusableInTouchMode="false"
                             android:text="Music"
+
                             android:textAlignment="center"
                             android:layout_centerInParent="true"
                             android:textColor="@color/white"
