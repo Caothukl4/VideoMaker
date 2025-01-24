@@ -6,6 +6,7 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
 import com.google.gson.Gson
 import com.slideshow.maker.callback.RemoteConfigListener
+import com.slideshow.maker.features.intro.IntroActivity
 import com.slideshow.maker.remotev2.Config_ad
 import com.slideshow.maker.remotev2.Config_data_ad
 import com.slideshow.maker.remotev2.KeyAd
@@ -60,6 +61,7 @@ enum class AdConfig(val configName: String) {
 object FbRemoteConfig_v2 {
     private const val AD_CONFIG = "config_ads"
     private const val COUNTRY_LIST = "country_allow_home_ver_1"
+    private const val isOnboardingEnable = "isOnboardingEnable"
     var configData: Config_data_ad? = null
     var CountryCode: Array<String>? = null
 
@@ -75,12 +77,16 @@ object FbRemoteConfig_v2 {
 
                     configRemote.AD_CONFIG = remoteConfig.getString(AD_CONFIG)
                     configRemote.COUNTRY_LIST = remoteConfig.getString(COUNTRY_LIST)
+                    configRemote.isOnboardingEnable = remoteConfig.getBoolean(isOnboardingEnable)
 
                     // Parse JSON thành đối tượng Java
                     val gson = Gson()
                     configData = gson.fromJson(configRemote.AD_CONFIG, Config_data_ad::class.java)
                     CountryCode = gson.fromJson(configRemote.COUNTRY_LIST, Array<String>::class.java)
-                    StorageLocal.put("CountryCode", CountryCode)
+                    if(configRemote.isOnboardingEnable){
+                        StorageLocal.put(IntroActivity::class.java.simpleName, false)
+                    }
+                    StorageLocal.put("isOnboardingEnable", configRemote.isOnboardingEnable)
                     println("WorkingController" + "runTimeSplash" + Gson().toJson(configRemote))
                 } else {
                     println("FirebaseApp" + "Fetch failed\"")
