@@ -83,6 +83,8 @@ object FbRemoteConfig_v2 {
                     val gson = Gson()
                     configData = gson.fromJson(configRemote.AD_CONFIG, Config_data_ad::class.java)
                     CountryCode = gson.fromJson(configRemote.COUNTRY_LIST, Array<String>::class.java)
+                    StorageLocal.put("CountryCode", CountryCode)
+
                     if(configRemote.isOnboardingEnable){
                         StorageLocal.put(IntroActivity::class.java.simpleName, false)
                     }
