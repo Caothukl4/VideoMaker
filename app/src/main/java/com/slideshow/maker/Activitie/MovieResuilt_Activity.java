@@ -310,7 +310,7 @@ public class MovieResuilt_Activity extends BaseSplitActivity implements View.OnC
     private void setupTabIconMovie() {
         TextView textView6 = (TextView) LayoutInflater.from(this).inflate(R.layout.custom_tab, (ViewGroup) null);
         textView6.setText(getString(R.string.str_frame));
-        textView6.setTextColor(Color.parseColor("#FF6452"));
+        textView6.setTextColor(Color.parseColor("#FF8008"));
         textView6.setCompoundDrawablesWithIntrinsicBounds(0, R.drawable.vb_ic_frame, 0, 0);
         this.prewedding_tabLayoutMovie.getTabAt(0).setCustomView((View) textView6);
         TextView textView = (TextView) LayoutInflater.from(this).inflate(R.layout.custom_tab, (ViewGroup) null);
@@ -348,7 +348,7 @@ public class MovieResuilt_Activity extends BaseSplitActivity implements View.OnC
             @SuppressLint("ResourceType")
             public void onTabSelected(TabLayout.Tab tab) {
                 if (tab.getCustomView() instanceof TextView) {
-                    ((TextView) tab.getCustomView()).setTextColor(Color.parseColor("#FF6452"));
+                    ((TextView) tab.getCustomView()).setTextColor(Color.parseColor("#FF8008"));
                 }
             }
 

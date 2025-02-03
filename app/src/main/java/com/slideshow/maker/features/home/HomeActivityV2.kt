@@ -94,7 +94,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
         super.onCreate(savedInstanceState)
         // Chuyển đổi sang binding khác
 
-        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
+        if (false) {
             NativeUtils_Home.instance?.showNative(object :
                 AdsNativeListener {
                 override fun onLoaded(
