@@ -25,7 +25,7 @@ class NativeUtils_Home {
     var native2Loaded = false
     var native3Loaded = false
 
-    fun loadAdsCustomNative(key1: String, key2: String, key3: String) {
+    fun loadAdsCustomNative(key1: String) {
 
         nativeCustom1?.keyAds = key1
         nativeCustom1?.loadAds()
@@ -42,7 +42,6 @@ class NativeUtils_Home {
             }
 
         })
-        nativeCustom2?.keyAds = key2
         nativeCustom2?.loadAds()
         nativeCustom2?.setAdListener(object : AdsAppListener {
             override fun onLoaded(isLoaded: Boolean) {
@@ -57,7 +56,6 @@ class NativeUtils_Home {
             }
 
         })
-        nativeCustom3?.keyAds = key3
         nativeCustom3?.loadAds()
         nativeCustom3?.setAdListener(object : AdsAppListener {
             override fun onLoaded(isLoaded: Boolean) {
@@ -79,13 +77,10 @@ class NativeUtils_Home {
     var isLoading = false
     fun loadAdsCustomNativeNshow(
         key1: String,
-        key2: String,
-        key3: String,
         adListener: AdsNativeListener
     ) {
         if (!isLoading)
             isLoading = true
-        if (FbRemoteConfig_v2.findKeyConfig(key1)) {
             nativeCustom1?.keyAds = key1
             nativeCustom1?.loadAds()
             nativeCustom1?.setAdListener(object : AdsAppListener {
@@ -101,51 +96,6 @@ class NativeUtils_Home {
                 }
 
             })
-        } else {
-            nativeCustom1 = null
-
-        }
-        if (FbRemoteConfig_v2.findKeyConfig(key2)) {
-            nativeCustom2?.keyAds = key2
-            nativeCustom2?.loadAds()
-            nativeCustom2?.setAdListener(object : AdsAppListener {
-                override fun onLoaded(isLoaded: Boolean) {
-                    if (isLoaded) {
-                        native2Loaded = true
-                    } else {
-                        nativeCustom2 = null
-                    }
-                }
-
-                override fun onClick() {
-                }
-
-            })
-        } else {
-            nativeCustom2 = null
-
-        }
-        if (FbRemoteConfig_v2.findKeyConfig(key3)) {
-
-            nativeCustom3?.keyAds = key3
-            nativeCustom3?.loadAds()
-            nativeCustom3?.setAdListener(object : AdsAppListener {
-                override fun onLoaded(isLoaded: Boolean) {
-                    if (isLoaded) {
-                        native3Loaded = true
-                    } else {
-                        nativeCustom3 = null
-                    }
-                }
-
-                override fun onClick() {
-                }
-
-            })
-        } else {
-            nativeCustom3 = null
-
-        }
 
 
 
@@ -154,22 +104,6 @@ class NativeUtils_Home {
             if (native1Loaded) {
                 adListener.onLoaded(true, nativeCustom1)
                 Log.d("qq", "native1Loaded")
-                native1Loaded = false
-                native2Loaded = false
-                native3Loaded = false
-                return@postDelayed
-            }
-            if (native2Loaded) {
-                Log.d("qq", "native2Loaded")
-                adListener.onLoaded(true, nativeCustom2)
-                native1Loaded = false
-                native2Loaded = false
-                native3Loaded = false
-                return@postDelayed
-            }
-            if (native3Loaded) {
-                Log.d("qq", "native3Loaded")
-                adListener.onLoaded(true, nativeCustom3)
                 native1Loaded = false
                 native2Loaded = false
                 native3Loaded = false

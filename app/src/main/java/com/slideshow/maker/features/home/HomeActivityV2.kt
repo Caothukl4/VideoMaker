@@ -122,8 +122,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                         binding.bannerAds.visibility = View.VISIBLE
                         NativeUtils_Home.instance?.loadAdsCustomNativeNshow(
                             getString(R.string.AM_home_native_1),
-                            getString(R.string.AM_home_native_2),
-                            getString(R.string.AM_home_native_3), object :
+                             object :
                                 AdsNativeListener {
                                 override fun onLoaded(
                                     isLoaded: Boolean,

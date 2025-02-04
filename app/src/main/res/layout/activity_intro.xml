@@ -16,20 +16,6 @@
             android:layout_above="@+id/bottomHeader" />
 
 
-        <com.slideshow.maker.features.widget.TextViewApp
-            android:id="@+id/tvSkip"
-            style="@style/wrap_wrap"
-            android:layout_alignParentEnd="true"
-            android:layout_marginTop="@dimen/_7sdp"
-            android:layout_marginEnd="@dimen/_7sdp"
-            android:background="@drawable/bg_border_skip"
-            android:gravity="center"
-            android:paddingHorizontal="@dimen/_10sdp"
-            android:paddingVertical="@dimen/_4sdp"
-            android:text="@string/label_skip"
-            android:textColor="#D9D9D9"
-            android:textSize="@dimen/_10sdp" />
-
         <LinearLayout
             android:id="@+id/bottomHeader"
             style="@style/match_wrap"
