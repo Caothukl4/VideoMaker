@@ -94,12 +94,7 @@ class LanguageDupActivity : BaseActivity<ActivityLanguageDupBinding, LanguageVie
             if (findKeyConfig(getString(R.string.key_ads_native_language_dup))) {
                 adUnitIdsNative.add(getString(R.string.key_ads_native_language_dup))
             }
-            if (findKeyConfig(getString(R.string.key_ads_native_language_dup2))) {
-                adUnitIdsNative.add(getString(R.string.key_ads_native_language_dup2))
-            }
-            if (findKeyConfig(getString(R.string.key_ads_native_language_dup3))) {
-                adUnitIdsNative.add(getString(R.string.key_ads_native_language_dup3))
-            }
+
 
             showPreloadedAd(
                 this,

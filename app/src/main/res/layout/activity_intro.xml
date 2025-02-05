@@ -55,7 +55,7 @@
                         style="@style/match_wrap"
                         android:layout_gravity="center"
                         android:gravity="center"
-                        android:textColor="#FE3721"
+                        android:textColor="#FF8008"
                         android:textSize="@dimen/_18sdp"
                         android:textStyle="bold" />
 

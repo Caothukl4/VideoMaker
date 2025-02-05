@@ -46,12 +46,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                             if (findKeyConfig(getString(R.string.key_ads_native_onboard_1_1))) {
                                 adUnitIdsNative.add(getString(R.string.key_ads_native_onboard_1_1))
                             }
-                            if (findKeyConfig(getString(R.string.key_ads_native_onboard_1_2))) {
-                                adUnitIdsNative.add(getString(R.string.key_ads_native_onboard_1_2))
-                            }
-                            if (findKeyConfig(getString(R.string.key_ads_native_onboard_1_3))) {
-                                adUnitIdsNative.add(getString(R.string.key_ads_native_onboard_1_3))
-                            }
+
 
                             showPreloadedAd(
                                 requireContext(),
@@ -97,12 +92,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                         if (findKeyConfig(getString(R.string.key_ads_native_onboard_2_1))) {
                             adUnitIdsNative2.add(getString(R.string.key_ads_native_onboard_2_1))
                         }
-                        if (findKeyConfig(getString(R.string.key_ads_native_onboard_2_2))) {
-                            adUnitIdsNative2.add(getString(R.string.key_ads_native_onboard_2_2))
-                        }
-                        if (findKeyConfig(getString(R.string.key_ads_native_onboard_2_3))) {
-                            adUnitIdsNative2.add(getString(R.string.key_ads_native_onboard_2_3))
-                        }
+
 
                         showPreloadedAd(
                             requireContext(),
@@ -147,12 +137,6 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                         val adUnitIdsNative3: MutableList<String> = ArrayList()
                         if (findKeyConfig(getString(R.string.key_ads_native_onboard_3_1))) {
                             adUnitIdsNative3.add(getString(R.string.key_ads_native_onboard_3_1))
-                        }
-                        if (findKeyConfig(getString(R.string.key_ads_native_onboard_3_2))) {
-                            adUnitIdsNative3.add(getString(R.string.key_ads_native_onboard_3_2))
-                        }
-                        if (findKeyConfig(getString(R.string.key_ads_native_onboard_3_3))) {
-                            adUnitIdsNative3.add(getString(R.string.key_ads_native_onboard_3_3))
                         }
 
                         showPreloadedAd(
@@ -214,12 +198,6 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                     if (findKeyConfig(getString(R.string.key_ads_native_onboard_1_1))) {
                         adUnitIdsNative.add(getString(R.string.key_ads_native_onboard_1_1))
                     }
-                    if (findKeyConfig(getString(R.string.key_ads_native_onboard_1_2))) {
-                        adUnitIdsNative.add(getString(R.string.key_ads_native_onboard_1_2))
-                    }
-                    if (findKeyConfig(getString(R.string.key_ads_native_onboard_1_3))) {
-                        adUnitIdsNative.add(getString(R.string.key_ads_native_onboard_1_3))
-                    }
 
                     showPreloadedAd(
                         requireContext(),
@@ -266,12 +244,6 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                     if (findKeyConfig(getString(R.string.key_ads_native_onboard_2_1))) {
                         adUnitIdsNative2.add(getString(R.string.key_ads_native_onboard_2_1))
                     }
-                    if (findKeyConfig(getString(R.string.key_ads_native_onboard_2_2))) {
-                        adUnitIdsNative2.add(getString(R.string.key_ads_native_onboard_2_2))
-                    }
-                    if (findKeyConfig(getString(R.string.key_ads_native_onboard_2_3))) {
-                        adUnitIdsNative2.add(getString(R.string.key_ads_native_onboard_2_3))
-                    }
 
                     showPreloadedAd(
                         requireContext(),
@@ -316,12 +288,6 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                     val adUnitIdsNative3: MutableList<String> = ArrayList()
                     if (findKeyConfig(getString(R.string.key_ads_native_onboard_3_1))) {
                         adUnitIdsNative3.add(getString(R.string.key_ads_native_onboard_3_1))
-                    }
-                    if (findKeyConfig(getString(R.string.key_ads_native_onboard_3_2))) {
-                        adUnitIdsNative3.add(getString(R.string.key_ads_native_onboard_3_2))
-                    }
-                    if (findKeyConfig(getString(R.string.key_ads_native_onboard_3_3))) {
-                        adUnitIdsNative3.add(getString(R.string.key_ads_native_onboard_3_3))
                     }
 
                     showPreloadedAd(

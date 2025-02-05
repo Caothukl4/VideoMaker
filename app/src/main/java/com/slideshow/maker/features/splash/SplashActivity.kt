@@ -107,13 +107,8 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                 AppOpenController.getInstance().init(VideoMakerApp.getInstance())
 
                 if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.SPLASHBANNER).isOn) {
-                    var bannerids = getString(R.string.key_ads_banner_splash_3)
-                    if(FbRemoteConfig_v2.findKeyConfig(getString(R.string.key_ads_banner_splash_2))){
-                        bannerids = getString(R.string.key_ads_banner_splash_2)
-                    }
-                    if(FbRemoteConfig_v2.findKeyConfig(getString(R.string.key_ads_banner_splash))){
-                        bannerids = getString(R.string.key_ads_banner_splash)
-                    }
+                    var bannerids = getString(R.string.key_ads_banner_splash)
+
                     BannerAdManager().loadBannerAds(this,this,binding.banner,bannerids,
                         object : AdLoad_BannerCallback {
                             override fun onAdFailedToLoad(adError: LoadAdError) {
@@ -168,12 +163,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                         if(findKeyConfig(getString(R.string.key_ads_native_language))){
                             nativeads.add(getString(R.string.key_ads_native_language))
                         }
-                        if(findKeyConfig(getString(R.string.key_ads_native_language2))){
-                            nativeads.add(getString(R.string.key_ads_native_language2))
-                        }
-                        if (findKeyConfig(getString(R.string.key_ads_native_language3))) {
-                            nativeads.add(getString(R.string.key_ads_native_language3))
-                        }
+
 
                     }
                     if (find_remoteConfig_ad(AdConfig.NATIVELANGUAGE_SELECT).isOn) {
@@ -181,12 +171,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                         if(findKeyConfig(getString(R.string.key_ads_native_language_dup))){
                             nativeads.add(getString(R.string.key_ads_native_language_dup))
                         }
-                        if(findKeyConfig(getString(R.string.key_ads_native_language_dup2))){
-                            nativeads.add(getString(R.string.key_ads_native_language_dup2))
-                        }
-                        if (findKeyConfig(getString(R.string.key_ads_native_language_dup3))) {
-                            nativeads.add(getString(R.string.key_ads_native_language_dup3))
-                        }
+
 
 
                     }
@@ -196,12 +181,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                         if(findKeyConfig(getString(R.string.key_ads_native_onboard_1_1))){
                             nativeads.add(getString(R.string.key_ads_native_onboard_1_1))
                         }
-                        if(findKeyConfig(getString(R.string.key_ads_native_onboard_1_2))){
-                            nativeads.add(getString(R.string.key_ads_native_onboard_1_2))
-                        }
-                        if (findKeyConfig(getString(R.string.key_ads_native_onboard_1_3))) {
-                            nativeads.add(getString(R.string.key_ads_native_onboard_1_3))
-                        }
+
 
                     }
                     if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_2).isOn) {
@@ -209,12 +189,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
 
                         if(findKeyConfig(getString(R.string.key_ads_native_onboard_2_1))){
                             nativeads.add(getString(R.string.key_ads_native_onboard_2_1))
-                        }
-                        if(findKeyConfig(getString(R.string.key_ads_native_onboard_2_2))){
-                            nativeads.add(getString(R.string.key_ads_native_onboard_2_2))
-                        }
-                        if (findKeyConfig(getString(R.string.key_ads_native_onboard_2_3))) {
-                            nativeads.add(getString(R.string.key_ads_native_onboard_2_3))
                         }
 
                     }
@@ -224,12 +198,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                         if(findKeyConfig(getString(R.string.key_ads_native_onboard_3_1))){
                             nativeads.add(getString(R.string.key_ads_native_onboard_3_1))
                         }
-                        if(findKeyConfig(getString(R.string.key_ads_native_onboard_3_2))){
-                            nativeads.add(getString(R.string.key_ads_native_onboard_3_2))
-                        }
-                        if (findKeyConfig(getString(R.string.key_ads_native_onboard_3_3))) {
-                            nativeads.add(getString(R.string.key_ads_native_onboard_3_3))
-                        }
+
 
                     }
                     if (find_remoteConfig_ad(AdConfig.FULL_SCREEN_ONBOARDING).isOn) {
@@ -242,12 +211,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
 
                     if(findKeyConfig(getString(R.string.AM_home_native_1))){
                         nativeads.add(getString(R.string.AM_home_native_1))
-                    }
-                    if(findKeyConfig(getString(R.string.AM_home_native_2))){
-                        nativeads.add(getString(R.string.AM_home_native_2))
-                    }
-                    if (findKeyConfig(getString(R.string.AM_home_native_3))) {
-                        nativeads.add(getString(R.string.AM_home_native_3))
                     }
 
                 }

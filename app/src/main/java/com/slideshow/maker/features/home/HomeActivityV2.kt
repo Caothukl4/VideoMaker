@@ -116,12 +116,6 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                 if (findKeyConfig(getString(R.string.AM_home_native_1))) {
                     adUnitIdsNative.add(getString(R.string.AM_home_native_1))
                 }
-                if (findKeyConfig(getString(R.string.AM_home_native_2))) {
-                    adUnitIdsNative.add(getString(R.string.AM_home_native_2))
-                }
-                if (findKeyConfig(getString(R.string.AM_home_native_3))) {
-                    adUnitIdsNative.add(getString(R.string.AM_home_native_3))
-                }
 
                 loadAdNative(
                     this,

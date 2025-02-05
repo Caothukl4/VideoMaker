@@ -84,12 +84,7 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
             if (findKeyConfig(getString(R.string.key_ads_native_language))) {
                 adUnitIdsNative.add(getString(R.string.key_ads_native_language))
             }
-            if (findKeyConfig(getString(R.string.key_ads_native_language2))) {
-                adUnitIdsNative.add(getString(R.string.key_ads_native_language2))
-            }
-            if (findKeyConfig(getString(R.string.key_ads_native_language3))) {
-                adUnitIdsNative.add(getString(R.string.key_ads_native_language3))
-            }
+
 
             showPreloadedAd(
                 this,
