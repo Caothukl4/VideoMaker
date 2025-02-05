@@ -274,10 +274,7 @@ public class AdsBannerView extends LinearLayout {
             key = keyAds;
             System.out.println("AdsBannerView_Key:" + key);
         }
-        if(!FbRemoteConfig_v2.INSTANCE.findKeyConfig(key)){
-            loadAd2(ctx);
-return;
-        }
+
 
             if (EmptyUtils.isNotEmpty(key)) {
             setVisibility(View.VISIBLE);
@@ -312,7 +309,6 @@ return;
                 @Override
                 public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
                     super.onAdFailedToLoad(loadAdError);
-        loadAd2(ctx);
                 }
 
                 @Override
@@ -354,194 +350,7 @@ return;
             }
         }
     }
-    public void loadAd2(Context ctx) {
 
-        if (!NetworkUtils.INSTANCE.isNetworkAvailable(getContext())) {
-            setVisibility(View.GONE);
-            return;
-        }
-//        loadingAds.setVisibility(View.VISIBLE);
-//        if (containerAds != null) {
-//            containerAds.removeAllViews();
-//        }
-//        if (adView != null) {
-//            adView.setVisibility(GONE);
-//            adView = null;
-//        }
-        if(!FbRemoteConfig_v2.INSTANCE.findKeyConfig(ctx.getString(R.string.key_ads_banner_splash_2))){
-            loadAd3(ctx);
-            return;
-        }
-            setVisibility(View.VISIBLE);
-            loadingAds.setVisibility(View.VISIBLE);
-            if (containerAds != null) containerAds.setVisibility(View.GONE);
-
-            isLoadedAds = false;
-            loadAds = true;
-            isAdShowed = false;
-            isAdLoaded = false;
-            adView = new AdView(getContext());
-            adView.setVisibility(VISIBLE);
-            AdSize adSize = getAdSize();
-            adView.setAdSize(adSize);
-            adView.setAdUnitId(ctx.getString(R.string.key_ads_banner_splash_2));
-
-            containerAds.setClickable(false);
-
-            adView.setAdListener(new com.google.android.gms.ads.AdListener() {
-
-
-                @Override
-                public void onAdClicked() {
-                    super.onAdClicked();
-                    loadAds();
-
-                }
-
-                @Override
-                public void onAdClosed() {
-
-                }
-
-                @Override
-                public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
-                    super.onAdFailedToLoad(loadAdError);
-     loadAd3(ctx);
-                }
-
-                @Override
-                public void onAdOpened() {
-                }
-
-                @Override
-                public void onAdImpression() {
-                    super.onAdImpression();
-                    isAdShowed = true;
-                }
-
-                @Override
-                public void onAdLoaded() {
-                    isLoadedAds = true;
-                    loadAds = false;
-                    if (loadAdsBannerLoadedListener != null)
-                        loadAdsBannerLoadedListener.onLoaded(true);
-                    //System.out.println("Banner_init_admob" + true);
-                    if (containerAds != null) {
-                        containerAds.setVisibility(View.VISIBLE);
-                        adView.setVisibility(View.VISIBLE);
-                        if (containerAds != null) {
-                            containerAds.removeAllViews();
-                        }
-                        assert containerAds != null;
-                        containerAds.addView(adView);
-                    }
-                    loadingAds.setVisibility(View.GONE);
-                }
-            });
-            if (EmptyUtils.isNotEmpty(type)) {
-                Bundle extras = new Bundle();
-                extras.putString("collapsible", "bottom");
-                AdRequest adRequest = new AdRequest.Builder().addNetworkExtrasBundle(AdMobAdapter.class, extras).build();
-                adView.loadAd(adRequest);
-            } else {
-                adView.loadAd(AdMobManage.getInstance().getAdsRequest());
-            }
-
-    }
-    public void loadAd3(Context ctx) {
-
-//        loadingAds.setVisibility(View.VISIBLE);
-//        if (containerAds != null) {
-//            containerAds.removeAllViews();
-//        }
-//        if (adView != null) {
-//            adView.setVisibility(GONE);
-//            adView = null;
-//        }
-        if(!FbRemoteConfig_v2.INSTANCE.findKeyConfig(ctx.getString(R.string.key_ads_banner_splash_3))){
-            loadAd3(ctx);
-            return;
-        }
-            setVisibility(View.VISIBLE);
-            loadingAds.setVisibility(View.VISIBLE);
-            if (containerAds != null) containerAds.setVisibility(View.GONE);
-
-            isLoadedAds = false;
-            loadAds = true;
-            isAdShowed = false;
-            isAdLoaded = false;
-            adView = new AdView(getContext());
-            adView.setVisibility(VISIBLE);
-            AdSize adSize = getAdSize();
-            adView.setAdSize(adSize);
-        adView.setAdUnitId(ctx.getString(R.string.key_ads_banner_splash_3));
-            containerAds.setClickable(false);
-            adView.setAdListener(new com.google.android.gms.ads.AdListener() {
-
-
-                @Override
-                public void onAdClicked() {
-                    super.onAdClicked();
-                    loadAds();
-
-                }
-
-                @Override
-                public void onAdClosed() {
-
-                }
-
-                @Override
-                public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
-                    super.onAdFailedToLoad(loadAdError);
-                    Log.d("ads1",loadAdError.getMessage());
-                    if (loadAdsBannerLoadedListener != null)
-                        loadAdsBannerLoadedListener.onLoaded(false);
-                    loadAds = false;
-                    isAdShowed = false;
-                    isAdLoaded = false;
-                    setVisibility(GONE);
-                }
-
-                @Override
-                public void onAdOpened() {
-                }
-
-                @Override
-                public void onAdImpression() {
-                    super.onAdImpression();
-                    isAdShowed = true;
-                }
-
-                @Override
-                public void onAdLoaded() {
-                    isLoadedAds = true;
-                    loadAds = false;
-                    if (loadAdsBannerLoadedListener != null)
-                        loadAdsBannerLoadedListener.onLoaded(true);
-                    //System.out.println("Banner_init_admob" + true);
-                    if (containerAds != null) {
-                        containerAds.setVisibility(View.VISIBLE);
-                        adView.setVisibility(View.VISIBLE);
-                        if (containerAds != null) {
-                            containerAds.removeAllViews();
-                        }
-                        assert containerAds != null;
-                        containerAds.addView(adView);
-                    }
-                    loadingAds.setVisibility(View.GONE);
-                }
-            });
-            if (EmptyUtils.isNotEmpty(type)) {
-                Bundle extras = new Bundle();
-                extras.putString("collapsible", "bottom");
-                AdRequest adRequest = new AdRequest.Builder().addNetworkExtrasBundle(AdMobAdapter.class, extras).build();
-                adView.loadAd(adRequest);
-            } else {
-                adView.loadAd(AdMobManage.getInstance().getAdsRequest());
-            }
-
-    }
 
 
     public void loadAd() {

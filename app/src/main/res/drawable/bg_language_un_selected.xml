@@ -5,7 +5,7 @@
 
     <stroke
         android:width="@dimen/_1sdp"
-        android:color="#FF6452" />
+        android:color="#FF8008" />
 
     <corners android:radius="@dimen/_10sdp" />
 </shape>

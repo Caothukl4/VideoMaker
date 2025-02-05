@@ -141,8 +141,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                         Objects.requireNonNull(NativeUtils_PreloadLanguage.instance)
                             ?.loadAdsCustomNative(
                                 getString(R.string.key_ads_native_language),
-                                getString(R.string.key_ads_native_language2),
-                                getString(R.string.key_ads_native_language3)
 
                             )
                     }
@@ -150,8 +148,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                         Objects.requireNonNull(NativeUtils_PreloadLanguageDup.instance)
                             ?.loadAdsCustomNative(
                                 getString(R.string.key_ads_native_language_dup),
-                                getString(R.string.key_ads_native_language_dup2),
-                                getString(R.string.key_ads_native_language_dup3),
 
                                 )
                     }
@@ -159,8 +155,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                         Objects.requireNonNull(NativeUtils_PreloadOnBoarding1.instance)
                             ?.loadAdsCustomNative(
                                 getString(R.string.key_ads_native_onboard_1_1),
-                                getString(R.string.key_ads_native_onboard_1_2),
-                                getString(R.string.key_ads_native_onboard_1_3)
+
 
                             )
                     }
@@ -168,8 +163,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                         Objects.requireNonNull(NativeUtils_PreloadOnBoarding2.instance)
                             ?.loadAdsCustomNative(
                                 getString(R.string.key_ads_native_onboard_2_1),
-                                getString(R.string.key_ads_native_onboard_2_2),
-                                getString(R.string.key_ads_native_onboard_2_3),
 
                                 )
                     }
@@ -177,8 +170,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                         Objects.requireNonNull(NativeUtils_PreloadOnBoarding3.instance)
                             ?.loadAdsCustomNative(
                                 getString(R.string.key_ads_native_onboard_3_1),
-                                getString(R.string.key_ads_native_onboard_3_2),
-                                getString(R.string.key_ads_native_onboard_3_3),
+
                             )
                     }
                     if (find_remoteConfig_ad(AdConfig.FULL_SCREEN_ONBOARDING).isOn) {
@@ -188,8 +180,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                         Objects.requireNonNull(NativeUtils_Home.instance)
                             ?.loadAdsCustomNative(
                                 getString(R.string.AM_home_native_1),
-                                getString(R.string.AM_home_native_2),
-                                getString(R.string.AM_home_native_3),
+
                             )
                     }
 

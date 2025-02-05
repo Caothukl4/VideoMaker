@@ -12,7 +12,8 @@
     <color name="bg_color_app_dark">#0F0C29</color>
     <color name="unselected_color">#7d7d7d</color>
     <color name="darkappcolor">#292929</color>
-    <color name="colorPrimary">#FF6452</color>
+    <color name="colorPrimary">#FF8008</color>
+    <color name="colorPrimaryhh">#FF6452</color>
     <color name="tab_indicator_dark">#6F6F70</color>
     <color name="toolbar_edit_video">#F6F6F8</color>
     <color name="error_color_material_dark">#F67951</color>

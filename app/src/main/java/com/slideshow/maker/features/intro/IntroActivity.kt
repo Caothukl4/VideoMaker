@@ -32,8 +32,6 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
     private var introAdapter: IntroAdapter = IntroAdapter()
 
     override fun initView() {
-//        binding.next.isEnabled = false
-          binding.tvSkip.isEnabled = false
     }
 
     override fun initData() {
@@ -95,7 +93,6 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
 //            handleRelease()
 //        } else {
             binding.next.isEnabled = true
-            binding.tvSkip.isEnabled = true
 //            binding.next.setTextColor(Color.BLACK)
 //        }
         if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_1).isOn  && position == 0) {
@@ -192,7 +189,6 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
 ////                        updateUIAds(pos)
 //                        binding.viewPagerAds.visibility =
 //                            if (position == 2) View.GONE else View.VISIBLE
-                        binding.tvSkip.visibility = if (position == 2) View.GONE else View.VISIBLE
 //                        binding.bottomHeader.visibility =
 //                            if (position == 2) View.GONE else View.VISIBLE
                     } else {
@@ -238,10 +234,6 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
             }
         }
 
-        binding.tvSkip.setOnClickListener {
-           gotoMain()
-        }
-
         handleRelease()
     }
 
@@ -251,7 +243,6 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
         }, 3000L)
 
         android.os.Handler(Looper.getMainLooper()).postDelayed({
-           binding.tvSkip.isEnabled = true
         }, 3000L)
     }
 

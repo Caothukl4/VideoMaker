@@ -3,7 +3,7 @@
     android:viewportHeight="48"
     android:viewportWidth="48"
     android:width="48dp"
-    android:tint="#FF6452">
+    android:tint="#FF8008">
 
     <path
         android:fillColor="@color/backgroundEditActivitySecondary"

@@ -49,9 +49,8 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
         if (find_remoteConfig_ad(AdConfig.NATIVELANGUAGE_SELECT).isOn) {
             Objects.requireNonNull(NativeUtils_PreloadLanguageDup.instance)
                 ?.loadAdsCustomNative(
-                    getString(R.string.key_ads_native_language_dup),
-                    getString(R.string.key_ads_native_language_dup2),
-                    getString(R.string.key_ads_native_language_dup3),
+                    getString(R.string.key_ads_native_language_dup)
+
 
                     )
         }

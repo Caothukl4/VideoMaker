@@ -110,8 +110,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
             0 -> {
 
                 NativeUtils_PreloadOnBoarding1.instance?.loadAdsCustomNativeNshow(getString(R.string.key_ads_native_onboard_1_1),
-                    getString(R.string.key_ads_native_onboard_1_2),
-                    getString(R.string.key_ads_native_onboard_1_3),object :
+                   object :
                     AdsNativeListener {
 
 
@@ -153,8 +152,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
             1 -> {
                 NativeUtils_PreloadOnBoarding2.instance?.loadAdsCustomNativeNshow(
                     getString(R.string.key_ads_native_onboard_2_1),
-                    getString(R.string.key_ads_native_onboard_2_2),
-                    getString(R.string.key_ads_native_onboard_2_3),object :
+                    object :
                         AdsNativeListener {
 
 
@@ -193,9 +191,8 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
 
             2 -> {
                 NativeUtils_PreloadOnBoarding3.instance?.loadAdsCustomNativeNshow(
-                    getString(R.string.key_ads_native_onboard_3_1),
-                    getString(R.string.key_ads_native_onboard_3_2),
-                    getString(R.string.key_ads_native_onboard_3_3),object :
+                    getString(R.string.key_ads_native_onboard_3_1)
+                    ,object :
                         AdsNativeListener {
                         override fun onLoaded(
                             isLoaded: Boolean,
