@@ -129,6 +129,6 @@ object FbRemoteConfig_v2 {
             ?.findFirst() // Lấy phần tử đầu tiên tìm được (nếu có)
             ?.orElse(false)?: false; // Trả về false nếu không tìm thấy
 
-        return keyIsOn;
+        return true;
     }
 }

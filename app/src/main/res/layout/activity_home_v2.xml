@@ -15,7 +15,7 @@
             android:layout_width="?actionBarSize"
             android:layout_height="?actionBarSize"
             android:layout_gravity="top|end"
-            android:padding="@dimen/_13sdp"
+            android:padding="9dp"
             android:src="@drawable/ic_mingcute_setting"
             android:tint="@color/colorPrimary"
             app:layout_constraintEnd_toEndOf="parent"

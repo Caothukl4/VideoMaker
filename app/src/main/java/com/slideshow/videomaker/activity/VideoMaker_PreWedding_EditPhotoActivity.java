@@ -279,7 +279,7 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
     private void prewedding_setupTabIconsImageTool() {
         TextView textView = (TextView) LayoutInflater.from(this).inflate(R.layout.custom_tab, (ViewGroup) null);
         textView.setText(R.string.icon_edit_1);
-        textView.setTextColor(Color.parseColor("#FF6452"));
+        textView.setTextColor(Color.parseColor("#FF8008"));
         textView.setCompoundDrawablesWithIntrinsicBounds(0, R.drawable.vb_ic_add_sticker, 0, 0);
         Objects.requireNonNull(this.prewedding_tablayoutImageTools.getTabAt(0)).setCustomView(textView);
 
@@ -319,7 +319,7 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
             @SuppressLint("ResourceType")
             public void onTabSelected(TabLayout.Tab tab) {
                 if (tab.getCustomView() instanceof TextView) {
-                    ((TextView) tab.getCustomView()).setTextColor(Color.parseColor("#FF6452"));
+                    ((TextView) tab.getCustomView()).setTextColor(Color.parseColor("#FF8008"));
                 }
                 binding.backFragment.performClick();
             }

@@ -1,29 +1,28 @@
 {
   "project_info": {
-    "project_number": "290164005169",
-    "project_id": "v2-icm004-photovideomaker",
-    "storage_bucket": "v2-icm004-photovideomaker.firebasestorage.app"
+    "project_number": "192070209750",
+    "project_id": "icm004b-photovideomusicmaker",
+    "storage_bucket": "icm004b-photovideomusicmaker.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:290164005169:android:f4f6649d1808ce37bcb810",
+        "mobilesdk_app_id": "1:192070209750:android:ade11a4f0df2025d3ef977",
         "android_client_info": {
-          "package_name": "video.ichime.photo.video.maker.with.music"
+          "package_name": "com.fotoapps.videoeditor.videomaker.slideshow.shortvideo"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyD12KpE0eewezZXd9G30zpGFuI207o7A8Q"
+          "current_key": "AIzaSyAFHY7eP2km-fFtevS5oqoBX3oKuNxrJxY"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": []
         }
-      },
-      "admob_app_id": "ca-app-pub-9407055650066012~9256357776"
+      }
     }
   ],
   "configuration_version": "1"
