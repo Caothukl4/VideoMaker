@@ -24,6 +24,7 @@
             android:layout_marginEnd="@dimen/_7sdp"
             android:background="@drawable/bg_border_skip"
             android:gravity="center"
+            android:visibility="gone"
             android:paddingHorizontal="@dimen/_10sdp"
             android:paddingVertical="@dimen/_4sdp"
             android:text="@string/label_skip"

@@ -9,13 +9,20 @@ import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.appcompat.widget.AppCompatImageView
 import androidx.lifecycle.Observer
+import com.google.android.gms.ads.AdValue
+import com.google.android.gms.ads.LoadAdError
+import com.google.android.gms.ads.nativead.NativeAd
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.findKeyConfig
 import com.karumi.dexter.Dexter
 import com.karumi.dexter.MultiplePermissionsReport
 import com.karumi.dexter.PermissionToken
 import com.karumi.dexter.listener.PermissionRequest
 import com.karumi.dexter.listener.multi.MultiplePermissionsListener
+import com.library.ads.code.admanager.AdLoad_NativeCallback
+import com.library.ads.code.admanager.NativeAdManager
+import com.library.ads.code.admanager.NativeAdManager.loadAdNative
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
 import com.slideshow.maker.ads.AdMobManage
 import com.slideshow.maker.ads.AdsManager
@@ -32,6 +39,7 @@ import com.slideshow.maker.helper.ImagePickerHelper
 import com.slideshow.maker.imagepickerlib.listener.OnDeleteMode
 import com.slideshow.maker.imagepickerlib.ui.imagepicker.registerImagePicker
 import com.slideshow.maker.model.VideoModel
+import com.slideshow.maker.remotev2.Config_ad
 import com.slideshow.maker.storage.data.StorageLocal
 import com.slideshow.maker.utils.EmptyUtils
 import com.slideshow.maker.utils.RecyclerUtils
@@ -122,11 +130,44 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
         super.onResume()
         //if (recentProjectAdapter.itemCount >= 1) {
         if(FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.STUIO_NATIVE).isOn){
-            binding.nativeHomeView.visibility = View.VISIBLE
-            binding.nativeHomeView.setConfig_ad(FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.STUIO_NATIVE))
-            binding.nativeHomeView.loadAds()
+            val adconfig: Config_ad =
+                FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.STUIO_NATIVE)
+
+            val nativeAdProperties =
+                NativeAdManager.NativeAdProperties(
+                    adconfig.ctaColor,
+                    adconfig.backGroundColor,
+                    adconfig.textContentColor,
+                    adconfig.textCTAColor
+                )
+
+            val adUnitIdsNative: MutableList<String> = ArrayList()
+            if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.STUIO_NATIVE).isOn) {
+                if (findKeyConfig(getString(R.string.studio_native))) {
+                    adUnitIdsNative.add(getString(R.string.studio_native))
+                }
+
+
+                loadAdNative(
+                    this,
+                    findViewById(R.id.nativeHomeView),
+                    adconfig.layoutTemplate,
+                    nativeAdProperties,
+                    adUnitIdsNative, object : AdLoad_NativeCallback {
+                        override fun onAdFailedToLoad(loadAdError: LoadAdError) {
+                        }
+
+                        override fun onAdLoaded() {
+                        }
+
+                        override fun onPaidEvent(adValue: AdValue, s: String, nativeAd: NativeAd) {
+                        }
+                    }
+                )
+            }
+
         }else{
-            binding.nativeHomeView.keyAds = ""
+binding.nativeHomeView.visibility  = View.GONE
         }
 
         //} else {

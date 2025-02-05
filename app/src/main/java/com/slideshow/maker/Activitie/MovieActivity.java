@@ -33,10 +33,28 @@ import androidx.viewpager.widget.ViewPager;
 
 import com.arthenica.ffmpegkit.ReturnCode;
 import com.bumptech.glide.Glide;
+import com.google.android.gms.ads.AdError;
+import com.google.android.gms.ads.AdValue;
+import com.google.android.gms.ads.AdView;
+import com.google.android.gms.ads.LoadAdError;
+import com.google.android.gms.ads.interstitial.InterstitialAd;
+import com.google.android.gms.ads.nativead.NativeAd;
+import com.google.android.gms.ads.rewarded.RewardItem;
+import com.google.android.gms.ads.rewarded.RewardedAd;
 import com.google.android.gms.common.util.GmsVersion;
 import com.google.android.material.tabs.TabLayout;
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
+import com.library.ads.code.admanager.AdLoad_BannerCallback;
+import com.library.ads.code.admanager.AdLoad_InterstitialCallback;
+import com.library.ads.code.admanager.AdLoad_NativeCallback;
+import com.library.ads.code.admanager.AdLoad_RewardCallback;
+import com.library.ads.code.admanager.AdShow_InterstitialCallback;
+import com.library.ads.code.admanager.AdShow_RewardCallback;
+import com.library.ads.code.admanager.BannerAdManager;
+import com.library.ads.code.admanager.InterAdManager;
+import com.library.ads.code.admanager.NativeAdManager;
+import com.library.ads.code.admanager.RewardAdManager;
 import com.slideshow.maker.VideoMaker_UriUtil;
 import com.slideshow.maker.adaper.ViewPagerAdapter;
 import com.slideshow.maker.ads.AdsAppListener;
@@ -59,6 +77,7 @@ import com.slideshow.maker.model.FrameItem;
 import com.slideshow.maker.model.VideoMaker_TransferItem;
 import com.slideshow.maker.model.VideoModel;
 import com.slideshow.maker.remote.FbRemoteConfig;
+import com.slideshow.maker.remotev2.Config_ad;
 import com.slideshow.maker.storage.VideoStoreManager;
 import com.slideshow.maker.utils.EmptyUtils;
 import com.slideshow.maker.utils.FileUtils;
@@ -90,6 +109,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Objects;
 
 import com.arthenica.ffmpegkit.FFmpegKit;
@@ -201,18 +221,18 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
         stringArrayList = getIntent().getExtras().getStringArrayList("PHOTO");
         int[] iArr = {R.raw.song1, R.raw.song2, R.raw.song3, R.raw.song4, R.raw.song5, R.raw.song6, R.raw.song7, R.raw.song8, R.raw.song9, R.raw.song10, R.raw.song11, R.raw.song12,
-                R.raw.cere8,R.raw.cere1,R.raw.cere2,R.raw.cere3,R.raw.cere4,R.raw.cere5,R.raw.cere6,R.raw.cere7,
-                R.raw.birth1,R.raw.birth2,R.raw.birth3,R.raw.birth4,R.raw.birth5,R.raw.birth6,
-                R.raw.trend1,R.raw.trend2,R.raw.trend3,R.raw.trend4,R.raw.trend5,R.raw.trend6,R.raw.trend7,R.raw.trend8,R.raw.trend9,R.raw.trend10,R.raw.trend11,R.raw.trend12,
-                R.raw.new1,R.raw.new2,R.raw.new3,R.raw.new4,
-                R.raw.chill1,R.raw.chill2,R.raw.chill3,R.raw.chill4,R.raw.chill5,R.raw.chill6,R.raw.chill7,R.raw.chill8,
+                R.raw.cere8, R.raw.cere1, R.raw.cere2, R.raw.cere3, R.raw.cere4, R.raw.cere5, R.raw.cere6, R.raw.cere7,
+                R.raw.birth1, R.raw.birth2, R.raw.birth3, R.raw.birth4, R.raw.birth5, R.raw.birth6,
+                R.raw.trend1, R.raw.trend2, R.raw.trend3, R.raw.trend4, R.raw.trend5, R.raw.trend6, R.raw.trend7, R.raw.trend8, R.raw.trend9, R.raw.trend10, R.raw.trend11, R.raw.trend12,
+                R.raw.new1, R.raw.new2, R.raw.new3, R.raw.new4,
+                R.raw.chill1, R.raw.chill2, R.raw.chill3, R.raw.chill4, R.raw.chill5, R.raw.chill6, R.raw.chill7, R.raw.chill8,
                 R.raw.love1, R.raw.love2, R.raw.love3, R.raw.love4, R.raw.love5, R.raw.love6
         };
         for (int i = 0; i < iArr.length; i++) {
             this.prewedding_path = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS).getAbsolutePath() + "/StoryMaker";
             File file = new File(this.prewedding_path);
             if (file.mkdirs() || file.isDirectory()) {
-                String str = (i+1) + ".m4r";
+                String str = (i + 1) + ".m4r";
                 try {
                     CopyRAWtoSDCard(iArr[i], this.prewedding_path + File.separator + str);
                 } catch (IOException e) {
@@ -261,6 +281,53 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
                 @Override
                 public void onClick() {
+                }
+            });
+        }
+
+
+        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SELECT_IMAGE_INTER).isOn()) {
+            ArrayList<String> interSelect = new ArrayList<String>();
+            interSelect.add(getString(R.string.selected_image_inter));
+            new InterAdManager(this,interSelect , new AdLoad_InterstitialCallback(){
+                @Override
+                public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd) {
+
+                }
+
+                @Override
+                public void onAdLoaded() {
+
+                }
+
+                @Override
+                public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
+
+                }
+            }).showAd(this, new AdShow_InterstitialCallback() {
+                @Override
+                public void onAdClicked() {
+
+                }
+
+                @Override
+                public void onAdDismissed() {
+
+                }
+
+                @Override
+                public void onAdFailedToShow(@NonNull AdError adError) {
+
+                }
+
+                @Override
+                public void onAdImpression() {
+
+                }
+
+                @Override
+                public void onAdShowed() {
+
                 }
             });
         }
@@ -523,15 +590,44 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                     nameVideo = VideoStoreManager.checkNameVideo(nameVideo);
                     String finalNameVideo = nameVideo;
                     MovieActivity.this.onPauseVideo();
+                    rewardAdManager.showAd(MovieActivity.this, new AdShow_RewardCallback() {
+                        @Override
+                        public void onAdClicked() {
 
-                    // Gọi phương thức lưu video
-                    RewardManage.getInstance().showVideoAdsRewarded(this, () -> {
-                        saveCreateVideo(finalNameVideo);
-                        findViewById(R.id.btnBack).setEnabled(true);
-                        // Kích hoạt lại các tab sau khi lưu xong
-                        setTabsEnabled(true);
-                        binding.bannerAds.setVisibility(View.VISIBLE);
+                        }
 
+                        @Override
+                        public void onAdDismissed() {
+                            saveCreateVideo(finalNameVideo);
+                            findViewById(R.id.btnBack).setEnabled(true);
+                            // Kích hoạt lại các tab sau khi lưu xong
+                            setTabsEnabled(true);
+                            binding.bannerAds.setVisibility(View.VISIBLE);
+                        }
+
+                        @Override
+                        public void onAdFailedToShow(@NonNull AdError adError) {
+                            saveCreateVideo(finalNameVideo);
+                            findViewById(R.id.btnBack).setEnabled(true);
+                            // Kích hoạt lại các tab sau khi lưu xong
+                            setTabsEnabled(true);
+                            binding.bannerAds.setVisibility(View.VISIBLE);
+                        }
+
+                        @Override
+                        public void onAdImpression() {
+
+                        }
+
+                        @Override
+                        public void onAdShowed() {
+
+                        }
+
+                        @Override
+                        public void onUserEarnedReward(@NonNull RewardItem rewardItem) {
+
+                        }
                     });
 
                 } else {
@@ -552,23 +648,26 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                     photoMoviePlayer.prewedding_start();
                 }
             });
-            binding.createNameVideo.bannerAds.setConfig_ad(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SAVE_NATIVE));
-//            binding.createNameVideo.bannerAds.keyAds = getString(R.string.AM_Popup_Save_native);
-            binding.createNameVideo.bannerAds.loadAds();
-            binding.createNameVideo.bannerAds.setAdListener(new AdsAppListener(){
 
+            Config_ad config_ad = FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SAVE_NATIVE);
+            NativeAdManager.NativeAdProperties config = new NativeAdManager.NativeAdProperties(config_ad.getCtaColor(), config_ad.getBackGroundColor(), config_ad.getTextContentColor(), config_ad.getTextCTAColor());
+            List<String> adUnitIds = new ArrayList<>();
+            if(config_ad.isOn()){
+                adUnitIds.add(getString(R.string.AM_Popup_Save_native));
+            }
+            NativeAdManager.INSTANCE.loadAdNative(this, binding.createNameVideo.bannerAds, config_ad.getLayoutTemplate(), config, adUnitIds, new AdLoad_NativeCallback() {
                 @Override
-                public void onLoaded(boolean isLoaded) {
-                    if(!isLoaded){
-                        binding.createNameVideo.bannerAds.setVisibility(View.GONE);
-                    }else{
-                        binding.bannerAds.setVisibility(View.VISIBLE);
+                public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
 
-                    }
                 }
 
                 @Override
-                public void onClick() {
+                public void onAdLoaded() {
+
+                }
+
+                @Override
+                public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd) {
 
                 }
             });
@@ -636,7 +735,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                     finishRecordVideo(gLMovieRecorder2, initVideoFile, nameVideo, z);
                     return;
                 }
-                VideoUtil.addOverlayImage(MovieActivity.this, initVideoFile, currentFrameId,prewedding_mGLTextureView.getWidth(),prewedding_mGLTextureView.getHeight(), new VideoUtil.VideoProcessorListener() {
+                VideoUtil.addOverlayImage(MovieActivity.this, initVideoFile, currentFrameId, prewedding_mGLTextureView.getWidth(), prewedding_mGLTextureView.getHeight(), new VideoUtil.VideoProcessorListener() {
                     @Override
                     public void onVideoProcessed(File outputVideo) {
                         ThreadUtils.runOnMainThread(() -> finishRecordVideo(gLMovieRecorder2, outputVideo, nameVideo, z));
@@ -858,7 +957,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                     Log.d("onPrepare", "Music OK");
                 }
             });
-        }else {
+        } else {
             this.prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer.pause();
         }
     }
@@ -878,6 +977,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             out.close();
         }
     }
+
     private void gotoResuiltActivity() {
         Intent intent = new Intent(MovieActivity.this, MovieResuilt_Activity.class);
         Bundle bundle = new Bundle();
@@ -886,6 +986,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         startActivity(intent);
         //finish();
     }
+
     public void onClick(View view) {
         int id = view.getId();
         if (id == R.id.btnBack) {
@@ -954,7 +1055,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         switch (i) {
             case 0:
                 this.prewedding_mMusicUri = null;
-                this.prewedding_musicPath =null;
+                this.prewedding_musicPath = null;
                 return;
             case 1:
                 this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song1);
@@ -1302,7 +1403,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         super.onDestroy();
         Runtime.getRuntime().gc();
     }
-
+private RewardAdManager rewardAdManager;
     @Override
     public void onAttachedToWindow() {
         super.onAttachedToWindow();
@@ -1310,8 +1411,34 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             binding.itemAds.removeAllViews();
         }
         if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SAVE_VIDEO_REWARD).isOn()) {
-            RewardManage.getInstance().onReset();
-            RewardManage.getInstance().loadVideoAds(this, getString(R.string.save_video_reward));
+            List<String> rewardAds = new ArrayList<>();
+            rewardAds.add(getString(R.string.save_video_reward));
+            rewardAdManager = new RewardAdManager(this, rewardAds, new AdLoad_RewardCallback() {
+                @Override
+                public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
+
+                }
+
+                @Override
+                public void onAdLoaded() {
+
+                }
+
+                @Override
+                public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull RewardedAd rewardedAd) {
+
+                }
+            });
+            rewardAdManager.loadAd(
+                    () -> {
+                        return null;
+                    },  // onAdLoaded callback
+                    error -> {
+                        return null;
+                    }  // onAdFailedToLoad callback
+            );
+
+
         }
     }
 
@@ -1319,7 +1446,25 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     protected void onResume() {
         super.onResume();
         if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.VIDEO_EDIT_BANNER).isOn()) {
-            binding.bannerAds.loadAd();
+
+            new BannerAdManager().loadBannerAds(this, this, binding.bannerAds, getString(R.string.video_edit_banner), new AdLoad_BannerCallback() {
+                @Override
+                public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
+
+                }
+
+                @Override
+                public void onAdLoaded() {
+
+                }
+
+                @Override
+                public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull AdView adView) {
+
+                }
+            });
+
+
         }
 //        if (nativeProgress != null && binding.frVideoProcessing.getVisibility() == View.VISIBLE) {
 //            nativeProgress.loadAd();

@@ -13,24 +13,28 @@ import android.os.Looper
 import android.util.Log
 import android.widget.Toast
 import com.facebook.appevents.AppEventsLogger
+import com.google.android.gms.ads.AdValue
+import com.google.android.gms.ads.AdView
+import com.google.android.gms.ads.LoadAdError
+import com.google.android.gms.ads.nativead.NativeAd
 import com.google.android.ump.ConsentInformation
 import com.google.android.ump.UserMessagingPlatform
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.findKeyConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.find_remoteConfig_ad
 import com.inmobi.sdk.InMobiSdk
 import com.inmobi.sdk.SdkInitializationListener
+import com.library.ads.code.admanager.AdLoad_BannerCallback
+import com.library.ads.code.admanager.AdLoad_NativeCallback
+import com.library.ads.code.admanager.BannerAdManager
+import com.library.ads.code.admanager.NativeAdManager
 import com.slideshow.maker.AudienceNetworkInitializeHelper
 import com.slideshow.maker.VideoMakerApp
 import com.slideshow.maker.ads.AdMobManage
 import com.slideshow.maker.ads.AdsConsentManager
 import com.slideshow.maker.ads.AppOpenController
-import com.slideshow.maker.ads.nativev2.NativeUtils_Home
-import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadLanguage
-import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadLanguageDup
-import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadOnBoarding1
-import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadOnBoarding2
-import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadOnBoarding3
+
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.base.viewmodel.NoneViewModel
 import com.slideshow.maker.features.home.HomeActivity
@@ -103,7 +107,29 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                 AppOpenController.getInstance().init(VideoMakerApp.getInstance())
 
                 if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.SPLASHBANNER).isOn) {
-                    binding.banner.loadAdSplash(this,true)
+                    var bannerids = getString(R.string.key_ads_banner_splash_3)
+                    if(FbRemoteConfig_v2.findKeyConfig(getString(R.string.key_ads_banner_splash_2))){
+                        bannerids = getString(R.string.key_ads_banner_splash_2)
+                    }
+                    if(FbRemoteConfig_v2.findKeyConfig(getString(R.string.key_ads_banner_splash))){
+                        bannerids = getString(R.string.key_ads_banner_splash)
+                    }
+                    BannerAdManager().loadBannerAds(this,this,binding.banner,bannerids,
+                        object : AdLoad_BannerCallback {
+                            override fun onAdFailedToLoad(adError: LoadAdError) {
+                            }
+
+                            override fun onAdLoaded() {
+                            }
+
+                            override fun onPaidEvent(
+                                adValue: AdValue,
+                                adUnitId: String,
+                                ad: AdView
+                            ) {
+                            }
+
+                        })
 //                    if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.OPEN_APP1).isOn) {
 //                        PopupSplashManage.getInstance().loadPopupAds(
 //                            getString(R.string.splash_app_open_1)
@@ -135,66 +161,109 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
 
                 val isIntro: Boolean? =
                     StorageLocal.get(IntroActivity::class.java.simpleName, false)
+                var nativeads = mutableListOf<String>()
                 if (isIntro != true) {
 
                     if (find_remoteConfig_ad(AdConfig.NATIVELANGUAGE).isOn) {
-                        Objects.requireNonNull(NativeUtils_PreloadLanguage.instance)
-                            ?.loadAdsCustomNative(
-                                getString(R.string.key_ads_native_language),
-                                getString(R.string.key_ads_native_language2),
-                                getString(R.string.key_ads_native_language3)
+                        if(findKeyConfig(getString(R.string.key_ads_native_language))){
+                            nativeads.add(getString(R.string.key_ads_native_language))
+                        }
+                        if(findKeyConfig(getString(R.string.key_ads_native_language2))){
+                            nativeads.add(getString(R.string.key_ads_native_language2))
+                        }
+                        if (findKeyConfig(getString(R.string.key_ads_native_language3))) {
+                            nativeads.add(getString(R.string.key_ads_native_language3))
+                        }
 
-                            )
                     }
                     if (find_remoteConfig_ad(AdConfig.NATIVELANGUAGE_SELECT).isOn) {
-                        Objects.requireNonNull(NativeUtils_PreloadLanguageDup.instance)
-                            ?.loadAdsCustomNative(
-                                getString(R.string.key_ads_native_language_dup),
-                                getString(R.string.key_ads_native_language_dup2),
-                                getString(R.string.key_ads_native_language_dup3),
 
-                                )
+                        if(findKeyConfig(getString(R.string.key_ads_native_language_dup))){
+                            nativeads.add(getString(R.string.key_ads_native_language_dup))
+                        }
+                        if(findKeyConfig(getString(R.string.key_ads_native_language_dup2))){
+                            nativeads.add(getString(R.string.key_ads_native_language_dup2))
+                        }
+                        if (findKeyConfig(getString(R.string.key_ads_native_language_dup3))) {
+                            nativeads.add(getString(R.string.key_ads_native_language_dup3))
+                        }
+
+
                     }
                     if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_1).isOn) {
-                        Objects.requireNonNull(NativeUtils_PreloadOnBoarding1.instance)
-                            ?.loadAdsCustomNative(
-                                getString(R.string.key_ads_native_onboard_1_1),
-                                getString(R.string.key_ads_native_onboard_1_2),
-                                getString(R.string.key_ads_native_onboard_1_3)
 
-                            )
+
+                        if(findKeyConfig(getString(R.string.key_ads_native_onboard_1_1))){
+                            nativeads.add(getString(R.string.key_ads_native_onboard_1_1))
+                        }
+                        if(findKeyConfig(getString(R.string.key_ads_native_onboard_1_2))){
+                            nativeads.add(getString(R.string.key_ads_native_onboard_1_2))
+                        }
+                        if (findKeyConfig(getString(R.string.key_ads_native_onboard_1_3))) {
+                            nativeads.add(getString(R.string.key_ads_native_onboard_1_3))
+                        }
+
                     }
                     if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_2).isOn) {
-                        Objects.requireNonNull(NativeUtils_PreloadOnBoarding2.instance)
-                            ?.loadAdsCustomNative(
-                                getString(R.string.key_ads_native_onboard_2_1),
-                                getString(R.string.key_ads_native_onboard_2_2),
-                                getString(R.string.key_ads_native_onboard_2_3),
 
-                                )
+
+                        if(findKeyConfig(getString(R.string.key_ads_native_onboard_2_1))){
+                            nativeads.add(getString(R.string.key_ads_native_onboard_2_1))
+                        }
+                        if(findKeyConfig(getString(R.string.key_ads_native_onboard_2_2))){
+                            nativeads.add(getString(R.string.key_ads_native_onboard_2_2))
+                        }
+                        if (findKeyConfig(getString(R.string.key_ads_native_onboard_2_3))) {
+                            nativeads.add(getString(R.string.key_ads_native_onboard_2_3))
+                        }
+
                     }
                     if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_3).isOn) {
-                        Objects.requireNonNull(NativeUtils_PreloadOnBoarding3.instance)
-                            ?.loadAdsCustomNative(
-                                getString(R.string.key_ads_native_onboard_3_1),
-                                getString(R.string.key_ads_native_onboard_3_2),
-                                getString(R.string.key_ads_native_onboard_3_3),
-                            )
+
+
+                        if(findKeyConfig(getString(R.string.key_ads_native_onboard_3_1))){
+                            nativeads.add(getString(R.string.key_ads_native_onboard_3_1))
+                        }
+                        if(findKeyConfig(getString(R.string.key_ads_native_onboard_3_2))){
+                            nativeads.add(getString(R.string.key_ads_native_onboard_3_2))
+                        }
+                        if (findKeyConfig(getString(R.string.key_ads_native_onboard_3_3))) {
+                            nativeads.add(getString(R.string.key_ads_native_onboard_3_3))
+                        }
+
                     }
                     if (find_remoteConfig_ad(AdConfig.FULL_SCREEN_ONBOARDING).isOn) {
                         AdsIntroUtils.instance.loadAll()
                     }
-                    if (find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
-                        Objects.requireNonNull(NativeUtils_Home.instance)
-                            ?.loadAdsCustomNative(
-                                getString(R.string.AM_home_native_1),
-                                getString(R.string.AM_home_native_2),
-                                getString(R.string.AM_home_native_3),
-                            )
+
+
+                }
+                if (find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
+
+                    if(findKeyConfig(getString(R.string.AM_home_native_1))){
+                        nativeads.add(getString(R.string.AM_home_native_1))
+                    }
+                    if(findKeyConfig(getString(R.string.AM_home_native_2))){
+                        nativeads.add(getString(R.string.AM_home_native_2))
+                    }
+                    if (findKeyConfig(getString(R.string.AM_home_native_3))) {
+                        nativeads.add(getString(R.string.AM_home_native_3))
                     }
 
                 }
+                NativeAdManager.preloadAd(this, nativeads, object : AdLoad_NativeCallback {
+                    override fun onAdFailedToLoad(adError: LoadAdError) {
+                    }
 
+                    override fun onAdLoaded() {
+                    }
+
+                    override fun onPaidEvent(adValue: AdValue, adUnitId: String, ad: NativeAd) {
+
+                    }
+
+
+                })
 //                println("XXXXXXX_interstitialAdHigh" + FbRemoteConfig.remoteConfig.isInterSplashHigh)
 //                if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.INTER_SPLASH_SCREAN_HIGH).isOn) {
 //                    PopupSplashManage.getInstance().loadPopupAdsHigh(

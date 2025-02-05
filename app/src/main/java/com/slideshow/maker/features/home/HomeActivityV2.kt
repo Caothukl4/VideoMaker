@@ -14,21 +14,25 @@ import android.view.ViewGroup
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Observer
 import androidx.viewbinding.ViewBinding
+import com.google.android.gms.ads.AdValue
+import com.google.android.gms.ads.LoadAdError
+import com.google.android.gms.ads.nativead.NativeAd
 import com.google.android.play.core.review.ReviewManagerFactory
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.findKeyConfig
 import com.karumi.dexter.Dexter
 import com.karumi.dexter.MultiplePermissionsReport
 import com.karumi.dexter.PermissionToken
 import com.karumi.dexter.listener.PermissionRequest
 import com.karumi.dexter.listener.multi.MultiplePermissionsListener
+import com.library.ads.code.admanager.AdLoad_NativeCallback
+import com.library.ads.code.admanager.NativeAdManager
+import com.library.ads.code.admanager.NativeAdManager.loadAdNative
+import com.library.ads.code.admanager.NativeAdManager.showPreloadedAd
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
-import com.slideshow.maker.ads.natip.NativeSmallViewLight
 import com.slideshow.maker.ads.natip.NativeVideoCreationView
-import com.slideshow.maker.ads.nativev2.AdsNativeListener
-import com.slideshow.maker.ads.nativev2.NativeUtils_Home
-import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadOnBoarding1
-import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadOnBoarding3
+
 import com.slideshow.maker.ads.popup.PopupManage
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.dialog.PhotoDiscardDialog
@@ -45,6 +49,7 @@ import com.slideshow.maker.imagepickerlib.ui.imagepicker.registerImagePicker
 import com.slideshow.maker.listener.RatingDialogListener
 import com.slideshow.maker.model.AppFeatureModel
 import com.slideshow.maker.model.VideoModel
+import com.slideshow.maker.remotev2.Config_ad
 import com.slideshow.maker.storage.VideoStoreManager
 import com.slideshow.maker.storage.data.StorageLocal
 import com.triple.photo.video.maker.R
@@ -95,87 +100,46 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
         // Chuyển đổi sang binding khác
 
         if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
-            NativeUtils_Home.instance?.showNative(object :
-                AdsNativeListener {
-                override fun onLoaded(
-                    isLoaded: Boolean,
-                    nativeCustom: NativeSmallViewLight?
-                ) {
+            val adconfig: Config_ad =
+                FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_NATIVE)
 
-                    if (isFinishing || isDestroyed) {
-                        return;
-                    }
-                    if (isLoaded) {
-                        if (nativeCustom != null) {
-                            if (nativeCustom.parent != null) {
-                                (nativeCustom.parent as? ViewGroup)?.removeView(nativeCustom)
-                            }
-                            binding.bannerAds.removeAllViews()
-                            binding.bannerAds.addView(nativeCustom)
-                            // Ensure that it doesn't have a parent before adding it to the new ViewGroup
+            val nativeAdProperties =
+                NativeAdManager.NativeAdProperties(
+                    adconfig.ctaColor,
+                    adconfig.backGroundColor,
+                    adconfig.textContentColor,
+                    adconfig.textCTAColor
+                )
+
+            val adUnitIdsNative: MutableList<String> = ArrayList()
+            if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
+                if (findKeyConfig(getString(R.string.AM_home_native_1))) {
+                    adUnitIdsNative.add(getString(R.string.AM_home_native_1))
+                }
+                if (findKeyConfig(getString(R.string.AM_home_native_2))) {
+                    adUnitIdsNative.add(getString(R.string.AM_home_native_2))
+                }
+                if (findKeyConfig(getString(R.string.AM_home_native_3))) {
+                    adUnitIdsNative.add(getString(R.string.AM_home_native_3))
+                }
+
+                loadAdNative(
+                    this,
+                    findViewById(R.id.bannerAds),
+                    adconfig.layoutTemplate,
+                    nativeAdProperties,
+                    adUnitIdsNative, object : AdLoad_NativeCallback {
+                        override fun onAdFailedToLoad(loadAdError: LoadAdError) {
                         }
-                    } else {
 
-                        binding.bannerAds.addView(
-                            LayoutInflater.from(this@HomeActivityV2).inflate(R.layout.item_loading_native_ads_small_light, null)
-                        )
-                        binding.bannerAds.visibility = View.VISIBLE
-                        NativeUtils_Home.instance?.loadAdsCustomNativeNshow(
-                            getString(R.string.AM_home_native_1),
-                            getString(R.string.AM_home_native_2),
-                            getString(R.string.AM_home_native_3), object :
-                                AdsNativeListener {
-                                override fun onLoaded(
-                                    isLoaded: Boolean,
-                                    nativeCustom: NativeSmallViewLight?
-                                ) {
+                        override fun onAdLoaded() {
+                        }
 
-                                    if (isFinishing || isDestroyed) {
-                                        return;
-                                    }
-                                    if (isLoaded) {
-                                        if (nativeCustom != null) {
-                                            if (nativeCustom.parent != null) {
-                                                (nativeCustom.parent as? ViewGroup)?.removeView(nativeCustom)
-                                            }
-                                            binding.bannerAds.removeAllViews()
-                                            binding.bannerAds.addView(nativeCustom)
-                                            // Ensure that it doesn't have a parent before adding it to the new ViewGroup
-                                        }
-                                    } else {
-                                        if (nativeCustom != null) {
-                                            if (nativeCustom.parent != null) {
-                                                (nativeCustom.parent as? ViewGroup)?.removeView(nativeCustom)
-                                            }
-                                            binding.bannerAds.removeAllViews()
-                                            // Ensure that it doesn't have a parent before adding it to the new ViewGroup
-                                        }
-                                        binding.bannerAds.visibility = View.GONE
-                                    }
-
-                                }
-
-                                override fun onClick() {
-
-                                }
-
-                            })
-
-
+                        override fun onPaidEvent(adValue: AdValue, s: String, nativeAd: NativeAd) {
+                        }
                     }
-
-                }
-
-                override fun onClick() {
-
-                }
-
-            })
-
-
-
-
-
+                )
+            }
 
 
 

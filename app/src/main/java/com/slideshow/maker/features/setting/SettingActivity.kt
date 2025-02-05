@@ -8,7 +8,6 @@ import android.util.Log
 import android.view.View
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.slideshow.maker.ads.AdsAppListener
-import com.slideshow.maker.ads.natip.NativeSmallViewLight
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.base.viewmodel.NoneViewModel
 import com.slideshow.maker.features.home.HomeActivity
@@ -20,7 +19,6 @@ import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ActivitySettingBinding
 
 class SettingActivity : BaseActivity<ActivitySettingBinding, NoneViewModel>() {
-    private var nativeSmallViewLight: NativeSmallViewLight? = null
 
     private fun isNetworkAvailable(): Boolean {
         val connectivityManager = getSystemService(CONNECTIVITY_SERVICE) as ConnectivityManager
@@ -30,12 +28,7 @@ class SettingActivity : BaseActivity<ActivitySettingBinding, NoneViewModel>() {
 
 
     override fun initView() {
-        // Khởi tạo quảng cáo
-        nativeSmallViewLight = NativeSmallViewLight(
-            this,
-            R.layout.layout_native_preview_light,
-            R.layout.layout_native_meta_1
-        )
+
     }
 
 

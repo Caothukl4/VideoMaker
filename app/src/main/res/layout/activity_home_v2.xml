@@ -107,8 +107,8 @@
                                     android:layout_height="wrap_content"
                                     android:padding="@dimen/_5sdp"
                                     app:layout_constraintBottom_toTopOf="@+id/createbiotcard"
-                                    app:layout_constraintEnd_toStartOf="@+id/createicon"
-                                    app:layout_constraintStart_toStartOf="parent"
+                                    app:layout_constraintEnd_toEndOf="@+id/createbiotcard"
+                                    app:layout_constraintStart_toStartOf="@+id/createbiotcard"
                                     app:layout_constraintTop_toTopOf="parent">
 
                                     <ImageButton
@@ -118,15 +118,16 @@
                                         android:layout_gravity="start|center"
                                         android:background="@drawable/plus_btn"
                                         app:layout_constraintBottom_toBottomOf="parent"
-                                        app:layout_constraintEnd_toStartOf="@+id/createown"
                                         app:layout_constraintStart_toStartOf="parent"
                                         app:layout_constraintTop_toTopOf="parent" />
 
                                     <LinearLayout
                                         android:id="@+id/createown"
-                                        android:layout_width="wrap_content"
+                                        android:layout_width="0dp"
+                                        android:layout_marginStart="@dimen/_5sdp"
                                         android:layout_height="wrap_content"
                                         android:orientation="vertical"
+                                        app:layout_constraintStart_toEndOf="@+id/btn_homev2"
                                         app:layout_constraintBottom_toBottomOf="parent"
                                         app:layout_constraintEnd_toEndOf="parent"
                                         app:layout_constraintTop_toTopOf="parent">
@@ -142,7 +143,7 @@
                                             android:textStyle="bold" />
 
                                         <TextView
-                                            android:layout_width="wrap_content"
+                                            android:layout_width="match_parent"
                                             android:layout_height="wrap_content"
                                             android:maxLines="1"
                                             android:text="@string/create_your_own_story"
@@ -384,11 +385,12 @@
                 </LinearLayout>
 
 
-                <FrameLayout
+                <LinearLayout
                     android:id="@+id/bannerAds"
                     android:layout_width="@dimen/_285sdp"
                     android:layout_height="0dp"
                     android:layout_marginBottom="5dp"
+                    android:orientation="horizontal"
                     android:visibility="visible"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"

@@ -56,31 +56,31 @@
             app:layout_constraintTop_toTopOf="parent" />
     </RelativeLayout>
 
-    <LinearLayout
+
+    <RelativeLayout
         style="@style/match_match"
         android:orientation="vertical">
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rcv_lang"
-            style="@style/match_match"
+            android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_margin="@dimen/_10sdp"
-            android:layout_weight="1"
+            android:layout_alignParentTop="true"
+            android:layout_marginHorizontal="@dimen/_13sdp"
+            android:layout_above="@+id/bannerAds"
             tools:listitem="@layout/item_language" />
 
-        <FrameLayout
-            android:id="@+id/bannerFr"
+
+        <LinearLayout
+            android:id="@+id/bannerAds"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="#CCCCCC"
-            android:baselineAligned="false">
-
-            <FrameLayout
-                android:id="@+id/bannerAds"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"></FrameLayout>
+            android:baselineAligned="false"
+            android:orientation="horizontal"
+            android:layout_alignParentBottom="true"
+            />
 
 
-        </FrameLayout>
-    </LinearLayout>
+    </RelativeLayout>
 </LinearLayout>

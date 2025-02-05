@@ -3,6 +3,7 @@ package com.slideshow.maker.remotev2;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.ichime.photo.editor.collage.maker.remote_v2.LayoutTemplateTypeAdapter;
+import com.library.ads.code.admanager.NativeAdManager;
 
 import java.util.List;
 
@@ -20,7 +21,7 @@ public class Config_ad {
     private String ctaColor;
     @SerializedName("layoutTemplate")
     @JsonAdapter(LayoutTemplateTypeAdapter.class) // Ánh xạ custom TypeAdapter
-    private int layoutTemplate;
+    private NativeAdManager.NativeAdType layoutTemplate;
 
     @SerializedName("backGroundColor")
     private String backGroundColor;
@@ -70,11 +71,11 @@ public class Config_ad {
 
 
 
-    public int getLayoutTemplate() {
+    public NativeAdManager.NativeAdType getLayoutTemplate() {
         return layoutTemplate;
     }
 
-    public void setLayoutTemplate(int layoutTemplate) {
+    public void setLayoutTemplate(NativeAdManager.NativeAdType layoutTemplate) {
         this.layoutTemplate = layoutTemplate;
     }
 
@@ -118,7 +119,7 @@ public class Config_ad {
         this.des = des;
     }
     public Config_ad(String nameConfig, boolean isOn, String type, String ctaColor,
-                     int layoutTemplate, String backGroundColor,
+                     NativeAdManager.NativeAdType layoutTemplate, String backGroundColor,
                      String textContentColor, String textCTAColor, String des, List<KeyAd> keyAds) {
         this.nameConfig = nameConfig;
         this.isOn = isOn;

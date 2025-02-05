@@ -5,7 +5,6 @@ import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.slideshow.maker.VideoMakerApp
 import com.slideshow.maker.ads.AdsAppListener
 import com.slideshow.maker.ads.natip.NativeAdsPool
-import com.slideshow.maker.ads.natip.NativeSmallViewLight
 import com.slideshow.maker.eventbus.EventBusData
 import com.slideshow.maker.eventbus.RxBus
 import com.slideshow.maker.remote.FbRemoteConfig

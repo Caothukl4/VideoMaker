@@ -24,6 +24,10 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
+import com.google.android.gms.ads.AdSize
+import com.google.android.gms.ads.AdValue
+import com.google.android.gms.ads.AdView
+import com.google.android.gms.ads.LoadAdError
 import com.slideshow.maker.VideoMakerApp
 import com.slideshow.maker.ads.AdsAppListener
 import com.slideshow.maker.ads.AdsManager.loadInterstitialAdSelectPhoto
@@ -47,6 +51,8 @@ import com.slideshow.maker.remote.FbRemoteConfig.remoteConfig
 import com.google.android.material.imageview.ShapeableImageView
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
+import com.library.ads.code.admanager.AdLoad_BannerCallback
+import com.library.ads.code.admanager.BannerAdManager
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
 import com.slideshow.maker.features.home.HomeActivity
 import com.slideshow.maker.features.home.HomeActivityV2
@@ -144,7 +150,21 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
                 }
             }
         }
+        BannerAdManager().loadCollapsibleBanner(this,
+            binding.bannerCollapView,
+            AdSize.FULL_BANNER,
+            getString(R.string.all_media_banner_collab),
+            object : AdLoad_BannerCallback {
+                override fun onAdFailedToLoad(adError: LoadAdError) {
+                }
 
+                override fun onAdLoaded() {
+                }
+
+                override fun onPaidEvent(adValue: AdValue, adUnitId: String, ad: AdView) {
+                }
+
+            })
         setupViews()
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
@@ -195,7 +215,6 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
             .commit()
 
 
-
     }
 
     private fun getCurrentFragment(): Fragment? =
@@ -223,7 +242,7 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
             val intent = Intent(this, HomeActivity::class.java)
             startActivity(intent)
             finish()
-        }else{
+        } else {
             val intent = Intent(this, HomeActivityV2::class.java)
             startActivity(intent)
             finish()
@@ -289,7 +308,6 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
 
 
     }
-
 
 
     private fun handleSelectAllImages() {
@@ -467,7 +485,6 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
     }
 
 
-
     override fun onFolderClick(folder: Folder) {
         supportFragmentManager.beginTransaction().add(
             R.id.fragmentContainer,
@@ -521,19 +538,8 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
             binding.itemAds.removeAllViews()
         }
 
-        loadInterstitialAdSelectPhoto()
     }
 
-    private fun loadAdsSelectPhoto() {
-        binding.bannerCollapView.visibility = View.VISIBLE
-        binding.bannerCollapView.loadAd(true)
-    }
-
-    private fun loadAdsSelectPhotoNormal(context: Context) {
-        binding.bannerCollapView.visibility = View.VISIBLE
-        binding.bannerCollapView.loadAd(true)
-
-    }
     /* code nguyên bản gốc
 
     private fun loadAdsSelectPhoto() {

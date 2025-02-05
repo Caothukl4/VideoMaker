@@ -5,6 +5,7 @@ import com.google.android.gms.tasks.Task
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
 import com.google.gson.Gson
+import com.library.ads.code.admanager.NativeAdManager
 import com.slideshow.maker.callback.RemoteConfigListener
 import com.slideshow.maker.features.intro.IntroActivity
 import com.slideshow.maker.remotev2.Config_ad
@@ -103,7 +104,7 @@ object FbRemoteConfig_v2 {
                 false,
                 "native",
                 "#000000",
-                R.layout.layout_native_preview_light ,
+                NativeAdManager.NativeAdType.NORMAL ,
                 "#FFFFFF",
                 "#000000",
                 "#FF00FF",

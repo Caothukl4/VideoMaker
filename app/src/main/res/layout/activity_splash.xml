@@ -48,13 +48,12 @@
             android:indeterminateTint="@color/black"
             android:indeterminateTintMode="src_in" />
 
-        <com.slideshow.maker.ads.banner.AdsBannerView
+        <FrameLayout
             android:id="@+id/banner"
             style="@style/match_wrap"
             android:background="@color/white"
             android:visibility="visible"
-            app:abv_key="@string/key_ads_banner_splash"
-            app:banner_load_before_ads="false" />
+             />
     </LinearLayout>
 </RelativeLayout>
 

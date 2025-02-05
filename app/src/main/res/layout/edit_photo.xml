@@ -222,12 +222,11 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-        <com.slideshow.maker.ads.banner.AdsBannerView
+        <FrameLayout
             android:id="@+id/bannerAds"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:abv_key="@string/image_edit_banner"
-            app:banner_load_before_ads="false"
+
             android:visibility="visible"/>
     </FrameLayout>
 </LinearLayout>

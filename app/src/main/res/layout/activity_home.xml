@@ -179,7 +179,7 @@
         android:id="@+id/bottomAds"
         android:layout_gravity="bottom"
         android:layout_width="match_parent"
-        android:layout_height="64dp"
+        android:layout_height="wrap_content"
         android:orientation="vertical"
         android:visibility="visible">
 
@@ -189,12 +189,12 @@
             android:background="#A0A0A0"
             android:visibility="visible" />
 
-        <com.slideshow.maker.ads.banner.AdsBannerView
+        <FrameLayout
             android:id="@+id/banner"
             style="@style/match_wrap"
-            android:layout_height="70dp"
+            android:layout_height="wrap_content"
             android:background="@color/white"
             android:visibility="visible"
-            app:abv_key="@string/key_ads_home_banner" />
+           />
     </LinearLayout>
 </FrameLayout>

@@ -7,9 +7,7 @@ import android.view.View
 import androidx.viewpager2.widget.ViewPager2
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
-import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadOnBoarding1
-import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadOnBoarding2
-import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadOnBoarding3
+
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.base.viewmodel.NoneViewModel
 import com.slideshow.maker.eventbus.EventBusData
@@ -192,7 +190,7 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
 ////                        updateUIAds(pos)
 //                        binding.viewPagerAds.visibility =
 //                            if (position == 2) View.GONE else View.VISIBLE
-                        binding.tvSkip.visibility = if (position == 2) View.GONE else View.VISIBLE
+//                        binding.tvSkip.visibility = if (position == 2) View.GONE else View.VISIBLE
 //                        binding.bottomHeader.visibility =
 //                            if (position == 2) View.GONE else View.VISIBLE
                     } else {

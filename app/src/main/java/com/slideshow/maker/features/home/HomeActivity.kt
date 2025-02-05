@@ -14,6 +14,9 @@ import android.view.ViewGroup
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Observer
 import androidx.viewbinding.ViewBinding
+import com.google.android.gms.ads.AdValue
+import com.google.android.gms.ads.AdView
+import com.google.android.gms.ads.LoadAdError
 import com.google.android.play.core.review.ReviewManagerFactory
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
@@ -22,13 +25,11 @@ import com.karumi.dexter.MultiplePermissionsReport
 import com.karumi.dexter.PermissionToken
 import com.karumi.dexter.listener.PermissionRequest
 import com.karumi.dexter.listener.multi.MultiplePermissionsListener
+import com.library.ads.code.admanager.AdLoad_BannerCallback
+import com.library.ads.code.admanager.BannerAdManager
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
-import com.slideshow.maker.ads.natip.NativeSmallViewLight
 import com.slideshow.maker.ads.natip.NativeVideoCreationView
-import com.slideshow.maker.ads.nativev2.AdsNativeListener
-import com.slideshow.maker.ads.nativev2.NativeUtils_Home
-import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadOnBoarding1
-import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadOnBoarding3
+
 import com.slideshow.maker.ads.popup.PopupManage
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.dialog.PhotoDiscardDialog
@@ -119,13 +120,30 @@ class HomeActivity : BaseActivity<ActivityHomeBinding, HomeViewModel>() {
 //        AdsManager.loadInterstitialAdHome()
 //        loadVideo()
 
-            if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_BANNER).isOn) {
-                binding.bottomAds.visibility = View.VISIBLE
-            } else {
-                binding.bottomAds.visibility = View.GONE
-                binding.bottomAds.removeAllViews()
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_BANNER).isOn) {
 
-            }
+            BannerAdManager().loadBannerAds(this,
+                this,
+                binding.banner,
+                getString(R.string.key_ads_home_banner),
+                object : AdLoad_BannerCallback {
+                    override fun onAdFailedToLoad(adError: LoadAdError) {
+                    }
+
+                    override fun onAdLoaded() {
+                    }
+
+                    override fun onPaidEvent(adValue: AdValue, adUnitId: String, ad: AdView) {
+                    }
+
+                })
+
+
+        } else {
+            binding.bottomAds.visibility = View.GONE
+            binding.bottomAds.removeAllViews()
+
+        }
 
     }
 

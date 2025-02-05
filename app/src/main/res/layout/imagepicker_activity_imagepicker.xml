@@ -63,13 +63,12 @@
             android:layout_gravity="bottom"
             android:gravity="center">
 
-            <com.slideshow.maker.ads.banner.AdsBannerView
+            <FrameLayout
                 android:id="@+id/bannerCollapView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:visibility="visible"
-                app:abv_type="collapsible"
-            app:abv_key="@string/all_media_banner_collab" />
+            />
 
         </FrameLayout>
 

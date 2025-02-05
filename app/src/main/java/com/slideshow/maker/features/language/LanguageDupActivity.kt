@@ -8,14 +8,24 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import com.google.android.gms.ads.AdValue
+import com.google.android.gms.ads.LoadAdError
+import com.google.android.gms.ads.nativead.NativeAd
 import com.google.type.Color
-import com.slideshow.maker.ads.natip.NativeSmallViewLight
-import com.slideshow.maker.ads.nativev2.NativeUtils_PreloadLanguage
+import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.findKeyConfig
+import com.library.ads.code.admanager.AdLoad_NativeCallback
+import com.library.ads.code.admanager.NativeAdManager
+import com.library.ads.code.admanager.NativeAdManager.showPreloadedAd
+
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.features.intro.IntroActivity
 import com.slideshow.maker.model.Lang
+import com.slideshow.maker.remotev2.Config_ad
 import com.slideshow.maker.utils.LanguageUtils
 import com.slideshow.maker.utils.RecyclerUtils
+import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ActivityLanguageBinding
 import com.triple.photo.video.maker.databinding.ActivityLanguageDupBinding
 
@@ -45,9 +55,6 @@ class LanguageDupActivity : BaseActivity<ActivityLanguageDupBinding, LanguageVie
         super.onResume()
     }
 
-    private fun removeAds() {
-        binding.bannerAds.removeAllViews() // Loại bỏ tất cả các quảng cáo
-    }
 
 
     private fun isNetworkAvailable(): Boolean {
@@ -71,33 +78,45 @@ class LanguageDupActivity : BaseActivity<ActivityLanguageDupBinding, LanguageVie
             }
         }
 
-        try {
-            val nativeCustomView: NativeSmallViewLight? =
-                NativeUtils_PreloadLanguage.instance?.nativeCustom1 ?: NativeUtils_PreloadLanguage.instance?.nativeCustom2
-                ?: NativeUtils_PreloadLanguage.instance?.nativeCustom3?:null
-            if (isFinishing || isDestroyed) {
-                return;
-            }
-            if (nativeCustomView == null) {
-                binding.bannerAds.visibility = View.GONE
-                return
-            }
-            try {
+        val adconfig: Config_ad =
+            FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVELANGUAGE_SELECT)
 
-                binding.bannerAds.removeAllViews()
+        val nativeAdProperties =
+            NativeAdManager.NativeAdProperties(
+                adconfig.ctaColor,
+                adconfig.backGroundColor,
+                adconfig.textContentColor,
+                adconfig.textCTAColor
+            )
 
-                if (nativeCustomView.getParent() != null) {
-                    (nativeCustomView.getParent() as ViewGroup).removeView(nativeCustomView)
+        val adUnitIdsNative: MutableList<String> = ArrayList()
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVELANGUAGE_SELECT).isOn) {
+            if (findKeyConfig(getString(R.string.key_ads_native_language_dup))) {
+                adUnitIdsNative.add(getString(R.string.key_ads_native_language_dup))
+            }
+            if (findKeyConfig(getString(R.string.key_ads_native_language_dup2))) {
+                adUnitIdsNative.add(getString(R.string.key_ads_native_language_dup2))
+            }
+            if (findKeyConfig(getString(R.string.key_ads_native_language_dup3))) {
+                adUnitIdsNative.add(getString(R.string.key_ads_native_language_dup3))
+            }
+
+            showPreloadedAd(
+                this,
+                findViewById(R.id.bannerAds),
+                adconfig.layoutTemplate,
+                nativeAdProperties,
+                adUnitIdsNative, object : AdLoad_NativeCallback {
+                    override fun onAdFailedToLoad(loadAdError: LoadAdError) {
+                    }
+
+                    override fun onAdLoaded() {
+                    }
+
+                    override fun onPaidEvent(adValue: AdValue, s: String, nativeAd: NativeAd) {
+                    }
                 }
-                binding.bannerAds.addView(nativeCustomView)
-            } catch (e: Exception) {
-                e.printStackTrace()
-                binding.bannerAds.visibility = View.GONE
-            }
-
-        } catch (e: Exception) {
-            e.printStackTrace()
-            binding.bannerAds.visibility = View.GONE
+            )
         }
     }
 
