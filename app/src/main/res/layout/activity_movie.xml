@@ -57,7 +57,7 @@
                         android:layout_weight="1"
                         app:datumRatio="datumWidth"
                         app:heightRatio="1"
-                        android:layout_marginTop="50dp"
+
                         app:widthRatio="1">
                         <com.slideshow.video.render.GLTextureView
                             android:id="@+id/gl_texture"
@@ -145,40 +145,37 @@
 
                 </LinearLayout>
 
-                <RelativeLayout
-                    android:id="@+id/banner1"
+                <LinearLayout
+                    android:id="@+id/itemAds"
+                    android:layout_alignParentBottom="true"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_alignParentBottom="true"
-                    android:gravity="center">
+                    android:visibility="visible">
 
-                    <RelativeLayout
-                        android:id="@+id/banner"
+                    <FrameLayout
+                        android:id="@+id/bannerAds"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_centerHorizontal="true"
-                        android:layout_gravity="center"
-                        android:gravity="center" />
-                </RelativeLayout>
-
-
-                <LinearLayout
+                        android:visibility="visible"/>
+                 </LinearLayout>
+                 <LinearLayout
                     android:id="@+id/rl2"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/_160sdp"
-                    android:layout_above="@+id/banner1"
+                    android:layout_height="@dimen/_200sdp"
+                    android:layout_above="@+id/itemAds"
                     android:background="@color/white"
                     android:orientation="vertical">
 
                     <androidx.viewpager.widget.ViewPager
                         android:id="@+id/viewpagerMovie"
+                        android:layout_gravity="center"
                         android:layout_width="match_parent"
-                        android:layout_height="140dp" />
+                        android:layout_height="@dimen/_120sdp" />
 
                     <RelativeLayout
                         android:layout_width="match_parent"
-                        android:layout_height="@dimen/_60sdp"
-                        android:layout_marginBottom="@dimen/_5sdp"
+                        android:layout_height="match_parent"
+                        android:layout_alignParentBottom="true"
                         android:background="#24243E">
 
                         <com.google.android.material.tabs.TabLayout
@@ -189,30 +186,15 @@
                             android:layout_alignParentBottom="true"
                             android:layout_marginEnd="0dp"
                             android:layout_marginBottom="0dp"
+                            android:background="@color/toolbar_edit_video"
                             app:tabGravity="fill"
                             app:tabIconTint="@color/colorPrimary"
                             app:tabIndicatorColor="@color/tab_indicator_dark"
                             app:tabIndicatorHeight="0dp"
-                            android:background="@color/toolbar_edit_video"
                             app:tabMode="scrollable" />
                     </RelativeLayout>
                 </LinearLayout>
             </RelativeLayout>
-
-        </FrameLayout>
-
-        <FrameLayout
-            android:id="@+id/itemAds"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:visibility="visible">
-
-            <FrameLayout
-                android:id="@+id/bannerAds"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-
-                android:visibility="visible"/>
         </FrameLayout>
     </LinearLayout>
 
@@ -221,12 +203,19 @@
         android:visibility="gone"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
-
-
         <include
             android:id="@+id/create_name_video"
+            layout="@layout/layout_create_name_video"/>
+    </RelativeLayout>
 
-            layout="@layout/layout_create_name_video"
+    <RelativeLayout
+        android:id="@+id/discard_video_parent"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <include
+            android:id="@+id/discard_name_video"
+            layout="@layout/dialog_discard"
             />
     </RelativeLayout>
 

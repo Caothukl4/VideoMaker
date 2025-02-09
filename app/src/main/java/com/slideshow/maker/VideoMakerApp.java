@@ -52,43 +52,43 @@ public class VideoMakerApp extends MultiDexApplication {
     public void onCreate() {
         super.onCreate();
         instance = this;
-
-        // Khởi tạo Facebook SDK
-        FacebookSdk.sdkInitialize(this);
-        AppEventsLogger.activateApp(this);
-        FirebaseApp.initializeApp(this);
-        AppEventsLogger.activateApp(this);
-        // Khởi tạo InMobi SDK
-        // Khởi tạo InMobi SDK
-        JSONObject config = new JSONObject();
-        InMobiSdk.init(this, getString(R.string.inmobi_account_id),config, new SdkInitializationListener() {
-            @Override
-            public void onInitializationComplete(@Nullable Error error) {
-                if (error == null) {
-                    // SDK đã khởi tạo thành công
-                    System.out.println("InMobi SDK initialized successfully.");
-                } else {
-                    // Có lỗi khi khởi tạo SDK
-                    System.err.println("InMobi SDK initialization failed: " + error.getMessage());
-                }
-            }
-        });
-//        AppMetricaConfig config = AppMetricaConfig.newConfigBuilder(getString(R.string.id_appmetriaca)).build();
-//        AppMetrica.activate(this, config);
-//        AppMetrica.enableActivityAutoTracking(this);
-        if (!TikTokBusinessSdk.isInitialized()) {
-//            String correctToken = this.getResources().getString(R.string.correct_tiktok_business_app_access_token);
-
-            TikTokBusinessSdk.TTConfig ttConfig =
-                    new TikTokBusinessSdk.TTConfig(this)
-                            .disableLaunchLogging()
-                            .setAppId(getPackageName())
-                            .setTTAppId(getString(R.string.tiktok_app_id))
-                            // you may switch between setting a wrong token or not setting token at call
-//                            .setAccessToken(correctToken)
-                            .setLogLevel(TikTokBusinessSdk.LogLevel.DEBUG);
-            TikTokBusinessSdk.initializeSdk(ttConfig);
-        }
+//
+//        // Khởi tạo Facebook SDK
+//        FacebookSdk.sdkInitialize(this);
+//        AppEventsLogger.activateApp(this);
+//        FirebaseApp.initializeApp(this);
+//        AppEventsLogger.activateApp(this);
+//        // Khởi tạo InMobi SDK
+//        // Khởi tạo InMobi SDK
+//        JSONObject config = new JSONObject();
+//        InMobiSdk.init(this, getString(R.string.inmobi_account_id),config, new SdkInitializationListener() {
+//            @Override
+//            public void onInitializationComplete(@Nullable Error error) {
+//                if (error == null) {
+//                    // SDK đã khởi tạo thành công
+//                    System.out.println("InMobi SDK initialized successfully.");
+//                } else {
+//                    // Có lỗi khi khởi tạo SDK
+//                    System.err.println("InMobi SDK initialization failed: " + error.getMessage());
+//                }
+//            }
+//        });
+////        AppMetricaConfig config = AppMetricaConfig.newConfigBuilder(getString(R.string.id_appmetriaca)).build();
+////        AppMetrica.activate(this, config);
+////        AppMetrica.enableActivityAutoTracking(this);
+//        if (!TikTokBusinessSdk.isInitialized()) {
+////            String correctToken = this.getResources().getString(R.string.correct_tiktok_business_app_access_token);
+//
+//            TikTokBusinessSdk.TTConfig ttConfig =
+//                    new TikTokBusinessSdk.TTConfig(this)
+//                            .disableLaunchLogging()
+//                            .setAppId(getPackageName())
+//                            .setTTAppId(getString(R.string.tiktok_app_id))
+//                            // you may switch between setting a wrong token or not setting token at call
+////                            .setAccessToken(correctToken)
+//                            .setLogLevel(TikTokBusinessSdk.LogLevel.DEBUG);
+//            TikTokBusinessSdk.initializeSdk(ttConfig);
+//        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             String processName = getProcessName();
             String packageName = this.getPackageName();

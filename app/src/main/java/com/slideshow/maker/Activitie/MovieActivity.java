@@ -8,6 +8,7 @@ import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Build;
@@ -15,12 +16,14 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
 import android.text.TextUtils;
+import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
+import android.view.WindowMetrics;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
@@ -34,6 +37,7 @@ import androidx.viewpager.widget.ViewPager;
 import com.arthenica.ffmpegkit.ReturnCode;
 import com.bumptech.glide.Glide;
 import com.google.android.gms.ads.AdError;
+import com.google.android.gms.ads.AdSize;
 import com.google.android.gms.ads.AdValue;
 import com.google.android.gms.ads.AdView;
 import com.google.android.gms.ads.LoadAdError;
@@ -172,12 +176,16 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
     private RelativeLayout createdNameVideoLayoutpa;
 
+    public ViewGroup DisCardVideoLayout;
+    private RelativeLayout DisCardVideoLayoutpa;
+
 
     public TextView prewedding_tvSaving;
     private ViewPager prewedding_viewPagerMovie;
 
     private NativeVideoCreationView nativeProgress;
     private NativeVideoCreationView nativeCreateSuccess;
+    List<String> adUnitIdsPre = new ArrayList<>();
 
 
     public void onMovieEnd() {
@@ -201,6 +209,24 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 //        AdAdmob adAdmob = new AdAdmob(this);
 //        adAdmob.FullscreenAd(this);
 //        adAdmob.BannerAd((RelativeLayout) findViewById(R.id.banner), this);
+        adUnitIdsPre.add(getString(R.string.AM_Popup_Save_native));
+
+        NativeAdManager.INSTANCE.preloadAd(this,adUnitIdsPre, new AdLoad_NativeCallback() {
+            @Override
+            public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
+
+            }
+
+            @Override
+            public void onAdLoaded() {
+
+            }
+
+            @Override
+            public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd) {
+
+            }
+        });
 
 
         ProgressDialog progressDialog2 = new ProgressDialog(this);
@@ -217,6 +243,26 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 MovieActivity.this.onPauseVideo();
             }
         });
+
+        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.VIDEO_EDIT_BANNER).isOn()) {
+
+            new BannerAdManager().loadBannerAds(this, this, binding.bannerAds, getString(R.string.video_edit_banner), new AdLoad_BannerCallback() {
+                @Override
+                public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
+
+                }
+
+                @Override
+                public void onAdLoaded() {
+
+                }
+
+                @Override
+                public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull AdView adView) {
+
+                }
+            });
+        }
 
 
         stringArrayList = getIntent().getExtras().getStringArrayList("PHOTO");
@@ -273,10 +319,6 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                     if (parent != null) {
                         parent.removeView(nativeCreateSuccess);
                     }
-                    /*findViewById(R.id.nativeSuccessLoading).setVisibility(View.GONE);
-                    FrameLayout nativeSuccess = findViewById(R.id.nativeSuccess);
-                    nativeSuccess.removeAllViews();
-                    nativeSuccess.addView(nativeCreateSuccess);*/
                 }
 
                 @Override
@@ -376,6 +418,10 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         this.prewedding_sbControl.setOnTouchListener((view, motionEvent) -> true);
         createdNameVideoLayout = findViewById(R.id.create_name_video);
         createdNameVideoLayoutpa = findViewById(R.id.create_name_video_parent);
+
+        DisCardVideoLayout = findViewById(R.id.discard_name_video);
+        DisCardVideoLayoutpa = findViewById(R.id.discard_video_parent);
+
         this.prewedding_tvSaving = (TextView) findViewById(R.id.tv_saving);
         hideControl();
     }
@@ -384,26 +430,38 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         TextView textView6 = (TextView) LayoutInflater.from(this).inflate(R.layout.custom_tab, (ViewGroup) null);
         textView6.setText(getString(R.string.str_frame));
         textView6.setTextColor(Color.parseColor("#FF8008"));
+        textView6.setTextSize(14);
+        textView6.setTypeface(textView6.getTypeface(), Typeface.BOLD);
         textView6.setCompoundDrawablesWithIntrinsicBounds(0, R.drawable.vb_ic_frame, 0, 0);
         this.prewedding_tabLayoutMovie.getTabAt(0).setCustomView((View) textView6);
         TextView textView = (TextView) LayoutInflater.from(this).inflate(R.layout.custom_tab, (ViewGroup) null);
         textView.setText(getString(R.string.str_filter));
         textView.setCompoundDrawablesWithIntrinsicBounds(0, R.drawable.vb_ic_movie_filter, 0, 0);
+        textView.setTextSize(14);
+        textView.setTypeface(textView6.getTypeface(), Typeface.BOLD);
         this.prewedding_tabLayoutMovie.getTabAt(1).setCustomView((View) textView);
         TextView textView2 = (TextView) LayoutInflater.from(this).inflate(R.layout.custom_tab, (ViewGroup) null);
         textView2.setText(getString(R.string.str_transfer));
         textView2.setCompoundDrawablesWithIntrinsicBounds(0, R.drawable.vb_ic_movie_transfer, 0, 0);
+        textView2.setTextSize(14);
+        textView2.setTypeface(textView6.getTypeface(), Typeface.BOLD);
         this.prewedding_tabLayoutMovie.getTabAt(2).setCustomView((View) textView2);
         TextView textView3 = (TextView) LayoutInflater.from(this).inflate(R.layout.custom_tab, (ViewGroup) null);
         textView3.setText(getString(R.string.str_music));
+        textView3.setTextSize(14);
+        textView3.setTypeface(textView6.getTypeface(), Typeface.BOLD);
         textView3.setCompoundDrawablesWithIntrinsicBounds(0, R.drawable.vb_ic_movie_music, 0, 0);
         this.prewedding_tabLayoutMovie.getTabAt(3).setCustomView((View) textView3);
         TextView textView4 = (TextView) LayoutInflater.from(this).inflate(R.layout.custom_tab, (ViewGroup) null);
         textView4.setText(getString(R.string.str_duration));
         textView4.setCompoundDrawablesWithIntrinsicBounds(0, R.drawable.vb_ic_duration_movie, 0, 0);
+        textView4.setTextSize(14);
+        textView4.setTypeface(textView6.getTypeface(), Typeface.BOLD);
         this.prewedding_tabLayoutMovie.getTabAt(4).setCustomView((View) textView4);
         TextView textView5 = (TextView) LayoutInflater.from(this).inflate(R.layout.custom_tab, (ViewGroup) null);
         textView5.setText(getString(R.string.str_ratio));
+        textView5.setTextSize(14);
+        textView5.setTypeface(textView6.getTypeface(), Typeface.BOLD);
         textView5.setCompoundDrawablesWithIntrinsicBounds(0, R.drawable.vb_ic_aspect_ratio, 0, 0);
         this.prewedding_tabLayoutMovie.getTabAt(5).setCustomView((View) textView5);
         if ((getResources().getConfiguration().screenLayout & 15) == 1) {
@@ -573,7 +631,6 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
         if (createdNameVideoLayoutpa.getVisibility() != View.VISIBLE) {
             binding.bannerAds.setVisibility(View.GONE);
-
             createdNameVideoLayoutpa.setVisibility(View.VISIBLE);
             binding.createNameVideo.exitName.setOnClickListener(v -> {
 //                createdNameVideoLayoutpa.setVisibility(View.GONE);
@@ -674,6 +731,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
         }
     }
+
 
     @SuppressLint("SetTextI18n")
     public void saveCreateVideo(String nameVideo) {
@@ -1348,6 +1406,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     }
 
 
+
     @SuppressLint("MissingSuperCall")
     @Override
     public void onBackPressed() {
@@ -1445,27 +1504,6 @@ private RewardAdManager rewardAdManager;
     @Override
     protected void onResume() {
         super.onResume();
-        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.VIDEO_EDIT_BANNER).isOn()) {
-
-            new BannerAdManager().loadBannerAds(this, this, binding.bannerAds, getString(R.string.video_edit_banner), new AdLoad_BannerCallback() {
-                @Override
-                public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
-
-                }
-
-                @Override
-                public void onAdLoaded() {
-
-                }
-
-                @Override
-                public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull AdView adView) {
-
-                }
-            });
-
-
-        }
 //        if (nativeProgress != null && binding.frVideoProcessing.getVisibility() == View.VISIBLE) {
 //            nativeProgress.loadAd();
 //        }

@@ -7,14 +7,17 @@ package com.slideshow.maker.imagepickerlib.ui.imagepicker
 
 import android.Manifest
 import android.app.Activity
-import android.content.Context
 import android.content.Intent
 import android.graphics.Color
+import android.os.Build
+import android.os.Build.VERSION
+import android.os.Build.VERSION_CODES
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.view.Gravity
 import android.view.View
+import android.view.WindowMetrics
 import android.widget.FrameLayout
 import android.widget.PopupWindow
 import androidx.activity.OnBackPressedCallback
@@ -28,9 +31,13 @@ import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdValue
 import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.LoadAdError
-import com.slideshow.maker.VideoMakerApp
-import com.slideshow.maker.ads.AdsAppListener
-import com.slideshow.maker.ads.AdsManager.loadInterstitialAdSelectPhoto
+import com.google.android.material.imageview.ShapeableImageView
+import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
+import com.library.ads.code.admanager.AdLoad_BannerCallback
+import com.library.ads.code.admanager.BannerAdManager
+import com.slideshow.maker.features.home.HomeActivity
+import com.slideshow.maker.features.home.HomeActivityV2
 import com.slideshow.maker.imagepickerlib.helper.Constants
 import com.slideshow.maker.imagepickerlib.helper.DeviceHelper
 import com.slideshow.maker.imagepickerlib.helper.GlideHelper
@@ -47,15 +54,6 @@ import com.slideshow.maker.imagepickerlib.model.ImagePickerConfig
 import com.slideshow.maker.imagepickerlib.model.StatusBarContent
 import com.slideshow.maker.imagepickerlib.ui.camera.CameraModule
 import com.slideshow.maker.imagepickerlib.ui.camera.OnImageReadyListener
-import com.slideshow.maker.remote.FbRemoteConfig.remoteConfig
-import com.google.android.material.imageview.ShapeableImageView
-import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
-import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
-import com.library.ads.code.admanager.AdLoad_BannerCallback
-import com.library.ads.code.admanager.BannerAdManager
-import com.slideshow.maker.Activitie.SelectedPhotoActivity
-import com.slideshow.maker.features.home.HomeActivity
-import com.slideshow.maker.features.home.HomeActivityV2
 import com.slideshow.maker.storage.data.StorageLocal
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ImagepickerActivityImagepickerBinding
@@ -152,7 +150,7 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
         }
         BannerAdManager().loadCollapsibleBanner(this,
             binding.bannerCollapView,
-            AdSize.FULL_BANNER,
+            adSize,
             getString(R.string.all_media_banner_collab),
             object : AdLoad_BannerCallback {
                 override fun onAdFailedToLoad(adError: LoadAdError) {
@@ -175,6 +173,23 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
 
 //        loadAdsSelectPhoto()
     }
+
+    // Get the ad size with screen width.
+    private val adSize: AdSize
+        get() {
+            val displayMetrics = resources.displayMetrics
+            val adWidthPixels =
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                    val windowMetrics: WindowMetrics = this.windowManager.currentWindowMetrics
+                    windowMetrics.bounds.width()
+                } else {
+                    displayMetrics.widthPixels
+                }
+            val density = displayMetrics.density
+            val adWidth = (adWidthPixels / density).toInt()
+            return AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(this, adWidth)
+        }
+
 
     override fun onResume() {
         super.onResume()
@@ -236,7 +251,7 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
         } else {
             finishPickImages(config.selectedImages)
         }
-        // đoạn này cmt lại được
+
         val locate = StorageLocal.get<String>("countryLocate")
         if (FbRemoteConfig_v2.IsV1ListCountry.contains(locate.lowercase())) {
             val intent = Intent(this, HomeActivity::class.java)

@@ -7,13 +7,14 @@ import android.os.Bundle;
 import android.os.SystemClock;
 import android.util.Log;
 import android.view.View;
+import android.widget.Button;
 import android.widget.RelativeLayout;
 import android.widget.Toast;
 
 import androidx.cardview.widget.CardView;
 
+import com.google.android.ump.UserMessagingPlatform;
 import com.slideshow.maker._ads.AdAdmob;
-import com.slideshow.maker.model.FrameItem;
 import com.triple.photo.video.maker.R;
 import com.slideshow.maker.dialog.SettingDialog;
 import com.karumi.dexter.Dexter;
@@ -31,6 +32,9 @@ public class MainActivity extends BaseSplitActivity implements View.OnClickListe
     private long prewedding_mLastClickTime = 0;
     CardView share, rate, moreApps, ll;
 
+    private Button btnPrivacyPolicy;
+    private static final String ADS_TAG = "adsTestingTAG";
+
     private final String[] permission = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU ? new String[]{"android.permission.READ_MEDIA_IMAGES", "android.permission.READ_MEDIA_VIDEO", "android.permission.READ_MEDIA_AUDIO"} : new String[]{"android.permission.READ_EXTERNAL_STORAGE", "android.permission.WRITE_EXTERNAL_STORAGE"};
 
 
@@ -46,8 +50,6 @@ public class MainActivity extends BaseSplitActivity implements View.OnClickListe
         requestWindowFeature(1);
         getWindow().setFlags(1024, 1024);
         setContentView(R.layout.activity_main);
-
-
         AdAdmob adAdmob = new AdAdmob(this);
         adAdmob.FullscreenAd(this);
         adAdmob.BannerAd((RelativeLayout) findViewById(R.id.banner), this);

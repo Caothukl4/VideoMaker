@@ -1,5 +1,7 @@
 package com.slideshow.maker.ads;
 
+import static com.vungle.ads.VunglePrivacySettings.setGDPRStatus;
+
 import android.app.Activity;
 import android.util.Log;
 
@@ -42,9 +44,11 @@ public class AdsConsentManager {
                 Log.w(TAG, String.format("%s: %s", consentError.getErrorCode(), consentError.getMessage()));
             }
             if (googleMobileAdsConsentManager.canRequestAds()) {
+                intMediation(true);
                 initializeMobileAdsSdk();
                 if (onReloadAds != null) onReloadAds.reloadAds(true);
             } else {
+                intMediation(false);
                 if (onReloadAds != null) onReloadAds.onDismiss();
             }
 //            if (googleMobileAdsConsentManager != null && googleMobileAdsConsentManager.isPrivacyOptionsRequired()) {
@@ -54,6 +58,10 @@ public class AdsConsentManager {
 //                });
 //            }
         });
+    }
+
+    private void intMediation(boolean canRequestAds){
+        setGDPRStatus(canRequestAds, null);
     }
 
     private void initializeMobileAdsSdk() {

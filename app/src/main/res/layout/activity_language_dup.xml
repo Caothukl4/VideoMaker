@@ -23,10 +23,10 @@
             <com.slideshow.maker.features.widget.TextViewApp
                 android:id="@+id/logo"
                 style="@style/text_wrap_content"
-                android:layout_width="364dp"
+                android:layout_width="360dp"
                 android:layout_gravity="center"
-                android:paddingStart="@dimen/_15sdp"
                 android:gravity="left"
+                android:paddingStart="@dimen/_15sdp"
                 android:text="@string/select_language"
                 android:textColor="#FE3721"
                 android:textSize="@dimen/_15sdp"
@@ -50,7 +50,7 @@
             android:layout_width="?actionBarSize"
             android:layout_height="?actionBarSize"
             android:layout_alignParentEnd="true"
-            android:padding="@dimen/_14sdp"
+            android:padding="@dimen/_12sdp"
             android:src="@drawable/ic_check_language"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent" />

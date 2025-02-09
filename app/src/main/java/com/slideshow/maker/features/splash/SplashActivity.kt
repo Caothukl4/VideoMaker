@@ -69,7 +69,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
 
     override fun initData() {
         Handler(Looper.getMainLooper()).postDelayed({
-
             AdsConsentManager.getInstance()
                 .init(this@SplashActivity, object : AdsConsentManager.OnReloadAds {
                     override fun reloadAds(canRequestAds: Boolean) {
@@ -90,7 +89,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
         KeyUtils.printHashKey(this)
         AdMobManage.getInstance().onDestroy()
         AudienceNetworkInitializeHelper.initialize(applicationContext, BuildConfig.DEBUG)
-
         FbRemoteConfig_v2.requestRemoteConfig {
             AppOpenController.getInstance().init(VideoMakerApp.getInstance())
             AppOpenController.getInstance().SetAdsListener { gotoMain()}

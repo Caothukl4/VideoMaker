@@ -21,6 +21,7 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
 import android.provider.Settings;
+import android.util.Log;
 
 import com.google.android.ump.ConsentDebugSettings;
 import com.google.android.ump.ConsentForm.OnConsentFormDismissedListener;
@@ -111,7 +112,11 @@ public class GoogleMobileAdsConsentManager {
      * consent form if necessary.
      */
     public void gatherConsent(Activity activity, AdsConsentManager.OnReloadAds onReloadAds, OnConsentGatheringCompleteListener onConsentGatheringCompleteListener) {
+        consentInformation.reset();
+        Log.d("jjjjx", "Can request ads: " + consentInformation.canRequestAds());
+
         if (consentInformation != null && consentInformation.canRequestAds()) {
+            Log.d("jjjjx", "Can request ads: " + consentInformation.canRequestAds());
             onConsentGatheringCompleteListener.consentGatheringComplete(null);
             return;
         }

@@ -16,6 +16,7 @@
         <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:scrollbars="none"
             android:background="#ffffff">
 
             <LinearLayout
@@ -34,19 +35,21 @@
                     android:paddingHorizontal="10dp"
                     android:paddingVertical="5dp"
                     android:clickable="true"
-                    android:textSize="14sp"
-                    android:textColor="#808080" />
+                    android:textSize="16sp"
+
+                    android:textColor="#000000" />
 
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/btn2"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="#808080"
+
                     android:layout_marginLeft="@dimen/_6sdp"
                     android:paddingHorizontal="10dp"
                     android:paddingVertical="5dp"
                     android:clickable="true"
-                    android:textSize="14sp"
+                    android:textSize="16sp"
+                    android:textColor="#000000"
                     android:text="@string/fr_image_2" />
 
                 <androidx.appcompat.widget.AppCompatTextView
@@ -58,8 +61,9 @@
                     android:layout_marginLeft="@dimen/_6sdp"
                     android:paddingVertical="5dp"
                     android:clickable="true"
-                    android:textSize="14sp"
-                    android:textColor="#808080" />
+                    android:textSize="16sp"
+
+                    android:textColor="#000000" />
 
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/btn4"
@@ -70,8 +74,8 @@
                     android:paddingVertical="5dp"
                     android:layout_marginLeft="@dimen/_6sdp"
                     android:clickable="true"
-                    android:textSize="14sp"
-                    android:textColor="#808080" />
+                    android:textSize="16sp"
+                    android:textColor="#000000" />
 
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/btn5"
@@ -82,8 +86,8 @@
                     android:paddingVertical="5dp"
                     android:layout_marginLeft="@dimen/_6sdp"
                     android:clickable="true"
-                    android:textSize="14sp"
-                    android:textColor="#808080" />
+                    android:textSize="16sp"
+                    android:textColor="#000000" />
 
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/btn6"
@@ -94,8 +98,8 @@
                     android:paddingVertical="5dp"
                     android:layout_marginLeft="@dimen/_6sdp"
                     android:clickable="true"
-                    android:textSize="14sp"
-                    android:textColor="#808080" />
+                    android:textSize="16sp"
+                    android:textColor="#000000"/>
 
             </LinearLayout>
         </HorizontalScrollView>

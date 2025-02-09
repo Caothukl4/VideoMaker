@@ -57,17 +57,6 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
             binding.viewPagerAds.offscreenPageLimit = 3
             binding.viewPagerAds.isUserInputEnabled = false
 
-//            RxBus.getDefault().subscribe(this, object : RxBus.Callback<EventBusData>() {
-//                override fun onEvent(event: EventBusData?) {
-//                    println("EventBusData$event")
-//                    event?.let {
-//                        if (event.key.equals(pRE::class.java.simpleName) && !isFinishing) {
-//                            updateUIAds(binding.viewPager.currentItem)
-//                        }
-//                    }
-//                }
-//
-//            });
         }
     }
 

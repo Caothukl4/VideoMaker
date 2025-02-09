@@ -160,7 +160,7 @@
             tools:ignore="DiscouragedApi,LockedOrientationActivity" />
         <meta-data
             android:name="com.inmobi.ads.appId"
-            android:value="@string/inmobi_account_id"/> <!-- Thay YOUR_ACCOUNT_ID bằng ID tài khoản của bạn -->
+            android:value="@string/inmobi_account_id"/>
 
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"

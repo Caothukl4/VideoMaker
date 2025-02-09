@@ -50,7 +50,7 @@
             android:layout_width="?actionBarSize"
             android:layout_height="?actionBarSize"
             android:layout_alignParentEnd="true"
-            android:padding="@dimen/_14sdp"
+            android:padding="@dimen/_12sdp"
 
             android:src="@drawable/ic_check_language"
             app:layout_constraintEnd_toEndOf="parent"

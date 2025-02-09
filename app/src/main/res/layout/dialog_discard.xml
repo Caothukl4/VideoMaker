@@ -15,16 +15,21 @@
         app:cardCornerRadius="@dimen/_10sdp"
         app:cardElevation="0dp">
 
+
         <LinearLayout
             android:layout_width="350dp"
-            android:layout_height="280dp"
+            android:layout_height="wrap_content"
             android:background="@color/colorWhite"
-
             android:gravity="center"
             android:layout_gravity="center"
             android:orientation="vertical"
             android:padding="@dimen/_15sdp"
             tools:ignore="UselessParent">
+            <FrameLayout
+                android:id="@+id/bannerAdsExit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"/>
 
             <com.slideshow.maker.features.widget.TextViewApp
                 android:layout_width="wrap_content"
@@ -50,7 +55,7 @@
 
                 android:gravity="center"
                 android:layout_width="350dp"
-                android:layout_height="120dp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_10sdp"
                 android:orientation="vertical">
 

@@ -137,9 +137,9 @@
     <string name="label_loading_ads" translatable="false">Loading ad...</string>
     <string name="label_share_to" translatable="false">Share to</string>
     <string name="label_ad" translatable="false">Ad</string>
-    <string name="facebook_app_id">1086468272730580</string>
-    <string name="facebook_client_token">fe6fe649bf0e85e5fbf6e64fc03cfc80</string>
-    <string name="tiktok_app_id">7445126226215223303</string>
+    <string name="facebook_app_id" translatable="false">1086468272730580</string>
+    <string name="facebook_client_token" translatable="false">fe6fe649bf0e85e5fbf6e64fc03cfc80</string>
+    <string name="tiktok_app_id" translatable="false">7468232747195039762</string>
 
     <string name="imagepicker_action_ok" translatable="false">OK</string>
 

@@ -90,6 +90,7 @@ public class MusicAdapter extends RecyclerView.Adapter<MusicAdapter.ViewholderMu
             //viewholderMusic.prewedding_imgUnChecked.setImageResource(R.drawable.vb_ic_music_check_shape);
             return;
         }
+
         if(this.prewedding_musicTypeArrayList.get(i).getNameMusic().equalsIgnoreCase("NONE")){
             viewholderMusic.prewedding_nameMusic.setText(this.prewedding_musicTypeArrayList.get(i).getNameMusic());
             viewholderMusic.prewedding_nameMusic.setTextColor(Color.BLACK);
@@ -97,10 +98,7 @@ public class MusicAdapter extends RecyclerView.Adapter<MusicAdapter.ViewholderMu
             viewholderMusic.prewedding_ic_music.setImageResource(R.drawable.noneicon);
             viewholderMusic.prewedding_ic_playbtn.setImageResource(R.drawable.ic_playbtn_unselected);
             return;
-
         }
-
-
 
         viewholderMusic.prewedding_nameMusic.setText(this.prewedding_musicTypeArrayList.get(i).getNameMusic());
         viewholderMusic.prewedding_nameMusic.setTextColor(Color.BLACK);

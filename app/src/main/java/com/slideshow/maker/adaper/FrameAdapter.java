@@ -41,6 +41,12 @@ public class FrameAdapter extends RecyclerView.Adapter<FrameAdapter.ViewHolderFr
 
     @SuppressLint("ResourceType")
     public void onBindViewHolder(FrameAdapter.ViewHolderFrame viewHolderFilter, int i) {
+        if(this.prewedding_frameArrayList.get(i).getImgRes() == R.drawable.ic_clear_24){
+            viewHolderFilter.frame_section.setScaleX(0.6f);
+            viewHolderFilter.frame_section.setScaleY(0.6f);
+            viewHolderFilter.frame_section.setScaleType(ImageView.ScaleType.FIT_XY);
+            viewHolderFilter.frame_section.setAdjustViewBounds(true);
+        }
         if (this.prewedding_row_selected == i) {
             Glide.with(this.prewedding_mContext).load(Integer.valueOf(this.prewedding_frameArrayList.get(i).getImgRes())).thumbnail(0.1f).into(viewHolderFilter.frame_section);
             viewHolderFilter.frameContainer.setBorderWidth(this.prewedding_mContext.getResources().getDimension(R.dimen.border_width));
