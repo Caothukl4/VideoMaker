@@ -281,6 +281,7 @@
     <string name="text_6" translatable="false">Bold</string>
     <string name="text_7" translatable="false">Extra Bold</string>
     <string name="text_8" translatable="false">Black</string>
+    <string name="text_user_enter_name_wSaving" translatable="false">*Please enter video name </string>
 
     <string name="text_10" translatable="false">Please enter text!</string>
     <!-- TODO: Remove or change this placeholder text -->

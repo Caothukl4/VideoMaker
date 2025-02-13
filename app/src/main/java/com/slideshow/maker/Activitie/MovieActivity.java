@@ -2,6 +2,7 @@ package com.slideshow.maker.Activitie;
 
 import android.animation.Animator;
 import android.annotation.SuppressLint;
+import android.app.Application;
 import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.Intent;
@@ -30,7 +31,7 @@ import android.widget.RelativeLayout;
 import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
-
+import com.library.ads.code.admanager.InterAdManager;
 import androidx.annotation.NonNull;
 import androidx.viewpager.widget.ViewPager;
 
@@ -69,6 +70,7 @@ import com.slideshow.maker.dialog.PhotoDiscardDialog;
 import com.slideshow.maker.eventbus.EventBusData;
 import com.slideshow.maker.eventbus.RxBus;
 import com.slideshow.maker.features.widget.EditTextApp;
+import com.slideshow.maker.features.widget.TextViewApp;
 import com.slideshow.maker.fragment.VideoMaker_Movie.DurationFragment;
 import com.slideshow.maker.fragment.VideoMaker_Movie.FilterFragment;
 import com.slideshow.maker.fragment.VideoMaker_Movie.FrameFragment;
@@ -104,6 +106,7 @@ import com.slideshow.video.render.GLTextureMovieRender;
 import com.slideshow.video.render.GLTextureView;
 import com.slideshow.video.timer.IMovieTimer;
 import com.slideshow.video.util._MLog;
+import com.slideshow.videomaker.activity.VideoMaker_PreWedding_EditPhotoActivity;
 import com.triple.photo.video.maker.R;
 import com.triple.photo.video.maker.databinding.ActivityMovieBinding;
 
@@ -111,9 +114,12 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 
 import com.arthenica.ffmpegkit.FFmpegKit;
@@ -173,7 +179,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     private TabLayout prewedding_tabLayoutMovie;
     private TextView prewedding_tvControlCurrentTime;
     private TextView prewedding_tvControlTotalTime;
-
+    private TextView textLoiUserNhapTen;
     private RelativeLayout createdNameVideoLayoutpa;
 
     public ViewGroup DisCardVideoLayout;
@@ -211,7 +217,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 //        adAdmob.BannerAd((RelativeLayout) findViewById(R.id.banner), this);
         adUnitIdsPre.add(getString(R.string.AM_Popup_Save_native));
 
-        NativeAdManager.INSTANCE.preloadAd(this,adUnitIdsPre, new AdLoad_NativeCallback() {
+        NativeAdManager.INSTANCE.preloadAd(this, adUnitIdsPre, new AdLoad_NativeCallback() {
             @Override
             public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
 
@@ -331,7 +337,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SELECT_IMAGE_INTER).isOn()) {
             ArrayList<String> interSelect = new ArrayList<String>();
             interSelect.add(getString(R.string.selected_image_inter));
-            new InterAdManager(this,interSelect , new AdLoad_InterstitialCallback(){
+            new InterAdManager(this, interSelect, new AdLoad_InterstitialCallback() {
                 @Override
                 public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd) {
 
@@ -617,78 +623,84 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         }
     }
 
+    private String generateDefaultVideoName() {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMdd", Locale.getDefault());
+        return "Video_" + sdf.format(new Date());
+    }
+    void showInterAds(String name)
+    {
+        ArrayList<String> adIds = new ArrayList<>();
+        adIds.add("ca-app-pub-3940256099942544/1033173712");
+        new InterAdManager(this,adIds,new AdLoad_InterstitialCallback(){
 
-    @SuppressLint("SetTextI18n")
-    public void saveVideo() {
-//        Intent intent = new Intent(this, ResultActivity.class);
-//        intent.putExtra("KEY_NAME", "Hello");
-//        startActivity(intent);
+            @Override
+            public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd) {
 
-        EditTextApp edName = findViewById(R.id.edName);
-        findViewById(R.id.btnBack).setEnabled(true);
-        // Vô hiệu hóa tất cả các tab
-        setTabsEnabled(false);
+            }
 
+            @Override
+            public void onAdLoaded() {
+
+            }
+
+            @Override
+            public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
+
+            }
+        }).showAd(this, new AdShow_InterstitialCallback() {
+
+            @Override
+            public void onAdShowed() {
+
+            }
+
+            @Override
+            public void onAdImpression() {
+
+            }
+
+            @Override
+            public void onAdFailedToShow(@NonNull AdError adError) {
+
+
+            }
+
+            @Override
+            public void onAdDismissed() {
+                saveCreateVideo(name);
+            }
+
+            @Override
+            public void onAdClicked() {
+
+            }
+        });
+
+    }
+    void fix(EditTextApp edName, TextViewApp textViewApp) {
         if (createdNameVideoLayoutpa.getVisibility() != View.VISIBLE) {
             binding.bannerAds.setVisibility(View.GONE);
             createdNameVideoLayoutpa.setVisibility(View.VISIBLE);
             binding.createNameVideo.exitName.setOnClickListener(v -> {
-//                createdNameVideoLayoutpa.setVisibility(View.GONE);
-//                binding.createNameVideo.edName.setText("");
-//                findViewById(R.id.btnBack).setEnabled(true);
-//                // Kích hoạt lại các tab nếu người dùng hủy
-//                setTabsEnabled(true);
-
-
             });
+
             binding.createNameVideo.saveVideoWithName.setOnClickListener(v -> {
+                textViewApp.setVisibility(View.GONE);
                 String nameVideo = Objects.requireNonNull(edName.getText()).toString();
                 if (EmptyUtils.isNotEmpty(nameVideo)) {
                     nameVideo = VideoStoreManager.checkNameVideo(nameVideo);
-                    String finalNameVideo = nameVideo;
                     MovieActivity.this.onPauseVideo();
-                    rewardAdManager.showAd(MovieActivity.this, new AdShow_RewardCallback() {
-                        @Override
-                        public void onAdClicked() {
-
-                        }
-
-                        @Override
-                        public void onAdDismissed() {
-                            saveCreateVideo(finalNameVideo);
-                            findViewById(R.id.btnBack).setEnabled(true);
-                            // Kích hoạt lại các tab sau khi lưu xong
-                            setTabsEnabled(true);
-                            binding.bannerAds.setVisibility(View.VISIBLE);
-                        }
-
-                        @Override
-                        public void onAdFailedToShow(@NonNull AdError adError) {
-                            saveCreateVideo(finalNameVideo);
-                            findViewById(R.id.btnBack).setEnabled(true);
-                            // Kích hoạt lại các tab sau khi lưu xong
-                            setTabsEnabled(true);
-                            binding.bannerAds.setVisibility(View.VISIBLE);
-                        }
-
-                        @Override
-                        public void onAdImpression() {
-
-                        }
-
-                        @Override
-                        public void onAdShowed() {
-
-                        }
-
-                        @Override
-                        public void onUserEarnedReward(@NonNull RewardItem rewardItem) {
-
-                        }
-                    });
-
+                    //dat qc o day
+//                    saveCreateVideo(nameVideo);
+                    showInterAds(nameVideo);
+                    // Kích hoạt lại các tab sau khi lưu xong
+                    findViewById(R.id.btnBack).setEnabled(true);
+                    setTabsEnabled(true);
+                    binding.bannerAds.setVisibility(View.VISIBLE);
                 } else {
-                    Toast.makeText(this, getString(R.string.move_activity), Toast.LENGTH_SHORT).show();
+                    edName.requestFocus();
+                    textViewApp.setVisibility(View.VISIBLE);
+//                    Toast.makeText(getApplicationContext(), getString(R.string.move_activity), Toast.LENGTH_SHORT).show();
                     // Kích hoạt lại các tab nếu không có tên video
                     setTabsEnabled(true);
                 }
@@ -698,21 +710,27 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 createdNameVideoLayoutpa.setVisibility(View.GONE);
                 binding.createNameVideo.edName.setText("");
                 findViewById(R.id.btnBack).setEnabled(true);
+
                 // Kích hoạt lại các tab nếu người dùng hủy
                 setTabsEnabled(true);
                 PhotoMoviePlayer photoMoviePlayer = this.prewedding_mPhotoMoviePlayer;
                 if (photoMoviePlayer != null) {
                     photoMoviePlayer.prewedding_start();
                 }
+                String dateName = generateDefaultVideoName();
+                dateName = VideoStoreManager.checkNameVideo(dateName);
+                MovieActivity.this.onPauseVideo();
+                saveCreateVideo(dateName);
             });
+
 
             Config_ad config_ad = FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SAVE_NATIVE);
             NativeAdManager.NativeAdProperties config = new NativeAdManager.NativeAdProperties(config_ad.getCtaColor(), config_ad.getBackGroundColor(), config_ad.getTextContentColor(), config_ad.getTextCTAColor());
             List<String> adUnitIds = new ArrayList<>();
-            if(config_ad.isOn()){
+            if (config_ad.isOn()) {
                 adUnitIds.add(getString(R.string.AM_Popup_Save_native));
             }
-            NativeAdManager.INSTANCE.loadAdNative(this, binding.createNameVideo.bannerAds, config_ad.getLayoutTemplate(), config, adUnitIds, new AdLoad_NativeCallback() {
+            NativeAdManager.INSTANCE.loadAdNative(getApplicationContext(), binding.createNameVideo.bannerAds, config_ad.getLayoutTemplate(), config, adUnitIds, new AdLoad_NativeCallback() {
                 @Override
                 public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
 
@@ -730,6 +748,66 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             });
 
         }
+    }
+
+
+    @SuppressLint("SetTextI18n")
+    public void saveVideo() {
+//        Intent intent = new Intent(this, ResultActivity.class);
+//        intent.putExtra("KEY_NAME", "Hello");
+//        startActivity(intent);
+
+        EditTextApp edName = findViewById(R.id.edName);
+        TextViewApp textViewApp = findViewById(R.id.textLoiUserNhapTen);
+        findViewById(R.id.btnBack).setEnabled(true);
+        // Vô hiệu hóa tất cả các tab
+        setTabsEnabled(false);
+        rewardAdManager.showAd(MovieActivity.this, new AdShow_RewardCallback() {
+            @Override
+            public void onAdClicked() {
+
+            }
+
+            @Override
+            public void onAdDismissed() {
+//                saveCreateVideo(finalNameVideo);
+                findViewById(R.id.btnBack).setEnabled(true);
+                Log.d("Tat qc", "here1");
+                // Kích hoạt lại các tab sau khi lưu xong
+                setTabsEnabled(true);
+                binding.bannerAds.setVisibility(View.VISIBLE);
+                fix(edName, textViewApp);
+            }
+
+            @Override
+            public void onAdFailedToShow(@NonNull AdError adError) {
+//                saveCreateVideo(finalNameVideo);
+                findViewById(R.id.btnBack).setEnabled(true);
+                // Kích hoạt lại các tab sau khi lưu xong
+                setTabsEnabled(true);
+                Log.d("Tat qc", "here2");
+                binding.bannerAds.setVisibility(View.VISIBLE);
+                fix(edName, textViewApp);
+
+            }
+
+            @Override
+            public void onAdImpression() {
+
+            }
+
+            @Override
+            public void onAdShowed() {
+
+            }
+
+            @Override
+            public void onUserEarnedReward(@NonNull RewardItem rewardItem) {
+
+            }
+        });
+
+
     }
 
 
@@ -1406,7 +1484,6 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     }
 
 
-
     @SuppressLint("MissingSuperCall")
     @Override
     public void onBackPressed() {
@@ -1462,7 +1539,9 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         super.onDestroy();
         Runtime.getRuntime().gc();
     }
-private RewardAdManager rewardAdManager;
+
+    private RewardAdManager rewardAdManager;
+
     @Override
     public void onAttachedToWindow() {
         super.onAttachedToWindow();

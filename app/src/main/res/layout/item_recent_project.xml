@@ -27,9 +27,9 @@
 
     <LinearLayout
         style="@style/match_wrap"
-        android:layout_width="wrap_content"
+        android:layout_width="@dimen/_160sdp"
         android:layout_height="match_parent"
-        android:layout_gravity="center"
+        android:layout_gravity="center_vertical|center_horizontal"
         android:orientation="vertical"
         android:paddingHorizontal="@dimen/_10sdp">
 
@@ -40,6 +40,7 @@
             android:textColor="@color/black"
             android:textSize="@dimen/_12sdp"
             android:textStyle="bold"
+            android:maxLines="3"
             tools:ignore="HardcodedText" />
 
         <com.slideshow.maker.features.widget.TextViewApp
@@ -61,16 +62,17 @@
             tools:ignore="HardcodedText" />
 
     </LinearLayout>
+
     <ImageButton
         android:id="@+id/toolTipDeleteBtn"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:layout_marginBottom="16dp"
+        android:layout_marginStart="@dimen/_35sdp"
         android:layout_marginTop="@dimen/_15sdp"
-        android:layout_marginStart="@dimen/_80sdp"
+        android:layout_marginBottom="16dp"
         android:background="@drawable/deletestudio" />
-<!--    <Button-->
+    <!--    <Button-->
 <!--        android:id="@+id/toolTipDeleteBtn"-->
 <!--        android:layout_width="@dimen/_35sdp"-->
 <!--        android:layout_height="@dimen/_20sdp"-->
