@@ -37,17 +37,24 @@
         android:gravity="center"
         android:orientation="vertical">
 
-        <ProgressBar
-            android:id="@+id/progress"
-            style="@style/CustomerHorizontal"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_5sdp"
-            android:layout_marginBottom="@dimen/_20sdp"
-            android:indeterminate="true"
-            android:indeterminateTint="@color/black"
-            android:indeterminateTintMode="src_in" />
-
+<!--        <ProgressBar-->
+<!--            android:id="@+id/progress"-->
+<!--            style="@style/CustomerHorizontal"-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_marginTop="@dimen/_5sdp"-->
+<!--            android:layout_marginBottom="@dimen/_20sdp"-->
+<!--            android:indeterminate="true"-->
+<!--            android:indeterminateTint="@color/black"-->
+<!--            android:indeterminateTintMode="src_in" />-->
+            <com.airbnb.lottie.LottieAnimationView
+                android:id="@+id/splash_animationView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:lottie_rawRes="@raw/lottie"
+                app:lottie_loop="true"
+                app:lottie_autoPlay="true"
+                />
         <FrameLayout
             android:id="@+id/banner"
             style="@style/match_wrap"

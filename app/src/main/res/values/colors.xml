@@ -68,4 +68,6 @@
     <color name="ultraViolet">#7528F0</color>
     <color name="darkBlue">#24243E</color>
     <color name="darker_white">#CCCCCC</color>
+    <color name="color_fix">#FE6F5D</color>
+    <color name="color_error">#F44336</color>
 </resources>
