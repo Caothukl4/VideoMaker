@@ -282,7 +282,10 @@
     <string name="text_7" translatable="false">Extra Bold</string>
     <string name="text_8" translatable="false">Black</string>
     <string name="text_user_enter_name_wSaving" translatable="false">*Please enter video name </string>
-
+    <string name="text_create_for_studio" translatable="false">Create stunning videos in just a few taps</string>
+    <string name="text_explore_video_line1" translatable="false">Ready to make the most of today? </string>
+    <string name="text_explore_video_line2" translatable="false">Join us and create unforgettable moments!</string>
+    <string name="text_explore_now" translatable="false">Explore now</string>
     <string name="text_10" translatable="false">Please enter text!</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>

@@ -108,7 +108,7 @@
     <dimen name="cta_button_width">250dp</dimen>
     <dimen name="cta_button_margin_top">32dp</dimen>
     <dimen name="cta_button_text_size">12sp</dimen>
-
+    <dimen name="space_for_items_rview">5sp</dimen>
     <dimen name="imagepicker_padding_small">4dp</dimen>
     <dimen name="imagepicker_padding_medium">8dp</dimen>
     <dimen name="imagepicker_padding_large">16dp</dimen>

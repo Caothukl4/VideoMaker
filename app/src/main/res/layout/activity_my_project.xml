@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -102,21 +103,30 @@
             android:orientation="vertical"
             android:visibility="visible">
 
-            <ImageView
-                android:id="@+id/imageView2"
+<!--            <ImageView-->
+<!--                android:id="@+id/imageView2"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:paddingTop="@dimen/_35sdp"-->
+<!--                app:srcCompat="@drawable/iconstartnow" />-->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerView1"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingTop="@dimen/_35sdp"
-                app:srcCompat="@drawable/iconstartnow" />
 
+                android:clipToPadding="false"
+                android:visibility="visible"
+                android:scrollbars="vertical"/>
             <TextView
                 android:id="@+id/emptyListProjectTextview"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="9dp"
                 android:layout_marginBottom="@dimen/_5sdp"
-                android:text="@string/empty_project"
+                android:text="@string/text_create_for_studio"
                 android:textAlignment="center"
+                android:textStyle="bold"
+                android:textSize="@dimen/_20sdp"
                 android:textColor="@color/error_color_material_dark" />
 
             <RelativeLayout
