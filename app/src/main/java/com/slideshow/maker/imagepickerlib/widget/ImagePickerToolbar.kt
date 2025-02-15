@@ -20,7 +20,6 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
 import com.slideshow.maker.Activitie.MovieActivity
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
-import com.slideshow.maker.features.home.HomeActivity
 import com.slideshow.maker.imagepickerlib.model.ImagePickerConfig
 import com.slideshow.maker.imagepickerlib.ui.imagepicker.FolderFragment
 import com.slideshow.maker.utils.LanguageUtils

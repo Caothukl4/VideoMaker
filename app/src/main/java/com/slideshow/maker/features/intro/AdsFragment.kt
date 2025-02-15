@@ -1,5 +1,6 @@
 package com.slideshow.maker.features.intro
 
+import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -26,6 +27,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
     override fun initView() {
 
     }
+    @SuppressLint("SuspiciousIndentation")
     override fun initData() {
 
             when (position) {

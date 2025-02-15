@@ -115,8 +115,8 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
             } else {
                 LanguageUtils.saveLanguageModel(this, Lang::class.java.simpleName, viewModel.lang)
                 if (binding.back.visibility == View.VISIBLE) {
-                    WorkingManager.finishAll()
-                    openActivity(SettingActivity::class.java)
+                   // WorkingManager.finishAll()
+                   finish()
                 } else {
                     Toast.makeText(this, "Please select language!", Toast.LENGTH_SHORT).show()
 

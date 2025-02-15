@@ -37,7 +37,6 @@ import com.slideshow.maker.ads.AppOpenController
 
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.base.viewmodel.NoneViewModel
-import com.slideshow.maker.features.home.HomeActivity
 import com.slideshow.maker.features.home.HomeActivityV2
 import com.slideshow.maker.features.intro.AdsIntroUtils
 import com.slideshow.maker.features.intro.IntroActivity
@@ -93,9 +92,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
             AppOpenController.getInstance().init(VideoMakerApp.getInstance())
             AppOpenController.getInstance().SetAdsListener { gotoMain()}
             AppOpenController.getInstance().fetchAdWithId(
-                "ca-app-pub-9407055650066012/9234007168",
-                "ca-app-pub-9407055650066012/6824402025",
-                "ca-app-pub-9407055650066012/8217374747"
+                "ca-app-pub-9407055650066012/8217374747",
             )
             this@SplashActivity.runOnUiThread {
 //                Appodeal.initialize(this, getString(R.string.appodeal_id), Appodeal.INTERSTITIAL or Appodeal.REWARDED_VIDEO or Appodeal.NATIVE  or Appodeal.MREC
@@ -170,18 +167,13 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                             nativeads.add(getString(R.string.key_ads_native_language_dup))
                         }
 
-
-
                     }
                     if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_1).isOn) {
-
-
                         if(findKeyConfig(getString(R.string.key_ads_native_onboard_1_1))){
                             nativeads.add(getString(R.string.key_ads_native_onboard_1_1))
                         }
-
-
                     }
+
                     if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_2).isOn) {
 
 
@@ -206,7 +198,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
 
                 }
                 if (find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
-
                     if(findKeyConfig(getString(R.string.AM_home_native_1))){
                         nativeads.add(getString(R.string.AM_home_native_1))
                     }
@@ -291,15 +282,15 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
 
         if (isIntro == true) {
            val locate = StorageLocal.get<String>("countryLocate")
-            if (FbRemoteConfig_v2.IsV1ListCountry.contains(locate.lowercase())) {
-                openActivity(
-                    HomeActivity::class.java, true
-                )
-            }else{
+//            if (FbRemoteConfig_v2.IsV1ListCountry.contains(locate.lowercase())) {
+//                openActivity(
+//                    HomeActivity::class.java, true
+//                )
+//            }else{
                 openActivity(
                     HomeActivityV2::class.java, true
                 )
-            }
+//            }
 
 
         } else {

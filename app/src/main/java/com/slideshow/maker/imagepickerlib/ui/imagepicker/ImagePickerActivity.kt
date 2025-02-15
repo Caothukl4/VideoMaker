@@ -36,7 +36,6 @@ import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.library.ads.code.admanager.AdLoad_BannerCallback
 import com.library.ads.code.admanager.BannerAdManager
-import com.slideshow.maker.features.home.HomeActivity
 import com.slideshow.maker.features.home.HomeActivityV2
 import com.slideshow.maker.imagepickerlib.helper.Constants
 import com.slideshow.maker.imagepickerlib.helper.DeviceHelper
@@ -246,22 +245,14 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
             supportFragmentManager.popBackStackImmediate()
             if (isFolderFragment()) {
                 binding.toolbar.setTitle(config.folderTitle)
-                //  binding.toolbar.hideSelectButtons()
             }
         } else {
             finishPickImages(config.selectedImages)
         }
 
-        val locate = StorageLocal.get<String>("countryLocate")
-        if (FbRemoteConfig_v2.IsV1ListCountry.contains(locate.lowercase())) {
-            val intent = Intent(this, HomeActivity::class.java)
-            startActivity(intent)
-            finish()
-        } else {
-            val intent = Intent(this, HomeActivityV2::class.java)
-            startActivity(intent)
-            finish()
-        }
+
+        finish()
+
 
     }
 

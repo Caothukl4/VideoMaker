@@ -12,7 +12,6 @@ import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.base.viewmodel.NoneViewModel
 import com.slideshow.maker.eventbus.EventBusData
 import com.slideshow.maker.eventbus.RxBus
-import com.slideshow.maker.features.home.HomeActivity
 import com.slideshow.maker.features.home.HomeActivityV2
 import com.slideshow.maker.model.SliderItem
 import com.slideshow.maker.remote.FbRemoteConfig
@@ -61,30 +60,8 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
     }
 
     private fun updateUIAds(position: Int) {
-//        var needTimeout = false
-//        if (position == 0
-//            && NativeUtils_PreloadOnBoarding1.instance?.native1Loaded != true
-//        ) {
-//            needTimeout = true
-//        } else if (position == 1
-//            && NativeUtils_PreloadOnBoarding1.instance?.native2Loaded != true
-//        ) {
-//            needTimeout = true
-//        } else if (position == 2
-//            && NativeUtils_PreloadOnBoarding1.instance?.native3Loaded != true
-//        ) {
-//            needTimeout = true
-//        }
-//        if (needTimeout) {
-//            binding.next.isEnabled = false
-//            binding.tvSkip.isEnabled = false
-////            binding.next.setTextColor(Color.RED)
-//            handleRelease()
-//        } else {
             binding.next.isEnabled = true
             binding.tvSkip.isEnabled = true
-//            binding.next.setTextColor(Color.BLACK)
-//        }
         if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_1).isOn  && position == 0) {
             View.VISIBLE
 //            if (NativeUtils_PreloadOnBoarding1.instance?.nativeCustom1 == null) {
@@ -160,28 +137,6 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
                             binding.viewPagerAds.visibility = View.VISIBLE
                             binding.bottomHeader.visibility = View.VISIBLE
                         }
-//                        var pos = position
-//                        if (position == 3) {
-//                            pos = 2
-//                            AdsIntroUtils.instance?.nativeAdsPool?.refresh(1)
-//                        } else if (position != 2) {
-//                            pos = position
-//                            AdsIntroUtils.instance?.nativeAdsPool?.refresh(1)
-//                        }
-//                        binding.titleIntro.text = titleArray[pos]
-//                        //println("InitIntroAdapter" + contentArray[position])
-//                        binding.contentIntro.text = contentArray[pos]
-//                        binding.next.text =
-//                            if (position == getLastPosition()) getString(R.string.label_get_started) else getString(
-//                                R.string.label_next
-//                            )
-//                        binding.viewPagerAds.setCurrentItem(position, false)
-////                        updateUIAds(pos)
-//                        binding.viewPagerAds.visibility =
-//                            if (position == 2) View.GONE else View.VISIBLE
-//                        binding.tvSkip.visibility = if (position == 2) View.GONE else View.VISIBLE
-//                        binding.bottomHeader.visibility =
-//                            if (position == 2) View.GONE else View.VISIBLE
                     } else {
                         binding.titleIntro.text = titleArray[position]
                         //println("InitIntroAdapter" + contentArray[position])
@@ -208,9 +163,6 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
 
     private fun reloadNativeAd() {
         AdsIntroUtils.instance?.nativeAdsPool?.setOnPoolRefreshedListener {
-//                list[2].nativeAd = AdsIntroUtils.instance?.nativeAdsPool?.pop()
-//                introAdapter.notifyItemChanged(2)
-//                introAdapter.notifyItemChanged(2, list[2])
             introAdapter.reloadNativeAd(position = 2)
         }
     }
@@ -245,15 +197,15 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
     private fun gotoMain() {
         StorageLocal.put(IntroActivity::class.java.simpleName, true)
         val locate = StorageLocal.get<String>("countryLocate")
-        if (FbRemoteConfig_v2.IsV1ListCountry.contains(locate.lowercase())) {
-            openActivity(
-                HomeActivity::class.java, true
-            )
-        }else{
+//        if (FbRemoteConfig_v2.IsV1ListCountry.contains(locate.lowercase())) {
+//            openActivity(
+//                HomeActivity::class.java, true
+//            )
+//        }else{
             openActivity(
                 HomeActivityV2::class.java, true
             )
-        }
+//        }
     }
 
     private fun setupRoundRectIndicator() {

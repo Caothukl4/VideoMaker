@@ -97,7 +97,6 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Chuyển đổi sang binding khác
 
         if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
             val adconfig: Config_ad =
@@ -117,16 +116,18 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                     adUnitIdsNative.add(getString(R.string.AM_home_native_1))
                 }
 
-                loadAdNative(
+                showPreloadedAd(
                     this,
                     findViewById(R.id.bannerAds),
                     adconfig.layoutTemplate,
                     nativeAdProperties,
                     adUnitIdsNative, object : AdLoad_NativeCallback {
                         override fun onAdFailedToLoad(loadAdError: LoadAdError) {
+
                         }
 
                         override fun onAdLoaded() {
+
                         }
 
                         override fun onPaidEvent(adValue: AdValue, s: String, nativeAd: NativeAd) {

@@ -976,14 +976,6 @@
                         android:layout_height="@dimen/_1sdp"
                         android:background="#A0A0A0"
                         android:visibility="visible" />
-
-                    <com.slideshow.maker.ads.banner.AdsBannerView
-                        android:id="@+id/banner"
-                        style="@style/match_wrap"
-                        android:layout_height="70dp"
-                        android:background="@color/white"
-                        android:visibility="gone"
-                        app:abv_key="@string/key_ads_home_banner" />
                 </LinearLayout>
             </androidx.constraintlayout.widget.ConstraintLayout>
         </ScrollView>

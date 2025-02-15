@@ -20,6 +20,7 @@ import com.library.ads.code.admanager.AdLoad_NativeCallback;
 import com.library.ads.code.admanager.NativeAdManager;
 import com.slideshow.maker.Activitie.MovieActivity;
 import com.slideshow.maker.Activitie.ResultActivity;
+import com.slideshow.maker.VideoMakerApp;
 import com.slideshow.maker.remotev2.Config_ad;
 import com.triple.photo.video.maker.R;
 
@@ -30,6 +31,7 @@ public class PhotoDiscardDialog extends Dialog {
     Activity prewedding_context;
     TextView prewedding_tvDiscard;
     TextView prewedding_tvKeep;
+    List<String> adUnitIdsPre = new ArrayList<>();
     private static final MutableLiveData<Boolean> events = new MutableLiveData<>();
     public static LiveData<Boolean> getEvent(){
         return events;
@@ -39,6 +41,7 @@ public class PhotoDiscardDialog extends Dialog {
         super(activity);
         this.prewedding_context = activity;
         setContentView(R.layout.dialog_discard);
+        adUnitIdsPre.add("ca-app-pub-9407055650066012/2616387640");
 
 
         // Tìm ViewGroup để hiển thị quảng cáo
@@ -106,6 +109,28 @@ public class PhotoDiscardDialog extends Dialog {
         this.prewedding_tvDiscard = (TextView) findViewById(R.id.tvDiscard);
         this.prewedding_tvKeep = (TextView) findViewById(R.id.tvStayHere);
         setCanceledOnTouchOutside(true);
+        this.prewedding_tvKeep.setOnClickListener(v -> {
+            discardDialog();
+        });
+    }
+
+    private void discardDialog(){
+        NativeAdManager.INSTANCE.preloadAd(VideoMakerApp.getInstance().getApplicationContext(), adUnitIdsPre, new AdLoad_NativeCallback() {
+            @Override
+            public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
+
+            }
+
+            @Override
+            public void onAdLoaded() {
+
+            }
+
+            @Override
+            public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd) {
+
+            }
+        });
     }
 
 }

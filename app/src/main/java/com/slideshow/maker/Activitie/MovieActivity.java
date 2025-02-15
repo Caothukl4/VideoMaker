@@ -211,28 +211,9 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         setContentView(binding.getRoot());
         hideNavigationBar();
         showStatusBar();
-
-//        AdAdmob adAdmob = new AdAdmob(this);
-//        adAdmob.FullscreenAd(this);
-//        adAdmob.BannerAd((RelativeLayout) findViewById(R.id.banner), this);
         adUnitIdsPre.add(getString(R.string.AM_Popup_Save_native));
+        preloadNativeAds();
 
-        NativeAdManager.INSTANCE.preloadAd(this, adUnitIdsPre, new AdLoad_NativeCallback() {
-            @Override
-            public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
-
-            }
-
-            @Override
-            public void onAdLoaded() {
-
-            }
-
-            @Override
-            public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd) {
-
-            }
-        });
 
 
         ProgressDialog progressDialog2 = new ProgressDialog(this);
@@ -296,44 +277,6 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         initMoviePlayer();
         onPhotoPick(stringArrayList);
 
-        if (FbRemoteConfig.getRemoteConfig().isNativeProgress()) {
-            nativeProgress = new NativeVideoCreationView(this);
-//            nativeProgress.setKeyAds(getString(R.string.key_ads_native_progress));
-            nativeProgress.setAdListener(new AdsAppListener() {
-                @Override
-                public void onLoaded(boolean isLoaded) {
-                    ViewGroup parent = (ViewGroup) nativeProgress.getParent();
-                    if (parent != null) {
-                        parent.removeView(nativeProgress);
-                    }
-                    /*findViewById(R.id.nativeProgressingLoading).setVisibility(View.GONE);
-                    ((FrameLayout) findViewById(R.id.nativeProgressing)).addView(nativeProgress);*/
-                }
-
-                @Override
-                public void onClick() {
-                }
-            });
-        }
-        if (FbRemoteConfig.getRemoteConfig().isNativeVideoCreation()) {
-            nativeCreateSuccess = new NativeVideoCreationView(this);
-//            nativeCreateSuccess.setKeyAds(getString(R.string.key_ads_native_create_success));
-            nativeCreateSuccess.setAdListener(new AdsAppListener() {
-                @Override
-                public void onLoaded(boolean isLoaded) {
-                    ViewGroup parent = (ViewGroup) nativeCreateSuccess.getParent();
-                    if (parent != null) {
-                        parent.removeView(nativeCreateSuccess);
-                    }
-                }
-
-                @Override
-                public void onClick() {
-                }
-            });
-        }
-
-
         if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SELECT_IMAGE_INTER).isOn()) {
             ArrayList<String> interSelect = new ArrayList<String>();
             interSelect.add(getString(R.string.selected_image_inter));
@@ -382,6 +325,24 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     }
 
 
+    private void preloadNativeAds(){
+        NativeAdManager.INSTANCE.preloadAd(this, adUnitIdsPre, new AdLoad_NativeCallback() {
+            @Override
+            public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
+
+            }
+
+            @Override
+            public void onAdLoaded() {
+
+            }
+
+            @Override
+            public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd) {
+
+            }
+        });
+    }
     @SuppressWarnings("deprecation")
     private void hideNavigationBar() {
         View decorView = getWindow().getDecorView();
@@ -629,29 +590,32 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     }
     void showInterAds(String name)
     {
-        ArrayList<String> adIds = new ArrayList<>();
-        adIds.add("ca-app-pub-3940256099942544/1033173712");
-        new InterAdManager(this,adIds,new AdLoad_InterstitialCallback(){
-
+        rewardAdManager.showAd(MovieActivity.this, new AdShow_RewardCallback() {
             @Override
-            public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd) {
+            public void onAdClicked() {
 
             }
 
             @Override
-            public void onAdLoaded() {
-
+            public void onAdDismissed() {
+//                saveCreateVideo(finalNameVideo);
+                findViewById(R.id.btnBack).setEnabled(true);
+                Log.d("Tat qc", "here1");
+                // Kích hoạt lại các tab sau khi lưu xong
+                setTabsEnabled(true);
+                binding.bannerAds.setVisibility(View.VISIBLE);
+                saveCreateVideo(name);
             }
 
             @Override
-            public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
-
-            }
-        }).showAd(this, new AdShow_InterstitialCallback() {
-
-            @Override
-            public void onAdShowed() {
-
+            public void onAdFailedToShow(@NonNull AdError adError) {
+//                saveCreateVideo(finalNameVideo);
+                findViewById(R.id.btnBack).setEnabled(true);
+                // Kích hoạt lại các tab sau khi lưu xong
+                setTabsEnabled(true);
+                Log.d("Tat qc", "here2");
+                binding.bannerAds.setVisibility(View.VISIBLE);
+                saveCreateVideo(name);
             }
 
             @Override
@@ -660,18 +624,12 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             }
 
             @Override
-            public void onAdFailedToShow(@NonNull AdError adError) {
-
+            public void onAdShowed() {
 
             }
 
             @Override
-            public void onAdDismissed() {
-                saveCreateVideo(name);
-            }
-
-            @Override
-            public void onAdClicked() {
+            public void onUserEarnedReward(@NonNull RewardItem rewardItem) {
 
             }
         });
@@ -710,17 +668,12 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 createdNameVideoLayoutpa.setVisibility(View.GONE);
                 binding.createNameVideo.edName.setText("");
                 findViewById(R.id.btnBack).setEnabled(true);
-
-                // Kích hoạt lại các tab nếu người dùng hủy
                 setTabsEnabled(true);
                 PhotoMoviePlayer photoMoviePlayer = this.prewedding_mPhotoMoviePlayer;
                 if (photoMoviePlayer != null) {
                     photoMoviePlayer.prewedding_start();
                 }
-                String dateName = generateDefaultVideoName();
-                dateName = VideoStoreManager.checkNameVideo(dateName);
-                MovieActivity.this.onPauseVideo();
-                saveCreateVideo(dateName);
+                preloadNativeAds();
             });
 
 
@@ -730,7 +683,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             if (config_ad.isOn()) {
                 adUnitIds.add(getString(R.string.AM_Popup_Save_native));
             }
-            NativeAdManager.INSTANCE.loadAdNative(getApplicationContext(), binding.createNameVideo.bannerAds, config_ad.getLayoutTemplate(), config, adUnitIds, new AdLoad_NativeCallback() {
+            NativeAdManager.INSTANCE.showPreloadedAd(getApplicationContext(), binding.createNameVideo.bannerAds, config_ad.getLayoutTemplate(), config, adUnitIds, new AdLoad_NativeCallback() {
                 @Override
                 public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
 
@@ -753,59 +706,15 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
     @SuppressLint("SetTextI18n")
     public void saveVideo() {
-//        Intent intent = new Intent(this, ResultActivity.class);
-//        intent.putExtra("KEY_NAME", "Hello");
-//        startActivity(intent);
-
         EditTextApp edName = findViewById(R.id.edName);
         TextViewApp textViewApp = findViewById(R.id.textLoiUserNhapTen);
         findViewById(R.id.btnBack).setEnabled(true);
         // Vô hiệu hóa tất cả các tab
         setTabsEnabled(false);
-        rewardAdManager.showAd(MovieActivity.this, new AdShow_RewardCallback() {
-            @Override
-            public void onAdClicked() {
-
-            }
-
-            @Override
-            public void onAdDismissed() {
-//                saveCreateVideo(finalNameVideo);
-                findViewById(R.id.btnBack).setEnabled(true);
-                Log.d("Tat qc", "here1");
-                // Kích hoạt lại các tab sau khi lưu xong
-                setTabsEnabled(true);
-                binding.bannerAds.setVisibility(View.VISIBLE);
-                fix(edName, textViewApp);
-            }
-
-            @Override
-            public void onAdFailedToShow(@NonNull AdError adError) {
-//                saveCreateVideo(finalNameVideo);
-                findViewById(R.id.btnBack).setEnabled(true);
-                // Kích hoạt lại các tab sau khi lưu xong
-                setTabsEnabled(true);
-                Log.d("Tat qc", "here2");
-                binding.bannerAds.setVisibility(View.VISIBLE);
-                fix(edName, textViewApp);
-
-            }
-
-            @Override
-            public void onAdImpression() {
-
-            }
-
-            @Override
-            public void onAdShowed() {
-
-            }
-
-            @Override
-            public void onUserEarnedReward(@NonNull RewardItem rewardItem) {
-
-            }
-        });
+        findViewById(R.id.btnBack).setEnabled(true);
+        setTabsEnabled(true);
+        binding.bannerAds.setVisibility(View.VISIBLE);
+        fix(edName, textViewApp);
 
 
     }
@@ -1570,10 +1479,10 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             rewardAdManager.loadAd(
                     () -> {
                         return null;
-                    },  // onAdLoaded callback
+                    },
                     error -> {
                         return null;
-                    }  // onAdFailedToLoad callback
+                    }
             );
 
 
@@ -1583,12 +1492,6 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     @Override
     protected void onResume() {
         super.onResume();
-//        if (nativeProgress != null && binding.frVideoProcessing.getVisibility() == View.VISIBLE) {
-//            nativeProgress.loadAd();
-//        }
-//        if (nativeCreateSuccess != null && binding.frVideoSuccess.getVisibility() == View.VISIBLE) {
-//            nativeCreateSuccess.loadAd();
-//        }
 
     }
 
