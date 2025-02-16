@@ -30,14 +30,9 @@ import com.library.ads.code.admanager.AdLoad_InterstitialCallback;
 import com.library.ads.code.admanager.AdShow_InterstitialCallback;
 import com.library.ads.code.admanager.InterAdManager;
 import com.slideshow.maker.adaper.PhotoAdapter;
-import com.slideshow.maker.ads.AdMobManage;
-import com.slideshow.maker.ads.AdsManager;
 import com.slideshow.maker.ads.natip.NativeVideoCreationView;
-import com.slideshow.maker.ads.popup.PopupManage;
-import com.slideshow.maker.ads.reward.RewardManage;
 import com.slideshow.maker.base.BaseActivity;
 import com.slideshow.maker.base.viewmodel.NoneViewModel;
-import com.slideshow.maker.features.home.HomeActivity;
 import com.slideshow.maker.features.photo.ListPhotoActivity;
 import com.slideshow.maker.helper.ImagePickerHelper;
 import com.slideshow.maker.helper.JvmContextProvider;
@@ -45,8 +40,6 @@ import com.slideshow.maker.helper.JvmImagePickerCallback;
 import com.slideshow.maker.listener.itemClickListener;
 import com.slideshow.maker.model.VideoMaker_Photo;
 import com.slideshow.maker.remote.FbRemoteConfig;
-import com.slideshow.maker.storage.VideoStoreManager;
-import com.slideshow.maker.utils.EmptyUtils;
 import com.slideshow.maker.viewsvideo.VideoMaker_RoundRectView;
 import com.slideshow.videomaker.activity.VideoMaker_PreWedding_EditPhotoActivity;
 import com.bumptech.glide.Glide;
@@ -134,12 +127,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         setContentView(getBinding().getRoot());
-        AdsManager.INSTANCE.loadInterstitialAdPickImg();
-        AdsManager.INSTANCE.loadInterstitialAdSelectPhoto();
         clickEdit = 0;
-//        AdAdmob adAdmob = new AdAdmob(this);
-//        adAdmob.FullscreenAd(this);
-//        adAdmob.BannerAd((RelativeLayout) findViewById(R.id.banner), this);
 
         Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
             public void uncaughtException(Thread thread, Throwable th) {
@@ -150,8 +138,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
         prewedding_addRecyclerView();
         initDataPhotos();
         findViewById(R.id.back).setOnClickListener(v -> {
-
-            prewedding_addPhoto();
+            finish();
 
         });
 
@@ -572,10 +559,6 @@ private int clickEdit = 0;
 
     }
 
-    @Override
-    public void onBackPressed() {
-        super.onBackPressed();
-    }
 
     @Override
     public void onAttachedToWindow() {

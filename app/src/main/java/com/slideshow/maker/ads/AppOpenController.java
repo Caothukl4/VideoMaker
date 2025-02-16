@@ -109,7 +109,7 @@ public class AppOpenController implements Application.ActivityLifecycleCallbacks
         AppOpenAd.load(VideoMakerApp.getInstance().getApplicationContext(), key, request, loadCallback);
     }
 
-    public void fetchAdWithId(String key, String key2, String key3) {
+    public void fetchAdWithId(String key) {
         if (isAdAvailable() || EmptyUtils.isEmpty(key) || !FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.APPOPENSPLASH).isOn()) {
             if (adsInterListener != null) adsInterListener.onAdDismissed();
             isLoadAds = false;
@@ -119,15 +119,6 @@ public class AppOpenController implements Application.ActivityLifecycleCallbacks
         Queue<String> adKeysQueue = new LinkedList<>();
         if (FbRemoteConfig_v2.INSTANCE.findKeyConfig(key)) {
             adKeysQueue.add(key);
-
-        }
-        if (FbRemoteConfig_v2.INSTANCE.findKeyConfig(key2)) {
-            adKeysQueue.add(key2);
-
-        }
-        if (FbRemoteConfig_v2.INSTANCE.findKeyConfig(key3)) {
-            adKeysQueue.add(key3);
-
         }
 
 
@@ -139,7 +130,6 @@ public class AppOpenController implements Application.ActivityLifecycleCallbacks
             System.out.println("DKMMMM_ADS_OPEN: No more ads to load.");
             isLoadAds = false;
             if (adsInterListener != null) adsInterListener.onAdDismissed();
-
             return;
         }
 

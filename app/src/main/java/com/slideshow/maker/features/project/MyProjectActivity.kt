@@ -25,12 +25,10 @@ import com.library.ads.code.admanager.NativeAdManager
 import com.library.ads.code.admanager.NativeAdManager.loadAdNative
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
 import com.slideshow.maker.ads.AdMobManage
-import com.slideshow.maker.ads.AdsManager
 import com.slideshow.maker.ads.popup.PopupManage
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.dialog.SettingDialog
 import com.slideshow.maker.ex.pushBundle
-import com.slideshow.maker.features.home.HomeActivity
 import com.slideshow.maker.features.home.HomeActivityV2
 import com.slideshow.maker.features.home.adapter.RecentProjectAdapter
 import com.slideshow.maker.features.project.adapter.OnVideoClickListener
@@ -176,8 +174,6 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
                 if (findKeyConfig(getString(R.string.studio_native))) {
                     adUnitIdsNative.add(getString(R.string.studio_native))
                 }
-
-
                 loadAdNative(
                     this,
                     findViewById(R.id.nativeHomeView),
@@ -240,17 +236,7 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
         })
 
         binding.backMyProjectBtn.setOnClickListener {
-            val locate = StorageLocal.get<String>("countryLocate")
-            if (FbRemoteConfig_v2.IsV1ListCountry.contains(locate.lowercase())) {
-                val intent = Intent(this, HomeActivity::class.java)
-                startActivity(intent)
-                finish() // Đóng activity
-            } else {
-                val intent = Intent(this, HomeActivityV2::class.java)
-                startActivity(intent)
-                finish() // Đóng activity
-            }
-
+            onBackPressedDispatcher.onBackPressed()
         }
     }
 
@@ -264,9 +250,9 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
                         PopupManage.getInstance().countInterHomeClick += 1
 
                         // Always show ads when this function is triggered
-                        AdMobManage.getInstance().showAdsPopup(AdsManager.interstitialAdHome) {
+//                        AdMobManage.getInstance().showAdsPopup(AdsManager.interstitialAdHome) {
                             gotoListPhoto() // Proceed to the next screen after ad is closed
-                        }
+//                        }
                     }
 
                     if (multiplePermissionsReport.isAnyPermissionPermanentlyDenied) {

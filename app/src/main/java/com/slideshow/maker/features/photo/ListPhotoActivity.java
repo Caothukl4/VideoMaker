@@ -36,7 +36,6 @@ import androidx.fragment.app.Fragment;
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
 import com.slideshow.maker.Activitie.SelectedPhotoActivity;
-import com.slideshow.maker.ads.AdsManager;
 import com.slideshow.maker.base.BaseActivity;
 import com.slideshow.maker.base.viewmodel.NoneViewModel;
 import com.slideshow.maker.remote.FbRemoteConfig;

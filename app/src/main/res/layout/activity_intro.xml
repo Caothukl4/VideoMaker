@@ -2,11 +2,14 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     style="@style/match_match"
+    android:background="#FE6F5D"
     android:orientation="vertical">
 
     <RelativeLayout
         style="@style/match_match"
+        android:background="@drawable/img_bg_ob1"
         android:layout_weight="1"
+        android:id="@+id/tvMain"
         android:layout_height="0dp"
         >
 
@@ -35,7 +38,6 @@
             android:id="@+id/bottomHeader"
             style="@style/match_wrap"
             android:layout_alignParentBottom="true"
-            android:background="@color/test"
             android:orientation="vertical">
 
             <FrameLayout
@@ -55,7 +57,7 @@
                         style="@style/match_wrap"
                         android:layout_gravity="center"
                         android:gravity="center"
-                        android:textColor="#FF8008"
+                        android:textColor="@color/white"
                         android:textSize="@dimen/_18sdp"
                         android:textStyle="bold" />
 
@@ -63,11 +65,11 @@
                         android:id="@+id/contentIntro"
                         style="@style/match_wrap"
                         android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/_10sdp"
+                        android:layout_marginTop="@dimen/_4sdp"
                         android:gravity="center"
                         android:lines="2"
                         android:minLines="2"
-                        android:textColor="#FA806C"
+                        android:textColor="@color/white"
                         android:textSize="@dimen/_10sdp" />
 
                     <RelativeLayout
@@ -90,7 +92,7 @@
                             style="@style/text_wrap_content"
                             android:layout_alignParentEnd="true"
                             android:text="@string/label_next"
-                            android:textColor="#FF8008"
+                            android:textColor="@color/white"
                             android:textSize="@dimen/_18sdp"
                             android:textStyle="bold" />
                     </RelativeLayout>

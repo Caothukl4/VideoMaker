@@ -35,12 +35,8 @@ class LanguageDupActivity : BaseActivity<ActivityLanguageDupBinding, LanguageVie
     private var selectedLang: Int = -1
 
     override fun initView() {
-        binding.btnChecked.isEnabled = false
         binding.back.visibility = View.GONE
         binding.btnChecked.visibility = View.VISIBLE
-        Handler(Looper.getMainLooper()).postDelayed({
-            binding.btnChecked.isEnabled = true
-        }, 3000L)
         intent?.extras?.let {
             selectedLang = it.getInt("selectedLang", -1)
         }
