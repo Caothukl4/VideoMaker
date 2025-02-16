@@ -94,6 +94,11 @@
 
     <string name="AM_Popup_Save_native" translatable="false">ca-app-pub-9407055650066012/2616387640</string>//done
 
+    <string name="AM_Popup_Not_Save_native" translatable="false">ca-app-pub-9407055650066012/5272488493</string>//done
+
+    <string name="AM_Popup_Saving_Process_native" translatable="false">ca-app-pub-9407055650066012/8241169285</string>//done
+
+
 
 </resources>
 

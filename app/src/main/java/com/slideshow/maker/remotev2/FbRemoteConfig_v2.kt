@@ -23,6 +23,7 @@ enum class AdConfig(val configName: String) {
     NATIVE_ONBOARDING_2("native_onboard_2"),
     NATIVE_ONBOARDING_3("native_onboard_3"),
     NATIVE_ONBOARDING_4("native_onboard_4"),
+    SAVING_PROCESS_NATIVE("Popup_Saving_process_native"),
     FULL_SCREEN_ONBOARDING("native_onboard_full_screen"),
     HOME_BANNER("home_banner"),
     ALL_MEDIA_BANNER_COLLAB("all_media_banner_collab"),
@@ -35,6 +36,7 @@ enum class AdConfig(val configName: String) {
     APP_RESUME_APP_OPEN("app_resume_app_open"),
     HOME_NATIVE("home_native"),
     SAVE_NATIVE("Popup_Save_native");
+
 
     // Constructor to get the configName
     companion object {

@@ -27,7 +27,6 @@ import com.library.ads.code.admanager.NativeAdManager
 import com.library.ads.code.admanager.NativeAdManager.loadAdNative
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
 import com.slideshow.maker.ads.AdMobManage
-import com.slideshow.maker.ads.AdsManager
 import com.slideshow.maker.ads.popup.PopupManage
 import com.slideshow.maker.ads.reward.RewardManage
 import com.slideshow.maker.base.BaseActivity
@@ -69,7 +68,7 @@ class DetailSampleVideoActivity :
         )
         val adUnitIds: MutableList<String> = ArrayList()
         if (config_ad.isOn) {
-            adUnitIds.add(getString(R.string.AM_Popup_Save_native))
+            adUnitIds.add("ca-app-pub-9407055650066012/6928087614")
         }
         loadAdNative(
             applicationContext,
@@ -118,8 +117,6 @@ class DetailSampleVideoActivity :
 
     private fun showVideo(rawVideoId: Int) {
         video = getParcelable()
-//        videoUri = Uri.parse(video?.pathVideo)
-//        binding.title.text = video?.nameVideo
 
         binding.videoView.viewTreeObserver.addOnGlobalLayoutListener(object :
             ViewTreeObserver.OnGlobalLayoutListener {
@@ -268,10 +265,6 @@ class DetailSampleVideoActivity :
         if (!remoteConfig.isNativeResult) {
             binding.banner.removeAllViews()
         }
-        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.SAVE_VIDEO_REWARD).isOn) {
-            RewardManage.getInstance().onReset()
-            RewardManage.getInstance().loadVideoAds(this, getString(R.string.save_video_reward))
-        }
     }
 
     override fun onResume() {
@@ -288,11 +281,8 @@ class DetailSampleVideoActivity :
                     if (multiplePermissionsReport.areAllPermissionsGranted()) {
                         // Increment the click count
                         PopupManage.getInstance().countInterHomeClick += 1
-
-                        // Always show ads when this function is triggered
-                        AdMobManage.getInstance().showAdsPopup(AdsManager.interstitialAdHome) {
                             gotoListPhoto() // Proceed to the next screen after ad is closed
-                        }
+
                     }
 
                     if (multiplePermissionsReport.isAnyPermissionPermanentlyDenied) {

@@ -212,10 +212,8 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         hideNavigationBar();
         showStatusBar();
         adUnitIdsPre.add(getString(R.string.AM_Popup_Save_native));
+        adUnitIdsPre.add(getString(R.string.AM_Popup_Not_Save_native));
         preloadNativeAds();
-
-
-
         ProgressDialog progressDialog2 = new ProgressDialog(this);
         this.prewedding_progressDialog = progressDialog2;
         progressDialog2.setMessage("Loading...");

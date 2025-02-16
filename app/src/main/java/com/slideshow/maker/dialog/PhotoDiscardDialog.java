@@ -58,25 +58,27 @@ public class PhotoDiscardDialog extends Dialog {
 
         List<String> adUnitIds = new ArrayList<>();
         if (config_ad.isOn()) {
-            adUnitIds.add("ca-app-pub-9407055650066012/2616387640");
+            adUnitIds.add("ca-app-pub-9407055650066012/5272488493");
         }
 
-        NativeAdManager.INSTANCE.showPreloadedAd(getContext(), adContainer, config_ad.getLayoutTemplate(), config, adUnitIds, new AdLoad_NativeCallback() {
-            @Override
-            public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
-                Log.d("fdjnfd","jfnsj");
-            }
+            NativeAdManager.INSTANCE.showPreloadedAd(getContext(), adContainer, config_ad.getLayoutTemplate(), config, adUnitIds, new AdLoad_NativeCallback() {
+                @Override
+                public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
+                    Log.d("fdjnfd","jfnsj");
+                }
 
-            @Override
-            public void onAdLoaded() {
-                Log.d("fdjnfd","jfnsj");
-            }
+                @Override
+                public void onAdLoaded() {
 
-            @Override
-            public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd) {
-                Log.d("fdjnfd","jfnsj");
-            }
-        });
+                }
+
+                @Override
+                public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd) {
+                    Log.d("fdjnfd","jfnsj");
+                }
+            });
+
+
 
 
 
@@ -109,28 +111,7 @@ public class PhotoDiscardDialog extends Dialog {
         this.prewedding_tvDiscard = (TextView) findViewById(R.id.tvDiscard);
         this.prewedding_tvKeep = (TextView) findViewById(R.id.tvStayHere);
         setCanceledOnTouchOutside(true);
-        this.prewedding_tvKeep.setOnClickListener(v -> {
-            discardDialog();
-        });
     }
 
-    private void discardDialog(){
-        NativeAdManager.INSTANCE.preloadAd(VideoMakerApp.getInstance().getApplicationContext(), adUnitIdsPre, new AdLoad_NativeCallback() {
-            @Override
-            public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
-
-            }
-
-            @Override
-            public void onAdLoaded() {
-
-            }
-
-            @Override
-            public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd) {
-
-            }
-        });
-    }
 
 }

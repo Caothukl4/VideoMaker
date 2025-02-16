@@ -212,9 +212,6 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
         binding.deleteOption.setOnClickListener {
             listener?.toogleDeleteMode(!isDeleteMode)
             isDeleteMode = !isDeleteMode
-            //recentProjectAdapter.toggleDeleteMode() // Chuyển đổi chế độ xóa
-
-            // Thay đổi hình ảnh thùng rác khi nhấn
             if (binding.iconTrash.drawable.constantState == getDrawable(R.drawable.deletestudio)?.constantState) {
                 binding.iconTrash.setImageResource(R.drawable.deletestudio2) // Đổi sang hình ảnh mới
             } else {

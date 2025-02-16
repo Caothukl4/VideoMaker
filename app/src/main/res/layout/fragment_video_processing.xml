@@ -22,7 +22,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_margin="@dimen/_30sdp"
+            android:layout_margin="@dimen/_10sdp"
             android:background="@color/white"
             android:layout_gravity="center"
             android:orientation="vertical">
@@ -45,6 +45,21 @@
                 android:textAlignment="center"
                 android:textSize="@dimen/_16sdp"
                 android:textStyle="bold" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🌟 Almost there! Just a moment while we finalize everythin. Thank you for your patience! 🙏"
+                android:textColor="@color/black"
+                android:textAlignment="center"
+                android:textSize="@dimen/_13sdp"
+              />
+
+            <FrameLayout
+                android:id="@+id/bannerAdsProcess"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"/>
+
         </LinearLayout>
 
     </androidx.cardview.widget.CardView>
