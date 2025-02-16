@@ -2,13 +2,13 @@ package com.slideshow.maker.features.project
 
 import android.content.Intent
 import android.os.Build
-import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.appcompat.widget.AppCompatImageView
 import androidx.lifecycle.Observer
+import androidx.recyclerview.widget.GridLayoutManager
 import com.google.android.gms.ads.AdValue
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.nativead.NativeAd
@@ -31,11 +31,14 @@ import com.slideshow.maker.dialog.SettingDialog
 import com.slideshow.maker.ex.pushBundle
 import com.slideshow.maker.features.home.HomeActivityV2
 import com.slideshow.maker.features.home.adapter.RecentProjectAdapter
+import com.slideshow.maker.features.project.adapter.OnVideoClickListener
+import com.slideshow.maker.features.project.adapter.VideoAdapter
 import com.slideshow.maker.features.video.FinalVideoActivity
 import com.slideshow.maker.helper.ImagePickerHelper
 import com.slideshow.maker.imagepickerlib.listener.OnDeleteMode
 import com.slideshow.maker.imagepickerlib.ui.imagepicker.registerImagePicker
 import com.slideshow.maker.model.VideoModel
+import com.slideshow.maker.model.VideoSampleModel
 import com.slideshow.maker.remotev2.Config_ad
 import com.slideshow.maker.storage.data.StorageLocal
 import com.slideshow.maker.utils.EmptyUtils
@@ -43,11 +46,14 @@ import com.slideshow.maker.utils.RecyclerUtils
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ActivityMyProjectBinding
 
-class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewModel>() {
+class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewModel>(),
+    OnVideoClickListener {
 
     private lateinit var adapter: RecentProjectAdapter
     private var isDeleteMode = false
     private var listener: OnDeleteMode? = null
+    private lateinit var videoAdapter: VideoAdapter
+
     /*override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Khởi tạo adapter và RecyclerView
@@ -59,15 +65,27 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
         }
         //changeColor()
     }*/
+    override fun onVideoClick(video: VideoSampleModel) {
+
+
+        val intent = Intent(this, DetailSampleVideoActivity::class.java)
+        intent.putExtra("VIDEO_NAME", video.nameVideo)
+//            intent.putExtra("VIDEO_SOURCE", video.videoSource.toString())
+        Log.d("S", video.videoSource.toString())
+        startActivity(intent)
+
+
+    }
 
     private lateinit var ln: LinearLayout
     private lateinit var appC: AppCompatImageView
-    private fun changeColor(){
+    private fun changeColor() {
         ln = findViewById(R.id.deleteOption)
         ln.setOnClickListener {
-            Toast.makeText(applicationContext,"click",Toast.LENGTH_SHORT).show()
+            Toast.makeText(applicationContext, "click", Toast.LENGTH_SHORT).show()
         }
     }
+
     private val launcher = registerImagePicker { imageList ->
         if (imageList.isNotEmpty()) {
             ImagePickerHelper.handleReceiveImage(
@@ -91,8 +109,6 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
     private val recentProjectAdapter by lazy { RecentProjectAdapter() }
 
 
-
-
     override fun initData() {
         initAdapter()
 
@@ -101,32 +117,47 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
     private fun initAdapter() {
         // Cài đặt RecyclerView với adapter
         RecyclerUtils.setLinearLayoutManager(this, binding.recyclerView, recentProjectAdapter)
-
         // Xử lý click item
         //recentProjectAdapter.setOnClickItemRecyclerView { video, _ -> openVideo(video) }
 
+
+        val videoList = listOf(
+            VideoSampleModel("A beautiful day", R.drawable.sample_image1, R.raw.video1),
+            VideoSampleModel("Travel", R.drawable.sample_image2, R.raw.video2),
+            VideoSampleModel("Love", R.drawable.sample_image3, R.raw.video3),
+            VideoSampleModel("Nice day", R.drawable.sample_image4, R.raw.video4)
+        )
+        videoAdapter = VideoAdapter(videoList, this)
+        binding.recyclerView1.layoutManager = GridLayoutManager(this, 2)
+        val spacingInPixels = resources.getDimensionPixelSize(R.dimen.space_for_items_rview)
+        binding.recyclerView1.addItemDecoration(SpacingItemDecoration(spacingInPixels))
+        binding.recyclerView1.adapter = videoAdapter
+
+
         // Lấy danh sách dự án từ ViewModel
         viewModel.getListMyProject { projectList ->
-            binding.llEmpty.visibility = if (EmptyUtils.isEmpty(projectList)) View.VISIBLE else View.GONE
+            binding.llEmpty.visibility =
+                if (EmptyUtils.isEmpty(projectList)) View.VISIBLE else View.GONE
             recentProjectAdapter.setList(projectList) // Cập nhật danh sách vào adapter
 
             // Quản lý hiển thị quảng cáo
-           // if (recentProjectAdapter.itemCount >= 1) {
+            // if (recentProjectAdapter.itemCount >= 1) {
 //                binding.nativeHomeView.visibility = View.VISIBLE
 //            binding.nativeHomeView.setConfig_ad(FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.STUIO_NATIVE))
 //                binding.nativeHomeView.loadAds()
-          //  } else {
-             //   binding.nativeHomeView.visibility = View.GONE
-           // }
+            //  } else {
+            //   binding.nativeHomeView.visibility = View.GONE
+            // }
         }
-        binding.llEmpty.visibility = if (recentProjectAdapter.itemCount == 0) View.VISIBLE else View.GONE
+        binding.llEmpty.visibility =
+            if (recentProjectAdapter.itemCount == 0) View.VISIBLE else View.GONE
         listener = recentProjectAdapter
     }
 
     override fun onResume() {
         super.onResume()
         //if (recentProjectAdapter.itemCount >= 1) {
-        if(FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.STUIO_NATIVE).isOn){
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.STUIO_NATIVE).isOn) {
             val adconfig: Config_ad =
                 FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.STUIO_NATIVE)
 
@@ -161,12 +192,12 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
                 )
             }
 
-        }else{
-binding.nativeHomeView.visibility  = View.GONE
+        } else {
+            binding.nativeHomeView.visibility = View.GONE
         }
 
         //} else {
-           // binding.nativeHomeView.visibility = View.GONE
+        // binding.nativeHomeView.visibility = View.GONE
         // }
         recentProjectAdapter.notifyDataSetChanged()
     }
@@ -193,7 +224,7 @@ binding.nativeHomeView.visibility  = View.GONE
 
         binding.textViewCreate.setOnClickListener {
 
-                createNewProject()
+            createNewProject()
 
         }
 
