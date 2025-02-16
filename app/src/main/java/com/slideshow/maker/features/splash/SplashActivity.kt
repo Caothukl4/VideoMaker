@@ -191,6 +191,15 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
 
 
                     }
+                    if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_4).isOn) {
+
+
+                        if(findKeyConfig(getString(R.string.key_ads_native_onboard_4_1))){
+                            nativeads.add(getString(R.string.key_ads_native_onboard_4_1))
+                        }
+
+
+                    }
                     if (find_remoteConfig_ad(AdConfig.FULL_SCREEN_ONBOARDING).isOn) {
                         AdsIntroUtils.instance.loadAll()
                     }

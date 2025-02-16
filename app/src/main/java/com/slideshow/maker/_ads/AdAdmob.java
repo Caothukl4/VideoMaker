@@ -11,7 +11,6 @@ import androidx.annotation.NonNull;
 
 
 import com.slideshow.maker.Activitie.SelectedPhotoActivity;
-import com.slideshow.maker.features.home.HomeActivity;
 import com.slideshow.maker.features.photo.ListPhotoActivity;
 import com.slideshow.maker.imagepickerlib.ui.imagepicker.ImagePickerActivity;
 import com.triple.photo.video.maker.R;

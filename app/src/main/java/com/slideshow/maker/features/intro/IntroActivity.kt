@@ -1,6 +1,8 @@
 package com.slideshow.maker.features.intro
 
 import android.content.Intent
+import android.graphics.Color
+import android.graphics.Typeface
 import android.os.Bundle
 import android.os.Looper
 import android.view.View
@@ -31,6 +33,12 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
     override fun initView() {
 //        binding.next.isEnabled = false
           binding.tvSkip.isEnabled = false
+        window.decorView.systemUiVisibility = (
+                View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                        or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                )
+        window.statusBarColor = Color.TRANSPARENT
+
     }
 
     override fun initData() {
@@ -44,6 +52,7 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
             adsViewAdapter.addFragment(0)
             adsViewAdapter.addFragment(1)
             adsViewAdapter.addFragment(2)
+            adsViewAdapter.addFragment(3)
             binding.viewPagerAds.adapter = adsViewAdapter
             binding.viewPagerAds.registerOnPageChangeCallback(object :
                 ViewPager2.OnPageChangeCallback() {
@@ -64,50 +73,37 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
             binding.tvSkip.isEnabled = true
         if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_1).isOn  && position == 0) {
             View.VISIBLE
-//            if (NativeUtils_PreloadOnBoarding1.instance?.nativeCustom1 == null) {
-//                binding.viewPagerAds.visibility = View.GONE
-//            } else if (NativeUtils_PreloadOnBoarding1.instance?.nativeCustom1 != null) {
-//                binding.viewPagerAds.visibility =
-//                    if (NativeUtils_PreloadOnBoarding1.instance?.native1Loaded == true) View.VISIBLE else View.GONE
-//            }
         }
         if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_2).isOn  && position == 1) {
-//            if (NativeUtils_PreloadOnBoarding2.instance?.nativeCustom1 == null) {
-//                binding.viewPagerAds.visibility = View.GONE
-//            } else if (NativeUtils_PreloadOnBoarding2.instance?.nativeCustom1 != null) {
-//                binding.viewPagerAds.visibility =
-//                    if (NativeUtils_PreloadOnBoarding2.instance?.native1Loaded == true) View.VISIBLE else View.GONE
-//            }
             View.VISIBLE
 
         }
         if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_3).isOn  && position == 2) {
-//            if (NativeUtils_PreloadOnBoarding3.instance?.nativeCustom1 == null) {
-//                binding.viewPagerAds.visibility = View.GONE
-//            } else if (NativeUtils_PreloadOnBoarding3.instance?.nativeCustom1 != null) {
-//                binding.viewPagerAds.visibility =
-//                    if (NativeUtils_PreloadOnBoarding3.instance?.native1Loaded == true) View.VISIBLE else View.GONE
-//            }
+            View.VISIBLE
+
+        }
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_4).isOn  && position == 3) {
             View.VISIBLE
 
         }
     }
 
     private fun initIntroAdapter() {
-//        val introAdapter = IntroAdapter()
         val titleArray = resources.getStringArray(R.array.title_intro)
         val contentArray = resources.getStringArray(R.array.content_intro)
         val list = mutableListOf<SliderItem>()
         if (!FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.FULL_SCREEN_ONBOARDING).isOn ) {
-            list.add(SliderItem(R.drawable.bg_intro_four))
-            list.add(SliderItem(R.drawable.bg_intro_five))
-            list.add(SliderItem(R.drawable.bg_intro_six))
+            list.add(SliderItem(R.drawable.ob_1))
+            list.add(SliderItem(R.drawable.ob_2))
+            list.add(SliderItem(R.drawable.ob_3))
+            list.add(SliderItem(R.drawable.ob_4))
         } else {
             System.out.println("XXXXXXXX_1" + AdsIntroUtils.instance?.nativeAdsPool?.pop())
-            list.add(SliderItem(R.drawable.bg_intro_four))
-            list.add(SliderItem(R.drawable.bg_intro_five))
+            list.add(SliderItem(R.drawable.ob_1))
+            list.add(SliderItem(R.drawable.ob_2))
             list.add(SliderItem(0, AdsIntroUtils.instance?.nativeAdsPool?.pop()))
-            list.add(SliderItem(R.drawable.bg_intro_six))
+            list.add(SliderItem(R.drawable.ob_3))
+            list.add(SliderItem(R.drawable.ob_4))
             reloadNativeAd()
         }
         introAdapter.setList(list)
@@ -141,6 +137,31 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
                         binding.titleIntro.text = titleArray[position]
                         //println("InitIntroAdapter" + contentArray[position])
                         binding.contentIntro.text = contentArray[position]
+                        if(position==0){
+                            binding.tvMain.setBackgroundResource(R.drawable.img_bg_ob1);
+                            binding.contentIntro.setTextColor(Color.parseColor("#F5EAA9"))
+                            binding.contentIntro.setTextSize(15F)
+                            binding.contentIntro.setTypeface(null, Typeface.BOLD)
+                        }else if(position==1){
+                            binding.tvMain.setBackgroundResource(R.drawable.img_bg_ob2)
+                            binding.contentIntro.setTextColor(Color.parseColor("#FFFFFF"))
+                            binding.contentIntro.setTextSize(12F)
+                            binding.contentIntro.setTypeface(null, Typeface.NORMAL)
+
+                        }else if(position==2){
+                            binding.tvMain.setBackgroundResource(R.drawable.img_bg_ob3)
+                            binding.contentIntro.setTextColor(Color.parseColor("#FFFFFF"))
+                            binding.contentIntro.setTextSize(12F)
+                            binding.contentIntro.setTypeface(null, Typeface.NORMAL)
+
+
+                        } else if(position==3){
+                            binding.tvMain.setBackgroundResource(R.drawable.img_bg_ob4)
+                            binding.contentIntro.setTextColor(Color.parseColor("#FFFFFF"))
+                            binding.contentIntro.setTextSize(12F)
+                            binding.contentIntro.setTypeface(null, Typeface.NORMAL)
+
+                        }
                         binding.next.text =
                             if (position == getLastPosition()) getString(R.string.label_get_started) else getString(
                                 R.string.label_next

@@ -166,6 +166,49 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                     }
                 }
 
+                3 -> {
+                    if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_4).isOn) {
+                        val adconfig: Config_ad =
+                            FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_4)
+
+                        val nativeAdProperties =
+                            NativeAdManager.NativeAdProperties(
+                                adconfig.ctaColor,
+                                adconfig.backGroundColor,
+                                adconfig.textContentColor,
+                                adconfig.textCTAColor
+                            )
+
+                        val adUnitIdsNative3: MutableList<String> = ArrayList()
+                        if (findKeyConfig(getString(R.string.key_ads_native_onboard_4_1))) {
+                            adUnitIdsNative3.add(getString(R.string.key_ads_native_onboard_4_1))
+                        }
+
+                        showPreloadedAd(
+                            requireContext(),
+                            binding.bannerAds,
+                            adconfig.layoutTemplate,
+                            nativeAdProperties,
+                            adUnitIdsNative3, object : AdLoad_NativeCallback {
+                                override fun onAdFailedToLoad(loadAdError: LoadAdError) {
+                                }
+
+                                override fun onAdLoaded() {
+                                }
+
+                                override fun onPaidEvent(
+                                    adValue: AdValue,
+                                    s: String,
+                                    nativeAd: NativeAd
+                                ) {
+                                }
+                            }
+                        )
+                    } else {
+                        binding.bannerAds.visibility = View.GONE
+                    }
+                }
+
         }
     }
 
