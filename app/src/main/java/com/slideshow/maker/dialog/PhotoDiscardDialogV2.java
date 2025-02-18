@@ -2,7 +2,6 @@ package com.slideshow.maker.dialog;
 
 import android.app.Activity;
 import android.app.Dialog;
-import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
@@ -27,7 +26,7 @@ import com.triple.photo.video.maker.R;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PhotoDiscardDialog2  extends Dialog {
+public class PhotoDiscardDialogV2 extends Dialog {
     Activity prewedding_context;
     TextView prewedding_tvDiscard;
     TextView prewedding_tvKeep;
@@ -37,7 +36,7 @@ public class PhotoDiscardDialog2  extends Dialog {
         return events;
     }
 
-    public PhotoDiscardDialog2(Activity activity) {
+    public PhotoDiscardDialogV2(Activity activity) {
         super(activity);
         this.prewedding_context = activity;
         setContentView(R.layout.dialog_discard2);
@@ -48,24 +47,16 @@ public class PhotoDiscardDialog2  extends Dialog {
         ViewGroup adContainer = findViewById(R.id.bannerAdsExit);
 
         // Load quảng cáo
-        Config_ad config_ad = FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SAVE_NATIVE);
-        NativeAdManager.NativeAdProperties config = new NativeAdManager.NativeAdProperties(
-                config_ad.getCtaColor(),
-                config_ad.getBackGroundColor(),
-                config_ad.getTextContentColor(),
-                config_ad.getTextCTAColor()
-        );
-
+        Config_ad config_ad = FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SAVING_PROCESS_NATIVE);
+        NativeAdManager.NativeAdProperties config = new NativeAdManager.NativeAdProperties(config_ad.getCtaColor(), config_ad.getBackGroundColor(), config_ad.getTextContentColor(), config_ad.getTextCTAColor());
         List<String> adUnitIds = new ArrayList<>();
         if (config_ad.isOn()) {
-            adUnitIds.add("ca-app-pub-9407055650066012/5272488493");
+            adUnitIds.add("ca-app-pub-9407055650066012/8241169285");
         }
-
-        NativeAdManager.INSTANCE.showPreloadedAd(getContext(), adContainer,
-                config_ad.getLayoutTemplate(), config, adUnitIds, new AdLoad_NativeCallback() {
+        NativeAdManager.INSTANCE.showPreloadedAd(getContext(), adContainer, config_ad.getLayoutTemplate(), config, adUnitIds, new AdLoad_NativeCallback() {
             @Override
             public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
-                Log.d("fdjnfd","jfnsj");
+
             }
 
             @Override
@@ -75,7 +66,7 @@ public class PhotoDiscardDialog2  extends Dialog {
 
             @Override
             public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd) {
-                Log.d("fdjnfd","jfnsj");
+
             }
         });
 
@@ -90,25 +81,25 @@ public class PhotoDiscardDialog2  extends Dialog {
     private void prewedding_addEvents() {
         this.prewedding_tvDiscard.setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {
-                PhotoDiscardDialog2.this.dismiss();
-                PhotoDiscardDialog2.this.prewedding_context.onBackPressed();
+                PhotoDiscardDialogV2.this.dismiss();
+                PhotoDiscardDialogV2.this.prewedding_context.onBackPressed();
                 events.setValue(true);
-                if (PhotoDiscardDialog2.this.prewedding_context instanceof MovieActivity) {
-                    ((MovieActivity) PhotoDiscardDialog2.this.prewedding_context).prewedding_destroyMovie();
+                if (PhotoDiscardDialogV2.this.prewedding_context instanceof MovieActivity) {
+                    ((MovieActivity) PhotoDiscardDialogV2.this.prewedding_context).prewedding_destroyMovie();
 
-                } if (PhotoDiscardDialog2.this.prewedding_context instanceof ResultActivity) {
-                    ((ResultActivity) PhotoDiscardDialog2.this.prewedding_context).prewedding_destroyMovie();
+                } if (PhotoDiscardDialogV2.this.prewedding_context instanceof ResultActivity) {
+                    ((ResultActivity) PhotoDiscardDialogV2.this.prewedding_context).prewedding_destroyMovie();
 
                 }
-                if (PhotoDiscardDialog2.this.prewedding_context instanceof ImagePickerActivity) {
-                    ((ImagePickerActivity) PhotoDiscardDialog2.this.prewedding_context).handleBackPress();
+                if (PhotoDiscardDialogV2.this.prewedding_context instanceof ImagePickerActivity) {
+                    ((ImagePickerActivity) PhotoDiscardDialogV2.this.prewedding_context).handleBackPress();
                 }
 
             }
         });
         this.prewedding_tvKeep.setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {
-                PhotoDiscardDialog2.this.dismiss();
+                PhotoDiscardDialogV2.this.dismiss();
             }
         });
     }

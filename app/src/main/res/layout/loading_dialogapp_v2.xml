@@ -23,42 +23,43 @@
             android:gravity="center"
             android:orientation="vertical"
             android:background="@color/white"
-            android:padding="15dp">
-            <com.airbnb.lottie.LottieAnimationView
-                android:id="@+id/splash_animationView"
-                android:layout_width="144dp"
-                android:layout_height="144dp"
-                app:lottie_autoPlay="true"
-                app:lottie_loop="true"
-                app:lottie_rawRes="@raw/lottie" />
+            android:padding="5dp">
+            <ImageView
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:layout_marginTop="10dp"
+                app:srcCompat="@drawable/ic_splash_3" />
 
             <com.slideshow.maker.features.widget.TextViewApp
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_margin="5dp"
                 android:text="Loading ..."
                 android:textColor="@color/black"
                 android:textSize="20.0sp"
                 android:textStyle="bold" />
 
             <com.slideshow.maker.features.widget.TextViewApp
-                android:layout_width="wrap_content"
+                android:layout_width="260dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:layout_marginTop="@dimen/_10sdp"
+                android:layout_margin="5dp"
                 android:gravity="center"
                 android:text="We're getting everything ready for you. This may take a few moments..."
                 android:textColor="@color/black"
                 android:textSize="14.0sp" />
-
+            <FrameLayout
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_160sdp">
             <FrameLayout
                 android:id="@+id/bannerAdsExit"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginTop="20dp"
-                android:layout_marginRight="20dp"
-                android:layout_marginBottom="20dp" />
+                android:layout_marginLeft="10dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginRight="10dp"
+                android:layout_marginBottom="10dp" />
+            </FrameLayout>
         </LinearLayout>
 
     </androidx.cardview.widget.CardView>

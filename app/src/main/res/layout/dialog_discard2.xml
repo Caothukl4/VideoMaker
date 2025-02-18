@@ -17,38 +17,37 @@
 
 
         <LinearLayout
-            android:layout_width="350dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/colorWhite"
             android:gravity="center"
             android:layout_gravity="center"
             android:orientation="vertical"
-            android:padding="@dimen/_15sdp"
+            android:padding="5dp"
             tools:ignore="UselessParent">
-            <com.airbnb.lottie.LottieAnimationView
-                android:id="@+id/splash_animationView"
-                android:layout_width="144dp"
-                android:layout_height="144dp"
-                app:lottie_rawRes="@raw/lottie"
-                app:lottie_loop="true"
-                app:lottie_autoPlay="true"
-                />
+            <ImageView
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                app:srcCompat="@drawable/ic_splash_3"
+                android:layout_marginTop="@dimen/_10sdp"/>
             <com.slideshow.maker.features.widget.TextViewApp
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Are you sure?"
+                android:text="Video not saved yet!"
                 android:textColor="@color/black"
                 android:textSize="20.0sp"
-                android:layout_marginTop="12dp"
+                android:layout_margin="5dp"
                 android:textStyle="bold" />
 
             <com.slideshow.maker.features.widget.TextViewApp
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:layout_marginTop="@dimen/_10sdp"
+                android:layout_margin="5dp"
+                android:padding="5dp"
                 android:gravity="center"
-                android:text="@string/label_are_you_sure_to_go_back_before_save_this_video"
+                android:text="Are you sure you want to go back without saving this video? Any unsaved changes will be lost."
+                android:maxLines="3"
                 android:textColor="@color/black"
                 android:textSize="14.0sp" />
 
@@ -58,7 +57,7 @@
                 android:gravity="center"
                 android:layout_width="350dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_10sdp"
+                android:layout_marginTop="@dimen/_5sdp"
                 android:orientation="vertical">
 
 
@@ -66,7 +65,7 @@
                 <com.slideshow.maker.features.widget.TextViewApp
                     android:id="@+id/tvStayHere"
                     android:layout_width="200dp"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginTop="5dp"
                     android:layout_height="40dp"
                     android:layout_weight="1"
 
@@ -88,17 +87,22 @@
                     android:textColor="@color/colorPrimary"
 
                     android:textSize="14.0sp"
-                    android:layout_marginBottom="15dp"
+                    android:layout_marginBottom="5dp"
                     android:textStyle="bold" />
             </LinearLayout>
             <FrameLayout
-                android:id="@+id/bannerAdsExit"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:layout_marginLeft="20dp"
-                android:layout_marginBottom="20dp"
-                android:layout_marginRight="20dp"/>
+                android:layout_height="@dimen/_160sdp">
+                <FrameLayout
+                    android:id="@+id/bannerAdsExit"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="5dp"
+                    android:layout_marginRight="5dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="5dp"/>
+            </FrameLayout>
+
         </LinearLayout>
 
     </androidx.cardview.widget.CardView>

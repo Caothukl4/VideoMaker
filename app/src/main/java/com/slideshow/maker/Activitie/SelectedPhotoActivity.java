@@ -2,7 +2,6 @@ package com.slideshow.maker.Activitie;
 
 
 import android.annotation.SuppressLint;
-import android.app.Activity;
 import android.content.Intent;
 import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
@@ -14,7 +13,6 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.Toast;
 
-import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.widget.AppCompatImageView;
 import androidx.drawerlayout.widget.DrawerLayout;
@@ -35,9 +33,8 @@ import com.slideshow.maker.adaper.PhotoAdapter;
 import com.slideshow.maker.ads.natip.NativeVideoCreationView;
 import com.slideshow.maker.base.BaseActivity;
 import com.slideshow.maker.base.viewmodel.NoneViewModel;
-import com.slideshow.maker.dialog.LoadingDialogApp2;
-import com.slideshow.maker.dialog.PhotoDiscardDialog;
-import com.slideshow.maker.dialog.PhotoDiscardDialog2;
+import com.slideshow.maker.dialog.LoadingDialogAppV2;
+import com.slideshow.maker.dialog.PhotoDiscardDialogV2;
 import com.slideshow.maker.features.photo.ListPhotoActivity;
 import com.slideshow.maker.helper.ImagePickerHelper;
 import com.slideshow.maker.helper.JvmContextProvider;
@@ -60,7 +57,6 @@ import com.zhihu.matisse.Matisse;
 
 import java.io.File;
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Objects;
 
 import kotlin.Unit;
@@ -144,7 +140,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
         prewedding_addRecyclerView();
         initDataPhotos();
         findViewById(R.id.back).setOnClickListener(v -> {
-            PhotoDiscardDialog2 photoDiscardDialog = new PhotoDiscardDialog2(SelectedPhotoActivity.this);
+            PhotoDiscardDialogV2 photoDiscardDialog = new PhotoDiscardDialogV2(SelectedPhotoActivity.this);
             Objects.requireNonNull(photoDiscardDialog.getWindow()).setBackgroundDrawable(new ColorDrawable(0));
             photoDiscardDialog.setCancelable(false);
             photoDiscardDialog.show();
@@ -159,7 +155,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
 
     }
     private void show_popUp_before_OnScreen(){
-        LoadingDialogApp2 loadingDialogApp2= new LoadingDialogApp2(this);
+        LoadingDialogAppV2 loadingDialogApp2= new LoadingDialogAppV2(this);
         loadingDialogApp2.show();
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
             loadingDialogApp2.dismiss();

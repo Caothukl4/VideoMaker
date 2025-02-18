@@ -3,9 +3,7 @@ package com.slideshow.maker.dialog;
 import android.app.Activity;
 import android.app.Dialog;
 import android.util.Log;
-import android.view.View;
 import android.view.ViewGroup;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.lifecycle.LiveData;
@@ -18,16 +16,13 @@ import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
 import com.library.ads.code.admanager.AdLoad_NativeCallback;
 import com.library.ads.code.admanager.NativeAdManager;
-import com.slideshow.maker.Activitie.MovieActivity;
-import com.slideshow.maker.Activitie.ResultActivity;
-import com.slideshow.maker.imagepickerlib.ui.imagepicker.ImagePickerActivity;
 import com.slideshow.maker.remotev2.Config_ad;
 import com.triple.photo.video.maker.R;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class LoadingDialogApp2 extends Dialog {
+public class LoadingDialogAppV2 extends Dialog {
     Activity prewedding_context;
     List<String> adUnitIdsPre = new ArrayList<>();
     private static final MutableLiveData<Boolean> events = new MutableLiveData<>();
@@ -35,18 +30,18 @@ public class LoadingDialogApp2 extends Dialog {
         return events;
     }
 
-    public LoadingDialogApp2(Activity activity) {
+    public LoadingDialogAppV2(Activity activity) {
         super(activity);
         this.prewedding_context = activity;
         setContentView(R.layout.loading_dialogapp_v2);
-        adUnitIdsPre.add("ca-app-pub-9407055650066012/2616387640");
+        adUnitIdsPre.add("ca-app-pub-9407055650066012/8241169285");
 
 
         // Tìm ViewGroup để hiển thị quảng cáo
         ViewGroup adContainer = findViewById(R.id.bannerAdsExit);
 
         // Load quảng cáo
-        Config_ad config_ad = FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SAVE_NATIVE);
+        Config_ad config_ad = FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SAVING_PROCESS_NATIVE);
         NativeAdManager.NativeAdProperties config = new NativeAdManager.NativeAdProperties(
                 config_ad.getCtaColor(),
                 config_ad.getBackGroundColor(),
@@ -56,7 +51,7 @@ public class LoadingDialogApp2 extends Dialog {
 
         List<String> adUnitIds = new ArrayList<>();
         if (config_ad.isOn()) {
-            adUnitIds.add("ca-app-pub-9407055650066012/5272488493");
+            adUnitIds.add("ca-app-pub-9407055650066012/2616387640");
         }
 
         NativeAdManager.INSTANCE.showPreloadedAd(getContext(), adContainer,

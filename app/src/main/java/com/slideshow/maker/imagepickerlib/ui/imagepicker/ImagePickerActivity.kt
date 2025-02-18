@@ -11,8 +11,6 @@ import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Build
-import android.os.Build.VERSION
-import android.os.Build.VERSION_CODES
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -37,9 +35,8 @@ import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.library.ads.code.admanager.AdLoad_BannerCallback
 import com.library.ads.code.admanager.BannerAdManager
-import com.slideshow.maker.dialog.LoadingDialogApp2
-import com.slideshow.maker.dialog.PhotoDiscardDialog2
-import com.slideshow.maker.features.home.HomeActivityV2
+import com.slideshow.maker.dialog.LoadingDialogAppV2
+import com.slideshow.maker.dialog.PhotoDiscardDialogV2
 import com.slideshow.maker.imagepickerlib.helper.Constants
 import com.slideshow.maker.imagepickerlib.helper.DeviceHelper
 import com.slideshow.maker.imagepickerlib.helper.GlideHelper
@@ -56,7 +53,6 @@ import com.slideshow.maker.imagepickerlib.model.ImagePickerConfig
 import com.slideshow.maker.imagepickerlib.model.StatusBarContent
 import com.slideshow.maker.imagepickerlib.ui.camera.CameraModule
 import com.slideshow.maker.imagepickerlib.ui.camera.OnImageReadyListener
-import com.slideshow.maker.storage.data.StorageLocal
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ImagepickerActivityImagepickerBinding
 
@@ -72,14 +68,16 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
 
     private val backClickListener = View.OnClickListener {
         //confirm before back
-        val photoDiscardDialog = PhotoDiscardDialog2(this)
+        val photoDiscardDialog =
+            PhotoDiscardDialogV2(this)
         photoDiscardDialog.window?.setBackgroundDrawable(ColorDrawable(0))
         photoDiscardDialog.setCancelable(false)
         photoDiscardDialog.show()
 //        handleBackPress()
     }
     private fun show_popUp_before_OnScreen() {
-        val loadingDialogApp2 = LoadingDialogApp2(this)
+        val loadingDialogApp2 =
+            LoadingDialogAppV2(this)
         loadingDialogApp2.show()
         Handler(Looper.getMainLooper()).postDelayed({
             loadingDialogApp2.dismiss()

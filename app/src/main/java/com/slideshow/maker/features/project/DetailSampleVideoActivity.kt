@@ -1,7 +1,6 @@
 package com.slideshow.maker.features.project
 
 import android.annotation.SuppressLint
-import android.content.Intent
 import android.graphics.drawable.ColorDrawable
 import android.net.Uri
 import android.os.Build
@@ -11,12 +10,10 @@ import android.view.ViewTreeObserver
 import android.widget.MediaController
 import android.widget.SeekBar
 import android.widget.Toast
-import androidx.core.content.FileProvider
 import com.google.android.gms.ads.AdValue
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.nativead.NativeAd
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
-import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.find_remoteConfig_ad
 import com.karumi.dexter.Dexter
 import com.karumi.dexter.MultiplePermissionsReport
@@ -27,12 +24,10 @@ import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.NativeAdManager
 import com.library.ads.code.admanager.NativeAdManager.loadAdNative
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
-import com.slideshow.maker.ads.AdMobManage
 import com.slideshow.maker.ads.popup.PopupManage
-import com.slideshow.maker.ads.reward.RewardManage
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.base.WorkingManager
-import com.slideshow.maker.dialog.PhotoDiscardDialog2
+import com.slideshow.maker.dialog.PhotoDiscardDialogV2
 import com.slideshow.maker.dialog.SettingDialog
 import com.slideshow.maker.ex.getParcelable
 import com.slideshow.maker.features.widget.cropvideoview.MediaPlayerListener
@@ -42,7 +37,6 @@ import com.slideshow.maker.model.VideoModel
 import com.slideshow.maker.remote.FbRemoteConfig.remoteConfig
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ActivityDetailSampleVideoBinding
-import java.io.File
 import java.util.concurrent.TimeUnit
 
 class DetailSampleVideoActivity :
@@ -93,7 +87,8 @@ class DetailSampleVideoActivity :
     override fun initListener() {
         binding.back.setOnClickListener {
             //confirm before back
-            val photoDiscardDialog = PhotoDiscardDialog2(this)
+            val photoDiscardDialog =
+                PhotoDiscardDialogV2(this)
             photoDiscardDialog.window?.setBackgroundDrawable(ColorDrawable(0))
             photoDiscardDialog.setCancelable(false)
             photoDiscardDialog.show()

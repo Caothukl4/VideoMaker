@@ -84,13 +84,15 @@
                 android:textAlignment="center"
                 android:textSize="@dimen/_13sdp"
               />
-
+            <FrameLayout
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_160sdp">
             <FrameLayout
                 android:id="@+id/bannerAdsProcess"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"/>
-
+            </FrameLayout>
         </LinearLayout>
 
     </androidx.cardview.widget.CardView>

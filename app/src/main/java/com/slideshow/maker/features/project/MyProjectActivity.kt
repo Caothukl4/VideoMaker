@@ -25,13 +25,11 @@ import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.NativeAdManager
 import com.library.ads.code.admanager.NativeAdManager.loadAdNative
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
-import com.slideshow.maker.ads.AdMobManage
 import com.slideshow.maker.ads.popup.PopupManage
 import com.slideshow.maker.base.BaseActivity
-import com.slideshow.maker.dialog.PhotoDiscardDialog2
+import com.slideshow.maker.dialog.PhotoDiscardDialogV2
 import com.slideshow.maker.dialog.SettingDialog
 import com.slideshow.maker.ex.pushBundle
-import com.slideshow.maker.features.home.HomeActivityV2
 import com.slideshow.maker.features.home.adapter.RecentProjectAdapter
 import com.slideshow.maker.features.project.adapter.OnVideoClickListener
 import com.slideshow.maker.features.project.adapter.VideoAdapter
@@ -42,7 +40,6 @@ import com.slideshow.maker.imagepickerlib.ui.imagepicker.registerImagePicker
 import com.slideshow.maker.model.VideoModel
 import com.slideshow.maker.model.VideoSampleModel
 import com.slideshow.maker.remotev2.Config_ad
-import com.slideshow.maker.storage.data.StorageLocal
 import com.slideshow.maker.utils.EmptyUtils
 import com.slideshow.maker.utils.RecyclerUtils
 import com.triple.photo.video.maker.R
@@ -236,7 +233,8 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
 
         binding.backMyProjectBtn.setOnClickListener {
             //confirm before back
-            val photoDiscardDialog = PhotoDiscardDialog2(this)
+            val photoDiscardDialog =
+                PhotoDiscardDialogV2(this)
             photoDiscardDialog.window?.setBackgroundDrawable(ColorDrawable(0))
             photoDiscardDialog.setCancelable(false)
             photoDiscardDialog.show()
