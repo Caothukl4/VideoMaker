@@ -1059,10 +1059,14 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     private int currentFrameId = -1;
 
     @Override
-    public void onFrame(FrameItem frameItem) {
+    public void onFrame(FrameItem frameItem, int position) {
 
         ImageView overlayFrame = findViewById(R.id.overlayFrame);
-
+        if (position == 0) {
+            currentFrameId = -1;
+            overlayFrame.setVisibility(View.GONE);
+            return;
+        }
         if (frameItem != null) {
             currentFrameId = frameItem.getImgRes();
             Glide.with(this)
