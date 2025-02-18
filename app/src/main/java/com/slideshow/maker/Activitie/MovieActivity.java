@@ -27,6 +27,7 @@ import android.view.WindowManager;
 import android.view.WindowMetrics;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.ImageView;
+import android.widget.ProgressBar;
 import android.widget.RelativeLayout;
 import android.widget.SeekBar;
 import android.widget.TextView;
@@ -794,12 +795,16 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             }
 
             public void onRecordProgress(final int i, final int i2) {
+                ProgressBar progressBar=findViewById(R.id.progressBar);
+                TextView textViewPercentage=findViewById(R.id.tvProgress);
                 MovieActivity.this.runOnUiThread(() -> {
                     int per = ((int) ((((float) i) / ((float) i2)) * 100.0f));
                     if (per > 100) {
                         per = 100;
                     }
                     ImageView videoThumbnail = findViewById(R.id.videoThumbnailProcessing);
+                    progressBar.setProgress(per);
+                    textViewPercentage.setText(String.valueOf(per)+"%");
                     GlideUtil.INSTANCE.loadImage(MovieActivity.this, videoThumbnail, stringArrayList.get(0));
                     // Update progress (Optional: can add progress bar and percentage display)
                 });
