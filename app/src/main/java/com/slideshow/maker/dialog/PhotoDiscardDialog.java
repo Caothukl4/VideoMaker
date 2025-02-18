@@ -89,6 +89,8 @@ public class PhotoDiscardDialog extends Dialog {
     private void prewedding_addEvents() {
         this.prewedding_tvDiscard.setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {
+                //refix
+                PhotoDiscardDialog.this.dismiss();
                 PhotoDiscardDialog.this.prewedding_context.finish();
                 events.setValue(true);
                 if (PhotoDiscardDialog.this.prewedding_context instanceof MovieActivity) {

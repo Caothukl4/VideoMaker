@@ -9,6 +9,7 @@ import android.Manifest
 import android.app.Activity
 import android.content.Intent
 import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.os.Build.VERSION
 import android.os.Build.VERSION_CODES
@@ -36,6 +37,8 @@ import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.library.ads.code.admanager.AdLoad_BannerCallback
 import com.library.ads.code.admanager.BannerAdManager
+import com.slideshow.maker.dialog.LoadingDialogApp2
+import com.slideshow.maker.dialog.PhotoDiscardDialog2
 import com.slideshow.maker.features.home.HomeActivityV2
 import com.slideshow.maker.imagepickerlib.helper.Constants
 import com.slideshow.maker.imagepickerlib.helper.DeviceHelper
@@ -67,7 +70,23 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
     private lateinit var viewModel: ImagePickerViewModel
     private val cameraModule = CameraModule()
 
-    private val backClickListener = View.OnClickListener { handleBackPress() }
+    private val backClickListener = View.OnClickListener {
+        //confirm before back
+        val photoDiscardDialog = PhotoDiscardDialog2(this)
+        photoDiscardDialog.window?.setBackgroundDrawable(ColorDrawable(0))
+        photoDiscardDialog.setCancelable(false)
+        photoDiscardDialog.show()
+//        handleBackPress()
+    }
+//    private fun show_popUp_before_OnScreen() {
+//        val loadingDialogApp2 = LoadingDialogApp2(this)
+//        loadingDialogApp2.show()
+//        Handler(Looper.getMainLooper()).postDelayed({
+//            loadingDialogApp2.dismiss()
+//            // Chuyển sang màn hình khác hoặc thực hiện hành động tiếp theo
+//        }, 3000)
+//    }
+
     private val cameraClickListener = View.OnClickListener { captureImageWithPermission() }
     private val selectAllClickListener = View.OnClickListener { handleSelectAllImages() }
     private val unselectAllClickListener = View.OnClickListener { handleUnselectAllImages() }
@@ -104,7 +123,7 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
             finish()
             return
         }
-
+        //showPopUpBeforeOnScreen()
         config = intent.getParcelableExtra(Constants.EXTRA_CONFIG)!!
         config.initDefaultValues(this@ImagePickerActivity)
 
@@ -240,7 +259,7 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
         return fragment != null && fragment is FolderFragment
     }
 
-    private fun handleBackPress() {
+    public fun handleBackPress() {
         if (supportFragmentManager.backStackEntryCount > 0) {
             supportFragmentManager.popBackStackImmediate()
             if (isFolderFragment()) {

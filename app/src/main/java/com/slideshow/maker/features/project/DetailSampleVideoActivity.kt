@@ -2,6 +2,7 @@ package com.slideshow.maker.features.project
 
 import android.annotation.SuppressLint
 import android.content.Intent
+import android.graphics.drawable.ColorDrawable
 import android.net.Uri
 import android.os.Build
 import android.os.Handler
@@ -31,6 +32,7 @@ import com.slideshow.maker.ads.popup.PopupManage
 import com.slideshow.maker.ads.reward.RewardManage
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.base.WorkingManager
+import com.slideshow.maker.dialog.PhotoDiscardDialog2
 import com.slideshow.maker.dialog.SettingDialog
 import com.slideshow.maker.ex.getParcelable
 import com.slideshow.maker.features.widget.cropvideoview.MediaPlayerListener
@@ -90,7 +92,12 @@ class DetailSampleVideoActivity :
 
     override fun initListener() {
         binding.back.setOnClickListener {
-            finish()
+            //confirm before back
+            val photoDiscardDialog = PhotoDiscardDialog2(this)
+            photoDiscardDialog.window?.setBackgroundDrawable(ColorDrawable(0))
+            photoDiscardDialog.setCancelable(false)
+            photoDiscardDialog.show()
+//            finish()
         }
         binding.share.setOnClickListener {
             createNewProject()

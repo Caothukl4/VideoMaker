@@ -1,6 +1,7 @@
 package com.slideshow.maker.features.project
 
 import android.content.Intent
+import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.util.Log
 import android.view.View
@@ -27,6 +28,7 @@ import com.slideshow.maker.Activitie.SelectedPhotoActivity
 import com.slideshow.maker.ads.AdMobManage
 import com.slideshow.maker.ads.popup.PopupManage
 import com.slideshow.maker.base.BaseActivity
+import com.slideshow.maker.dialog.PhotoDiscardDialog2
 import com.slideshow.maker.dialog.SettingDialog
 import com.slideshow.maker.ex.pushBundle
 import com.slideshow.maker.features.home.HomeActivityV2
@@ -233,7 +235,13 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
         })
 
         binding.backMyProjectBtn.setOnClickListener {
-            onBackPressedDispatcher.onBackPressed()
+            //confirm before back
+            val photoDiscardDialog = PhotoDiscardDialog2(this)
+            photoDiscardDialog.window?.setBackgroundDrawable(ColorDrawable(0))
+            photoDiscardDialog.setCancelable(false)
+            photoDiscardDialog.show()
+//            onBackPressedDispatcher.onBackPressed()
+
         }
     }
 
