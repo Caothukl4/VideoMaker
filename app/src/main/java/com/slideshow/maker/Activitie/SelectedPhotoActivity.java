@@ -134,7 +134,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
         setContentView(getBinding().getRoot());
         clickEdit = 0;
         //show loading pop-up 3s
-//        show_popUp_before_OnScreen();
+        show_popUp_before_OnScreen();
         Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
             public void uncaughtException(Thread thread, Throwable th) {
                 Log.e("EXCEPTION_IN_THREAD", thread.getName() + " : " + th.getMessage());
@@ -158,14 +158,14 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
         });
 
     }
-//    private void show_popUp_before_OnScreen(){
-//        LoadingDialogApp2 loadingDialogApp2= new LoadingDialogApp2(this);
-//        loadingDialogApp2.show();
-//        new Handler(Looper.getMainLooper()).postDelayed(() -> {
-//            loadingDialogApp2.dismiss();
-//            // Chuyển sang màn hình khác hoặc thực hiện hành động tiếp theo
-//        }, 3000);
-//    }
+    private void show_popUp_before_OnScreen(){
+        LoadingDialogApp2 loadingDialogApp2= new LoadingDialogApp2(this);
+        loadingDialogApp2.show();
+        new Handler(Looper.getMainLooper()).postDelayed(() -> {
+            loadingDialogApp2.dismiss();
+            // Chuyển sang màn hình khác hoặc thực hiện hành động tiếp theo
+        }, 3000);
+    }
     private void prewedding_addRecyclerView() {
         this.prewedding_recyclerPhoto = findViewById(R.id.recyclerPhoto);
         RecyclerViewDragDropManager recyclerViewDragDropManager = new RecyclerViewDragDropManager();

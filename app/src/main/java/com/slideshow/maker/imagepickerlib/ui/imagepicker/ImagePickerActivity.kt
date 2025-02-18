@@ -78,14 +78,14 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
         photoDiscardDialog.show()
 //        handleBackPress()
     }
-//    private fun show_popUp_before_OnScreen() {
-//        val loadingDialogApp2 = LoadingDialogApp2(this)
-//        loadingDialogApp2.show()
-//        Handler(Looper.getMainLooper()).postDelayed({
-//            loadingDialogApp2.dismiss()
-//            // Chuyển sang màn hình khác hoặc thực hiện hành động tiếp theo
-//        }, 3000)
-//    }
+    private fun show_popUp_before_OnScreen() {
+        val loadingDialogApp2 = LoadingDialogApp2(this)
+        loadingDialogApp2.show()
+        Handler(Looper.getMainLooper()).postDelayed({
+            loadingDialogApp2.dismiss()
+            // Chuyển sang màn hình khác hoặc thực hiện hành động tiếp theo
+        }, 3000)
+    }
 
     private val cameraClickListener = View.OnClickListener { captureImageWithPermission() }
     private val selectAllClickListener = View.OnClickListener { handleSelectAllImages() }
@@ -123,7 +123,7 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
             finish()
             return
         }
-        //showPopUpBeforeOnScreen()
+        show_popUp_before_OnScreen()
         config = intent.getParcelableExtra(Constants.EXTRA_CONFIG)!!
         config.initDefaultValues(this@ImagePickerActivity)
 
