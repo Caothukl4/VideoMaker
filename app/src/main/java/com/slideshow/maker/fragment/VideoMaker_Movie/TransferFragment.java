@@ -6,12 +6,20 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
 
+import com.google.android.gms.ads.AdError;
+import com.google.android.gms.ads.AdValue;
+import com.google.android.gms.ads.LoadAdError;
+import com.google.android.gms.ads.interstitial.InterstitialAd;
+import com.library.ads.code.admanager.AdLoad_InterstitialCallback;
+import com.library.ads.code.admanager.AdShow_InterstitialCallback;
+import com.library.ads.code.admanager.InterAdManager;
 import com.slideshow.video.PhotoMovieFactory;
 import com.triple.photo.video.maker.R;
 import com.slideshow.maker.adaper.TransferAdapter;
@@ -50,16 +58,63 @@ public class TransferFragment extends Fragment {
         prewedding_arrayList.add(new VideoMaker_TransferItem(R.drawable.vb_up_down_transfer_new, getString(R.string.str_updown), PhotoMovieFactory.PhotoMovieType.VERTICAL_TRANS));
         prewedding_arrayList.add(new VideoMaker_TransferItem(R.drawable.vb_thaw_transfer_new, getString(R.string.str_thaw), PhotoMovieFactory.PhotoMovieType.THAW));
         prewedding_arrayList.add(new VideoMaker_TransferItem(R.drawable.vb_scale_transfer_new, getString(R.string.str_scale), PhotoMovieFactory.PhotoMovieType.SCALE));
-        TransferAdapter transferAdapter = new TransferAdapter(prewedding_arrayList, getActivity(), new TransferAdapter.TransferAdapterListener() {
-            public void onTransferSelected(VideoMaker_TransferItem transferItem) {
-                if (TransferFragment.this.prewedding_mListener != null) {
-                    TransferFragment.this.prewedding_mListener.onTransfer(transferItem);
-                } else {
-                    Toast.makeText(TransferFragment.this.getActivity(), TransferFragment.this.getString(R.string.try_again), Toast.LENGTH_SHORT).show();
-                }
+        TransferAdapter transferAdapter = new TransferAdapter(prewedding_arrayList, getActivity(), transferItem -> {
+            if (shouldShowAd(transferItem.getName())) {
+                showInterstitialAd(() -> apply(transferItem));
+            } else {
+                apply(transferItem);
             }
         });
         this.prewedding_adapter = transferAdapter;
         this.prewedding_recyclerTransfer.setAdapter(transferAdapter);
+    }
+    private boolean shouldShowAd(String transferName) {
+        return transferName == getContext().getString(R.string.str_window) || transferName == getContext().getString(R.string.str_leftright) ||
+                transferName == getContext().getString(R.string.str_updown)  || transferName == getContext().getString(R.string.str_scale) ;
+    }
+
+    private void showInterstitialAd(Runnable onAdDismissed) {
+        ArrayList<String> adIds = new ArrayList<>();
+        adIds.add(getString(R.string.AM_transition_selected_inter));
+
+        new InterAdManager(getActivity(), adIds, new AdLoad_InterstitialCallback() {
+            @Override
+            public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd) {}
+
+            @Override
+            public void onAdLoaded() {}
+
+            @Override
+            public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
+                onAdDismissed.run();
+            }
+        }).showAd(getActivity(), new AdShow_InterstitialCallback() {
+            @Override
+            public void onAdShowed() {}
+
+            @Override
+            public void onAdImpression() {}
+
+            @Override
+            public void onAdFailedToShow(@NonNull AdError adError) {
+                onAdDismissed.run();
+            }
+
+            @Override
+            public void onAdDismissed() {
+                onAdDismissed.run();
+            }
+
+            @Override
+            public void onAdClicked() {}
+        });
+    }
+
+    private void apply(VideoMaker_TransferItem transferItem) {
+        if (this.prewedding_mListener != null) {
+            this.prewedding_mListener.onTransfer(transferItem);
+        } else {
+            Toast.makeText(getActivity(), getString(R.string.try_again), Toast.LENGTH_SHORT).show();
+        }
     }
 }

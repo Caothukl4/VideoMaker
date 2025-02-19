@@ -8,10 +8,18 @@ import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.gms.ads.AdError;
+import com.google.android.gms.ads.AdValue;
+import com.google.android.gms.ads.LoadAdError;
+import com.google.android.gms.ads.interstitial.InterstitialAd;
+import com.library.ads.code.admanager.AdLoad_InterstitialCallback;
+import com.library.ads.code.admanager.AdShow_InterstitialCallback;
+import com.library.ads.code.admanager.InterAdManager;
 import com.slideshow.maker.adaper.FilterAdapter;
 import com.slideshow.maker.adaper.FrameAdapter;
 import com.slideshow.maker.model.FilterItem;
@@ -36,7 +44,7 @@ public class FrameFragment extends Fragment {
     private ArrayList<FrameItem> dataSet6;
 
     public interface FrameFragmentListener {
-        void onFrame(FrameItem frameItem);
+        void onFrame(FrameItem frameItem, int position);
     }
 
     public void setFrameFragmentListener(FrameFragmentListener frameFragmentListener) {
@@ -77,14 +85,13 @@ public class FrameFragment extends Fragment {
             this.prewedding_recyclerFrame.setLayoutManager(new LinearLayoutManager(getActivity(), RecyclerView.HORIZONTAL, false));
 
             FrameAdapter frameAdapter = new FrameAdapter(data, getActivity(), new FrameAdapter.FrameAdapterListener() {
-                public void onFrameSelected(FrameItem frameItem) {
-                    if (FrameFragment.this.prewedding_mframeFragmentListener != null) {
-                        if (frameItem.getImgRes() == R.drawable.ic_clear_24) {
-                            FrameFragment.this.prewedding_mframeFragmentListener.onFrame(null);
-                        } else {
-                            FrameFragment.this.prewedding_mframeFragmentListener.onFrame(frameItem);
-                        }
-                    }}
+                public void onFrameSelected(FrameItem frameItem, int position) {
+                    if (shouldShowAd(position)) {
+                        showInterstitialAd(() -> apply(frameItem, position));
+                    } else {
+                        apply(frameItem,position);
+                    }
+                }
             });
             this.prewedding_adapter = frameAdapter;
             this.prewedding_recyclerFrame.setAdapter(frameAdapter);
@@ -401,4 +408,53 @@ public class FrameFragment extends Fragment {
 
 
     }
+    private boolean shouldShowAd(int position) {
+        return position == 3 || position == 6 || position == 8 || position == 10 || position >= 12;
+    }
+
+    private void showInterstitialAd(Runnable onAdDismissed) {
+        ArrayList<String> adIds = new ArrayList<>();
+        adIds.add(getString(R.string.AM_frame_selected_inter));
+
+        new InterAdManager(getActivity(), adIds, new AdLoad_InterstitialCallback() {
+            @Override
+            public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd) {}
+
+            @Override
+            public void onAdLoaded() {}
+
+            @Override
+            public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
+                onAdDismissed.run();
+            }
+        }).showAd(getActivity(), new AdShow_InterstitialCallback() {
+            @Override
+            public void onAdShowed() {}
+
+            @Override
+            public void onAdImpression() {}
+
+            @Override
+            public void onAdFailedToShow(@NonNull AdError adError) {
+                onAdDismissed.run();
+            }
+
+            @Override
+            public void onAdDismissed() {
+                onAdDismissed.run();
+            }
+
+            @Override
+            public void onAdClicked() {}
+        });
+    }
+
+    private void apply(FrameItem frameItem, int position) {
+        if (this.prewedding_mframeFragmentListener != null) {
+            this.prewedding_mframeFragmentListener.onFrame(frameItem,position);
+        } else {
+            Toast.makeText(getActivity(), getString(R.string.try_again), Toast.LENGTH_SHORT).show();
+        }
+    }
 }
+

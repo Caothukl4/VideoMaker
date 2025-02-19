@@ -6,12 +6,20 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
 
+import com.google.android.gms.ads.AdError;
+import com.google.android.gms.ads.AdValue;
+import com.google.android.gms.ads.LoadAdError;
+import com.google.android.gms.ads.interstitial.InterstitialAd;
+import com.library.ads.code.admanager.AdLoad_InterstitialCallback;
+import com.library.ads.code.admanager.AdShow_InterstitialCallback;
+import com.library.ads.code.admanager.InterAdManager;
 import com.triple.photo.video.maker.R;
 import com.slideshow.maker.adaper.FilterAdapter;
 import com.slideshow.maker.model.FilterItem;
@@ -50,16 +58,63 @@ public class FilterFragment extends Fragment {
         arrayList.add(new FilterItem(R.drawable.vb_filter_l4_new, getString(R.string.text_filter_7), FilterType.LUT4));
         arrayList.add(new FilterItem(R.drawable.vb_filter_l5_new, getString(R.string.text_filter_8), FilterType.LUT5));
         arrayList.add(new FilterItem(R.drawable.vb_filter_cameo_new,getString(R.string.text_filter_9), FilterType.CAMEO));
-        FilterAdapter filterAdapter = new FilterAdapter(arrayList, getActivity(), new FilterAdapter.FilterAdapterListener() {
-            public void onFilterSelected(FilterItem filterItem) {
-                if (FilterFragment.this.prewedding_mfilterFragmentListener != null) {
-                    FilterFragment.this.prewedding_mfilterFragmentListener.onFilter(filterItem);
-                } else {
-                    Toast.makeText(FilterFragment.this.getActivity(), FilterFragment.this.getString(R.string.try_again), Toast.LENGTH_SHORT).show();
-                }
+        FilterAdapter filterAdapter = new FilterAdapter(arrayList, getActivity(), filterItem -> {
+            if (shouldShowAd(filterItem.getType())) {
+                showInterstitialAd(() -> apply(filterItem));
+            } else {
+                apply(filterItem);
             }
         });
         this.prewedding_adapter = filterAdapter;
         this.prewedding_recyclerFilter.setAdapter(filterAdapter);
+    }
+    private boolean shouldShowAd(FilterType filterType) {
+        return filterType == FilterType.GRAY || filterType == FilterType.SNOW ||
+                filterType == FilterType.LUT2 || filterType == FilterType.LUT5;
+    }
+
+    private void showInterstitialAd(Runnable onAdDismissed) {
+        ArrayList<String> adIds = new ArrayList<>();
+        adIds.add(getString(R.string.AM_filter_selected_inter));
+
+        new InterAdManager(getActivity(), adIds, new AdLoad_InterstitialCallback() {
+            @Override
+            public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd) {}
+
+            @Override
+            public void onAdLoaded() {}
+
+            @Override
+            public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
+                onAdDismissed.run();
+            }
+        }).showAd(getActivity(), new AdShow_InterstitialCallback() {
+            @Override
+            public void onAdShowed() {}
+
+            @Override
+            public void onAdImpression() {}
+
+            @Override
+            public void onAdFailedToShow(@NonNull AdError adError) {
+                onAdDismissed.run();
+            }
+
+            @Override
+            public void onAdDismissed() {
+                onAdDismissed.run();
+            }
+
+            @Override
+            public void onAdClicked() {}
+        });
+    }
+
+    private void apply(FilterItem filterItem) {
+        if (this.prewedding_mfilterFragmentListener != null) {
+            this.prewedding_mfilterFragmentListener.onFilter(filterItem);
+        } else {
+            Toast.makeText(getActivity(), getString(R.string.try_again), Toast.LENGTH_SHORT).show();
+        }
     }
 }

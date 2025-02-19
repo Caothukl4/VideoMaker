@@ -865,7 +865,7 @@ public class MovieResuilt_Activity extends BaseSplitActivity implements View.OnC
     private int currentFrameId = -1;
 
     @Override
-    public void onFrame(FrameItem frameItem) {
+    public void onFrame(FrameItem frameItem, int position) {
 
         ImageView overlayFrame = findViewById(R.id.overlayFrame);
 

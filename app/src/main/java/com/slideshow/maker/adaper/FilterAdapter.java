@@ -14,6 +14,7 @@ import com.bumptech.glide.Glide;
 
 import java.util.ArrayList;
 
+import com.slideshow.maker.model.FilterType;
 import com.triple.photo.video.maker.R;
 import com.slideshow.maker.model.FilterItem;
 import com.slideshow.maker.viewsvideo.VideoMaker_RoundRectView;
@@ -40,6 +41,7 @@ public class FilterAdapter extends RecyclerView.Adapter<FilterAdapter.ViewHolder
 
     @SuppressLint("ResourceType")
     public void onBindViewHolder(ViewHolderFilter viewHolderFilter, int i) {
+        FilterItem filterItem = prewedding_filterArrayList.get(i);
         if (this.prewedding_row_selected == i) {
             Glide.with(this.prewedding_mContext).load(Integer.valueOf(this.prewedding_filterArrayList.get(i).getImgRes())).thumbnail(0.1f).into(viewHolderFilter.filter_section);
             viewHolderFilter.filterContainer.setBorderWidth(this.prewedding_mContext.getResources().getDimension(R.dimen.border_width));
@@ -53,8 +55,17 @@ public class FilterAdapter extends RecyclerView.Adapter<FilterAdapter.ViewHolder
         viewHolderFilter.filterContainer.setprewedding_borderColor(this.prewedding_mContext.getResources().getColor(17170445));
         viewHolderFilter.filter_name.setText(this.prewedding_filterArrayList.get(i).getName());
         viewHolderFilter.filter_name.setTextColor(this.prewedding_mContext.getResources().getColor(R.color.black));
-    }
+        if (shouldShowAd(filterItem.getType())) {
+            viewHolderFilter.ic_ads.setVisibility(View.VISIBLE);
+        } else {
+            viewHolderFilter.ic_ads.setVisibility(View.GONE);
+        }
 
+    }
+    private boolean shouldShowAd(FilterType filterType) {
+        return filterType == FilterType.GRAY || filterType == FilterType.SNOW ||
+                filterType == FilterType.LUT2 || filterType == FilterType.LUT5;
+    }
     public int getItemCount() {
         return this.prewedding_filterArrayList.size();
     }
@@ -63,12 +74,14 @@ public class FilterAdapter extends RecyclerView.Adapter<FilterAdapter.ViewHolder
         VideoMaker_RoundRectView filterContainer;
         TextView filter_name;
         ImageView filter_section;
+        ImageView ic_ads;
 
         public ViewHolderFilter(View view) {
             super(view);
             this.filterContainer = (VideoMaker_RoundRectView) view.findViewById(R.id.filterContainer);
             this.filter_section = (ImageView) view.findViewById(R.id.filter_img);
             this.filter_name = (TextView) view.findViewById(R.id.filter_txt);
+            ic_ads = view.findViewById(R.id.ic_ads);
             view.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View view) {
                     if (FilterAdapter.this.prewedding_filterArrayList.size() > ViewHolderFilter.this.getAdapterPosition() && ViewHolderFilter.this.getAdapterPosition() >= 0) {
