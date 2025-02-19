@@ -22,7 +22,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_margin="@dimen/_10sdp"
+            android:layout_margin="@dimen/_2sdp"
             android:background="@color/white"
             android:layout_gravity="center"
             android:orientation="vertical">

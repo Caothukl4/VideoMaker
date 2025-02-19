@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.Dialog
 import android.content.Intent
+import android.graphics.drawable.ColorDrawable
 import android.net.Uri
 import android.os.Handler
 import android.os.Looper
@@ -20,6 +21,7 @@ import com.slideshow.maker.ads.reward.RewardManage
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.base.WorkingManager
 import com.slideshow.maker.dialog.LoadingDialogApp
+import com.slideshow.maker.dialog.PhotoDiscardDialogV2
 import com.slideshow.maker.ex.getParcelable
 import com.slideshow.maker.features.home.adapter.RecentProjectAdapter
 import com.slideshow.maker.features.project.MyProjectActivity
@@ -45,7 +47,12 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
 
     override fun initListener() {
         binding.back.setOnClickListener {
-            finish()
+            val photoDiscardDialog =
+                PhotoDiscardDialogV2(this)
+            photoDiscardDialog.window?.setBackgroundDrawable(ColorDrawable(0))
+            photoDiscardDialog.setCancelable(false)
+            photoDiscardDialog.show()
+//            finish()
         }
         binding.share.setOnClickListener {
             videoUri?.path?.let { path -> shareMore(getString(R.string.app_name_string), path) }

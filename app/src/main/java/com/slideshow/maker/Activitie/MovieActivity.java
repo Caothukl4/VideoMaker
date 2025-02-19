@@ -32,7 +32,9 @@ import android.widget.RelativeLayout;
 import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
+
 import com.library.ads.code.admanager.InterAdManager;
+
 import androidx.annotation.NonNull;
 import androidx.viewpager.widget.ViewPager;
 
@@ -324,7 +326,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     }
 
 
-    private void preloadNativeAds(){
+    private void preloadNativeAds() {
         NativeAdManager.INSTANCE.preloadAd(this, adUnitIdsPre, new AdLoad_NativeCallback() {
             @Override
             public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
@@ -342,6 +344,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             }
         });
     }
+
     @SuppressWarnings("deprecation")
     private void hideNavigationBar() {
         View decorView = getWindow().getDecorView();
@@ -587,8 +590,8 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMdd", Locale.getDefault());
         return "Video_" + sdf.format(new Date());
     }
-    void showInterAds(String name)
-    {
+
+    void showInterAds(String name) {
         rewardAdManager.showAd(MovieActivity.this, new AdShow_RewardCallback() {
             @Override
             public void onAdClicked() {
@@ -634,6 +637,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         });
 
     }
+
     void fix(EditTextApp edName, TextViewApp textViewApp) {
         if (createdNameVideoLayoutpa.getVisibility() != View.VISIBLE) {
             binding.bannerAds.setVisibility(View.GONE);
@@ -676,29 +680,29 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             });
 
 
-            Config_ad config_ad = FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SAVE_NATIVE);
-            NativeAdManager.NativeAdProperties config = new NativeAdManager.NativeAdProperties(config_ad.getCtaColor(), config_ad.getBackGroundColor(), config_ad.getTextContentColor(), config_ad.getTextCTAColor());
-            List<String> adUnitIds = new ArrayList<>();
-            if (config_ad.isOn()) {
-                adUnitIds.add(getString(R.string.AM_Popup_Save_native));
-            }
-            NativeAdManager.INSTANCE.showPreloadedAd(getApplicationContext(), binding.createNameVideo.bannerAds, config_ad.getLayoutTemplate(), config, adUnitIds, new AdLoad_NativeCallback() {
-                @Override
-                public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
-
-                }
-
-                @Override
-                public void onAdLoaded() {
-
-                }
-
-                @Override
-                public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd) {
-
-                }
-            });
-
+//            Config_ad config_ad = FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SAVE_NATIVE);
+//            NativeAdManager.NativeAdProperties config = new NativeAdManager.NativeAdProperties(config_ad.getCtaColor(), config_ad.getBackGroundColor(), config_ad.getTextContentColor(), config_ad.getTextCTAColor());
+//            List<String> adUnitIds = new ArrayList<>();
+//            if (config_ad.isOn()) {
+//                adUnitIds.add(getString(R.string.AM_Popup_Save_native));
+//            }
+//            NativeAdManager.INSTANCE.showPreloadedAd(getApplicationContext(), binding.createNameVideo.bannerAds, config_ad.getLayoutTemplate(), config, adUnitIds, new AdLoad_NativeCallback() {
+//                @Override
+//                public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
+//
+//                }
+//
+//                @Override
+//                public void onAdLoaded() {
+//
+//                }
+//
+//                @Override
+//                public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd) {
+//
+//                }
+//            });
+            load_adNative(getString(R.string.AM_Popup_Save_native),AdConfig.SAVE_NATIVE,binding.createNameVideo.bannerAds);
         }
     }
 
@@ -795,8 +799,8 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             }
 
             public void onRecordProgress(final int i, final int i2) {
-                ProgressBar progressBar=findViewById(R.id.progressBar);
-                TextView textViewPercentage=findViewById(R.id.tvProgress);
+                ProgressBar progressBar = findViewById(R.id.progressBar);
+                TextView textViewPercentage = findViewById(R.id.tvProgress);
                 MovieActivity.this.runOnUiThread(() -> {
                     int per = ((int) ((((float) i) / ((float) i2)) * 100.0f));
                     if (per > 100) {
@@ -804,12 +808,44 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                     }
                     ImageView videoThumbnail = findViewById(R.id.videoThumbnailProcessing);
                     progressBar.setProgress(per);
-                    textViewPercentage.setText(String.valueOf(per)+"%");
+                    textViewPercentage.setText(String.valueOf(per) + "%");
                     GlideUtil.INSTANCE.loadImage(MovieActivity.this, videoThumbnail, stringArrayList.get(0));
                     // Update progress (Optional: can add progress bar and percentage display)
                 });
             }
         });
+    }
+
+    private void load_adNative(String AdsId, AdConfig adConfig, ViewGroup adContainerf) {
+        // Load quảng cáo
+        Config_ad config_ad = FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(adConfig);
+        NativeAdManager.NativeAdProperties config = new NativeAdManager.NativeAdProperties(
+                config_ad.getCtaColor(),
+                config_ad.getBackGroundColor(),
+                config_ad.getTextContentColor(),
+                config_ad.getTextCTAColor()
+        );
+        List<String> adUnitIds = new ArrayList<>();
+        if (config_ad.isOn()) {
+            adUnitIds.add(AdsId);
+        }
+        NativeAdManager.INSTANCE.showPreloadedAd(this, adContainerf,
+                config_ad.getLayoutTemplate(), config, adUnitIds, new AdLoad_NativeCallback() {
+                    @Override
+                    public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
+                        Log.d("fdjnfd", "jfnsj");
+                    }
+
+                    @Override
+                    public void onAdLoaded() {
+
+                    }
+
+                    @Override
+                    public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd) {
+                        Log.d("fdjnfd", "jfnsj");
+                    }
+                });
     }
 
     private void finishRecordVideo(GLMovieRecorder gLMovieRecorder2, File file, String nameVideo, boolean z) {
@@ -833,23 +869,33 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             if (MovieActivity.this.nativeCreateSuccess != null) {
                 MovieActivity.this.nativeCreateSuccess.loadAd();
             }
-            ImageView videoThumbnail = findViewById(R.id.videoThumbnail);
+
+//            ImageView videoThumbnail = findViewById(R.id.videoThumbnail);
             String thumbnailPath = currentFrameId != -1 ? ImageUtil.addOverlayImage(MovieActivity.this, stringArrayList.get(0), currentFrameId) : stringArrayList.get(0);
-            GlideUtil.INSTANCE.loadImage(MovieActivity.this, videoThumbnail, thumbnailPath);
+//            GlideUtil.INSTANCE.loadImage(MovieActivity.this, videoThumbnail, thumbnailPath);
+
+
+            //load ad native refix
+            ViewGroup adContainer = findViewById(R.id.bannerAdsExitSaved);
+            load_adNative("ca-app-pub-9407055650066012/2616387640", AdConfig.SAVING_PROCESS_NATIVE, adContainer);
+            findViewById(R.id.btn_go_to_home).setOnClickListener(view -> {
+                VideoStoreManager.saveVideo(new VideoModel(nameVideo, System.currentTimeMillis(), file.getPath(), prewedding_tvControlTotalTime.getText().toString(), thumbnailPath, ratioVideo));
+                WorkingManager.goToBackHome();
+            });
 
             // Go to project screen
-            findViewById(R.id.btn_go_to_project).setOnClickListener(v -> {
-                WorkingManager.goToBackHome();
-                VideoStoreManager.saveVideo(new VideoModel(nameVideo, System.currentTimeMillis(), file.getPath(), prewedding_tvControlTotalTime.getText().toString(), thumbnailPath, ratioVideo));
-                RxBus.getDefault().postSticky(new EventBusData("NEW_PROJECT"));
-            });
-
-            // Create a new project button
-            findViewById(R.id.btn_create_new_project).setOnClickListener(v -> {
-                WorkingManager.goToBackHome();
-                VideoStoreManager.saveVideo(new VideoModel(nameVideo, System.currentTimeMillis(), file.getPath(), prewedding_tvControlTotalTime.getText().toString(), thumbnailPath, ratioVideo));
-                RxBus.getDefault().postSticky(new EventBusData("MY_PROJECT"));
-            });
+//            findViewById(R.id.btn_go_to_project).setOnClickListener(v -> {
+//                  WorkingManager.goToBackHome();
+//                VideoStoreManager.saveVideo(new VideoModel(nameVideo, System.currentTimeMillis(), file.getPath(), prewedding_tvControlTotalTime.getText().toString(), thumbnailPath, ratioVideo));
+//                RxBus.getDefault().postSticky(new EventBusData("NEW_PROJECT"));
+//            });
+//
+//            // Create a new project button
+//            findViewById(R.id.btn_create_new_project).setOnClickListener(v -> {
+//                WorkingManager.goToBackHome();
+//                VideoStoreManager.saveVideo(new VideoModel(nameVideo, System.currentTimeMillis(), file.getPath(), prewedding_tvControlTotalTime.getText().toString(), thumbnailPath, ratioVideo));
+//                RxBus.getDefault().postSticky(new EventBusData("MY_PROJECT"));
+//            });
 
         } else {
             Toast.makeText(MovieActivity.this.getApplicationContext(), "Record error!", Toast.LENGTH_LONG).show();
@@ -935,6 +981,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             return null;
         }
     }
+
     //index6
     public void setMusic(Uri uri) {
         this.prewedding_mMusicUri = uri;
@@ -1082,6 +1129,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             overlayFrame.setVisibility(View.GONE);
         }
     }
+
     //index1
     public void onFilter(FilterItem filterItem) {
 
@@ -1344,6 +1392,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         this.prewedding_mMovieType = transferItem.type;
         createVideo(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType);
     }
+
     //index7
     public void onDurationSelect(int i) {
         this.prewedding_duration = i;

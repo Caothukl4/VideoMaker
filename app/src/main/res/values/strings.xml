@@ -288,6 +288,10 @@
     <string name="text_explore_now" translatable="false">Explore now</string>
     <string name="text_10" translatable="false">Please enter text!</string>
     <string name="text_for_popup_check" translatable="false">🌟 Almost there! Just a moment while we finalize everythin. Thank you for your patience! 🙏</string>
+    <string name="label_for_saving_successfully" translatable="false">Hooray!\nYour video is safely saved</string>
+    <string name="text_for_saving_successfully" translatable="false">You can find it in your studio whenever you\'re ready to edit, share, or add it to your collections. Keep the creativity flowing! 🎬✨</string>
+    <string name="label_go_to_home" translatable="false">Go Home</string>
+    
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 

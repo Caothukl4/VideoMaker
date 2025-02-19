@@ -88,8 +88,7 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
     private val cameraClickListener = View.OnClickListener { captureImageWithPermission() }
     private val selectAllClickListener = View.OnClickListener { handleSelectAllImages() }
     private val unselectAllClickListener = View.OnClickListener { handleUnselectAllImages() }
-    private val doneClickListener = View.OnClickListener { onDone() }
-
+    private val doneClickListener = View.OnClickListener { onDone()}
     private var popupWindow: PopupWindow? = null
 
     private val resultLauncher =
@@ -121,7 +120,6 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
             finish()
             return
         }
-        show_popUp_before_OnScreen()
         config = intent.getParcelableExtra(Constants.EXTRA_CONFIG)!!
         config.initDefaultValues(this@ImagePickerActivity)
 

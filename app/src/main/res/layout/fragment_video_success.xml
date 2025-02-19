@@ -22,7 +22,6 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="@dimen/_10sdp"
             android:orientation="vertical">
 
             <RelativeLayout
@@ -36,55 +35,101 @@
                     android:layout_centerInParent="true"
                     android:layout_marginHorizontal="@dimen/_12sdp"
                     android:scaleType="centerCrop"
+                    android:visibility="gone"
                     android:indeterminateTint="@color/color_text_app"
                     app:riv_corner_radius="@dimen/_16sdp" />
 
-                <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/playVideo"
-                    android:layout_width="@dimen/_40sdp"
-                    android:layout_height="@dimen/_40sdp"
-                    android:layout_centerInParent="true"
-                    android:src="@drawable/ic_play" />
+<!--                <androidx.appcompat.widget.AppCompatImageView-->
+<!--                    android:id="@+id/playVideo"-->
+<!--                    android:layout_width="@dimen/_40sdp"-->
+<!--                    android:layout_height="@dimen/_40sdp"-->
+<!--                    android:layout_centerInParent="true"-->
+<!--                    android:src="@drawable/ic_play" />-->
+                <com.airbnb.lottie.LottieAnimationView
+                    android:id="@+id/splash_animationView"
+                    android:layout_width="@dimen/_170sdp"
+                    android:layout_height="wrap_content"
+                    app:lottie_rawRes="@raw/lottie_success"
+                    app:lottie_loop="true"
+                    app:lottie_autoPlay="true"
+                    />
             </RelativeLayout>
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textAlignment="center"
-                android:text="@string/label_created_successfully"
+                android:text="@string/label_for_saving_successfully"
                 android:textColor="@color/black"
                 android:textSize="@dimen/_16sdp"
                 android:textStyle="bold" />
 
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/text_for_saving_successfully"
+                android:textAlignment="center"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_14sdp"
+                android:layout_margin="@dimen/_5sdp"
+                 />
+
             <View
                 android:layout_width="0dp"
                 android:layout_height="5dp"/>
-
             <Button
-                android:id="@+id/btn_go_to_project"
+                android:id="@+id/btn_go_to_home"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="@dimen/_55sdp"
+                android:layout_marginHorizontal="@dimen/_20sdp"
                 android:background="@drawable/bg_round_button_app"
-                android:text="@string/label_go_to_projects"
+                android:text="@string/label_go_to_home"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
                 android:textSize="@dimen/_16sdp" />
-
-            <View
-                android:layout_width="0dp"
-                android:layout_height="10dp"/>
-
-            <Button
-                android:id="@+id/btn_create_new_project"
-                android:layout_width="match_parent"
+            <LinearLayout
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="@dimen/_55sdp"
-                android:background="@drawable/bg_round_my_projects"
-                android:text="@string/create_new_projects"
-                android:textAllCaps="false"
-                android:textColor="@color/colorPrimary"
-                android:textSize="@dimen/_16sdp" />
+                android:visibility="gone"
+                android:orientation="vertical">
+                <Button
+                    android:id="@+id/btn_go_to_project"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/_55sdp"
+                    android:background="@drawable/bg_round_button_app"
+                    android:text="@string/label_go_to_projects"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_16sdp" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="10dp"/>
+
+                <Button
+                    android:id="@+id/btn_create_new_project"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/_55sdp"
+                    android:background="@drawable/bg_round_my_projects"
+                    android:text="@string/create_new_projects"
+                    android:textAllCaps="false"
+                    android:textColor="@color/colorPrimary"
+                    android:textSize="@dimen/_16sdp" />
+            </LinearLayout>
+
+            <FrameLayout
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_160sdp"
+                android:layout_marginTop="@dimen/_10sdp">
+                <FrameLayout
+                    android:id="@+id/bannerAdsExitSaved"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                     />
+            </FrameLayout>
         </LinearLayout>
 
     </androidx.cardview.widget.CardView>
