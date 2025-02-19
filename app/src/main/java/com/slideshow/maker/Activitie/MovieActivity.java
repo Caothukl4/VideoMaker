@@ -27,6 +27,7 @@ import android.view.WindowManager;
 import android.view.WindowMetrics;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.ImageView;
+import android.widget.ProgressBar;
 import android.widget.RelativeLayout;
 import android.widget.SeekBar;
 import android.widget.TextView;
@@ -792,12 +793,16 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             }
 
             public void onRecordProgress(final int i, final int i2) {
+                ProgressBar progressBar=findViewById(R.id.progressBar);
+                TextView textViewPercentage=findViewById(R.id.tvProgress);
                 MovieActivity.this.runOnUiThread(() -> {
                     int per = ((int) ((((float) i) / ((float) i2)) * 100.0f));
                     if (per > 100) {
                         per = 100;
                     }
                     ImageView videoThumbnail = findViewById(R.id.videoThumbnailProcessing);
+                    progressBar.setProgress(per);
+                    textViewPercentage.setText(String.valueOf(per)+"%");
                     GlideUtil.INSTANCE.loadImage(MovieActivity.this, videoThumbnail, stringArrayList.get(0));
                     // Update progress (Optional: can add progress bar and percentage display)
                 });
@@ -928,8 +933,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             return null;
         }
     }
-
-
+    //index6
     public void setMusic(Uri uri) {
         this.prewedding_mMusicUri = uri;
         createVideo(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType);
@@ -1056,6 +1060,8 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
     private int currentFrameId = -1;
 
+
+    //index5
     @Override
     public void onFrame(FrameItem frameItem, int position) {
 
@@ -1066,7 +1072,9 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             return;
         }
         if (frameItem != null) {
-            currentFrameId = frameItem.getImgRes();
+            currentFrameId = frameItem.getImgRes();//get curentFramID cho Frame
+
+
             Glide.with(this)
                     .load(frameItem.getImgRes())
                     .into(overlayFrame);
@@ -1076,9 +1084,10 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             overlayFrame.setVisibility(View.GONE);
         }
     }
-
+    //index1
     public void onFilter(FilterItem filterItem) {
-        this.prewedding_mMovieRenderer.prewedding_setMovieFilter(filterItem.initFilter());
+
+        this.prewedding_mMovieRenderer.prewedding_setMovieFilter(filterItem.initFilter());//get filterItem
     }
 
     public void onMyMusic() {
@@ -1332,11 +1341,12 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         }
     }
 
+    //index2
     public void onTransfer(VideoMaker_TransferItem transferItem) {
         this.prewedding_mMovieType = transferItem.type;
         createVideo(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType);
     }
-
+    //index7
     public void onDurationSelect(int i) {
         this.prewedding_duration = i;
         createVideo(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType);
@@ -1423,6 +1433,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
     private int ratioVideo = 11;
 
+    //index4
     public void onRatio(int i) {
         ratioVideo = i;
         if (i == 11) {

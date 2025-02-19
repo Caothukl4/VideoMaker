@@ -37,6 +37,37 @@
                 android:indeterminateTint="@color/color_text_app"
                 app:riv_corner_radius="@dimen/_16sdp" />
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+
+                android:layout_marginRight="@dimen/_17sdp"
+                android:layout_marginTop="@dimen/_14sdp"
+                android:layout_marginBottom="@dimen/_17sdp">
+                <TextView
+                    android:id="@+id/tvProgress"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="@dimen/_10sdp"
+                    android:text="0%"
+                    android:textSize="24sp"
+                    android:textColor="@color/colorPrimary"/>
+                <!-- ProgressBar -->
+                <ProgressBar
+                    android:id="@+id/progressBar"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:max="100"
+                    android:progress="0"
+                    android:progressDrawable="@drawable/custom_progress_bar"/>
+
+                <!-- Hiển thị phần trăm tiến trình -->
+
+            </LinearLayout>
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -53,13 +84,15 @@
                 android:textAlignment="center"
                 android:textSize="@dimen/_13sdp"
               />
-
+            <FrameLayout
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_160sdp">
             <FrameLayout
                 android:id="@+id/bannerAdsProcess"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"/>
-
+            </FrameLayout>
         </LinearLayout>
 
     </androidx.cardview.widget.CardView>

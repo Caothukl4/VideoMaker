@@ -41,7 +41,7 @@ public class PhotoDiscardDialog extends Dialog {
     public PhotoDiscardDialog(Activity activity) {
         super(activity);
         this.prewedding_context = activity;
-        setContentView(R.layout.dialog_discard);
+        setContentView(R.layout.dialog_discard2);
         adUnitIdsPre.add("ca-app-pub-9407055650066012/2616387640");
 
 
@@ -87,6 +87,8 @@ public class PhotoDiscardDialog extends Dialog {
     private void prewedding_addEvents() {
         this.prewedding_tvDiscard.setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {
+                //refix
+                PhotoDiscardDialog.this.dismiss();
                 PhotoDiscardDialog.this.prewedding_context.finish();
                 events.setValue(true);
                 if (PhotoDiscardDialog.this.prewedding_context instanceof MovieActivity) {
