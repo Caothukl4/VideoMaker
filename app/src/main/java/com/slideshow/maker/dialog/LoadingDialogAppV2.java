@@ -16,6 +16,7 @@ import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
 import com.library.ads.code.admanager.AdLoad_NativeCallback;
 import com.library.ads.code.admanager.NativeAdManager;
+import com.library.ads.code.admanager_livedata.NativeAdManager_preloadLiveData;
 import com.slideshow.maker.remotev2.Config_ad;
 import com.triple.photo.video.maker.R;
 
@@ -48,14 +49,10 @@ public class LoadingDialogAppV2 extends Dialog {
                 config_ad.getTextContentColor(),
                 config_ad.getTextCTAColor()
         );
+        
 
-        List<String> adUnitIds = new ArrayList<>();
-        if (config_ad.isOn()) {
-            adUnitIds.add("ca-app-pub-9407055650066012/2616387640");
-        }
-
-        NativeAdManager.INSTANCE.showPreloadedAd(getContext(), adContainer,
-                config_ad.getLayoutTemplate(), config, adUnitIds, new AdLoad_NativeCallback() {
+        NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getContext(), adContainer,
+                config_ad.getLayoutTemplate(), config, "ca-app-pub-9407055650066012/2616387640", new AdLoad_NativeCallback() {
                     @Override
                     public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
                         Log.d("fdjnfd","jfnsj");
