@@ -12,7 +12,7 @@ import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.findKeyConfig
 import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.NativeAdManager
-import com.library.ads.code.admanager.NativeAdManager.showPreloadedAd
+import com.library.ads.code.admanager_livedata.NativeAdManager_preloadLiveData
 import com.slideshow.maker.base.BaseFragment
 import com.slideshow.maker.base.viewmodel.NoneViewModel
 import com.slideshow.maker.remotev2.Config_ad
@@ -43,19 +43,12 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 adconfig.textContentColor,
                                 adconfig.textCTAColor
                             )
-
-                        val adUnitIdsNative: MutableList<String> = ArrayList()
-                            if (findKeyConfig(getString(R.string.key_ads_native_onboard_1_1))) {
-                                adUnitIdsNative.add(getString(R.string.key_ads_native_onboard_1_1))
-                            }
-
-
-                            showPreloadedAd(
+                            NativeAdManager_preloadLiveData.showPreloadedAd(
                                 requireContext(),
                                 binding.bannerAds,
                                 adconfig.layoutTemplate,
                                 nativeAdProperties,
-                                adUnitIdsNative, object : AdLoad_NativeCallback {
+                                getString(R.string.key_ads_native_onboard_1_1), object : AdLoad_NativeCallback {
                                     override fun onAdFailedToLoad(loadAdError: LoadAdError) {
                                     }
 
@@ -91,17 +84,14 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                             )
 
                         val adUnitIdsNative2: MutableList<String> = ArrayList()
-                        if (findKeyConfig(getString(R.string.key_ads_native_onboard_2_1))) {
-                            adUnitIdsNative2.add(getString(R.string.key_ads_native_onboard_2_1))
-                        }
 
 
-                        showPreloadedAd(
+                        NativeAdManager_preloadLiveData.showPreloadedAd(
                             requireContext(),
                             binding.bannerAds,
                             adconfig.layoutTemplate,
                             nativeAdProperties,
-                            adUnitIdsNative2, object : AdLoad_NativeCallback {
+                            getString(R.string.key_ads_native_onboard_2_1), object : AdLoad_NativeCallback {
                                 override fun onAdFailedToLoad(loadAdError: LoadAdError) {
                                 }
 
@@ -137,16 +127,14 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                             )
 
                         val adUnitIdsNative3: MutableList<String> = ArrayList()
-                        if (findKeyConfig(getString(R.string.key_ads_native_onboard_3_1))) {
-                            adUnitIdsNative3.add(getString(R.string.key_ads_native_onboard_3_1))
-                        }
 
-                        showPreloadedAd(
+
+                        NativeAdManager_preloadLiveData.showPreloadedAd(
                             requireContext(),
                             binding.bannerAds,
                             adconfig.layoutTemplate,
                             nativeAdProperties,
-                            adUnitIdsNative3, object : AdLoad_NativeCallback {
+                            getString(R.string.key_ads_native_onboard_3_1), object : AdLoad_NativeCallback {
                                 override fun onAdFailedToLoad(loadAdError: LoadAdError) {
                                 }
 
@@ -180,16 +168,14 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                             )
 
                         val adUnitIdsNative3: MutableList<String> = ArrayList()
-                        if (findKeyConfig(getString(R.string.key_ads_native_onboard_4_1))) {
-                            adUnitIdsNative3.add(getString(R.string.key_ads_native_onboard_4_1))
-                        }
 
-                        showPreloadedAd(
+
+                        NativeAdManager_preloadLiveData.showPreloadedAd(
                             requireContext(),
                             binding.bannerAds,
                             adconfig.layoutTemplate,
                             nativeAdProperties,
-                            adUnitIdsNative3, object : AdLoad_NativeCallback {
+                            getString(R.string.key_ads_native_onboard_4_1), object : AdLoad_NativeCallback {
                                 override fun onAdFailedToLoad(loadAdError: LoadAdError) {
                                 }
 
@@ -239,17 +225,14 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                             adconfig.textCTAColor
                         )
 
-                    val adUnitIdsNative: MutableList<String> = ArrayList()
-                    if (findKeyConfig(getString(R.string.key_ads_native_onboard_1_1))) {
-                        adUnitIdsNative.add(getString(R.string.key_ads_native_onboard_1_1))
-                    }
 
-                    showPreloadedAd(
+
+                    NativeAdManager_preloadLiveData.showPreloadedAd(
                         requireContext(),
                         binding.bannerAds,
                         adconfig.layoutTemplate,
                         nativeAdProperties,
-                        adUnitIdsNative, object : AdLoad_NativeCallback {
+                        getString(R.string.key_ads_native_onboard_1_1), object : AdLoad_NativeCallback {
                             override fun onAdFailedToLoad(loadAdError: LoadAdError) {
                             }
 
@@ -285,17 +268,12 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                             adconfig.textCTAColor
                         )
 
-                    val adUnitIdsNative2: MutableList<String> = ArrayList()
-                    if (findKeyConfig(getString(R.string.key_ads_native_onboard_2_1))) {
-                        adUnitIdsNative2.add(getString(R.string.key_ads_native_onboard_2_1))
-                    }
-
-                    showPreloadedAd(
+                    NativeAdManager_preloadLiveData.showPreloadedAd(
                         requireContext(),
                         binding.bannerAds,
                         adconfig.layoutTemplate,
                         nativeAdProperties,
-                        adUnitIdsNative2, object : AdLoad_NativeCallback {
+                        getString(R.string.key_ads_native_onboard_2_1), object : AdLoad_NativeCallback {
                             override fun onAdFailedToLoad(loadAdError: LoadAdError) {
                             }
 
@@ -330,17 +308,12 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                             adconfig.textCTAColor
                         )
 
-                    val adUnitIdsNative3: MutableList<String> = ArrayList()
-                    if (findKeyConfig(getString(R.string.key_ads_native_onboard_3_1))) {
-                        adUnitIdsNative3.add(getString(R.string.key_ads_native_onboard_3_1))
-                    }
-
-                    showPreloadedAd(
+                    NativeAdManager_preloadLiveData.showPreloadedAd(
                         requireContext(),
                         binding.bannerAds,
                         adconfig.layoutTemplate,
                         nativeAdProperties,
-                        adUnitIdsNative3, object : AdLoad_NativeCallback {
+                        getString(R.string.key_ads_native_onboard_3_1), object : AdLoad_NativeCallback {
                             override fun onAdFailedToLoad(loadAdError: LoadAdError) {
                             }
 

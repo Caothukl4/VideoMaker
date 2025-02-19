@@ -22,7 +22,7 @@ import com.karumi.dexter.listener.PermissionRequest
 import com.karumi.dexter.listener.multi.MultiplePermissionsListener
 import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.NativeAdManager
-import com.library.ads.code.admanager.NativeAdManager.loadAdNative
+import com.library.ads.code.admanager_livedata.NativeAdManager_preloadLiveData
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
 import com.slideshow.maker.ads.AdMobManage
 import com.slideshow.maker.ads.popup.PopupManage
@@ -169,17 +169,13 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
                     adconfig.textCTAColor
                 )
 
-            val adUnitIdsNative: MutableList<String> = ArrayList()
             if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.STUIO_NATIVE).isOn) {
-                if (findKeyConfig(getString(R.string.studio_native))) {
-                    adUnitIdsNative.add(getString(R.string.studio_native))
-                }
-                loadAdNative(
+                NativeAdManager_preloadLiveData.loadAdNative(
                     this,
                     findViewById(R.id.nativeHomeView),
                     adconfig.layoutTemplate,
                     nativeAdProperties,
-                    adUnitIdsNative, object : AdLoad_NativeCallback {
+                    getString(R.string.studio_native), object : AdLoad_NativeCallback {
                         override fun onAdFailedToLoad(loadAdError: LoadAdError) {
                         }
 
