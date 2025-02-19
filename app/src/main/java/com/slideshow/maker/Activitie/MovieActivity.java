@@ -824,12 +824,9 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 config_ad.getTextContentColor(),
                 config_ad.getTextCTAColor()
         );
-        List<String> adUnitIds = new ArrayList<>();
-        if (config_ad.isOn()) {
-            adUnitIds.add(AdsId);
-        }
-        NativeAdManager.INSTANCE.showPreloadedAd(this, adContainerf,
-                config_ad.getLayoutTemplate(), config, adUnitIds, new AdLoad_NativeCallback() {
+
+        NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(this, adContainerf,
+                config_ad.getLayoutTemplate(), config, AdsId, new AdLoad_NativeCallback() {
                     @Override
                     public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
                         Log.d("fdjnfd", "jfnsj");

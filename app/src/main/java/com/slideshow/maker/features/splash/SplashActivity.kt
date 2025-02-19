@@ -191,18 +191,13 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
 
     override fun initView() {
         try {
-            // Khởi tạo logger cho Facebook
             val facebookLogger = AppEventsLogger.newLogger(this)
-            // Tạo một Bundle để chứa tham số sự kiện
             val params = Bundle().apply {
-                putString("SPLASH", "DONE")  // Thêm tham số cho sự kiện
+                putString("SPLASH", "DONE")
             }
-            // Ghi lại sự kiện "SPLASH"
             facebookLogger.logEvent("SPLASH", params)
-            // Thông báo thành công
             Toast.makeText(this, getString(R.string.show_inter_ad), Toast.LENGTH_SHORT).show()
         } catch (e: Exception) {
-            // Thông báo lỗi nếu ghi sự kiện không thành công
             Toast.makeText(this, getString(R.string.show_inter_ad_error), Toast.LENGTH_SHORT).show()
             Log.e("InitView", "Error logging Facebook event", e) // Ghi log lỗi
         }

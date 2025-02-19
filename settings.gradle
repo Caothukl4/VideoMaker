@@ -28,6 +28,9 @@ dependencyResolutionManagement {
         }
         maven { url 'https://jitpack.io' }
 
+        maven { url "https://repo.premiumads.net/artifactory/mobile-ads-sdk/"}
+
+
     }
 }
 rootProject.name = "Photo Video Maker With Music"

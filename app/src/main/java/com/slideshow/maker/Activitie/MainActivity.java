@@ -27,7 +27,6 @@ import com.karumi.dexter.listener.multi.MultiplePermissionsListener;
 
 import java.util.List;
 
-
 public class MainActivity extends BaseSplitActivity implements View.OnClickListener {
     private long prewedding_mLastClickTime = 0;
     CardView share, rate, moreApps, ll;
