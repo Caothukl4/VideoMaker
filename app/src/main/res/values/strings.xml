@@ -287,6 +287,7 @@
     <string name="text_explore_video_line2" translatable="false">Join us and create unforgettable moments!</string>
     <string name="text_explore_now" translatable="false">Explore now</string>
     <string name="text_10" translatable="false">Please enter text!</string>
+    <string name="text_for_popup_check" translatable="false">🌟 Almost there! Just a moment while we finalize everythin. Thank you for your patience! 🙏</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 

@@ -30,7 +30,7 @@
             android:gravity="center"
             android:orientation="vertical"
             android:background="@color/white"
-            android:padding="@dimen/_30sdp"
+            android:padding="@dimen/_17sdp"
             tools:ignore="UselessParent">
 
 <!--            <com.makeramen.roundedimageview.RoundedImageView-->
@@ -50,19 +50,28 @@
 <!--                app:layout_constraintTop_toBottomOf="@+id/btn_chucnang"-->
 <!--                app:layout_constraintBottom_toTopOf="@+id/btn_chucnang2"-->
 <!--                />-->
-            <FrameLayout
+            <ImageView
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                app:srcCompat="@drawable/ic_splash_3" />
+            <com.slideshow.maker.features.widget.TextViewApp
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:id="@+id/bannerAds"
-               />
-
-
+                android:text="@string/text_for_popup_check"
+                android:textColor="@color/black"
+                android:gravity="center"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:layout_marginBottom="@dimen/_10sdp"
+                android:textSize="14.0sp"
+                />
+z
             <com.slideshow.maker.features.widget.TextViewApp
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/label_project_s_name"
+                android:text="Input video name:"
                 android:textColor="@color/black"
-                android:textSize="14.0sp"
+                android:layout_margin="@dimen/_5sdp"
+                android:textSize="20.0sp"
                 android:textStyle="bold" />
 
             <com.slideshow.maker.features.widget.EditTextApp
@@ -76,7 +85,7 @@
                 android:textColorHint="#BFBFBF"
                 android:textColor="@color/black"
                 android:backgroundTint="@color/black"
-                android:textSize="@dimen/_11sdp"
+                android:textSize="@dimen/_12sdp"
                 tools:ignore="SmallSp" />
 
             <com.slideshow.maker.features.widget.TextViewApp
@@ -89,42 +98,56 @@
                 android:textSize="@dimen/_10sdp"
                 android:visibility="gone"
                 android:textColor="@color/design_default_color_error"/>
-
             <LinearLayout
-                android:id="@+id/saveVideoWithName"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/_35sdp"
-                android:layout_gravity="center"
-                android:layout_marginTop="@dimen/_3sdp"
-                android:background="@drawable/bg_round_button_app"
-                android:gravity="center"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:layout_marginTop="@dimen/_10sdp"
                 android:orientation="horizontal">
-
-                <androidx.appcompat.widget.AppCompatImageView
-                    android:layout_width="@dimen/_20sdp"
-                    android:layout_height="@dimen/_20sdp"
-                    android:src="@drawable/ic_ph_video" />
-
-                <com.slideshow.maker.features.widget.TextViewApp
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/_5sdp"
+                <LinearLayout
+                    android:id="@+id/saveVideoWithName"
+                    android:layout_width="@dimen/_105sdp"
+                    android:layout_height="@dimen/_35sdp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_round_button_app"
                     android:gravity="center"
-                    android:text="@string/str_saving_video"
-                    android:textColor="@color/white"
-                    android:textSize="14.0sp"
-                    android:textStyle="bold" />
+                    android:layout_marginRight="@dimen/_5sdp"
+                    android:orientation="horizontal">
+                    <com.slideshow.maker.features.widget.TextViewApp
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:gravity="center"
+                        android:text="Save Video"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/_12sdp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/cancelDialogSaveVideoBtn"
+                    android:layout_width="@dimen/_105sdp"
+                    android:layout_height="@dimen/_35sdp"
+                    android:background="@drawable/bg_round_my_projects"
+                    android:paddingTop="@dimen/_8sdp"
+                    android:text="@string/label_discard"
+                    android:textAlignment="center"
+                    android:textColor="@color/colorPrimary"
+                    android:layout_marginLeft="@dimen/_5sdp"
+                    android:textSize="@dimen/_12sdp" />
             </LinearLayout>
 
-            <TextView
-                android:id="@+id/cancelDialogSaveVideoBtn"
-                android:layout_width="@dimen/_75sdp"
-                android:layout_height="@dimen/_35sdp"
-                android:text="@string/label_cancel"
-                android:textSize="@dimen/_14sdp"
-                android:textAlignment="center"
-                android:paddingTop="@dimen/_10sdp"
-                android:textColor="@color/black"/>
+
+            <FrameLayout
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_160sdp"
+                android:layout_marginTop="@dimen/_10sdp">
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/bannerAds"
+                    />
+            </FrameLayout>
 
         </LinearLayout>
     </androidx.cardview.widget.CardView>
