@@ -19,13 +19,15 @@ import com.slideshow.maker.viewsvideo.VideoMaker_RoundRectView;
 import com.triple.photo.video.maker.R;
 
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Set;
 
 public class FrameAdapter extends RecyclerView.Adapter<FrameAdapter.ViewHolderFrame> {
     ArrayList<FrameItem> prewedding_frameArrayList;
     FrameAdapter.FrameAdapterListener prewedding_listener;
     Context prewedding_mContext;
     int prewedding_row_selected = 0;
-
+    private final Set<Integer> viewedAdPositions = new HashSet<>();
     public interface FrameAdapterListener {
         void onFrameSelected(FrameItem frameItem, int position);
     }
@@ -42,6 +44,7 @@ public class FrameAdapter extends RecyclerView.Adapter<FrameAdapter.ViewHolderFr
 
     @SuppressLint("ResourceType")
     public void onBindViewHolder(FrameAdapter.ViewHolderFrame viewHolderFilter, int i) {
+        viewHolderFilter.ic_ads.setVisibility(View.GONE);
         if(this.prewedding_frameArrayList.get(i).getImgRes() == R.drawable.ic_clear_24){
             viewHolderFilter.frame_section.setScaleX(0.6f);
             viewHolderFilter.frame_section.setScaleY(0.6f);
@@ -57,7 +60,7 @@ public class FrameAdapter extends RecyclerView.Adapter<FrameAdapter.ViewHolderFr
         Glide.with(this.prewedding_mContext).load(Integer.valueOf(this.prewedding_frameArrayList.get(i).getImgRes())).thumbnail(0.1f).into(viewHolderFilter.frame_section);
         viewHolderFilter.frameContainer.setBorderWidth(0.0f);
         viewHolderFilter.frameContainer.setprewedding_borderColor(this.prewedding_mContext.getResources().getColor(17170445));
-        if (shouldShowAd(i)) {
+        if (shouldShowAd(i) && !viewedAdPositions.contains(i)) {
             viewHolderFilter.ic_ads.setVisibility(View.VISIBLE);
         } else {
             viewHolderFilter.ic_ads.setVisibility(View.GONE);
@@ -80,18 +83,27 @@ public class FrameAdapter extends RecyclerView.Adapter<FrameAdapter.ViewHolderFr
             this.frameContainer = (VideoMaker_RoundRectView) view.findViewById(R.id.frameContainer);
             this.frame_section = (ImageView) view.findViewById(R.id.frame_img);
             ic_ads = view.findViewById(R.id.ic_ads);
-            view.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View view) {
-                    if (FrameAdapter.this.prewedding_frameArrayList.size() > FrameAdapter.ViewHolderFrame.this.getAdapterPosition() &&FrameAdapter.ViewHolderFrame.this.getAdapterPosition() >= 0) {
-                        if (FrameAdapter.this.prewedding_listener != null) {
-                            int position = FrameAdapter.ViewHolderFrame.this.getAdapterPosition();
-                            FrameAdapter.this.prewedding_listener.onFrameSelected(FrameAdapter.this.prewedding_frameArrayList.get(position), position);
+            view.setOnClickListener(v -> {
+                int position = getAdapterPosition();
+                if (position != RecyclerView.NO_POSITION && position < prewedding_frameArrayList.size()) {
+                    if (prewedding_listener != null) {
+                        if (shouldShowAd(position)) {
+                            viewedAdPositions.add(position);
                         }
-                        FrameAdapter.this.prewedding_row_selected = FrameAdapter.ViewHolderFrame.this.getAdapterPosition();
-                        FrameAdapter.this.notifyDataSetChanged();
+                        prewedding_listener.onFrameSelected(prewedding_frameArrayList.get(position), position);
+
                     }
+
+                    int previousSelected = prewedding_row_selected;
+                    prewedding_row_selected = position;
+
+                    if (previousSelected != prewedding_row_selected) {
+                        notifyItemChanged(previousSelected);
+                    }
+                    notifyItemChanged(prewedding_row_selected);
                 }
             });
         }
     }
+
 }

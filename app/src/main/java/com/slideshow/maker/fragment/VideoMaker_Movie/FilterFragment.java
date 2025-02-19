@@ -12,6 +12,8 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Set;
 
 import com.google.android.gms.ads.AdError;
 import com.google.android.gms.ads.AdValue;
@@ -29,6 +31,7 @@ public class FilterFragment extends Fragment {
     FilterAdapter prewedding_adapter;
     FilterFragmentListener prewedding_mfilterFragmentListener;
     RecyclerView prewedding_recyclerFilter;
+    private final Set<FilterType> viewedAdPositions = new HashSet<>();
 
     public interface FilterFragmentListener {
         void onFilter(FilterItem filterItem);
@@ -60,7 +63,7 @@ public class FilterFragment extends Fragment {
         arrayList.add(new FilterItem(R.drawable.vb_filter_cameo_new,getString(R.string.text_filter_9), FilterType.CAMEO));
         FilterAdapter filterAdapter = new FilterAdapter(arrayList, getActivity(), filterItem -> {
             if (shouldShowAd(filterItem.getType())) {
-                showInterstitialAd(() -> apply(filterItem));
+                showInterstitialAd(filterItem.getType(),() -> apply(filterItem));
             } else {
                 apply(filterItem);
             }
@@ -73,7 +76,11 @@ public class FilterFragment extends Fragment {
                 filterType == FilterType.LUT2 || filterType == FilterType.LUT5;
     }
 
-    private void showInterstitialAd(Runnable onAdDismissed) {
+    private void showInterstitialAd(FilterType type,Runnable onAdDismissed) {
+        if (viewedAdPositions.contains(type)) {
+            onAdDismissed.run();
+            return;
+        }
         ArrayList<String> adIds = new ArrayList<>();
         adIds.add(getString(R.string.AM_filter_selected_inter));
 
@@ -102,6 +109,7 @@ public class FilterFragment extends Fragment {
 
             @Override
             public void onAdDismissed() {
+                viewedAdPositions.add(type);
                 onAdDismissed.run();
             }
 

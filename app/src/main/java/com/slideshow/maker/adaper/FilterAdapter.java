@@ -13,6 +13,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Set;
 
 import com.slideshow.maker.model.FilterType;
 import com.triple.photo.video.maker.R;
@@ -24,6 +26,7 @@ public class FilterAdapter extends RecyclerView.Adapter<FilterAdapter.ViewHolder
     FilterAdapterListener prewedding_listener;
     Context prewedding_mContext;
     int prewedding_row_selected = 0;
+    private final Set<Integer> viewedAdPositions = new HashSet<>();
 
     public interface FilterAdapterListener {
         void onFilterSelected(FilterItem filterItem);
@@ -55,7 +58,7 @@ public class FilterAdapter extends RecyclerView.Adapter<FilterAdapter.ViewHolder
         viewHolderFilter.filterContainer.setprewedding_borderColor(this.prewedding_mContext.getResources().getColor(17170445));
         viewHolderFilter.filter_name.setText(this.prewedding_filterArrayList.get(i).getName());
         viewHolderFilter.filter_name.setTextColor(this.prewedding_mContext.getResources().getColor(R.color.black));
-        if (shouldShowAd(filterItem.getType())) {
+        if (shouldShowAd(filterItem.getType()) && !viewedAdPositions.contains(i)) {
             viewHolderFilter.ic_ads.setVisibility(View.VISIBLE);
         } else {
             viewHolderFilter.ic_ads.setVisibility(View.GONE);
@@ -84,15 +87,31 @@ public class FilterAdapter extends RecyclerView.Adapter<FilterAdapter.ViewHolder
             ic_ads = view.findViewById(R.id.ic_ads);
             view.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View view) {
+                    int position = getAdapterPosition();
                     if (FilterAdapter.this.prewedding_filterArrayList.size() > ViewHolderFilter.this.getAdapterPosition() && ViewHolderFilter.this.getAdapterPosition() >= 0) {
-                        if (FilterAdapter.this.prewedding_listener != null) {
-                            FilterAdapter.this.prewedding_listener.onFilterSelected(FilterAdapter.this.prewedding_filterArrayList.get(ViewHolderFilter.this.getAdapterPosition()));
+                        FilterItem selectedFilter = prewedding_filterArrayList.get(position);
+
+                        if (prewedding_listener != null) {
+                            // Nếu filter thuộc loại có quảng cáo, đánh dấu là đã xem
+                            if (shouldShowAd(selectedFilter.getType())) {
+                                viewedAdPositions.add(position);
+                            }
+
+                            prewedding_listener.onFilterSelected(selectedFilter);
                         }
-                        FilterAdapter.this.prewedding_row_selected = ViewHolderFilter.this.getAdapterPosition();
-                        FilterAdapter.this.notifyDataSetChanged();
+
+                        // Cập nhật vị trí đã chọn và thông báo thay đổi giao diện
+                        int previousSelected = prewedding_row_selected;
+                        prewedding_row_selected = position;
+
+                        if (previousSelected != prewedding_row_selected) {
+                            notifyItemChanged(previousSelected);
+                        }
+                        notifyItemChanged(prewedding_row_selected);
                     }
                 }
             });
+
         }
     }
 }
