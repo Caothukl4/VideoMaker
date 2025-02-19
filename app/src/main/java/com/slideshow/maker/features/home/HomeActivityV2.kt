@@ -6,6 +6,7 @@ import android.app.AlertDialog
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import android.view.LayoutInflater
@@ -34,6 +35,7 @@ import com.slideshow.maker.ads.natip.NativeVideoCreationView
 
 import com.slideshow.maker.ads.popup.PopupManage
 import com.slideshow.maker.base.BaseActivity
+import com.slideshow.maker.dialog.LoadingDialogAppV2
 import com.slideshow.maker.dialog.PhotoDiscardDialog
 import com.slideshow.maker.dialog.SettingDialog
 import com.slideshow.maker.eventbus.EventBusData
@@ -164,32 +166,42 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
 
     }
 
-
+    fun showLoadingPopUp(){
+        val loadingDialogApp2 =
+            LoadingDialogAppV2(this)
+        loadingDialogApp2.show()
+        Handler(Looper.getMainLooper()).postDelayed({
+            loadingDialogApp2.dismiss()
+            createNewProject()
+            // Chuyển sang màn hình khác hoặc thực hiện hành động tiếp theo
+        }, 3000)
+    }
     override fun initListener() {
         binding.ivSetting.setOnClickListener {
             openActivity(SettingActivity::class.java)
         }
         // id bntHome them vao trong home.xml cho imagebutton
         binding.btnHome.setOnClickListener {
-            createNewProject()
+            showLoadingPopUp()
+
         }
         binding.myProject.setOnClickListener {
 //            AdMobManage.getInstance().showAdsPopup(
 //                interstitialAdSelectPhoto
 //            ) {
-            createNewProject()
+            showLoadingPopUp()
+//            createNewProject()
 //            }
         }
         binding.formatVd.setOnClickListener {
-
-            createNewProject()
+            showLoadingPopUp()
 
         }
         binding.musicEd?.setOnClickListener {
             //            AdMobManage.getInstance().showAdsPopup(
             //                interstitialAdSelectPhoto
             //            ) {
-            createNewProject()
+            showLoadingPopUp()
             //            }
         }
 
@@ -198,28 +210,28 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             //            AdMobManage.getInstance().showAdsPopup(
             //                interstitialAdSelectPhoto
             //            ) {
-            createNewProject()
+            showLoadingPopUp()
             //            }
         }
         binding.filterVideoV2?.setOnClickListener {
             //            AdMobManage.getInstance().showAdsPopup(
             //                interstitialAdSelectPhoto
             //            ) {
-            createNewProject()
+            showLoadingPopUp()
             //            }
         }
         binding.musicEd1?.setOnClickListener {
             //            AdMobManage.getInstance().showAdsPopup(
             //                interstitialAdSelectPhoto
             //            ) {
-            createNewProject()
+            showLoadingPopUp()
             //            }
         }
         binding.duration1?.setOnClickListener {
             //            AdMobManage.getInstance().showAdsPopup(
             //                interstitialAdSelectPhoto
             //            ) {
-            createNewProject()
+            showLoadingPopUp()
             //            }
         }
 
@@ -227,14 +239,14 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             //            AdMobManage.getInstance().showAdsPopup(
             //                interstitialAdSelectPhoto
             //            ) {
-            createNewProject()
+            showLoadingPopUp()
             //            }
         }
         binding.trendingFrameMain?.setOnClickListener {
             //            AdMobManage.getInstance().showAdsPopup(
             //                interstitialAdSelectPhoto
             //            ) {
-            createNewProject()
+            showLoadingPopUp()
             //            }
         }
 
@@ -249,7 +261,8 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                     if (event.key.equals("MY_PROJECT")) {
                         openActivity(MyProjectActivity::class.java)
                     } else if (event.key.equals("NEW_PROJECT")) {
-                        createNewProject()
+                        showLoadingPopUp()
+//                        createNewProject()
                     }
 //                    loadVideo()
                 }

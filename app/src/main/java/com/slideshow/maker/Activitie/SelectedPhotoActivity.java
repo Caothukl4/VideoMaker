@@ -129,8 +129,8 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
         super.onCreate(bundle);
         setContentView(getBinding().getRoot());
         clickEdit = 0;
-        //show loading pop-up 3s
-        show_popUp_before_OnScreen();
+
+
         Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
             public void uncaughtException(Thread thread, Throwable th) {
                 Log.e("EXCEPTION_IN_THREAD", thread.getName() + " : " + th.getMessage());
@@ -150,7 +150,8 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
         });
 
         findViewById(R.id.btnNext).setOnClickListener(v -> {
-            prewedding_createMovie();
+            show_popUp_before_OnScreen();
+    //
         });
 
     }
@@ -159,6 +160,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
         loadingDialogApp2.show();
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
             loadingDialogApp2.dismiss();
+            prewedding_createMovie();
             // Chuyển sang màn hình khác hoặc thực hiện hành động tiếp theo
         }, 3000);
     }
