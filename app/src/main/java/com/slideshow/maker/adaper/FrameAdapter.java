@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.slideshow.maker.model.FilterItem;
+import com.slideshow.maker.model.FilterType;
 import com.slideshow.maker.model.FrameItem;
 import com.slideshow.maker.viewsvideo.VideoMaker_RoundRectView;
 import com.triple.photo.video.maker.R;
@@ -26,7 +27,7 @@ public class FrameAdapter extends RecyclerView.Adapter<FrameAdapter.ViewHolderFr
     int prewedding_row_selected = 0;
 
     public interface FrameAdapterListener {
-        void onFrameSelected(FrameItem frameItem);
+        void onFrameSelected(FrameItem frameItem, int position);
     }
     public FrameAdapter(ArrayList<FrameItem> arrayList, Context context, FrameAdapter.FrameAdapterListener frameAdapterListener) {
         this.prewedding_frameArrayList = arrayList;
@@ -56,8 +57,15 @@ public class FrameAdapter extends RecyclerView.Adapter<FrameAdapter.ViewHolderFr
         Glide.with(this.prewedding_mContext).load(Integer.valueOf(this.prewedding_frameArrayList.get(i).getImgRes())).thumbnail(0.1f).into(viewHolderFilter.frame_section);
         viewHolderFilter.frameContainer.setBorderWidth(0.0f);
         viewHolderFilter.frameContainer.setprewedding_borderColor(this.prewedding_mContext.getResources().getColor(17170445));
+        if (shouldShowAd(i)) {
+            viewHolderFilter.ic_ads.setVisibility(View.VISIBLE);
+        } else {
+            viewHolderFilter.ic_ads.setVisibility(View.GONE);
+        }
     }
-
+    private boolean shouldShowAd(int position) {
+        return position == 3 || position == 6 || position == 8 || position == 10 || position >= 12;
+    }
     public int getItemCount() {
         return this.prewedding_frameArrayList.size();
     }
@@ -65,16 +73,19 @@ public class FrameAdapter extends RecyclerView.Adapter<FrameAdapter.ViewHolderFr
     public class ViewHolderFrame extends RecyclerView.ViewHolder {
         VideoMaker_RoundRectView frameContainer;
         ImageView frame_section;
+        ImageView ic_ads;
 
         public ViewHolderFrame(View view) {
             super(view);
             this.frameContainer = (VideoMaker_RoundRectView) view.findViewById(R.id.frameContainer);
             this.frame_section = (ImageView) view.findViewById(R.id.frame_img);
+            ic_ads = view.findViewById(R.id.ic_ads);
             view.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View view) {
                     if (FrameAdapter.this.prewedding_frameArrayList.size() > FrameAdapter.ViewHolderFrame.this.getAdapterPosition() &&FrameAdapter.ViewHolderFrame.this.getAdapterPosition() >= 0) {
                         if (FrameAdapter.this.prewedding_listener != null) {
-                            FrameAdapter.this.prewedding_listener.onFrameSelected(FrameAdapter.this.prewedding_frameArrayList.get(FrameAdapter.ViewHolderFrame.this.getAdapterPosition()));
+                            int position = FrameAdapter.ViewHolderFrame.this.getAdapterPosition();
+                            FrameAdapter.this.prewedding_listener.onFrameSelected(FrameAdapter.this.prewedding_frameArrayList.get(position), position);
                         }
                         FrameAdapter.this.prewedding_row_selected = FrameAdapter.ViewHolderFrame.this.getAdapterPosition();
                         FrameAdapter.this.notifyDataSetChanged();

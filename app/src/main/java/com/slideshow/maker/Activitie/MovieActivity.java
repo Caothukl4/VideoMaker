@@ -63,6 +63,7 @@ import com.library.ads.code.admanager.BannerAdManager;
 import com.library.ads.code.admanager.InterAdManager;
 import com.library.ads.code.admanager.NativeAdManager;
 import com.library.ads.code.admanager.RewardAdManager;
+import com.library.ads.code.admanager_livedata.NativeAdManager_preloadLiveData;
 import com.slideshow.maker.VideoMaker_UriUtil;
 import com.slideshow.maker.adaper.ViewPagerAdapter;
 import com.slideshow.maker.ads.AdsAppListener;
@@ -326,8 +327,9 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     }
 
 
-    private void preloadNativeAds() {
-        NativeAdManager.INSTANCE.preloadAd(this, adUnitIdsPre, new AdLoad_NativeCallback() {
+
+    private void preloadNativeAds(){
+        NativeAdManager_preloadLiveData.INSTANCE.preloadAd(this, adUnitIdsPre, new AdLoad_NativeCallback() {
             @Override
             public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
 
@@ -680,29 +682,26 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             });
 
 
-//            Config_ad config_ad = FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SAVE_NATIVE);
-//            NativeAdManager.NativeAdProperties config = new NativeAdManager.NativeAdProperties(config_ad.getCtaColor(), config_ad.getBackGroundColor(), config_ad.getTextContentColor(), config_ad.getTextCTAColor());
-//            List<String> adUnitIds = new ArrayList<>();
-//            if (config_ad.isOn()) {
-//                adUnitIds.add(getString(R.string.AM_Popup_Save_native));
-//            }
-//            NativeAdManager.INSTANCE.showPreloadedAd(getApplicationContext(), binding.createNameVideo.bannerAds, config_ad.getLayoutTemplate(), config, adUnitIds, new AdLoad_NativeCallback() {
-//                @Override
-//                public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
-//
-//                }
-//
-//                @Override
-//                public void onAdLoaded() {
-//
-//                }
-//
-//                @Override
-//                public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd) {
-//
-//                }
-//            });
-            load_adNative(getString(R.string.AM_Popup_Save_native),AdConfig.SAVE_NATIVE,binding.createNameVideo.bannerAds);
+            Config_ad config_ad = FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SAVE_NATIVE);
+            NativeAdManager.NativeAdProperties config = new NativeAdManager.NativeAdProperties(config_ad.getCtaColor(), config_ad.getBackGroundColor(), config_ad.getTextContentColor(), config_ad.getTextCTAColor());
+
+            NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getApplicationContext(), binding.createNameVideo.bannerAds, config_ad.getLayoutTemplate(), config, getString(R.string.AM_Popup_Save_native), new AdLoad_NativeCallback() {
+                @Override
+                public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
+
+                }
+
+                @Override
+                public void onAdLoaded() {
+
+                }
+
+                @Override
+                public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd) {
+
+                }
+            });
+
         }
     }
 
@@ -1112,10 +1111,14 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
     //index5
     @Override
-    public void onFrame(FrameItem frameItem) {
+    public void onFrame(FrameItem frameItem, int position) {
 
         ImageView overlayFrame = findViewById(R.id.overlayFrame);
-
+        if (position == 0) {
+            currentFrameId = -1;
+            overlayFrame.setVisibility(View.GONE);
+            return;
+        }
         if (frameItem != null) {
             currentFrameId = frameItem.getImgRes();//get curentFramID cho Frame
 

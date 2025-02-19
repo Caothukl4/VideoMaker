@@ -6,10 +6,12 @@ import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.slideshow.maker.model.FilterType;
 import com.slideshow.maker.model.VideoMaker_TransferItem;
 import com.triple.photo.video.maker.R;
 
@@ -39,6 +41,7 @@ public class TransferAdapter extends RecyclerView.Adapter<TransferAdapter.ViewHo
 
     @SuppressLint("ResourceType")
     public void onBindViewHolder(ViewHolderTransfer viewHolderTransfer, int i) {
+        VideoMaker_TransferItem mTransferItem=prewedding_transferItemArrayList.get(i);
         if (this.prewedding_row_selected == i) {
             viewHolderTransfer.prewedding_imgTransfer.setImageResource(this.prewedding_transferItemArrayList.get(i).getImgRes());
             viewHolderTransfer.prewedding_imgTransfer.setBorderWidth(4);
@@ -56,6 +59,16 @@ public class TransferAdapter extends RecyclerView.Adapter<TransferAdapter.ViewHo
         viewHolderTransfer.prewedding_imgTransfer.setBorderColor(Color.TRANSPARENT);
         viewHolderTransfer.prewedding_nameTransfer.setText(this.prewedding_transferItemArrayList.get(i).getName());
         viewHolderTransfer.prewedding_nameTransfer.setTextColor(this.prewedding_mContext.getResources().getColor(R.color.black));
+        if (shouldShowAd(mTransferItem.getName())) {
+            viewHolderTransfer.ic_ads.setVisibility(View.VISIBLE);
+        } else {
+            viewHolderTransfer.ic_ads.setVisibility(View.GONE);
+        }
+
+    }
+    private boolean shouldShowAd(String transferName) {
+        return transferName == prewedding_mContext.getString(R.string.str_window) || transferName == prewedding_mContext.getString(R.string.str_leftright) ||
+                transferName == prewedding_mContext.getString(R.string.str_updown)  || transferName == prewedding_mContext.getString(R.string.str_scale) ;
     }
 
     public int getItemCount() {
@@ -65,11 +78,13 @@ public class TransferAdapter extends RecyclerView.Adapter<TransferAdapter.ViewHo
     public class ViewHolderTransfer extends RecyclerView.ViewHolder {
         CircleImageView prewedding_imgTransfer;
         TextView prewedding_nameTransfer;
+        ImageView ic_ads;
 
         public ViewHolderTransfer(View view) {
             super(view);
             this.prewedding_imgTransfer = (CircleImageView) view.findViewById(R.id.transfer_img);
             this.prewedding_nameTransfer = (TextView) view.findViewById(R.id.transfer_txt);
+            ic_ads = view.findViewById(R.id.ic_ads);
             view.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View view) {
                     if (ViewHolderTransfer.this.getAdapterPosition() < TransferAdapter.this.prewedding_transferItemArrayList.size()) {

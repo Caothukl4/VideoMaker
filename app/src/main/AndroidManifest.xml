@@ -80,6 +80,9 @@
         tools:replace="android:allowBackup"
         tools:targetApi="31">
         <activity
+            android:name="com.slideshow.maker.Activitie.AddMusicActivity"
+            android:exported="false" />
+        <activity
             android:name="com.slideshow.maker.features.project.DetailSampleVideoActivity"
             android:exported="false" />
         <activity

@@ -10,6 +10,7 @@ import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Shader;
 import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
@@ -27,12 +28,16 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.widget.AppCompatTextView;
 import androidx.core.app.ActivityCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager.widget.ViewPager;
 
+import com.bumptech.glide.request.target.CustomTarget;
+import com.bumptech.glide.request.target.Target;
+import com.bumptech.glide.request.transition.Transition;
 import com.google.android.gms.ads.AdValue;
 import com.google.android.gms.ads.AdView;
 import com.google.android.gms.ads.LoadAdError;
@@ -368,7 +373,21 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
         if (intExtra >= this.prewedding_listPhoto.size()) {
             finish();
         } else {
-            Glide.with(this).load(this.prewedding_listPhoto.get(this.prewedding_position)).into(this.prewedding_imgPhotoEditor.getSource());
+            Glide.with(this)
+                    .asBitmap()
+                    .load(this.prewedding_listPhoto.get(this.prewedding_position))
+                    .override(Target.SIZE_ORIGINAL, Target.SIZE_ORIGINAL) // Đảm bảo ảnh giữ nguyên kích thước gốc
+                    .into(new CustomTarget<Bitmap>() {
+                        @Override
+                        public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
+                            prewedding_imgPhotoEditor.getSource().setImageBitmap(resource);
+                        }
+
+                        @Override
+                        public void onLoadCleared(@Nullable Drawable placeholder) {
+                        }
+                    });
+
         }
     }
 

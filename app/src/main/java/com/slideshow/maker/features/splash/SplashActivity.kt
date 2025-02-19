@@ -17,18 +17,15 @@ import com.google.android.gms.ads.AdValue
 import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.nativead.NativeAd
-import com.google.android.ump.ConsentInformation
-import com.google.android.ump.UserMessagingPlatform
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.findKeyConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.find_remoteConfig_ad
-import com.inmobi.sdk.InMobiSdk
-import com.inmobi.sdk.SdkInitializationListener
 import com.library.ads.code.admanager.AdLoad_BannerCallback
 import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.BannerAdManager
 import com.library.ads.code.admanager.NativeAdManager
+import com.library.ads.code.admanager_livedata.NativeAdManager_preloadLiveData
 import com.slideshow.maker.AudienceNetworkInitializeHelper
 import com.slideshow.maker.VideoMakerApp
 import com.slideshow.maker.ads.AdMobManage
@@ -47,24 +44,12 @@ import com.triple.photo.video.maker.BuildConfig
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ActivitySplashBinding
 import io.reactivex.rxjava3.disposables.Disposable
-import org.json.JSONException
-import org.json.JSONObject
-import java.util.Objects
+
 
 
 @SuppressLint("CustomSplashScreen")
 class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
     private var isAlive = true
-    private var disposable: Disposable? = null
-    private var countTimeSplash = 0
-
-    private var loadAdsInterHighFail = false
-    private var loadAdsInterFail = false
-
-    companion object {
-        private const val MAX_TIME_SPLASH = 30L
-        private const val MIN_TIME_SPLASH = 10L
-    }
 
     override fun initData() {
         Handler(Looper.getMainLooper()).postDelayed({
@@ -92,13 +77,9 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
             AppOpenController.getInstance().init(VideoMakerApp.getInstance())
             AppOpenController.getInstance().SetAdsListener { gotoMain()}
             AppOpenController.getInstance().fetchAdWithId(
-                "ca-app-pub-9407055650066012/8217374747",
+                "ca-app-pub-9407055650066012/4412421719",
             )
             this@SplashActivity.runOnUiThread {
-//                Appodeal.initialize(this, getString(R.string.appodeal_id), Appodeal.INTERSTITIAL or Appodeal.REWARDED_VIDEO or Appodeal.NATIVE  or Appodeal.MREC
-//                ) {
-//                    // Appodeal initialization finished
-//                }
                 AppOpenController.getInstance().init(VideoMakerApp.getInstance())
 
                 if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.SPLASHBANNER).isOn) {
@@ -120,33 +101,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                             }
 
                         })
-//                    if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.OPEN_APP1).isOn) {
-//                        PopupSplashManage.getInstance().loadPopupAds(
-//                            getString(R.string.splash_app_open_1)
-//                        ) { isAds ->
-//                            if (!isAds) {
-//                                loadAdsInterFail = true
-//                            }
-//                        }
-//                    }
-//                    if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.OPEN_APP2).isOn) {
-//                        PopupSplashManage.getInstance().loadPopupAds(
-//                            getString(R.string.splash_app_open_2)
-//                        ) { isAds ->
-//                            if (!isAds) {
-//                                loadAdsInterFail = true
-//                            }
-//                        }
-//                    }
-//                    if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.OPEN_APP3).isOn) {
-//                        PopupSplashManage.getInstance().loadPopupAds(
-//                            getString(R.string.splash_app_open_3)
-//                        ) { isAds ->
-//                            if (!isAds) {
-//                                loadAdsInterFail = true
-//                            }
-//                        }
-//                    }
                 }
 
                 val isIntro: Boolean? =
@@ -212,7 +166,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                     }
 
                 }
-                NativeAdManager.preloadAd(this, nativeads, object : AdLoad_NativeCallback {
+                NativeAdManager_preloadLiveData.preloadAd(this, nativeads, object : AdLoad_NativeCallback {
                     override fun onAdFailedToLoad(adError: LoadAdError) {
                     }
 
@@ -225,37 +179,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
 
 
                 })
-//                println("XXXXXXX_interstitialAdHigh" + FbRemoteConfig.remoteConfig.isInterSplashHigh)
-//                if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.INTER_SPLASH_SCREAN_HIGH).isOn) {
-//                    PopupSplashManage.getInstance().loadPopupAdsHigh(
-//                        getString(R.string.key_ads_inter_splash_high)
-//                    ) { isAds ->
-//                        if (!isAds) {
-//                            loadAdsInterHighFail = true
-//                        } else {
-//                            println("PopupSplashManage" + PopupSplashManage.getInstance().interstitialAdHigh)
-//                            gotoShowWithAds(PopupSplashManage.getInstance().interstitialAdHigh)
-//                        }
-//                    }
-//                }
-//
-//                if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.INTER_SPLASH_SCREAN).isOn) {
-//                    PopupSplashManage.getInstance().loadPopupAds(
-//                        getString(R.string.key_ads_inter_splash)
-//                    ) { isAds ->
-//                        if (!isAds) {
-//                            loadAdsInterFail = true
-//                        }
-//                    }
-//                }
-
-//                loadSplashTimer()
-//                Handler(Looper.getMainLooper()).postDelayed({
-//                    AppOpenController.getInstance().showAdIfAvailable({
-//                        gotoMain()
-//
-//                                                                      }, this)
-//                }, 10000L)
 
             }
 
@@ -290,18 +213,9 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
         val isIntro: Boolean? = StorageLocal.get(IntroActivity::class.java.simpleName, false)
 
         if (isIntro == true) {
-           val locate = StorageLocal.get<String>("countryLocate")
-//            if (FbRemoteConfig_v2.IsV1ListCountry.contains(locate.lowercase())) {
-//                openActivity(
-//                    HomeActivity::class.java, true
-//                )
-//            }else{
                 openActivity(
                     HomeActivityV2::class.java, true
                 )
-//            }
-
-
         } else {
             openActivity(LanguageActivity::class.java, true)
         }
@@ -320,11 +234,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
     override fun onDestroy() {
         super.onDestroy()
         AppOpenController.getInstance().DeleteAdsListener()
-
-//        disposable?.dispose()
-//        if (loadAdsInterHome && FbRemoteConfig.remoteConfig.isInterHome) {
-//           // AdMobManage.getInstance().loadPopupAds(getString(R.string.key_ads_inter_home))
-//        }
     }
 
 }

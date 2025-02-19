@@ -29,8 +29,7 @@ import com.karumi.dexter.listener.PermissionRequest
 import com.karumi.dexter.listener.multi.MultiplePermissionsListener
 import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.NativeAdManager
-import com.library.ads.code.admanager.NativeAdManager.loadAdNative
-import com.library.ads.code.admanager.NativeAdManager.showPreloadedAd
+import com.library.ads.code.admanager_livedata.NativeAdManager_preloadLiveData
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
 import com.slideshow.maker.ads.natip.NativeVideoCreationView
 
@@ -114,16 +113,12 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
 
             val adUnitIdsNative: MutableList<String> = ArrayList()
             if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
-                if (findKeyConfig(getString(R.string.AM_home_native_1))) {
-                    adUnitIdsNative.add(getString(R.string.AM_home_native_1))
-                }
-
-                showPreloadedAd(
+                NativeAdManager_preloadLiveData.showPreloadedAd(
                     this,
                     findViewById(R.id.bannerAds),
                     adconfig.layoutTemplate,
                     nativeAdProperties,
-                    adUnitIdsNative, object : AdLoad_NativeCallback {
+                    getString(R.string.AM_home_native_1), object : AdLoad_NativeCallback {
                         override fun onAdFailedToLoad(loadAdError: LoadAdError) {
 
                         }

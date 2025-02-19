@@ -14,7 +14,7 @@ import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.findKeyConfig
 import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.NativeAdManager
-import com.library.ads.code.admanager.NativeAdManager.showPreloadedAd
+import com.library.ads.code.admanager_livedata.NativeAdManager_preloadLiveData
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.base.WorkingManager
 import com.slideshow.maker.features.setting.SettingActivity
@@ -81,17 +81,12 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
 
         val adUnitIdsNative: MutableList<String> = ArrayList()
         if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVELANGUAGE).isOn()) {
-            if (findKeyConfig(getString(R.string.key_ads_native_language))) {
-                adUnitIdsNative.add(getString(R.string.key_ads_native_language))
-            }
-
-
-            showPreloadedAd(
+            NativeAdManager_preloadLiveData.showPreloadedAd(
                 this,
                 findViewById(R.id.bannerAds),
                 adconfig.layoutTemplate,
                 nativeAdProperties,
-                adUnitIdsNative, object : AdLoad_NativeCallback {
+                getString(R.string.key_ads_native_language), object : AdLoad_NativeCallback {
                     override fun onAdFailedToLoad(loadAdError: LoadAdError) {
                     }
 

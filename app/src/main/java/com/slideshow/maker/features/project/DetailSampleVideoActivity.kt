@@ -22,7 +22,6 @@ import com.karumi.dexter.listener.PermissionRequest
 import com.karumi.dexter.listener.multi.MultiplePermissionsListener
 import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.NativeAdManager
-import com.library.ads.code.admanager.NativeAdManager.loadAdNative
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
 import com.slideshow.maker.ads.popup.PopupManage
 import com.slideshow.maker.base.BaseActivity
@@ -66,7 +65,7 @@ class DetailSampleVideoActivity :
         if (config_ad.isOn) {
             adUnitIds.add("ca-app-pub-9407055650066012/6928087614")
         }
-        loadAdNative(
+        NativeAdManager().loadAdNative(
             applicationContext,
             binding.bannerAds,
             NativeAdManager.NativeAdType.SMALL_CTA_RIGHT,

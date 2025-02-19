@@ -119,7 +119,7 @@ android {
 
 dependencies {
 //    implementation 'com.inmobi.monetization:inmobi-ads-kotlin:10.8.0'
-    implementation(files("libs/LibAdsManager_1.7.aar"))
+    implementation(files("libs/LibAdsManager_1.8.aar"))
 //    implementation "com.appodeal.ads:sdk:3.4.1.0"
     implementation 'com.arthenica:ffmpeg-kit-full:6.0-2'
     implementation 'androidx.appcompat:appcompat:1.6.1'

@@ -13,8 +13,7 @@ import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.findKeyConfig
 import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.NativeAdManager
-import com.library.ads.code.admanager.NativeAdManager.loadAdNative
-import com.library.ads.code.admanager.NativeAdManager.showPreloadedAd
+import com.library.ads.code.admanager_livedata.NativeAdManager_preloadLiveData
 import com.slideshow.maker.remotev2.Config_ad
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.FragmentVideoProcessingBinding
@@ -38,18 +37,15 @@ class VideoProcessingFragment : Fragment() {
                     adconfig.textCTAColor
                 )
 
-            val adUnitIdsNative: MutableList<String> = ArrayList()
-            if (findKeyConfig(getString(R.string.AM_Popup_Saving_Process_native))) {
-                adUnitIdsNative.add(getString(R.string.AM_Popup_Saving_Process_native))
-            }
 
 
-            loadAdNative(
+
+            NativeAdManager_preloadLiveData.loadAdNative(
                 requireContext(),
                 binding.bannerAdsProcess,
                 adconfig.layoutTemplate,
                 nativeAdProperties,
-                adUnitIdsNative, object : AdLoad_NativeCallback {
+                getString(R.string.AM_Popup_Saving_Process_native), object : AdLoad_NativeCallback {
                     override fun onAdFailedToLoad(loadAdError: LoadAdError) {
                     }
 
