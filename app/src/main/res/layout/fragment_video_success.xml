@@ -12,7 +12,7 @@
     <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="@dimen/_30sdp"
+        android:layout_margin="@dimen/_20sdp"
         android:layout_centerInParent="true"
         android:clickable="false"
         android:focusable="false"
@@ -52,6 +52,7 @@
                     app:lottie_rawRes="@raw/lottie_success"
                     app:lottie_loop="true"
                     app:lottie_autoPlay="true"
+                    android:layout_marginTop="@dimen/_15sdp"
                     />
             </RelativeLayout>
 
@@ -120,7 +121,7 @@
             </LinearLayout>
 
             <FrameLayout
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="@dimen/_160sdp"
                 android:layout_marginTop="@dimen/_10sdp">
                 <FrameLayout
@@ -128,6 +129,9 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
+                    android:layout_marginRight="5dp"
+                    android:layout_marginLeft="5dp"
+                    android:layout_marginBottom="5dp"
                      />
             </FrameLayout>
         </LinearLayout>

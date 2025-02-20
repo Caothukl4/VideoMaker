@@ -36,13 +36,15 @@ public class PhotoDiscardDialogV2 extends Dialog {
     public static LiveData<Boolean> getEvent(){
         return events;
     }
-
+    private int dpToPx(int dp) {
+        return (int) (dp * getContext().getResources().getDisplayMetrics().density);
+    }
     public PhotoDiscardDialogV2(Activity activity) {
         super(activity);
         this.prewedding_context = activity;
         setContentView(R.layout.dialog_discard2);
         adUnitIdsPre.add("ca-app-pub-9407055650066012/2616387640");
-
+        getWindow().setLayout(dpToPx(350), ViewGroup.LayoutParams.WRAP_CONTENT);
 
         // Tìm ViewGroup để hiển thị quảng cáo
         ViewGroup adContainer = findViewById(R.id.bannerAdsExit);

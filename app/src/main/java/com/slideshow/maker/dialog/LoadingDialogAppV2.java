@@ -30,11 +30,15 @@ public class LoadingDialogAppV2 extends Dialog {
     public static LiveData<Boolean> getEvent(){
         return events;
     }
-
+    private int dpToPx(int dp) {
+        return (int) (dp * getContext().getResources().getDisplayMetrics().density);
+    }
     public LoadingDialogAppV2(Activity activity) {
         super(activity);
         this.prewedding_context = activity;
         setContentView(R.layout.loading_dialogapp_v2);
+        getWindow().setLayout(dpToPx(350), ViewGroup.LayoutParams.WRAP_CONTENT);
+        getWindow().setBackgroundDrawableResource(R.drawable.bg_loading);
         adUnitIdsPre.add("ca-app-pub-9407055650066012/8241169285");
 
 
