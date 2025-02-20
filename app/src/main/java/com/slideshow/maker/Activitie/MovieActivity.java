@@ -718,7 +718,6 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         binding.bannerAds.setVisibility(View.VISIBLE);
         fix(edName, textViewApp);
 
-
     }
 
 
@@ -850,13 +849,13 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         _MLog.i(access$100, "onRecordFinish:" + (0L));
 
         if (z) {
-            moveFile(file).subscribe(aBoolean -> {
-                Toast.makeText(MovieActivity.this, "Download video successfully", Toast.LENGTH_SHORT)
-                        .show();
-            }, error -> {
-                Toast.makeText(MovieActivity.this, "Download video error", Toast.LENGTH_SHORT).show();
-
-            });
+//            moveFile(file).subscribe(aBoolean -> {
+////                Toast.makeText(MovieActivity.this, "Download video successfully", Toast.LENGTH_SHORT)
+////                        .show();
+//            }, error -> {
+////                Toast.makeText(MovieActivity.this, "Download video error", Toast.LENGTH_SHORT).show();
+//
+//            });
             MovieActivity.this.sendBroadcast(new Intent("android.intent.action.MEDIA_SCANNER_SCAN_FILE", Uri.fromFile(initVideoFile)));
             MovieActivity.this.binding.frVideoProcessing.setVisibility(View.GONE);
             MovieActivity.this.binding.frVideoSuccess.setVisibility(View.VISIBLE);
@@ -906,13 +905,13 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         MovieActivity.this.binding.frVideoProcessing.setVisibility(View.GONE);
     }
 
-    private Observable<Object> moveFile(File sourceFile) {
-        return Observable.create(emitter -> {
-            FileUtils.moveFileNew(sourceFile);
-            emitter.onNext(true); // Emit true if move was successful
-            emitter.onComplete();
-        }).subscribeOn(Schedulers.io());
-    }
+//    private Observable<Object> moveFile(File sourceFile) {
+//        return Observable.create(emitter -> {
+//            FileUtils.moveFileNew(sourceFile);
+//            emitter.onNext(true); // Emit true if move was successful
+//            emitter.onComplete();
+//        }).subscribeOn(Schedulers.io());
+//    }
 
     private void addOverlayImageToVideo(File inputVideo, int resourceId) {
         // Create temporary image file from resources
