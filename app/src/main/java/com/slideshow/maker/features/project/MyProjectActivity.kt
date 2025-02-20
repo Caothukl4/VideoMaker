@@ -121,10 +121,10 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
 
 
         val videoList = listOf(
-            VideoSampleModel("A beautiful day", R.drawable.sample_image1, R.raw.video1),
-            VideoSampleModel("Travel", R.drawable.sample_image2, R.raw.video2),
-            VideoSampleModel("Love", R.drawable.sample_image3, R.raw.video3),
-            VideoSampleModel("Nice day", R.drawable.sample_image4, R.raw.video4)
+            VideoSampleModel("A beautiful day", R.drawable.sample_image1, R.raw.video2),
+            VideoSampleModel("Travel", R.drawable.sample_image2, R.raw.video1),
+            VideoSampleModel("Love", R.drawable.sample_image3, R.raw.video4),
+            VideoSampleModel("Nice day", R.drawable.sample_image4, R.raw.video3)
         )
         videoAdapter = VideoAdapter(videoList, this)
         binding.recyclerView1.layoutManager = GridLayoutManager(this, 2)

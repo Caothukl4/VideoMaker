@@ -46,13 +46,6 @@ class DetailSampleVideoActivity :
     private var b: Int = 0
     override fun initData() {
         val videoName = intent.getStringExtra("VIDEO_NAME")?.toString() ?: ""
-        b = when (videoName) {
-            "A beautiful day" -> R.raw.video1
-            "Travel" -> R.raw.video2
-            "Love" -> R.raw.video3
-            "Nice day" -> R.raw.video4
-            else -> R.raw.video1
-        }
         binding.title.text = videoName
         val config_ad = find_remoteConfig_ad(AdConfig.SAVE_NATIVE)
         val config: NativeAdManager.NativeAdProperties = NativeAdManager.NativeAdProperties(
@@ -102,10 +95,10 @@ class DetailSampleVideoActivity :
     override fun initView() {
         val videoName = intent.getStringExtra("VIDEO_NAME")?.toString() ?: ""
         b = when (videoName) {
-            "A beautiful day" -> R.raw.video1
-            "Travel" -> R.raw.video2
-            "Love" -> R.raw.video3
-            "Nice day" -> R.raw.video4
+            "A beautiful day" -> R.raw.video2
+            "Travel" -> R.raw.video1
+            "Love" -> R.raw.video4
+            "Nice day" -> R.raw.video3
             else -> R.raw.video1
         }
         if (b != 0) {
