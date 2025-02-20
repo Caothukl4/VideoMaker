@@ -11,11 +11,14 @@ import android.widget.TextView;
 
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.slideshow.maker.model.FilterItem;
 import com.slideshow.maker.model.FilterType;
 import com.slideshow.maker.model.VideoMaker_TransferItem;
 import com.triple.photo.video.maker.R;
 
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Set;
 
 import de.hdodenhof.circleimageview.CircleImageView;
 
@@ -24,6 +27,7 @@ public class TransferAdapter extends RecyclerView.Adapter<TransferAdapter.ViewHo
     Context prewedding_mContext;
     int prewedding_row_selected = 0;
     ArrayList<VideoMaker_TransferItem> prewedding_transferItemArrayList;
+    private final Set<Integer> viewedAdPositions = new HashSet<>();
 
     public interface TransferAdapterListener {
         void onTransferSelected(VideoMaker_TransferItem transferItem);
@@ -59,7 +63,7 @@ public class TransferAdapter extends RecyclerView.Adapter<TransferAdapter.ViewHo
         viewHolderTransfer.prewedding_imgTransfer.setBorderColor(Color.TRANSPARENT);
         viewHolderTransfer.prewedding_nameTransfer.setText(this.prewedding_transferItemArrayList.get(i).getName());
         viewHolderTransfer.prewedding_nameTransfer.setTextColor(this.prewedding_mContext.getResources().getColor(R.color.black));
-        if (shouldShowAd(mTransferItem.getName())) {
+        if (shouldShowAd(mTransferItem.getName()) && !viewedAdPositions.contains(i)) {
             viewHolderTransfer.ic_ads.setVisibility(View.VISIBLE);
         } else {
             viewHolderTransfer.ic_ads.setVisibility(View.GONE);
@@ -87,10 +91,22 @@ public class TransferAdapter extends RecyclerView.Adapter<TransferAdapter.ViewHo
             ic_ads = view.findViewById(R.id.ic_ads);
             view.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View view) {
+                    int position = getAdapterPosition();
                     if (ViewHolderTransfer.this.getAdapterPosition() < TransferAdapter.this.prewedding_transferItemArrayList.size()) {
-                        TransferAdapter.this.prewedding_listener.onTransferSelected(TransferAdapter.this.prewedding_transferItemArrayList.get(ViewHolderTransfer.this.getAdapterPosition()));
-                        TransferAdapter.this.prewedding_row_selected = ViewHolderTransfer.this.getAdapterPosition();
-                        TransferAdapter.this.notifyDataSetChanged();
+                        VideoMaker_TransferItem selectedTransfer = prewedding_transferItemArrayList.get(position);
+                        if (shouldShowAd(selectedTransfer.getName()) && !viewedAdPositions.contains(position)) {
+                            viewedAdPositions.add(position);
+                        }
+
+                        TransferAdapter.this.prewedding_listener.onTransferSelected(selectedTransfer);
+
+                        int previousSelected = prewedding_row_selected;
+                        prewedding_row_selected = position;
+
+                        if (previousSelected != prewedding_row_selected) {
+                            notifyItemChanged(previousSelected);
+                        }
+                        notifyItemChanged(prewedding_row_selected);
                     }
                 }
             });

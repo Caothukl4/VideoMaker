@@ -12,6 +12,8 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Set;
 
 import com.google.android.gms.ads.AdError;
 import com.google.android.gms.ads.AdValue;
@@ -29,6 +31,7 @@ public class TransferFragment extends Fragment {
     TransferAdapter prewedding_adapter;
     TransferFragmentListener prewedding_mListener;
     RecyclerView prewedding_recyclerTransfer;
+    private final Set<String> viewedAdPositions = new HashSet<>();
 
     public interface TransferFragmentListener {
         void onTransfer(VideoMaker_TransferItem transferItem);
@@ -60,7 +63,7 @@ public class TransferFragment extends Fragment {
         prewedding_arrayList.add(new VideoMaker_TransferItem(R.drawable.vb_scale_transfer_new, getString(R.string.str_scale), PhotoMovieFactory.PhotoMovieType.SCALE));
         TransferAdapter transferAdapter = new TransferAdapter(prewedding_arrayList, getActivity(), transferItem -> {
             if (shouldShowAd(transferItem.getName())) {
-                showInterstitialAd(() -> apply(transferItem));
+                showInterstitialAd(transferItem.getName(),() -> apply(transferItem));
             } else {
                 apply(transferItem);
             }
@@ -73,7 +76,11 @@ public class TransferFragment extends Fragment {
                 transferName == getContext().getString(R.string.str_updown)  || transferName == getContext().getString(R.string.str_scale) ;
     }
 
-    private void showInterstitialAd(Runnable onAdDismissed) {
+    private void showInterstitialAd(String name,Runnable onAdDismissed) {
+        if (viewedAdPositions.contains(name)) {
+            onAdDismissed.run();
+            return;
+        }
         ArrayList<String> adIds = new ArrayList<>();
         adIds.add(getString(R.string.AM_transition_selected_inter));
 
@@ -102,6 +109,7 @@ public class TransferFragment extends Fragment {
 
             @Override
             public void onAdDismissed() {
+                viewedAdPositions.add(name);
                 onAdDismissed.run();
             }
 
