@@ -168,7 +168,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
 
     fun showLoadingPopUp(){
         val loadingDialogApp2 =
-            LoadingDialogAppV2(this)
+            LoadingDialogAppV2(this,this::createNewProject)
         loadingDialogApp2.show()
         Handler(Looper.getMainLooper()).postDelayed({
             loadingDialogApp2.dismiss()

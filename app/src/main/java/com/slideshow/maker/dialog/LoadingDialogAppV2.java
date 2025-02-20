@@ -2,8 +2,11 @@ package com.slideshow.maker.dialog;
 
 import android.app.Activity;
 import android.app.Dialog;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 import android.view.ViewGroup;
+import android.widget.ProgressBar;
 
 import androidx.annotation.NonNull;
 import androidx.lifecycle.LiveData;
@@ -24,6 +27,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class LoadingDialogAppV2 extends Dialog {
+    private boolean hasRun = false;
     Activity prewedding_context;
     List<String> adUnitIdsPre = new ArrayList<>();
     private static final MutableLiveData<Boolean> events = new MutableLiveData<>();
@@ -33,7 +37,7 @@ public class LoadingDialogAppV2 extends Dialog {
     private int dpToPx(int dp) {
         return (int) (dp * getContext().getResources().getDisplayMetrics().density);
     }
-    public LoadingDialogAppV2(Activity activity) {
+    public LoadingDialogAppV2(Activity activity, Runnable onComplete) {
         super(activity);
         this.prewedding_context = activity;
         setContentView(R.layout.loading_dialogapp_v2);
@@ -72,11 +76,33 @@ public class LoadingDialogAppV2 extends Dialog {
                         Log.d("fdjnfd","jfnsj");
                     }
                 });
+            runProgress(() -> {
+            dismiss();
+            onComplete.run();
+        });
+    }
+    public void runProgress(Runnable onComplete) {
+        ProgressBar progressBar = findViewById(R.id.loading_progress);
+        Handler handler = new Handler(Looper.getMainLooper());
 
+        new Thread(() -> {
+            int progress = 0;
+            while (progress <= 100) {
+                int finalProgress = progress;
+                handler.post(() -> progressBar.setProgress(finalProgress));
 
+                try {
+                    Thread.sleep(40);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+                progress += 2;
+            }
+//                if (!hasRun) {
+//                    hasRun = true;
+//                    onComplete.run();
+//                }
 
-
-
-
+        }).start();
     }
 }
