@@ -28,6 +28,9 @@ import com.slideshow.maker.model.FrameItem;
 import com.triple.photo.video.maker.R;
 
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Set;
+
 public class FrameFragment extends Fragment {
     FrameAdapter prewedding_adapter;
     FrameFragmentListener prewedding_mframeFragmentListener;
@@ -42,6 +45,7 @@ public class FrameFragment extends Fragment {
     private ArrayList<FrameItem> dataSet4;
     private ArrayList<FrameItem> dataSet5;
     private ArrayList<FrameItem> dataSet6;
+    private final Set<Integer> viewedAdPositions = new HashSet<>();
 
     public interface FrameFragmentListener {
         void onFrame(FrameItem frameItem, int position);
@@ -87,7 +91,7 @@ public class FrameFragment extends Fragment {
             FrameAdapter frameAdapter = new FrameAdapter(data, getActivity(), new FrameAdapter.FrameAdapterListener() {
                 public void onFrameSelected(FrameItem frameItem, int position) {
                     if (shouldShowAd(position)) {
-                        showInterstitialAd(() -> apply(frameItem, position));
+                        showInterstitialAd(position,() -> apply(frameItem, position));
                     } else {
                         apply(frameItem,position);
                     }
@@ -412,7 +416,11 @@ public class FrameFragment extends Fragment {
         return position == 3 || position == 6 || position == 8 || position == 10 || position >= 12;
     }
 
-    private void showInterstitialAd(Runnable onAdDismissed) {
+    private void showInterstitialAd(int position,Runnable onAdDismissed) {
+        if (viewedAdPositions.contains(position)) {
+            onAdDismissed.run();
+            return;
+        }
         ArrayList<String> adIds = new ArrayList<>();
         adIds.add(getString(R.string.AM_frame_selected_inter));
 
@@ -441,6 +449,7 @@ public class FrameFragment extends Fragment {
 
             @Override
             public void onAdDismissed() {
+                viewedAdPositions.add(position);
                 onAdDismissed.run();
             }
 
