@@ -6,6 +6,7 @@ import android.graphics.Typeface
 import android.os.Bundle
 import android.os.Looper
 import android.view.View
+import androidx.viewpager2.widget.MarginPageTransformer
 import androidx.viewpager2.widget.ViewPager2
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
@@ -62,7 +63,7 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
                     updateUIAds(position)
                 }
             })
-            binding.viewPagerAds.offscreenPageLimit = 3
+            binding.viewPagerAds.offscreenPageLimit = 1
             binding.viewPagerAds.isUserInputEnabled = false
 
         }
@@ -108,24 +109,25 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
         }
         introAdapter.setList(list)
         binding.viewPager.adapter = introAdapter
-        binding.viewPager.setPageTransformer { page, position ->
-            if (position < -1) {
-                page.alpha = 0f
-            } else if (position <= 0) {
-                page.alpha = 1f
-                page.translationX = 0f
-                page.scaleX = 1f
-                page.scaleY = 1f
-            } else if (position <= 1) {
-                page.alpha = 1 - position
-                page.translationX = page.width * -position
-                val scaleFactor = 0.75f + (1 - Math.abs(position)) * 0.25f
-                page.scaleX = scaleFactor
-                page.scaleY = scaleFactor
-            } else {
-                page.alpha = 0f
-            }
-        }
+        binding.viewPager.setPageTransformer(MarginPageTransformer(20))
+//        binding.viewPager.setPageTransformer { page, position ->
+//            if (position < -1) {
+//                page.alpha = 0f
+//            } else if (position <= 0) {
+//                page.alpha = 1f
+//                page.translationX = 0f
+//                page.scaleX = 1f
+//                page.scaleY = 1f
+//            } else if (position <= 1) {
+//                page.alpha = 1 - position*2
+//                page.translationX = page.width * -position
+//                val scaleFactor = 1f + (1-  Math.abs(position)) * 0.5f
+//                page.scaleX = scaleFactor
+//                page.scaleY = scaleFactor
+//            } else {
+//                page.alpha = 0f
+//            }
+//        }
 
 
         binding.viewPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
@@ -222,7 +224,7 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
            gotoMain()
         }
 
-        handleRelease()
+//        handleRelease()
     }
 
     private fun handleRelease() {
