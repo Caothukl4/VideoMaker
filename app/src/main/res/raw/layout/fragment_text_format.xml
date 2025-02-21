@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/text_tool_top_height">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/test"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/text_tool_top_height_half"
+            android:layout_marginLeft="4dp"
+            android:layout_marginRight="4dp"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/btn_align_left"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:src="@drawable/vb_ic_align_left"
+                app:tint="@color/black" />
+
+            <ImageView
+                android:id="@+id/btn_align_center"
+                style="0x7f110000"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:src="@drawable/vb_ic_align_center"
+                app:tint="@color/black" />
+
+            <ImageView
+                android:id="@+id/btn_align_right"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:padding="4dp"
+                android:src="@drawable/vb_ic_align_right"
+                app:tint="@color/black" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center">
+
+                <com.slideshow.videomaker.view.VideoMaker_PreWedding_ToggleImageButton
+                    android:id="@+id/btn_bold"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    app:tib_drawable_off="@drawable/vb_ic_bold"
+                    app:tib_drawable_on="@drawable/vb_ic_bold_checked" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center">
+
+                <com.slideshow.videomaker.view.VideoMaker_PreWedding_ToggleImageButton
+                    android:id="@+id/btn_italic"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    app:tib_drawable_off="@drawable/vb_ic_itatic"
+                    app:tib_drawable_on="@drawable/vb_ic_italic_checked" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center">
+
+                <com.slideshow.videomaker.view.VideoMaker_PreWedding_ToggleImageButton
+                    android:id="@+id/btn_all_caps"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    app:tib_drawable_off="@drawable/vb_ic_all_caps"
+                    app:tib_drawable_on="@drawable/vb_ic_all_caps_checked" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center"
+                    android:layout_margin="5dp"
+                    android:src="@drawable/vb_ic_text_size"
+                    app:tint="@color/black" />
+
+                <SeekBar
+                    android:id="@+id/seebar_text_size"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center_vertical" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center"
+                    android:layout_margin="5dp"
+                    android:src="@drawable/vb_ic_padding"
+                    app:tint="@color/black" />
+
+                <SeekBar
+                    android:id="@+id/sbPadding"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
