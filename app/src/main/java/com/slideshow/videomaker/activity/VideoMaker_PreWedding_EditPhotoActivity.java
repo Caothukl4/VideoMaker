@@ -10,6 +10,7 @@ import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Shader;
 import android.graphics.Typeface;
+import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
@@ -46,6 +47,8 @@ import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
 import com.library.ads.code.admanager.AdLoad_BannerCallback;
 import com.library.ads.code.admanager.BannerAdManager;
 import com.slideshow.maker.Activitie.BaseSplitActivity;
+import com.slideshow.maker.Activitie.SelectedPhotoActivity;
+import com.slideshow.maker.dialog.PhotoDiscardDialogV2;
 import com.slideshow.maker.helper.ColorFilterGenerator;
 import com.slideshow.maker.model.FrameItem;
 import com.slideshow.maker.remote.FbRemoteConfig;
@@ -434,7 +437,11 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
                     }
                 case R.id.btnBackPhoto:
                     try {
-                        onBackPressed();
+//                        onBackPressed();
+                        PhotoDiscardDialogV2 photoDiscardDialog = new PhotoDiscardDialogV2(VideoMaker_PreWedding_EditPhotoActivity.this);
+                        Objects.requireNonNull(photoDiscardDialog.getWindow()).setBackgroundDrawable(new ColorDrawable(0));
+                        photoDiscardDialog.setCancelable(false);
+                        photoDiscardDialog.show();
                         return;
                     } catch (Exception e) {
                         e.printStackTrace();

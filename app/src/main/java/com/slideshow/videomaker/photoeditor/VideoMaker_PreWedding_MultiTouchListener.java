@@ -141,7 +141,7 @@ class VideoMaker_PreWedding_MultiTouchListener implements View.OnTouchListener {
 
     public boolean onTouch(View view, MotionEvent motionEvent) {
         this.prewedding_mScaleGestureDetector.onTouchEvent(view, motionEvent);
-        this.prewedding_mGestureListener.onTouchEvent(motionEvent);
+        this.prewedding_mGestureListener.onTouchEvent(motionEvent);//here
         if (!this.prewedding_isTranslateEnabled) {
             return true;
         }
