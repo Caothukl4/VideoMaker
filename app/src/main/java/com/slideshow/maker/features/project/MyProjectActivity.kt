@@ -207,10 +207,11 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
         binding.deleteOption.setOnClickListener {
             listener?.toogleDeleteMode(!isDeleteMode)
             isDeleteMode = !isDeleteMode
-            if (binding.iconTrash.drawable.constantState == getDrawable(R.drawable.deletestudio)?.constantState) {
+            if (binding.iconTrash.drawable.constantState == getDrawable(R.drawable.trashe)?.constantState) {
                 binding.iconTrash.setImageResource(R.drawable.deletestudio2) // Đổi sang hình ảnh mới
+
             } else {
-                binding.iconTrash.setImageResource(R.drawable.deletestudio) // Quay lại hình ảnh thùng rác
+                binding.iconTrash.setImageResource(R.drawable.trashe) // Quay lại hình ảnh thùng rác
             }
         }
 
