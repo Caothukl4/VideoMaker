@@ -17,6 +17,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -503,6 +504,7 @@ public class VideoMaker_PreWedding_PhotoEditor implements VideoMaker_PreWedding_
         findViewById3.setVisibility(View.VISIBLE);
         frameLayout.setBackgroundResource(R.drawable.vb_rounded_border_tv);
         this.prewedding_handler.postDelayed(r0, 2500);
+        //here1
         VideoMaker_PreWedding_MultiTouchListener multiTouchListener = getMultiTouchListener();
         final View view4 = findViewById;
 
@@ -531,10 +533,12 @@ public class VideoMaker_PreWedding_PhotoEditor implements VideoMaker_PreWedding_
                 VideoMaker_PreWedding_PhotoEditor.this.prewedding_handler.removeCallbacks(r0);
                 VideoMaker_PreWedding_PhotoEditor.this.prewedding_handler.postDelayed(r0, 2500);
                 if (VideoMaker_PreWedding_PhotoEditor.this.prewedding_mOnPhotoEditorListener != null) {
+                    //here2
                     VideoMaker_PreWedding_PhotoEditor.this.prewedding_mOnPhotoEditorListener.onClickGetImageViewListener(imageView2, view5);
                 }
             }
         });
+        //here3
         layout.setOnTouchListener(multiTouchListener);
         addViewToParent(layout, VideoMaker_PreWedding_ViewType.IMAGE);
     }
@@ -565,6 +569,8 @@ public class VideoMaker_PreWedding_PhotoEditor implements VideoMaker_PreWedding_
         frameLayout.setBackgroundResource(R.drawable.vb_rounded_border_tv);
         this.prewedding_handler.removeCallbacks(r0);
         this.prewedding_handler.postDelayed(r0, 2500);
+
+        //here4
         VideoMaker_PreWedding_MultiTouchListener multiTouchListener = getMultiTouchListener();
         final View view4 = findViewById;
 

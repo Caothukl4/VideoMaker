@@ -384,6 +384,7 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
                         @Override
                         public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
                             prewedding_imgPhotoEditor.getSource().setImageBitmap(resource);
+                            prewedding_imgPhotoEditor.getSource().setScaleType(ImageView.ScaleType.FIT_XY);
                         }
 
                         @Override
