@@ -891,7 +891,24 @@ public class MovieResuilt_Activity extends BaseSplitActivity implements View.OnC
         intent.setAction("android.intent.action.GET_CONTENT");
         startActivityForResult(intent, REQUEST_MUSIC);
     }
+    public void onMusicSelected(String name, String path) {
+        Log.d("pathms", path);
+        prewedding_musicPath = path;  // Lưu đường dẫn assets
+        setMusicFromAssets(prewedding_musicPath);
+    }
+    private void setMusicFromAssets(String assetPath) {
+        prewedding_musicPath = assetPath;
+        String packageName = getPackageName();
+        prewedding_mMusicUri = Uri.parse(assetPath);
 
+
+        if (prewedding_musicPath != null) {
+            // Gọi createVideo để cập nhật video với nhạc mới
+            createVideo(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType);
+        } else {
+            Log.e("MusicError", "Không thể sao chép file nhạc từ assets");
+        }
+    }
     public void onTypeMusic(int i) {
         getMusicData(i);
         setMusic(this.prewedding_mMusicUri);

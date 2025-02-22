@@ -291,9 +291,13 @@
     <string name="label_for_saving_successfully" translatable="false">Hooray!\nYour video is safely saved</string>
     <string name="text_for_saving_successfully" translatable="false">You can find it in your studio whenever you\'re ready to edit, share, or add it to your collections. Keep the creativity flowing! 🎬✨</string>
     <string name="label_go_to_home" translatable="false">Go Home</string>
-    
+
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="add_music">+ Add Music</string>
+    <string name="default_musics">Default Musics</string>
+    <string name="record">Record</string>
+    <string name="general">General</string>
 
 
 </resources>

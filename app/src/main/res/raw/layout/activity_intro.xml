@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/match_match"
+    android:background="#FE6F5D"
+    android:orientation="vertical">
+
+    <RelativeLayout
+        style="@style/match_match"
+        android:background="@drawable/img_bg_ob1"
+        android:layout_weight="1"
+        android:id="@+id/tvMain"
+        android:layout_height="0dp"
+        >
+
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/viewPager"
+            style="@style/match_match"
+            android:layout_above="@+id/bottomHeader" />
+
+
+        <com.slideshow.maker.features.widget.TextViewApp
+            android:id="@+id/tvSkip"
+            style="@style/wrap_wrap"
+            android:layout_alignParentEnd="true"
+            android:layout_marginTop="@dimen/_7sdp"
+            android:layout_marginEnd="@dimen/_7sdp"
+            android:background="@drawable/bg_border_skip"
+            android:gravity="center"
+            android:visibility="gone"
+            android:paddingHorizontal="@dimen/_10sdp"
+            android:paddingVertical="@dimen/_4sdp"
+            android:text="@string/label_skip"
+            android:textColor="#D9D9D9"
+            android:textSize="@dimen/_10sdp" />
+
+        <LinearLayout
+            android:id="@+id/bottomHeader"
+            style="@style/match_wrap"
+            android:layout_alignParentBottom="true"
+            android:orientation="vertical">
+
+            <FrameLayout
+                style="@style/match_wrap"
+                android:layout_gravity="center|bottom"
+                android:gravity="bottom"
+                android:paddingHorizontal="@dimen/_10sdp"
+                android:paddingBottom="@dimen/_10sdp">
+
+                <androidx.appcompat.widget.LinearLayoutCompat
+                    style="@style/match_wrap"
+                    android:layout_gravity="bottom"
+                    android:orientation="vertical">
+
+                    <com.slideshow.maker.features.widget.TextViewApp
+                        android:id="@+id/titleIntro"
+                        style="@style/match_wrap"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/_18sdp"
+                        android:textStyle="bold" />
+
+                    <com.slideshow.maker.features.widget.TextViewApp
+                        android:id="@+id/contentIntro"
+                        style="@style/match_wrap"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="@dimen/_4sdp"
+                        android:gravity="center"
+                        android:lines="2"
+                        android:minLines="2"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/_10sdp" />
+
+                    <RelativeLayout
+                        style="@style/match_wrap"
+                        android:layout_marginTop="@dimen/_10sdp">
+
+                        <com.zhpan.indicator.IndicatorView
+                            android:id="@+id/dotsIndicator"
+                            style="@style/wrap_wrap"
+                            android:layout_centerVertical="true"
+                            app:vpi_orientation="horizontal"
+                            app:vpi_slide_mode="worm"
+                            app:vpi_slider_checked_color="#FF8008"
+                            app:vpi_slider_normal_color="#C4C4D9 "
+                            app:vpi_slider_radius="@dimen/_10sdp"
+                            app:vpi_style="round_rect" />
+
+                        <com.slideshow.maker.features.widget.TextViewApp
+                            android:id="@+id/next"
+                            style="@style/text_wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:text="@string/label_next"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/_18sdp"
+                            android:textStyle="bold" />
+                    </RelativeLayout>
+                </androidx.appcompat.widget.LinearLayoutCompat>
+            </FrameLayout>
+
+
+        </LinearLayout>
+    </RelativeLayout>
+
+    <FrameLayout style="@style/match_wrap">
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/viewPagerAds"
+            style="@style/match_wrap" />
+    </FrameLayout>
+</LinearLayout>

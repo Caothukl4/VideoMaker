@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        tools:ignore="UselessParent">
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/btnBack"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="@dimen/_14sdp"
+            android:src="@drawable/ic_back_orange"
+            android:visibility="visible"
+            />
+
+        <LinearLayout
+            style="@style/match_match"
+            android:layout_height="?actionBarSize"
+            android:layout_gravity="center"
+            android:gravity="start">
+
+            <com.slideshow.maker.features.widget.TextViewApp
+                android:id="@+id/selected_album"
+                style="@style/text_wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="0dp"
+                android:layout_marginStart="?actionBarSize"
+                android:gravity="center"
+                android:text="@string/label_video_preview"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_15sdp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <com.slideshow.maker.features.widget.TextViewApp
+            android:id="@+id/btnFinish"
+            style="@style/text_wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_gravity="center"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:background="@drawable/bg_round_button_app"
+            android:gravity="center"
+            android:paddingHorizontal="@dimen/_12sdp"
+            android:paddingVertical="@dimen/_5sdp"
+            android:text="@string/str_saving_video"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_10sdp"
+            android:textStyle="bold" />
+    </RelativeLayout>
+</RelativeLayout>

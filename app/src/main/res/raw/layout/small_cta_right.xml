@@ -1,0 +1,102 @@
+<com.google.android.gms.ads.nativead.NativeAdView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/native_ad_view"
+    style="@style/match_wrap">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/ad_unit_content"
+        style="@style/match_wrap"
+        android:background="#CCCCCC">
+
+        <!-- Header and Icon Section -->
+        <LinearLayout
+            android:id="@+id/headerTop"
+            android:layout_width="260dp"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="@dimen/_8sdp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <!-- Ad Icon -->
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/ad_app_icon"
+                android:layout_width="@dimen/_40sdp"
+                android:layout_height="@dimen/_40sdp"
+                android:layout_marginEnd="@dimen/_5sdp"
+                android:adjustViewBounds="true"
+                android:scaleType="centerInside"
+                android:src="@color/colorPrimary" />
+
+            <!-- Ad Texts (Headline and Advertiser) -->
+            <LinearLayout
+                style="@style/match_match"
+                android:orientation="vertical"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="@dimen/_5sdp">
+<TextView
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:id="@+id/ad_body"
+    android:visibility="gone"/>
+                <TextView
+                    android:id="@+id/ad_headline"
+                    style="@style/match_wrap"
+                    android:ellipsize="end"
+                    android:includeFontPadding="true"
+                    android:maxLines="2"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_11sdp"
+                    android:textStyle="bold"
+                    tools:text="Test ADS" />
+
+                <TextView
+                    android:id="@+id/ad_advertiser"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:includeFontPadding="true"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_8sdp"
+                    android:textStyle="bold"
+                    tools:text="@string/label_loading_ads" />
+                <com.google.android.gms.ads.nativead.MediaView
+                    android:id="@+id/mediaView"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:visibility="gone"
+                    android:layout_marginVertical="@dimen/_5sdp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Floating Icon -->
+        <TextView
+            android:id="@+id/textView5"
+            android:layout_width="@dimen/_12sdp"
+            android:layout_height="@dimen/_12sdp"
+            android:background="@drawable/bg_ads"
+            android:padding="@dimen/_3sdp"
+            android:textAllCaps="true"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Call-to-Action Button -->
+        <Button
+            android:id="@+id/ad_call_to_action"
+            android:layout_width="@dimen/_85sdp"
+            android:layout_height="@dimen/_35sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:background="@drawable/bg_ads_new_ui"
+            android:gravity="center"
+            android:text="@string/label_install"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toEndOf="@id/headerTop"
+            app:layout_constraintTop_toTopOf="@id/headerTop" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.gms.ads.nativead.NativeAdView>

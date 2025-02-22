@@ -80,6 +80,9 @@
         tools:replace="android:allowBackup"
         tools:targetApi="31">
         <activity
+            android:name="com.slideshow.maker.Activitie.DefaultMusicActivity"
+            android:exported="false" />
+        <activity
             android:name="com.slideshow.maker.Activitie.AddMusicActivity"
             android:exported="false" />
         <activity
@@ -94,8 +97,7 @@
             android:value="@string/id_appmetriaca" />
         <meta-data
             android:name="com.facebook.sdk.ApplicationId"
-            android:value="1007945671198935"/>
-
+            android:value="1007945671198935" />
         <meta-data
             android:name="com.facebook.sdk.ClientToken"
             android:value="b03b95b14fb482bfb3398fc398369df5" />
