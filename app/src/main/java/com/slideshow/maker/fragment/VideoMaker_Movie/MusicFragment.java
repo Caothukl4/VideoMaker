@@ -1,7 +1,9 @@
 package com.slideshow.maker.fragment.VideoMaker_Movie;
 
 import android.annotation.SuppressLint;
+import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.DisplayMetrics;
 import android.view.Gravity;
@@ -23,6 +25,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
+import com.slideshow.maker.Activitie.AddMusicActivity;
 import com.slideshow.maker.adaper.ButtonAdapter;
 import com.triple.photo.video.maker.R;
 import com.slideshow.maker.adaper.MusicAdapter;
@@ -37,13 +40,13 @@ public class MusicFragment extends Fragment {
     private RecyclerView prewedding_recyclerMusic;
     private CardView prewedding_currentMusic;
     private TextView prewedding_currentMusicName;
-    private CardView prewedding_btnDefaultMusic;
+    private LinearLayout prewedding_btnDefaultMusic;
     private LinearLayout prewedding_musicList;
     private AlertDialog prewedding_select_music_dialog;
 
     public interface MusicFragmentListener {
         void onMyMusic();
-
+        void onMusicSelected(String name, String path);
         void onTypeMusic(int i);
     }
 
@@ -55,7 +58,7 @@ public class MusicFragment extends Fragment {
         View inflate = layoutInflater.inflate(R.layout.fragment_movie_music, viewGroup, false);
         this.prewedding_btnMyMusic = (CardView) inflate.findViewById(R.id.btnMyMusic);
         this.prewedding_btnMyMusicCheck = (ImageView) inflate.findViewById(R.id.imgUnChecked);
-        this.prewedding_btnDefaultMusic = (CardView) inflate.findViewById(R.id.btnDefaultMusic);
+        this.prewedding_btnDefaultMusic = (LinearLayout) inflate.findViewById(R.id.btnAddMusic);
         this.prewedding_currentMusic = (CardView) inflate.findViewById(R.id.currentMusic);
         this.prewedding_currentMusicName = (TextView) inflate.findViewById(R.id.currentMusicName);
         prewedding_recyclerMusic = inflate.findViewById(R.id.recyclerMusic);
@@ -63,53 +66,9 @@ public class MusicFragment extends Fragment {
 
 
         this.prewedding_btnDefaultMusic.setOnClickListener(new View.OnClickListener(){
-            public void onClick(View view) {
-
-                AlertDialog.Builder builder = new AlertDialog.Builder(getActivity(), android.R.style.Theme_DeviceDefault_NoActionBar_Fullscreen);
-                View dialogView = getLayoutInflater().inflate(R.layout.recycler_view_musics, null);
-                builder.setView(dialogView);
-                RecyclerView music_recycler_view = dialogView.findViewById(R.id.music_recyler_view);
-                RecyclerView recyclerView = dialogView.findViewById(R.id.recyclerViewHorizontal);
-
-
-
-
-                music_recycler_view.setLayoutManager(new LinearLayoutManager(getActivity(), RecyclerView.VERTICAL, false));
-                music_recycler_view.setAdapter(prewedding_adapter);
-
-
-
-                LinearLayout music_dialog_bar = dialogView.findViewById(R.id.music_dialog_bar);
-                ImageView close_music_dialog_btn = music_dialog_bar.findViewById(R.id.close_music_dialog_btn);
-                AlertDialog dialog = builder.create();
-                dialog.show();
-
-                DisplayMetrics displayMetrics = new DisplayMetrics();
-                getActivity().getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
-                int screenHeight = displayMetrics.heightPixels;
-                int dialogHeight = (int) (screenHeight * 0.7);
-
-                dialog.getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT, dialogHeight);
-                dialog.getWindow().setGravity(Gravity.BOTTOM);
-
-                prewedding_select_music_dialog = dialog;
-                close_music_dialog_btn.setOnClickListener(new View.OnClickListener() {
-                    public void onClick(View view) {
-                        dialog.dismiss();
-                    }
-                });
-                List<String> buttonTexts = Arrays.asList("All","Trending", "Love", "Birthday", "New Year","Chills","Ceremony");
-                // Khởi tạo Adapter và truyền callback
-                ButtonAdapter adapter = new ButtonAdapter(buttonTexts, position -> {
-                    prewedding_adapter.updateData(position); // Cập nhật dữ liệu của music adapter.
-                    music_recycler_view.scrollToPosition(0);
-                });
-                recyclerView.setAdapter(adapter);
-// Sử dụng LinearLayoutManager với hướng ngang
-                LinearLayoutManager layoutManager = new LinearLayoutManager(getActivity(), LinearLayoutManager.HORIZONTAL, false);
-                recyclerView.setLayoutManager(layoutManager);
-                prewedding_adapter.updateData(0); // Cập nhật dữ liệu của music adapter.
-                music_recycler_view.scrollToPosition(0);
+            public void onClick(View view){
+                Intent intent = new Intent(getActivity(), AddMusicActivity.class);
+                startActivityForResult(intent, 101);
             }
         });
 
@@ -126,6 +85,19 @@ public class MusicFragment extends Fragment {
             }
         });
         return inflate;
+    }
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode == 101 && resultCode == Activity.RESULT_OK) {
+            String selectedMusicName = data.getStringExtra("SELECTED_MUSIC_NAME");
+            String selectedMusicPath = data.getStringExtra("SELECTED_MUSIC_PATH");
+
+            if (selectedMusicName != null && selectedMusicPath != null && prewedding_listener != null) {
+                prewedding_listener.onMusicSelected(selectedMusicName, selectedMusicPath);
+            }
+        }
     }
 
     ArrayList prewedding_arrayList = new ArrayList();

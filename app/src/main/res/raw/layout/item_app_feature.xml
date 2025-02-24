@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:layout_marginBottom="6dp"
+    android:background="@color/tt_transparent">
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/featureIcon"
+        android:layout_width="@dimen/_70sdp"
+        android:layout_height="@dimen/_70sdp"
+        android:padding="@dimen/_20sdp"
+        android:background="@drawable/bg_app_feature"
+        android:scaleType="centerCrop"
+        android:layout_gravity="center_horizontal"
+        android:src="@drawable/ic_adjust" />
+
+    <com.slideshow.maker.features.widget.TextViewApp
+        android:id="@+id/featureName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Feature One"
+        android:textColor="@color/white"
+        android:layout_gravity="center_horizontal"
+        android:textAlignment="center"
+        android:background="@color/tt_transparent"
+        android:padding="10dp"
+        android:textSize="12dp"
+        android:textFontWeight="600"
+        />
+
+</LinearLayout>

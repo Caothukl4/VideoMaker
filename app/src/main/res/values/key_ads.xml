@@ -100,6 +100,9 @@
     <string name="AM_frame_selected_inter" translatable="false">ca-app-pub-9407055650066012/2018557622</string>//done
     <string name="AM_filter_selected_inter" translatable="false">ca-app-pub-9407055650066012/8311060275</string>//done
     <string name="AM_transition_selected_inter" translatable="false">ca-app-pub-9407055650066012/8997192651</string>//done
+    <string name="AM_default_music_native" translatable="false">ca-app-pub-9407055650066012/2288212441</string>//done
+    <string name="AM_category_music_inter" translatable="false">ca-app-pub-9407055650066012/7756161548</string>//done
+    <string name="AM_list_music_native" translatable="false">ca-app-pub-9407055650066012/2657470427</string>//done
 </resources>
 
 

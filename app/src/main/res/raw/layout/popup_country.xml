@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_margin="12.0dip"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_popup_country"
+    android:padding="10dp">
+
+    <TextView
+        android:id="@+id/tvGeneral"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="10dp"
+        android:text="General"
+        android:textSize="16sp"
+        android:layout_marginBottom="10.0dip"
+        android:textColor="@android:color/white"
+        android:background="@drawable/bg_btn_general"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:layout_marginBottom="10.0dip"
+        android:background="@drawable/bg_country"
+        android:orientation="horizontal">
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_margin="8.0dip"
+            android:src="@drawable/ic_india"/>
+        <TextView
+            android:id="@+id/tvIndia"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="10dp"
+            android:text="India"
+            android:textSize="16sp"/>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:layout_marginBottom="10.0dip"
+        android:background="@drawable/bg_country"
+        android:orientation="horizontal">
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_margin="8.0dip"
+            android:src="@drawable/ic_pakistan"/>
+        <TextView
+            android:id="@+id/tvPakistan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="10dp"
+            android:text="Pakistan"
+            android:textSize="16sp"/>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:background="@drawable/bg_country"
+        android:orientation="horizontal">
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_margin="8.0dip"
+            android:src="@drawable/ic_unitedkingdom"/>
+        <TextView
+            android:id="@+id/tvUSA"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="10dp"
+            android:text="United States"
+            android:textSize="16sp"/>
+    </LinearLayout>
+</LinearLayout>

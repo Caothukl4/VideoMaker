@@ -17,8 +17,7 @@
     <FrameLayout
         android:id="@+id/item_music"
         android:layout_width="fill_parent"
-        android:layout_height="fill_parent"
-        android:background="@drawable/unselected_music">
+        android:layout_height="fill_parent">
 
         <ImageView
             android:id="@+id/ic_music"
@@ -38,12 +37,16 @@
             android:layout_marginStart="@dimen/_35sdp"
             android:textColor="@color/black"
             android:text="@string/item_music" />
-
-        <ImageView
+        <de.hdodenhof.circleimageview.CircleImageView
+            android:layout_width="24.0dip"
+            android:layout_height="24.0dip"
+            android:src="@color/white"
+            android:layout_gravity="end|center_vertical"
+            android:layout_marginEnd="@dimen/_10sdp"/>
+        <de.hdodenhof.circleimageview.CircleImageView
             android:id="@+id/music_playbtn"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:src="@drawable/ic_playbtn_unselected"
+            android:layout_width="24.0dip"
+            android:layout_height="24.0dip"
             android:layout_gravity="end|center_vertical"
             android:layout_marginEnd="@dimen/_10sdp"/>
 
