@@ -37,6 +37,12 @@ import com.library.ads.code.admanager.InterAdManager;
 
 import androidx.annotation.NonNull;
 import androidx.viewpager.widget.ViewPager;
+import androidx.work.Data;
+import androidx.work.ExistingPeriodicWorkPolicy;
+import androidx.work.OneTimeWorkRequest;
+import androidx.work.PeriodicWorkRequest;
+import androidx.work.WorkManager;
+import androidx.work.WorkRequest;
 
 import com.arthenica.ffmpegkit.ReturnCode;
 import com.bumptech.glide.Glide;
@@ -73,6 +79,7 @@ import com.slideshow.maker.base.WorkingManager;
 import com.slideshow.maker.dialog.PhotoDiscardDialog;
 import com.slideshow.maker.eventbus.EventBusData;
 import com.slideshow.maker.eventbus.RxBus;
+import com.slideshow.maker.features.reminder.ReminderWorker;
 import com.slideshow.maker.features.widget.EditTextApp;
 import com.slideshow.maker.features.widget.TextViewApp;
 import com.slideshow.maker.fragment.VideoMaker_Movie.DurationFragment;
@@ -125,6 +132,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
+import java.util.concurrent.TimeUnit;
 
 import com.arthenica.ffmpegkit.FFmpegKit;
 import com.arthenica.ffmpegkit.FFmpegSession;
@@ -223,6 +231,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         progressDialog2.setMessage("Loading...");
         this.prewedding_progressDialog.setCanceledOnTouchOutside(false);
         initView();
+
         this.prewedding_btnPlayPause.prewedding_setPlayPauseListener(new PlayPauseView.PlayPauseListener() {
             public void play() {
                 MovieActivity.this.onResumeVideo();
@@ -324,10 +333,23 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 }
             });
         }
+        Data data = new Data.Builder()
+                .putString("reminder_type", "edit_video")
+                .build();
+
+        initReminder(data);
     }
 
 
-
+    private void initReminder(Data data) {
+        WorkManager.getInstance(this).cancelAllWorkByTag("case1");
+//        WorkManager.getInstance(this).cancelUniqueWork("video_edit_remindera");
+        PeriodicWorkRequest reminderWork = new PeriodicWorkRequest.Builder(ReminderWorker.class, 15, TimeUnit.MINUTES)
+                .setInputData(data)
+                .build();
+        Log.d("MovieActivity", "ReminderWorker has been scheduled!");
+        WorkManager.getInstance(this).enqueueUniquePeriodicWork("video_edit_reminder_editing", ExistingPeriodicWorkPolicy.UPDATE,reminderWork);
+    }
     private void preloadNativeAds(){
         NativeAdManager_preloadLiveData.INSTANCE.preloadAd(this, adUnitIdsPre, new AdLoad_NativeCallback() {
             @Override
@@ -1089,6 +1111,10 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 photoMoviePlayer.prewedding_pause();
             }
             saveVideo();
+//            WorkManager.getInstance(this).cancelAllWork();
+            WorkManager.getInstance(this).cancelUniqueWork("video_edit_reminder");
+            WorkManager.getInstance(this).cancelUniqueWork("video_edit_reminder_editing");
+
         } else if (id == R.id.gl_texture) {
             this.prewedding_handler.removeCallbacks(this.alphaRunnable);
             this.prewedding_controlContainer.setAlpha(1.0f);

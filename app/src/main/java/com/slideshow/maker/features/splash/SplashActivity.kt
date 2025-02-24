@@ -6,12 +6,17 @@ package com.slideshow.maker.features.splash
 //import com.vungle.ads.VungleAds
 //import com.vungle.ads.VungleError
 
+import android.Manifest
 import android.annotation.SuppressLint
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import android.widget.Toast
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import com.facebook.appevents.AppEventsLogger
 import com.google.android.gms.ads.AdValue
 import com.google.android.gms.ads.AdView
@@ -24,33 +29,30 @@ import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.find_re
 import com.library.ads.code.admanager.AdLoad_BannerCallback
 import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.BannerAdManager
-import com.library.ads.code.admanager.NativeAdManager
 import com.library.ads.code.admanager_livedata.NativeAdManager_preloadLiveData
 import com.slideshow.maker.AudienceNetworkInitializeHelper
 import com.slideshow.maker.VideoMakerApp
 import com.slideshow.maker.ads.AdMobManage
 import com.slideshow.maker.ads.AdsConsentManager
 import com.slideshow.maker.ads.AppOpenController
-
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.base.viewmodel.NoneViewModel
 import com.slideshow.maker.features.home.HomeActivityV2
 import com.slideshow.maker.features.intro.AdsIntroUtils
 import com.slideshow.maker.features.intro.IntroActivity
 import com.slideshow.maker.features.language.LanguageActivity
+import com.slideshow.maker.local.SplashActivity
 import com.slideshow.maker.storage.data.StorageLocal
 import com.slideshow.maker.utils.KeyUtils
 import com.triple.photo.video.maker.BuildConfig
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ActivitySplashBinding
-import io.reactivex.rxjava3.disposables.Disposable
-
 
 
 @SuppressLint("CustomSplashScreen")
 class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
     private var isAlive = true
-
+    val NOTIFICATION_PERMISSION_CODE: Int = 1001
     override fun initData() {
         Handler(Looper.getMainLooper()).postDelayed({
             AdsConsentManager.getInstance()
@@ -58,7 +60,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                     override fun reloadAds(canRequestAds: Boolean) {
                         initDataX()
                     }
-
                     override fun onDismiss() {
                         initDataX()
                     }
@@ -67,11 +68,45 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
 
     }
 
-
+    fun requestPermission(){
+        Log.d("PermissionCheck", "Checking Android version: ${Build.VERSION.SDK_INT}")
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            Log.d("PermissionCheck", "Requesting notification permission")
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(
+                    this,
+                    arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+                    NOTIFICATION_PERMISSION_CODE
+                )
+            } else {
+                Log.d("PermissionCheck", "Permission already granted")
+            }
+        } else {
+            Log.d("PermissionCheck", "Android version < 13, no need to request permission")
+        }
+    }
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == NOTIFICATION_PERMISSION_CODE) {
+            if (grantResults.size > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                // Người dùng đã cấp quyền
+                Log.d("Spash", "Notification permission granted!")
+            } else {
+                // Người dùng từ chối quyền
+                Log.d("Spash", "Notification permission denied!")
+            }
+        }
+    }
     @SuppressLint("Range")
     fun initDataX() {
         KeyUtils.printHashKey(this)
         AdMobManage.getInstance().onDestroy()
+        requestPermission()
         AudienceNetworkInitializeHelper.initialize(applicationContext, BuildConfig.DEBUG)
         FbRemoteConfig_v2.requestRemoteConfig {
             AppOpenController.getInstance().init(VideoMakerApp.getInstance())
@@ -81,7 +116,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
             )
             this@SplashActivity.runOnUiThread {
                 AppOpenController.getInstance().init(VideoMakerApp.getInstance())
-
                 if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.SPLASHBANNER).isOn) {
                     var bannerids = getString(R.string.key_ads_banner_splash)
 

@@ -1,27 +1,24 @@
 package com.slideshow.maker.features.home
 
 import android.annotation.SuppressLint
-import android.app.Activity
 import android.app.AlertDialog
-import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
-import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Observer
-import androidx.viewbinding.ViewBinding
+import androidx.work.Data
+import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.PeriodicWorkRequest
+import androidx.work.PeriodicWorkRequestBuilder
+import androidx.work.WorkManager
 import com.google.android.gms.ads.AdValue
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.nativead.NativeAd
 import com.google.android.play.core.review.ReviewManagerFactory
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
-import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.findKeyConfig
 import com.karumi.dexter.Dexter
 import com.karumi.dexter.MultiplePermissionsReport
 import com.karumi.dexter.PermissionToken
@@ -32,7 +29,6 @@ import com.library.ads.code.admanager.NativeAdManager
 import com.library.ads.code.admanager_livedata.NativeAdManager_preloadLiveData
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
 import com.slideshow.maker.ads.natip.NativeVideoCreationView
-
 import com.slideshow.maker.ads.popup.PopupManage
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.dialog.LoadingDialogAppV2
@@ -43,6 +39,7 @@ import com.slideshow.maker.eventbus.RxBus
 import com.slideshow.maker.ex.pushBundle
 import com.slideshow.maker.features.home.adapter.RecentProjectImageAdapter
 import com.slideshow.maker.features.project.MyProjectActivity
+import com.slideshow.maker.features.reminder.ReminderWorker
 import com.slideshow.maker.features.setting.SettingActivity
 import com.slideshow.maker.features.video.FinalVideoActivity
 import com.slideshow.maker.helper.ImagePickerHelper
@@ -52,10 +49,9 @@ import com.slideshow.maker.model.AppFeatureModel
 import com.slideshow.maker.model.VideoModel
 import com.slideshow.maker.remotev2.Config_ad
 import com.slideshow.maker.storage.VideoStoreManager
-import com.slideshow.maker.storage.data.StorageLocal
 import com.triple.photo.video.maker.R
-import com.triple.photo.video.maker.databinding.ActivityHomeBinding
 import com.triple.photo.video.maker.databinding.ActivityHomeV2Binding
+import java.util.concurrent.TimeUnit
 
 
 class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
@@ -96,6 +92,15 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
         "android.permission.READ_EXTERNAL_STORAGE", "android.permission.WRITE_EXTERNAL_STORAGE"
     )
 
+    private fun initReminder(data:Data) {
+//        WorkManager.getInstance(this).cancelUniqueWork("video_edit_reminder_editing")
+        val reminderWork: PeriodicWorkRequest = PeriodicWorkRequestBuilder<ReminderWorker>(15, TimeUnit.MINUTES)
+            .setInputData(data)
+            .addTag("case1")
+            .build()
+        Log.d("SplashActivity", "ReminderWorker has been scheduled!")
+        WorkManager.getInstance(this).enqueueUniquePeriodicWork("video_edit_reminder",ExistingPeriodicWorkPolicy.UPDATE,reminderWork)
+    }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -146,6 +151,10 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
 
 
     override fun initData() {
+        var data: Data = Data.Builder()
+            .putString("reminder_type", "open_app")
+            .build()
+        initReminder(data)
         initAdapter()
     }
 
