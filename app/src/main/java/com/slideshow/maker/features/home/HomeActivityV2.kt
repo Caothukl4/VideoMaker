@@ -124,9 +124,11 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                     nativeAdProperties,
                     adUnitIdsNative, object : AdLoad_NativeCallback {
                         override fun onAdFailedToLoad(loadAdError: LoadAdError) {
+
                         }
 
                         override fun onAdLoaded() {
+
                         }
 
                         override fun onPaidEvent(adValue: AdValue, s: String, nativeAd: NativeAd) {
