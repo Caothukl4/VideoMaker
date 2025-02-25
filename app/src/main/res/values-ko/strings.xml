@@ -181,12 +181,14 @@
         <item>비디오 제작자가 되세요</item>
         <item>많은 생동감 있는 비디오 만들기</item>
         <item>다양하고 생동감 있는 소리</item>
+        <item>다양한 생동감 넘치는 사운드</item>
     </string-array>
 
     <string-array name="content_intro">
         <item>사진만으로 멋진 비디오를 손쉽게 제작할 수 있습니다.</item>
         <item>매력적인 효과와 아름다운 배경으로 비디오를 향상시키며 부드럽고 생동감 있는 움직임을 보장합니다.</item>
         <item>비디오 스타일에 완벽하게 어울리는 멜로디를 개인화하세요.</item>
+        <item>비디오 스타일에 완벽하게 어울리는 멜로디 선택을 맞춤 설정하세요.</item>
     </string-array>
 
     <string name="facebook_success">페이스북 이벤트 성공.</string>

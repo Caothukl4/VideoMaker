@@ -183,12 +183,14 @@
         <item>Jadilah pembuat video</item>
         <item>Buat banyak video yang hidup</item>
         <item>Suara yang beragam dan hidup</item>
+        <item>Suara yang beragam dan hidup</item>
     </string-array>
 
     <string-array name="content_intro">
         <item>Dengan foto yang tersedia, Anda dapat dengan mudah membuat video menakjubkan dengan tangan Anda sendiri</item>
         <item>Perbaiki video Anda dengan efek menarik dan latar belakang yang indah, memastikan gerakan yang halus dan hidup</item>
         <item>Personalisasi pilihan melodi Anda yang sempurna untuk melengkapi gaya video Anda.</item>
+        <item>Personalisasikan pilihan melodi Anda agar sempurna melengkapi gaya video Anda.</item>
     </string-array>
 
     <string name="facebook_success">Event Facebook berhasil dikirim.</string>

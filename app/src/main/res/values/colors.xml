@@ -12,6 +12,7 @@
     <color name="bg_color_app_dark">#0F0C29</color>
     <color name="unselected_color">#7d7d7d</color>
     <color name="darkappcolor">#292929</color>
+    <color name="tt_transparent">#00000000</color>
     <color name="colorPrimary">#FF8008</color>
     <color name="colorPrimaryhh">#FF6452</color>
     <color name="tab_indicator_dark">#6F6F70</color>

@@ -7,6 +7,7 @@ pluginManagement {
         flatDir {
             dirs 'lib'
         }
+        jcenter()
     }
 }
 dependencyResolutionManagement {
@@ -17,20 +18,18 @@ dependencyResolutionManagement {
         flatDir {
             dirs 'lib'
         }
+        jcenter()
+        maven { url 'https://jitpack.io' }
         maven { url 'https://maven.google.com' }
-//        maven { url "https://artifactory.appodeal.com/appodeal" }
-
         maven {
             url = uri("https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea")
         }
         maven {
             url = uri("https://artifact.bytedance.com/repository/pangle/")
         }
-        maven { url 'https://jitpack.io' }
-
-        maven { url "https://repo.premiumads.net/artifactory/mobile-ads-sdk/"}
-
-
+        maven {
+            url = uri("https://android-sdk.is.com/")
+        }
     }
 }
 rootProject.name = "Photo Video Maker With Music"

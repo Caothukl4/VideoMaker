@@ -29,7 +29,7 @@ public class ReminderWorker extends Worker {
     @NonNull
     @Override
     public Result doWork() {
-        setForegroundAsync(getForegroundInfo());
+//        setForegroundAsync(getForegroundInfo());
         String reminderType = getInputData().getString("reminder_type");
         String message = getReminderMessage(reminderType);
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||

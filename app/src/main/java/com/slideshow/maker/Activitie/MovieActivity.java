@@ -358,19 +358,19 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 .putString("reminder_type", "edit_video")
                 .build();
 
-        initReminder(data);
+//        initReminder(data);
     }
 
 
-    private void initReminder(Data data) {
-        WorkManager.getInstance(this).cancelAllWorkByTag("case1");
-//        WorkManager.getInstance(this).cancelUniqueWork("video_edit_remindera");
-        PeriodicWorkRequest reminderWork = new PeriodicWorkRequest.Builder(ReminderWorker.class, 15, TimeUnit.MINUTES)
-                .setInputData(data)
-                .build();
-        Log.d("MovieActivity", "ReminderWorker has been scheduled!");
-        WorkManager.getInstance(this).enqueueUniquePeriodicWork("video_edit_reminder_editing", ExistingPeriodicWorkPolicy.UPDATE,reminderWork);
-    }
+//    private void initReminder(Data data) {
+//        WorkManager.getInstance(this).cancelAllWorkByTag("case1");
+////        WorkManager.getInstance(this).cancelUniqueWork("video_edit_remindera");
+//        PeriodicWorkRequest reminderWork = new PeriodicWorkRequest.Builder(ReminderWorker.class, 15, TimeUnit.MINUTES)
+//                .setInputData(data)
+//                .build();
+//        Log.d("MovieActivity", "ReminderWorker has been scheduled!");
+//        WorkManager.getInstance(this).enqueueUniquePeriodicWork("video_edit_reminder_editing", ExistingPeriodicWorkPolicy.UPDATE,reminderWork);
+//    }
     private void preloadNativeAds(){
         NativeAdManager_preloadLiveData.INSTANCE.preloadAd(this, adUnitIdsPre, new AdLoad_NativeCallback() {
             @Override

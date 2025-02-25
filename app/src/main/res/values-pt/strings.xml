@@ -183,12 +183,14 @@
         <item>Torne-se um criador de vídeos</item>
         <item>Faça muitos vídeos vibrantes</item>
         <item>Sonoridades diversas e vibrantes</item>
+        <item>Diverse and vibrant sounds</item>
     </string-array>
 
     <string-array name="content_intro">
         <item>Com apenas as fotos disponíveis, você pode criar facilmente um vídeo deslumbrante com suas próprias mãos</item>
         <item>Melhore seus vídeos com efeitos cativantes e fundos bonitos, garantindo um movimento suave e vibrante</item>
         <item>Personalize suas escolhas de melodia que complementam perfeitamente o estilo dos seus vídeos.</item>
+        <item>Personalize your melody choices that perfectly complement the style of your videos.</item>
     </string-array>
 
     <string name="facebook_success">Envio de evento para o Facebook com sucesso.</string>

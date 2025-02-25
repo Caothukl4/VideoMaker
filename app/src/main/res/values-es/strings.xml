@@ -179,12 +179,14 @@
         <item>Conviértete en creador de videos</item>
         <item>Crea muchos videos vivos</item>
         <item>Sonidos diversos y vibrantes</item>
+        <item>Sonidos diversos y vibrantes</item>
     </string-array>
 
     <string-array name="content_intro">
         <item>Con solo las fotos disponibles, puedes crear fácilmente un video impresionante con tus propias manos</item>
         <item>Mejora tus videos con efectos cautivadores y fondos hermosos, asegurando un movimiento suave y vibrante</item>
         <item>Personaliza tus opciones de melodía que complementen perfectamente el estilo de tus videos.</item>
+        <item>Personaliza tus elecciones de melodía para complementar perfectamente el estilo de tus videos.</item>
     </string-array>
 
     <string name="facebook_success">Evento de Facebook enviado con éxito.</string>
