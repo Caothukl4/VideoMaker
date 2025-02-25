@@ -22,7 +22,9 @@ import com.library.ads.code.admanager_livedata.NativeAdManager_preloadLiveData;
 import com.slideshow.maker.Activitie.MovieActivity;
 import com.slideshow.maker.Activitie.ResultActivity;
 import com.slideshow.maker.VideoMakerApp;
+import com.slideshow.maker.analyze.FirebaseLogAnalyze;
 import com.slideshow.maker.remotev2.Config_ad;
+import com.slideshow.maker.utils.Contants;
 import com.triple.photo.video.maker.R;
 
 import java.util.ArrayList;
@@ -88,6 +90,7 @@ public class PhotoDiscardDialog extends Dialog {
         this.prewedding_tvDiscard.setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {
                 //refix
+                FirebaseLogAnalyze.logEvent(getContext(), Contants.VIDEO_PREVIEW,Contants.KEY_VIDEO_PREVIEW_POP_UP_DISCARD);
                 PhotoDiscardDialog.this.dismiss();
                 PhotoDiscardDialog.this.prewedding_context.finish();
                 events.setValue(true);
@@ -102,6 +105,7 @@ public class PhotoDiscardDialog extends Dialog {
         });
         this.prewedding_tvKeep.setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {
+                FirebaseLogAnalyze.logEvent(getContext(), Contants.VIDEO_PREVIEW,Contants.KEY_VIDEO_PREVIEW_POP_UP_STAY);
                 PhotoDiscardDialog.this.dismiss();
             }
         });

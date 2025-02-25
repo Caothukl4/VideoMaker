@@ -25,7 +25,7 @@
                 <RelativeLayout
                     android:id="@+id/rl1"
                     android:layout_width="match_parent"
-                    android:layout_height="56.0dip"
+                    android:layout_height="60.0dip"
                     android:background="@color/colorBlack">
 
                     <include
@@ -52,12 +52,12 @@
                     <com.slideshow.maker.viewsvideo.VideoMaker_radioview.VideoMaker_RatioFrameLayout
                         android:id="@+id/videoContainer"
                         android:layout_width="match_parent"
-                        android:layout_height="0dp"
+                        android:layout_height="wrap_content"
                         android:layout_gravity="center"
                         android:layout_weight="1"
                         app:datumRatio="datumWidth"
                         app:heightRatio="1"
-
+                        android:paddingBottom="50dp"
                         app:widthRatio="1">
                         <com.slideshow.video.render.GLTextureView
                             android:id="@+id/gl_texture"

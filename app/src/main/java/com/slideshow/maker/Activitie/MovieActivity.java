@@ -75,6 +75,7 @@ import com.slideshow.maker.adaper.ViewPagerAdapter;
 import com.slideshow.maker.ads.AdsAppListener;
 import com.slideshow.maker.ads.natip.NativeVideoCreationView;
 import com.slideshow.maker.ads.reward.RewardManage;
+import com.slideshow.maker.analyze.FirebaseLogAnalyze;
 import com.slideshow.maker.base.WorkingManager;
 import com.slideshow.maker.dialog.PhotoDiscardDialog;
 import com.slideshow.maker.eventbus.EventBusData;
@@ -96,6 +97,7 @@ import com.slideshow.maker.model.VideoModel;
 import com.slideshow.maker.remote.FbRemoteConfig;
 import com.slideshow.maker.remotev2.Config_ad;
 import com.slideshow.maker.storage.VideoStoreManager;
+import com.slideshow.maker.utils.Contants;
 import com.slideshow.maker.utils.EmptyUtils;
 import com.slideshow.maker.utils.FileUtils;
 import com.slideshow.maker.utils.GlideUtil;
@@ -231,7 +233,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         progressDialog2.setMessage("Loading...");
         this.prewedding_progressDialog.setCanceledOnTouchOutside(false);
         initView();
-
+        this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 9.0f, 12.0f);
         this.prewedding_btnPlayPause.prewedding_setPlayPauseListener(new PlayPauseView.PlayPauseListener() {
             public void play() {
                 MovieActivity.this.onResumeVideo();
@@ -691,6 +693,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             });
 
             binding.createNameVideo.saveVideoWithName.setOnClickListener(v -> {
+                FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.SAVE_VIDEO,Contants.KEY_VIDEO_NAME_CLICK_SAVE_VIDEO);
                 textViewApp.setVisibility(View.GONE);
                 String nameVideo = Objects.requireNonNull(edName.getText()).toString();
                 if (EmptyUtils.isNotEmpty(nameVideo)) {
@@ -713,6 +716,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             });
 
             binding.createNameVideo.cancelDialogSaveVideoBtn.setOnClickListener(v -> {
+                FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.SAVE_VIDEO,Contants.KEY_VIDEO_NAME_CLICK_DISCARD);
                 createdNameVideoLayoutpa.setVisibility(View.GONE);
                 binding.createNameVideo.edName.setText("");
                 findViewById(R.id.btnBack).setEnabled(true);
@@ -1122,10 +1126,12 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     public void onClick(View view) {
         int id = view.getId();
         if (id == R.id.btnBack) {
+            FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.VIDEO_PREVIEW,Contants.KEY_VIDEO_PREVIEW_BACK);
             onBackPressed();
         } else if (id == R.id.btnFinish) {
 //            openActivity(MovieResuilt_Activity.class);
 //            gotoResuiltActivity();
+            FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.VIDEO_PREVIEW,Contants.KEY_VIDEO_PREVIEW_SAVE);
 
             PhotoMoviePlayer photoMoviePlayer = this.prewedding_mPhotoMoviePlayer;
             if (photoMoviePlayer != null) {

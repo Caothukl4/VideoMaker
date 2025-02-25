@@ -39,7 +39,7 @@ public class RatioFragment extends Fragment implements View.OnClickListener {
         this.prewedding_border3 = inflate.findViewById(R.id.border_3);
         this.prewedding_border4 = inflate.findViewById(R.id.border_4);
         this.prewedding_border5 = inflate.findViewById(R.id.border_5);
-        prewedding_setBorder(0);
+        prewedding_setBorder(1);
         return inflate;
     }
 

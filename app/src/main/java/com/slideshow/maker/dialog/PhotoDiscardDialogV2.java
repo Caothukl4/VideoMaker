@@ -20,8 +20,10 @@ import com.library.ads.code.admanager.NativeAdManager;
 import com.library.ads.code.admanager_livedata.NativeAdManager_preloadLiveData;
 import com.slideshow.maker.Activitie.MovieActivity;
 import com.slideshow.maker.Activitie.ResultActivity;
+import com.slideshow.maker.analyze.FirebaseLogAnalyze;
 import com.slideshow.maker.imagepickerlib.ui.imagepicker.ImagePickerActivity;
 import com.slideshow.maker.remotev2.Config_ad;
+import com.slideshow.maker.utils.Contants;
 import com.triple.photo.video.maker.R;
 
 import java.util.ArrayList;
@@ -80,6 +82,9 @@ public class PhotoDiscardDialogV2 extends Dialog {
     private void prewedding_addEvents() {
         this.prewedding_tvDiscard.setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {
+                if(PhotoDiscardDialogV2.this.prewedding_context instanceof ImagePickerActivity){
+                    FirebaseLogAnalyze.logEvent(getContext(), Contants.MEDIA,Contants.KEY_MEDIA_POP_UP_DISCARD);
+                }
                 PhotoDiscardDialogV2.this.dismiss();
 //                PhotoDiscardDialogV2.this.prewedding_context.onBackPressed();
                 PhotoDiscardDialogV2.this.prewedding_context.finish();
@@ -92,6 +97,7 @@ public class PhotoDiscardDialogV2 extends Dialog {
 
                 }
                 if (PhotoDiscardDialogV2.this.prewedding_context instanceof ImagePickerActivity) {
+
                     ((ImagePickerActivity) PhotoDiscardDialogV2.this.prewedding_context).handleBackPress();
                 }
 
@@ -99,6 +105,9 @@ public class PhotoDiscardDialogV2 extends Dialog {
         });
         this.prewedding_tvKeep.setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {
+                if(PhotoDiscardDialogV2.this.prewedding_context instanceof ImagePickerActivity){
+                    FirebaseLogAnalyze.logEvent(getContext(), Contants.MEDIA,Contants.KEY_MEDIA_POP_UP_STAY);
+                }
                 PhotoDiscardDialogV2.this.dismiss();
             }
         });

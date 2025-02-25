@@ -48,10 +48,12 @@ import com.library.ads.code.admanager.AdLoad_BannerCallback;
 import com.library.ads.code.admanager.BannerAdManager;
 import com.slideshow.maker.Activitie.BaseSplitActivity;
 import com.slideshow.maker.Activitie.SelectedPhotoActivity;
+import com.slideshow.maker.analyze.FirebaseLogAnalyze;
 import com.slideshow.maker.dialog.PhotoDiscardDialogV2;
 import com.slideshow.maker.helper.ColorFilterGenerator;
 import com.slideshow.maker.model.FrameItem;
 import com.slideshow.maker.remote.FbRemoteConfig;
+import com.slideshow.maker.utils.Contants;
 import com.slideshow.maker.viewsvideo.VideoMaker_RoundViewDelegate;
 import com.slideshow.videomaker._utils.VideoMaker_PreWedding_BitmapProcess;
 import com.slideshow.videomaker._utils.VideoMaker_PreWedding_ViewAnimation;
@@ -438,7 +440,7 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
                     }
                 case R.id.btnBackPhoto:
                     try {
-//                        onBackPressed();
+                        FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.EDIT_IMAGE,Contants.KEY_EDIT_IMAGE_BACK);
                         PhotoDiscardDialogV2 photoDiscardDialog = new PhotoDiscardDialogV2(VideoMaker_PreWedding_EditPhotoActivity.this);
                         Objects.requireNonNull(photoDiscardDialog.getWindow()).setBackgroundDrawable(new ColorDrawable(0));
                         photoDiscardDialog.setCancelable(false);
@@ -451,6 +453,7 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
                 default:
                     switch (id) {
                         case R.id.btnFinishPhoto:
+                            FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.EDIT_IMAGE,Contants.KEY_EDIT_IMAGE_DONE);
                             prewedding_savePhoto();
                             return;
                         case R.id.btnRedo:

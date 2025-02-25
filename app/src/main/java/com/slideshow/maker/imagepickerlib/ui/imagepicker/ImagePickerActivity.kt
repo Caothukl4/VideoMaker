@@ -35,7 +35,7 @@ import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.library.ads.code.admanager.AdLoad_BannerCallback
 import com.library.ads.code.admanager.BannerAdManager
-import com.slideshow.maker.dialog.LoadingDialogAppV2
+import com.slideshow.maker.analyze.FirebaseLogAnalyze
 import com.slideshow.maker.dialog.PhotoDiscardDialogV2
 import com.slideshow.maker.imagepickerlib.helper.Constants
 import com.slideshow.maker.imagepickerlib.helper.DeviceHelper
@@ -53,6 +53,7 @@ import com.slideshow.maker.imagepickerlib.model.ImagePickerConfig
 import com.slideshow.maker.imagepickerlib.model.StatusBarContent
 import com.slideshow.maker.imagepickerlib.ui.camera.CameraModule
 import com.slideshow.maker.imagepickerlib.ui.camera.OnImageReadyListener
+import com.slideshow.maker.utils.Contants
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ImagepickerActivityImagepickerBinding
 
@@ -68,6 +69,11 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
 
     private val backClickListener = View.OnClickListener {
         //confirm before back
+        FirebaseLogAnalyze.logEvent(
+            applicationContext,
+            Contants.MEDIA,
+            Contants.KEY_MEDIA_CLICK_BACK
+        )
         val photoDiscardDialog =
             PhotoDiscardDialogV2(this)
         photoDiscardDialog.window?.setBackgroundDrawable(ColorDrawable(0))
@@ -313,7 +319,11 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
 
     private fun onDone() {
 
-
+        FirebaseLogAnalyze.logEvent(
+            applicationContext,
+            Contants.MEDIA,
+            Contants.KEY_MEDIA_CLICK_NEXT
+        )
         val selectedImages = viewModel.selectedImages.value
         finishPickImages(selectedImages ?: arrayListOf())
         finish()

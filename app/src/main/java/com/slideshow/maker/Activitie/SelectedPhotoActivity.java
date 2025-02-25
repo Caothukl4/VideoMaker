@@ -31,6 +31,7 @@ import com.library.ads.code.admanager.AdShow_InterstitialCallback;
 import com.library.ads.code.admanager.InterAdManager;
 import com.slideshow.maker.adaper.PhotoAdapter;
 import com.slideshow.maker.ads.natip.NativeVideoCreationView;
+import com.slideshow.maker.analyze.FirebaseLogAnalyze;
 import com.slideshow.maker.base.BaseActivity;
 import com.slideshow.maker.base.viewmodel.NoneViewModel;
 import com.slideshow.maker.dialog.LoadingDialogAppV2;
@@ -42,6 +43,7 @@ import com.slideshow.maker.helper.JvmImagePickerCallback;
 import com.slideshow.maker.listener.itemClickListener;
 import com.slideshow.maker.model.VideoMaker_Photo;
 import com.slideshow.maker.remote.FbRemoteConfig;
+import com.slideshow.maker.utils.Contants;
 import com.slideshow.maker.viewsvideo.VideoMaker_RoundRectView;
 import com.slideshow.videomaker.activity.VideoMaker_PreWedding_EditPhotoActivity;
 import com.bumptech.glide.Glide;
@@ -140,6 +142,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
         prewedding_addRecyclerView();
         initDataPhotos();
         findViewById(R.id.back).setOnClickListener(v -> {
+            FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.SELECT_IMAGE,Contants.KEY_SELECT_IMAGE_CLICK_BACK);
             PhotoDiscardDialogV2 photoDiscardDialog = new PhotoDiscardDialogV2(SelectedPhotoActivity.this);
             Objects.requireNonNull(photoDiscardDialog.getWindow()).setBackgroundDrawable(new ColorDrawable(0));
             photoDiscardDialog.setCancelable(false);
@@ -150,6 +153,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
         });
 
         findViewById(R.id.btnNext).setOnClickListener(v -> {
+            FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.SELECT_IMAGE,Contants.KEY_SELECT_IMAGE_NEXT);
             show_popUp_before_OnScreen();
             //
         });
@@ -324,6 +328,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
     public void onClick(View view) {
         switch (view.getId()) {
             case R.id.btnEditPhoto:
+                FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.SELECT_IMAGE,Contants.KEY_SELECT_IMAGE_EDIT);
                 prewedding_gotoPhotoEditor();
                 return;
 

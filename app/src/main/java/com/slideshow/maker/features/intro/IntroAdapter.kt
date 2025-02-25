@@ -8,6 +8,7 @@ import android.widget.TextView
 import androidx.constraintlayout.widget.ConstraintLayout
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
+import com.slideshow.maker.analyze.FirebaseLogAnalyze
 import com.slideshow.maker.base.adapter.BaseRecyclerViewAdapter
 import com.slideshow.maker.model.SliderItem
 import com.slideshow.maker.utils.GlideUtil

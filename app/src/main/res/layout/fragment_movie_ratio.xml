@@ -17,7 +17,29 @@
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:orientation="horizontal">
+            <androidx.cardview.widget.CardView
+                android:id="@+id/btn916"
+                android:layout_width="74.0dip"
+                android:layout_height="74.0dip"
+                android:layout_marginLeft="4.0dip"
+                android:layout_marginTop="8.0dip"
+                android:layout_marginRight="4.0dip"
+                android:layout_marginBottom="8.0dip"
+                android:background="?selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="0dp"
+                app:cardElevation="0dp"
+                app:cardUseCompatPadding="false">
 
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/border_2"
+                    style="@style/match_match"
+                    android:layout_gravity="center"
+                    android:src="@drawable/bg_vb_ic_916" />
+
+            </androidx.cardview.widget.CardView>
             <androidx.cardview.widget.CardView
                 android:id="@+id/btn_square"
                 android:layout_width="74.0dip"
@@ -42,29 +64,7 @@
 
             </androidx.cardview.widget.CardView>
 
-            <androidx.cardview.widget.CardView
-                android:id="@+id/btn916"
-                android:layout_width="74.0dip"
-                android:layout_height="74.0dip"
-                android:layout_marginLeft="4.0dip"
-                android:layout_marginTop="8.0dip"
-                android:layout_marginRight="4.0dip"
-                android:layout_marginBottom="8.0dip"
-                android:background="?selectableItemBackgroundBorderless"
-                android:clickable="true"
-                android:focusable="true"
-                app:cardBackgroundColor="@color/white"
-                app:cardCornerRadius="0dp"
-                app:cardElevation="0dp"
-                app:cardUseCompatPadding="false">
 
-                <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/border_2"
-                    style="@style/match_match"
-                    android:layout_gravity="center"
-                    android:src="@drawable/bg_vb_ic_916" />
-
-            </androidx.cardview.widget.CardView>
 
             <androidx.cardview.widget.CardView
                 android:id="@+id/btn169"

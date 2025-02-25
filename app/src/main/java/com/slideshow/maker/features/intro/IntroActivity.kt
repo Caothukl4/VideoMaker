@@ -10,6 +10,7 @@ import androidx.viewpager2.widget.MarginPageTransformer
 import androidx.viewpager2.widget.ViewPager2
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
+import com.slideshow.maker.analyze.FirebaseLogAnalyze
 
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.base.viewmodel.NoneViewModel
@@ -19,6 +20,7 @@ import com.slideshow.maker.features.home.HomeActivityV2
 import com.slideshow.maker.model.SliderItem
 import com.slideshow.maker.remote.FbRemoteConfig
 import com.slideshow.maker.storage.data.StorageLocal
+import com.slideshow.maker.utils.Contants
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ActivityIntroBinding
 import com.zhpan.indicator.enums.IndicatorStyle
@@ -214,9 +216,12 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
 
         binding.next.setOnClickListener {
             if (binding.viewPager.currentItem == getLastPosition()) {
+                FirebaseLogAnalyze.logEvent(this,Contants.ONBOARDING,Contants.KEY_ONBOARDING_CLICK_STARTED)
                 gotoMain()
             } else {
                 binding.viewPager.setCurrentItem(binding.viewPager.currentItem + 1, true)
+
+                FirebaseLogAnalyze.logEvent(this,Contants.ONBOARDING,Contants.KEY_ONBOARDING_CLICK_NEXT);
             }
         }
 

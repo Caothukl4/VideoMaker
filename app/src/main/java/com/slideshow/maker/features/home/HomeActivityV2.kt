@@ -30,6 +30,7 @@ import com.library.ads.code.admanager_livedata.NativeAdManager_preloadLiveData
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
 import com.slideshow.maker.ads.natip.NativeVideoCreationView
 import com.slideshow.maker.ads.popup.PopupManage
+import com.slideshow.maker.analyze.FirebaseLogAnalyze
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.dialog.LoadingDialogAppV2
 import com.slideshow.maker.dialog.PhotoDiscardDialog
@@ -49,6 +50,7 @@ import com.slideshow.maker.model.AppFeatureModel
 import com.slideshow.maker.model.VideoModel
 import com.slideshow.maker.remotev2.Config_ad
 import com.slideshow.maker.storage.VideoStoreManager
+import com.slideshow.maker.utils.Contants
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ActivityHomeV2Binding
 import java.util.concurrent.TimeUnit
@@ -186,90 +188,70 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
         }, 3000)
     }
     override fun initListener() {
-        binding.ivSetting.setOnClickListener {
-            openActivity(SettingActivity::class.java)
-        }
+
         // id bntHome them vao trong home.xml cho imagebutton
         binding.btnHome.setOnClickListener {
+            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_CREATE)
             showLoadingPopUp()
 
         }
         binding.myProject.setOnClickListener {
-//            AdMobManage.getInstance().showAdsPopup(
-//                interstitialAdSelectPhoto
-//            ) {
+            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_CREATE)
             showLoadingPopUp()
-//            createNewProject()
-//            }
+        }
+        binding.filterVideo?.setOnClickListener {
+            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_VIDEO)
+            showLoadingPopUp()
+        }
+        binding.btnCreateProject.setOnClickListener {
+            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_STUDIO)
+            openActivity(MyProjectActivity::class.java)
+        }
+        binding.filterVideoV2?.setOnClickListener {
+            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_FILTER)
+            showLoadingPopUp()
         }
         binding.formatVd.setOnClickListener {
+            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_FORMAT)
             showLoadingPopUp()
 
         }
         binding.musicEd?.setOnClickListener {
-            //            AdMobManage.getInstance().showAdsPopup(
-            //                interstitialAdSelectPhoto
-            //            ) {
+            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_MUSIC)
             showLoadingPopUp()
-            //            }
-        }
-
-
-        binding.filterVideo?.setOnClickListener {
-            //            AdMobManage.getInstance().showAdsPopup(
-            //                interstitialAdSelectPhoto
-            //            ) {
-            showLoadingPopUp()
-            //            }
-        }
-        binding.filterVideoV2?.setOnClickListener {
-            //            AdMobManage.getInstance().showAdsPopup(
-            //                interstitialAdSelectPhoto
-            //            ) {
-            showLoadingPopUp()
-            //            }
         }
         binding.musicEd1?.setOnClickListener {
-            //            AdMobManage.getInstance().showAdsPopup(
-            //                interstitialAdSelectPhoto
-            //            ) {
+            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_ADJUST)
             showLoadingPopUp()
-            //            }
         }
         binding.duration1?.setOnClickListener {
-            //            AdMobManage.getInstance().showAdsPopup(
-            //                interstitialAdSelectPhoto
-            //            ) {
+            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_DURATION)
             showLoadingPopUp()
-            //            }
         }
 
         binding.trendingMain?.setOnClickListener {
-            //            AdMobManage.getInstance().showAdsPopup(
-            //                interstitialAdSelectPhoto
-            //            ) {
             showLoadingPopUp()
-            //            }
+            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_FILTER_TREND)
         }
         binding.trendingFrameMain?.setOnClickListener {
-            //            AdMobManage.getInstance().showAdsPopup(
-            //                interstitialAdSelectPhoto
-            //            ) {
+            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_FRAME_TREND)
             showLoadingPopUp()
-            //            }
+        }
+        binding.ivSetting.setOnClickListener {
+            openActivity(SettingActivity::class.java)
+            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_SETTING)
         }
 
-        binding.btnCreateProject.setOnClickListener {
-            openActivity(MyProjectActivity::class.java)
-        }
 
 
         RxBus.getDefault().subscribe(this, object : RxBus.Callback<EventBusData>() {
             override fun onEvent(event: EventBusData?) {
                 event?.let {
                     if (event.key.equals("MY_PROJECT")) {
+//                        FirebaseLogAnalyze.logEvent(applicationContext,Contants.HOME,Contants.KEY_HOME_CLICK_STUDIO)
                         openActivity(MyProjectActivity::class.java)
                     } else if (event.key.equals("NEW_PROJECT")) {
+//                        FirebaseLogAnalyze.logEvent(applicationContext,Contants.HOME,Contants.KEY_HOME_CLICK_CREATE)
                         showLoadingPopUp()
 //                        createNewProject()
                     }
@@ -302,14 +284,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                 override fun onPermissionsChecked(multiplePermissionsReport: MultiplePermissionsReport) {
                     if (multiplePermissionsReport.areAllPermissionsGranted()) {
                         PopupManage.getInstance().countInterHomeClick += 1
-//                        if (PopupManage.getInstance().checkShowHomeItemClick()) {
-//                            AdMobManage.getInstance().showAdsPopup(AdsManager.interstitialAdHome) {
                         gotoListPhoto()
-
-//                            }
-//                        } else {
-//                            gotoListPhoto()
-//                        }
                     }
                     if (multiplePermissionsReport.isAnyPermissionPermanentlyDenied) {
                         SettingDialog.prewedding_showSettingDialog(this@HomeActivityV2)
