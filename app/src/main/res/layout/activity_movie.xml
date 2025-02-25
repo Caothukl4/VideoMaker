@@ -169,6 +169,7 @@
                     <androidx.viewpager.widget.ViewPager
                         android:id="@+id/viewpagerMovie"
                         android:layout_gravity="center"
+                        android:layout_marginTop="@dimen/_10sdp"
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/_120sdp" />
 

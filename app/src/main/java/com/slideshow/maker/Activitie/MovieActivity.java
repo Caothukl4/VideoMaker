@@ -186,7 +186,8 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     String prewedding_path = null;
 
     public ProgressDialog prewedding_progressDialog;
-    VideoMaker_RatioFrameLayout prewedding_ratioFrameLayout;
+    VideoMaker_RatioFrameLayout
+            prewedding_ratioFrameLayout;
 
     public ViewGroup createdNameVideoLayout;
     private SeekBar prewedding_sbControl;
@@ -360,19 +361,21 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 .putString("reminder_type", "edit_video")
                 .build();
 
-//        initReminder(data);
+        initReminder(data);
     }
 
 
-//    private void initReminder(Data data) {
-//        WorkManager.getInstance(this).cancelAllWorkByTag("case1");
-////        WorkManager.getInstance(this).cancelUniqueWork("video_edit_remindera");
-//        PeriodicWorkRequest reminderWork = new PeriodicWorkRequest.Builder(ReminderWorker.class, 15, TimeUnit.MINUTES)
-//                .setInputData(data)
-//                .build();
-//        Log.d("MovieActivity", "ReminderWorker has been scheduled!");
-//        WorkManager.getInstance(this).enqueueUniquePeriodicWork("video_edit_reminder_editing", ExistingPeriodicWorkPolicy.UPDATE,reminderWork);
-//    }
+    private void initReminder(Data data) {
+        WorkManager.getInstance(this).cancelAllWorkByTag("case1");
+//        WorkManager.getInstance(this).cancelUniqueWork("video_edit_remindera");
+        Log.d("MovieActivity", WorkManager.getInstance(this).cancelAllWorkByTag("case1").getResult().toString());
+        PeriodicWorkRequest reminderWork = new PeriodicWorkRequest.Builder(ReminderWorker.class, 15, TimeUnit.MINUTES)
+                .setInputData(data)
+                .setInitialDelay(15,TimeUnit.MINUTES)
+                .build();
+        Log.d("MovieActivity", "ReminderWorker has been scheduled!");
+        WorkManager.getInstance(this).enqueueUniquePeriodicWork("video_edit_reminder_editing", ExistingPeriodicWorkPolicy.REPLACE,reminderWork);
+    }
     private void preloadNativeAds(){
         NativeAdManager_preloadLiveData.INSTANCE.preloadAd(this, adUnitIdsPre, new AdLoad_NativeCallback() {
             @Override
@@ -1566,14 +1569,16 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 3.0f, 4.0f);
             createVideo(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType);
         } else if (i == 43) {
+            Log.d("Key",String.valueOf(i));
             this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 4.0f, 3.0f);
             createVideo(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType);
         } else if (i == 169) {
-            this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 16.0f, 9.0f);
+             this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 16.0f, 9.0f);
             createVideo(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType);
         } else if (i == 916) {
             this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 9.0f, 12.0f);
             createVideo(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType);
+
         }
     }
 

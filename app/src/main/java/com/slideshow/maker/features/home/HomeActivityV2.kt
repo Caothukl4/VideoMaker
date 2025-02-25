@@ -94,15 +94,16 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
         "android.permission.READ_EXTERNAL_STORAGE", "android.permission.WRITE_EXTERNAL_STORAGE"
     )
 
-//    private fun initReminder(data:Data) {
-////        WorkManager.getInstance(this).cancelUniqueWork("video_edit_reminder_editing")
-//        val reminderWork: PeriodicWorkRequest = PeriodicWorkRequestBuilder<ReminderWorker>(15, TimeUnit.MINUTES)
-//            .setInputData(data)
-//            .addTag("case1")
-//            .build()
-//        Log.d("SplashActivity", "ReminderWorker has been scheduled!")
-//        WorkManager.getInstance(this).enqueueUniquePeriodicWork("video_edit_reminder",ExistingPeriodicWorkPolicy.UPDATE,reminderWork)
-//    }
+    private fun initReminder(data:Data) {
+//        WorkManager.getInstance(this).cancelUniqueWork("video_edit_reminder_editing")
+        val reminderWork: PeriodicWorkRequest = PeriodicWorkRequestBuilder<ReminderWorker>(15, TimeUnit.MINUTES)
+            .setInputData(data)
+            .setInitialDelay(15,TimeUnit.MINUTES)
+            .addTag("case1")
+            .build()
+        Log.d("SplashActivity", "ReminderWorker has been scheduled!")
+        WorkManager.getInstance(this).enqueueUniquePeriodicWork("video_edit_reminder",ExistingPeriodicWorkPolicy.REPLACE,reminderWork)
+    }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -156,7 +157,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
         var data: Data = Data.Builder()
             .putString("reminder_type", "open_app")
             .build()
-//        initReminder(data)
+        initReminder(data)
         initAdapter()
     }
 
