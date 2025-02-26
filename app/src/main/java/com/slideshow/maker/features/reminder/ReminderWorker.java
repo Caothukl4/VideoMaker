@@ -3,7 +3,10 @@
     import android.Manifest;
     import android.app.NotificationChannel;
     import android.app.NotificationManager;
+    import android.app.PendingIntent;
+    import android.app.TaskStackBuilder;
     import android.content.Context;
+    import android.content.Intent;
     import android.content.SharedPreferences;
     import android.content.pm.PackageManager;
     import android.os.Build;
@@ -15,6 +18,7 @@
     import androidx.work.Worker;
     import androidx.work.WorkerParameters;
 
+    import com.slideshow.maker.features.splash.SplashActivity;
     import com.triple.photo.video.maker.R;
 
     import java.util.Random;
@@ -45,6 +49,10 @@
         private void sendNotification(String message) {
             Context context = getApplicationContext();
             NotificationManager notificationManager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+            Intent resultIntent = new Intent(getApplicationContext(), SplashActivity.class);
+            TaskStackBuilder stackBuilder=TaskStackBuilder.create(getApplicationContext());
+            stackBuilder.addNextIntentWithParentStack(resultIntent);
+            PendingIntent resultPendingIntent=stackBuilder.getPendingIntent(0,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
 
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -57,6 +65,7 @@
                     .setContentTitle(message)
                     .setPriority(NotificationCompat.PRIORITY_HIGH)
                     .setGroup("Reminder")
+                    .setContentIntent(resultPendingIntent)
                     .setAutoCancel(true);
 
 

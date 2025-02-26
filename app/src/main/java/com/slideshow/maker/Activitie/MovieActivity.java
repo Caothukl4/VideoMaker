@@ -369,7 +369,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         WorkManager.getInstance(this).cancelAllWorkByTag("case1");
 //        WorkManager.getInstance(this).cancelUniqueWork("video_edit_remindera");
         Log.d("MovieActivity", WorkManager.getInstance(this).cancelAllWorkByTag("case1").getResult().toString());
-        PeriodicWorkRequest reminderWork = new PeriodicWorkRequest.Builder(ReminderWorker.class, 15, TimeUnit.MINUTES)
+        PeriodicWorkRequest reminderWork = new PeriodicWorkRequest.Builder(ReminderWorker.class, 3, TimeUnit.HOURS)
                 .setInputData(data)
                 .setInitialDelay(15,TimeUnit.MINUTES)
                 .build();
