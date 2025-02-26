@@ -4,10 +4,15 @@ import android.content.Intent
 import android.graphics.Color
 import android.graphics.Typeface
 import android.os.Bundle
+import android.os.CountDownTimer
 import android.os.Looper
 import android.view.View
+import androidx.core.content.ContextCompat
 import androidx.viewpager2.widget.MarginPageTransformer
 import androidx.viewpager2.widget.ViewPager2
+import com.google.firebase.ktx.Firebase
+import com.google.firebase.remoteconfig.FirebaseRemoteConfig
+import com.google.firebase.remoteconfig.ktx.remoteConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.slideshow.maker.analyze.FirebaseLogAnalyze
@@ -32,7 +37,8 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
     private var checkedWidth: Float = 0f
 
     private var introAdapter: IntroAdapter = IntroAdapter()
-
+    private val remoteConfig=Firebase.remoteConfig
+    private var countdownTime: Long = 0L
     override fun initView() {
 //        binding.next.isEnabled = false
           binding.tvSkip.isEnabled = false
@@ -43,10 +49,20 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
         window.statusBarColor = Color.TRANSPARENT
 
     }
+    val configDefaults= mapOf(
+        "countdown_btn" to 5L
+    )
 
     override fun initData() {
         initIntroAdapter()
         initAdapterAds()
+        remoteConfig.setDefaultsAsync(configDefaults)
+        remoteConfig.fetchAndActivate().addOnCompleteListener { task ->
+            if (task.isSuccessful) {
+                countdownTime = remoteConfig.getLong("countdown_btn")
+                updateUI(0)
+            }
+        }
     }
 
     private fun initAdapterAds() {
@@ -112,26 +128,6 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
         introAdapter.setList(list)
         binding.viewPager.adapter = introAdapter
         binding.viewPager.setPageTransformer(MarginPageTransformer(20))
-//        binding.viewPager.setPageTransformer { page, position ->
-//            if (position < -1) {
-//                page.alpha = 0f
-//            } else if (position <= 0) {
-//                page.alpha = 1f
-//                page.translationX = 0f
-//                page.scaleX = 1f
-//                page.scaleY = 1f
-//            } else if (position <= 1) {
-//                page.alpha = 1 - position*2
-//                page.translationX = page.width * -position
-//                val scaleFactor = 1f + (1-  Math.abs(position)) * 0.5f
-//                page.scaleX = scaleFactor
-//                page.scaleY = scaleFactor
-//            } else {
-//                page.alpha = 0f
-//            }
-//        }
-
-
         binding.viewPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             override fun onPageScrolled(
                 position: Int,
@@ -157,51 +153,59 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
                             binding.viewPagerAds.visibility = View.VISIBLE
                             binding.bottomHeader.visibility = View.VISIBLE
                         }
-                    } else {
-                        binding.titleIntro.text = titleArray[position]
-                        //println("InitIntroAdapter" + contentArray[position])
-                        binding.contentIntro.text = contentArray[position]
-                        if(position==0){
-                            binding.tvMain.setBackgroundResource(R.drawable.img_bg_ob1);
-                            binding.contentIntro.setTextColor(Color.parseColor("#F5EAA9"))
-                            binding.contentIntro.setTextSize(15F)
-                            binding.contentIntro.setTypeface(null, Typeface.BOLD)
-                        }else if(position==1){
-                            binding.tvMain.setBackgroundResource(R.drawable.img_bg_ob2)
-                            binding.contentIntro.setTextColor(Color.parseColor("#FFFFFF"))
-                            binding.contentIntro.setTextSize(12F)
-                            binding.contentIntro.setTypeface(null, Typeface.NORMAL)
-
-                        }else if(position==2){
-                            binding.tvMain.setBackgroundResource(R.drawable.img_bg_ob3)
-                            binding.contentIntro.setTextColor(Color.parseColor("#FFFFFF"))
-                            binding.contentIntro.setTextSize(12F)
-                            binding.contentIntro.setTypeface(null, Typeface.NORMAL)
-
-
-                        } else if(position==3){
-                            binding.tvMain.setBackgroundResource(R.drawable.img_bg_ob4)
-                            binding.contentIntro.setTextColor(Color.parseColor("#FFFFFF"))
-                            binding.contentIntro.setTextSize(12F)
-                            binding.contentIntro.setTypeface(null, Typeface.NORMAL)
-
-                        }
-                        binding.next.text =
-                            if (position == getLastPosition()) getString(R.string.label_get_started) else getString(
-                                R.string.label_next
-                            )
-                        binding.viewPagerAds.setCurrentItem(position, false)
-                        updateUIAds(position)
                     }
                 }
             }
         })
-
+        binding.viewPager.isUserInputEnabled=false
         binding.dotsIndicator.setupWithViewPager(binding.viewPager)
         setupRoundRectIndicator()
 
     }
+    private fun updateUI(position: Int) {
+        val titleArray = resources.getStringArray(R.array.title_intro)
+        val contentArray = resources.getStringArray(R.array.content_intro)
 
+        binding.titleIntro.text = titleArray[position]
+        binding.contentIntro.text = contentArray[position]
+
+        // Cập nhật background và text style
+        when (position) {
+            0 -> {
+                binding.tvMain.setBackgroundResource(R.drawable.img_bg_ob1)
+                binding.contentIntro.setTextColor(Color.parseColor("#F5EAA9"))
+                binding.contentIntro.setTextSize(15F)
+                binding.contentIntro.setTypeface(null, Typeface.BOLD)
+            }
+            1 -> {
+                binding.tvMain.setBackgroundResource(R.drawable.img_bg_ob2)
+                binding.contentIntro.setTextColor(Color.WHITE)
+                binding.contentIntro.setTextSize(12F)
+                binding.contentIntro.setTypeface(null, Typeface.NORMAL)
+            }
+            2 -> {
+                binding.tvMain.setBackgroundResource(R.drawable.img_bg_ob3)
+                binding.contentIntro.setTextColor(Color.WHITE)
+                binding.contentIntro.setTextSize(12F)
+                binding.contentIntro.setTypeface(null, Typeface.NORMAL)
+            }
+            3 -> {
+                binding.tvMain.setBackgroundResource(R.drawable.img_bg_ob4)
+                binding.contentIntro.setTextColor(Color.WHITE)
+                binding.contentIntro.setTextSize(12F)
+                binding.contentIntro.setTypeface(null, Typeface.NORMAL)
+            }
+        }
+
+        // Cập nhật text của nút "Next"
+        binding.next.text =
+            if (position == getLastPosition()) getString(R.string.label_get_started)
+            else getString(R.string.label_next)
+
+        // Cập nhật trạng thái quảng cáo nếu có
+        updateUIAds(position)
+        startCountdown()
+    }
     private fun getLastPosition(): Int {
         return introAdapter.dataList.size - 1;
     }
@@ -213,25 +217,47 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
     }
 
     override fun initListener() {
-
         binding.next.setOnClickListener {
-            if (binding.viewPager.currentItem == getLastPosition()) {
-                FirebaseLogAnalyze.logEvent(this,Contants.ONBOARDING,Contants.KEY_ONBOARDING_CLICK_STARTED)
-                gotoMain()
+            val nextPosition = binding.viewPager.currentItem + 1
+            if (nextPosition <= getLastPosition()) {
+                binding.viewPager.setCurrentItem(nextPosition, true)
+                updateUI(nextPosition)
             } else {
-                binding.viewPager.setCurrentItem(binding.viewPager.currentItem + 1, true)
-
-                FirebaseLogAnalyze.logEvent(this,Contants.ONBOARDING,Contants.KEY_ONBOARDING_CLICK_NEXT);
+                FirebaseLogAnalyze.logEvent(this, Contants.ONBOARDING, Contants.KEY_ONBOARDING_CLICK_STARTED)
+                gotoMain()
             }
         }
 
         binding.tvSkip.setOnClickListener {
            gotoMain()
         }
-
-//        handleRelease()
     }
+    private fun startCountdown() {
+        if (countdownTime > 0) {
+            binding.next.isEnabled = false
+            object : CountDownTimer(countdownTime * 1000, 1000) {
+                override fun onTick(millisUntilFinished: Long) {
+                    binding.next.setTextColor(ContextCompat.getColor(applicationContext, R.color.text_inactive))
+                    binding.next.background=getDrawable(R.drawable.background_btn_intro)
+                    binding.next.text = getString(R.string.label_next) + " (${millisUntilFinished / 1000})"
+                }
 
+                override fun onFinish() {
+                    binding.next.isEnabled = true
+                    binding.next.background=getDrawable(R.drawable.background_btn_intro_active)
+                    binding.next.setTextColor(ContextCompat.getColor(applicationContext, R.color.colorPrimary))
+                    binding.next.text = if (binding.viewPager.currentItem == getLastPosition())
+                        getString(R.string.label_get_started)
+                    else getString(R.string.label_next)
+                }
+            }.start()
+        } else {
+            binding.next.isEnabled = true
+            binding.next.text = if (binding.viewPager.currentItem == getLastPosition())
+                getString(R.string.label_get_started)
+            else getString(R.string.label_next)
+        }
+    }
     private fun handleRelease() {
         android.os.Handler(Looper.getMainLooper()).postDelayed({
             binding.next.isEnabled = true

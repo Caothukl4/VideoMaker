@@ -158,7 +158,7 @@
                 android:layout_gravity="center"
                 android:layout_marginHorizontal="@dimen/_75sdp"
                 android:layout_weight="0.5"
-                android:background="@drawable/color_btn"
+                android:background="@drawable/background_btn_create"
                 android:orientation="horizontal"
                 android:gravity="center">
 

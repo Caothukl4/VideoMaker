@@ -142,16 +142,16 @@
                         android:layout_height="@dimen/_35sdp"
                         android:layout_gravity="center"
                         android:layout_marginTop="6dp"
-                        android:background="@drawable/color_btnplus_home">
+                        android:background="@drawable/background_btn_create">
 
                         <com.slideshow.maker.features.widget.TextViewApp
                             android:id="@+id/textViewCreate"
                             android:layout_width="match_parent"
-                            android:layout_height="@dimen/_30sdp"
+                            android:layout_height="@dimen/_35sdp"
                             android:gravity="center"
                             android:text="@string/create_new_project"
                             android:textColor="@color/colorWhite"
-                            android:textSize="@dimen/_13sdp"
+                            android:textSize="@dimen/_14sdp"
                             android:textStyle="bold" />
 
                     </RelativeLayout>
