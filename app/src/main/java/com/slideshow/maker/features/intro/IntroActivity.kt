@@ -6,12 +6,14 @@ import android.graphics.Typeface
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.os.Looper
+import android.util.Log
 import android.view.View
 import androidx.core.content.ContextCompat
 import androidx.viewpager2.widget.MarginPageTransformer
 import androidx.viewpager2.widget.ViewPager2
 import com.google.firebase.ktx.Firebase
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
+import com.google.firebase.remoteconfig.get
 import com.google.firebase.remoteconfig.ktx.remoteConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
@@ -59,9 +61,19 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
         remoteConfig.setDefaultsAsync(configDefaults)
         remoteConfig.fetchAndActivate().addOnCompleteListener { task ->
             if (task.isSuccessful) {
+                Log.d("RemoteIntro","Success");
                 countdownTime = remoteConfig.getLong("countdown_btn")
                 updateUI(0)
+            }else{
+                Log.d("RemoteIntro","Fail1");
+
+                countdownTime=configDefaults["countdown_btn"]?:5L
+                updateUI(0)
             }
+        }.addOnFailureListener{exception->
+            Log.d("RemoteIntro","Fail2");
+            countdownTime=configDefaults["countdown_btn"]?:5L
+            updateUI(0)
         }
     }
 
