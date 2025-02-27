@@ -67,12 +67,12 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
             }else{
                 Log.d("RemoteIntro","Fail1");
 
-                countdownTime=configDefaults["countdown_btn"]?:5L
+//                countdownTime=configDefaults["countdown_btn"]?:5L
                 updateUI(0)
             }
         }.addOnFailureListener{exception->
             Log.d("RemoteIntro","Fail2");
-            countdownTime=configDefaults["countdown_btn"]?:5L
+//            countdownTime=configDefaults["countdown_btn"]?:5L
             updateUI(0)
         }
     }
@@ -264,6 +264,8 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
                 }
             }.start()
         } else {
+            binding.next.background=getDrawable(R.drawable.background_btn_intro_active)
+            binding.next.setTextColor(ContextCompat.getColor(applicationContext, R.color.colorPrimary))
             binding.next.isEnabled = true
             binding.next.text = if (binding.viewPager.currentItem == getLastPosition())
                 getString(R.string.label_get_started)
@@ -279,7 +281,6 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
            binding.tvSkip.isEnabled = true
         }, 3000L)
     }
-
     private fun gotoMain() {
         StorageLocal.put(IntroActivity::class.java.simpleName, true)
         val locate = StorageLocal.get<String>("countryLocate")
