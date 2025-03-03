@@ -382,11 +382,12 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
                     .asBitmap()
                     .load(this.prewedding_listPhoto.get(this.prewedding_position))
                     .override(Target.SIZE_ORIGINAL, Target.SIZE_ORIGINAL) // Đảm bảo ảnh giữ nguyên kích thước gốc
+                    .fitCenter()
                     .into(new CustomTarget<Bitmap>() {
                         @Override
                         public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
                             prewedding_imgPhotoEditor.getSource().setImageBitmap(resource);
-                            prewedding_imgPhotoEditor.getSource().setScaleType(ImageView.ScaleType.FIT_XY);
+                            prewedding_imgPhotoEditor.getSource().setScaleType(ImageView.ScaleType.FIT_CENTER);
                         }
 
                         @Override

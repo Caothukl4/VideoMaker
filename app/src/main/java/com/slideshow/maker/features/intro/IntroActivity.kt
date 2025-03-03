@@ -123,20 +123,15 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
         val titleArray = resources.getStringArray(R.array.title_intro)
         val contentArray = resources.getStringArray(R.array.content_intro)
         val list = mutableListOf<SliderItem>()
-        if (!FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.FULL_SCREEN_ONBOARDING).isOn ) {
-            list.add(SliderItem(R.drawable.ob_1))
-            list.add(SliderItem(R.drawable.ob_2))
-            list.add(SliderItem(R.drawable.ob_3))
-            list.add(SliderItem(R.drawable.ob_4))
-        } else {
+
             System.out.println("XXXXXXXX_1" + AdsIntroUtils.instance?.nativeAdsPool?.pop())
-            list.add(SliderItem(R.drawable.ob_1))
-            list.add(SliderItem(R.drawable.ob_2))
-            list.add(SliderItem(0, AdsIntroUtils.instance?.nativeAdsPool?.pop()))
-            list.add(SliderItem(R.drawable.ob_3))
-            list.add(SliderItem(R.drawable.ob_4))
+            list.add(SliderItem(R.drawable.cici))
+            list.add(SliderItem(R.drawable.cici2))
+//            list.add(SliderItem(0, AdsIntroUtils.instance?.nativeAdsPool?.pop()))
+            list.add(SliderItem(R.drawable.cici3))
+            list.add(SliderItem(R.drawable.cici4))
             reloadNativeAd()
-        }
+
         introAdapter.setList(list)
         binding.viewPager.adapter = introAdapter
         binding.viewPager.setPageTransformer(MarginPageTransformer(20))
@@ -184,25 +179,25 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
         // Cập nhật background và text style
         when (position) {
             0 -> {
-                binding.tvMain.setBackgroundResource(R.drawable.img_bg_ob1)
+//                binding.tvMain.setBackgroundResource(R.drawable.img_bg_ob1)
                 binding.contentIntro.setTextColor(Color.parseColor("#F5EAA9"))
                 binding.contentIntro.setTextSize(15F)
                 binding.contentIntro.setTypeface(null, Typeface.BOLD)
             }
             1 -> {
-                binding.tvMain.setBackgroundResource(R.drawable.img_bg_ob2)
+//                binding.tvMain.setBackgroundResource(R.drawable.img_bg_ob2)
                 binding.contentIntro.setTextColor(Color.WHITE)
                 binding.contentIntro.setTextSize(12F)
                 binding.contentIntro.setTypeface(null, Typeface.NORMAL)
             }
             2 -> {
-                binding.tvMain.setBackgroundResource(R.drawable.img_bg_ob3)
+//                binding.tvMain.setBackgroundResource(R.drawable.img_bg_ob3)
                 binding.contentIntro.setTextColor(Color.WHITE)
                 binding.contentIntro.setTextSize(12F)
                 binding.contentIntro.setTypeface(null, Typeface.NORMAL)
             }
             3 -> {
-                binding.tvMain.setBackgroundResource(R.drawable.img_bg_ob4)
+//                binding.tvMain.setBackgroundResource(R.drawable.img_bg_ob4)
                 binding.contentIntro.setTextColor(Color.WHITE)
                 binding.contentIntro.setTextSize(12F)
                 binding.contentIntro.setTypeface(null, Typeface.NORMAL)

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     style="@style/match_match"
     android:background="#FE6F5D"
@@ -7,17 +7,22 @@
 
     <RelativeLayout
         style="@style/match_match"
-        android:background="@drawable/img_bg_ob1"
         android:layout_weight="1"
         android:id="@+id/tvMain"
-        android:layout_height="0dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
         >
+
 
         <androidx.viewpager2.widget.ViewPager2
             android:id="@+id/viewPager"
             style="@style/match_match"
-            android:layout_above="@+id/bottomHeader" />
-
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="0dp"
+            android:layout_marginBottom="0dp" />
 
         <com.slideshow.maker.features.widget.TextViewApp
             android:id="@+id/tvSkip"
@@ -37,7 +42,7 @@
         <LinearLayout
             android:id="@+id/bottomHeader"
             style="@style/match_wrap"
-            android:layout_alignParentBottom="true"
+             android:layout_above="@id/bot1"
             android:orientation="vertical">
 
             <FrameLayout
@@ -110,11 +115,17 @@
 
 
         </LinearLayout>
+        <FrameLayout style="@style/match_wrap"
+            android:id="@+id/bot1"
+            android:minHeight="@dimen/_150sdp"
+            android:layout_alignParentBottom="true"
+            >
+            <androidx.viewpager2.widget.ViewPager2
+                android:id="@+id/viewPagerAds"
+                android:minHeight="@dimen/_150sdp"
+                style="@style/match_wrap" />
+        </FrameLayout>
     </RelativeLayout>
 
-    <FrameLayout style="@style/match_wrap">
-        <androidx.viewpager2.widget.ViewPager2
-            android:id="@+id/viewPagerAds"
-            style="@style/match_wrap" />
-    </FrameLayout>
-</LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

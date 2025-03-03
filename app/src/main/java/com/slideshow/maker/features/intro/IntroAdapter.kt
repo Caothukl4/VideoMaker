@@ -17,7 +17,8 @@ import com.triple.photo.video.maker.databinding.ItemIntroBinding
 class IntroAdapter : BaseRecyclerViewAdapter<SliderItem, ItemIntroBinding>() {
 
     override fun bindData(binding: ItemIntroBinding, item: SliderItem, position: Int) {
-        GlideUtil.loadImage(context, binding.image, item.id)
+//        GlideUtil.loadImage(context, binding.image, item.id)
+        binding.image.setImageResource(item.id)
         binding.ads.nativeAdView.visibility = if (item.id == 0) View.VISIBLE else View.GONE
         binding.image.visibility = if (item.id != 0) View.VISIBLE else View.GONE
         val config_ad = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.FULL_SCREEN_ONBOARDING)

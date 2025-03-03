@@ -31,12 +31,15 @@ public class LoadingDialogAppV2 extends Dialog {
     Activity prewedding_context;
     List<String> adUnitIdsPre = new ArrayList<>();
     private static final MutableLiveData<Boolean> events = new MutableLiveData<>();
-    public static LiveData<Boolean> getEvent(){
+
+    public static LiveData<Boolean> getEvent() {
         return events;
     }
+
     private int dpToPx(int dp) {
         return (int) (dp * getContext().getResources().getDisplayMetrics().density);
     }
+
     public LoadingDialogAppV2(Activity activity, Runnable onComplete) {
         super(activity);
         this.prewedding_context = activity;
@@ -44,7 +47,6 @@ public class LoadingDialogAppV2 extends Dialog {
         getWindow().setLayout(dpToPx(350), ViewGroup.LayoutParams.WRAP_CONTENT);
         getWindow().setBackgroundDrawableResource(R.drawable.bg_loading);
         adUnitIdsPre.add("ca-app-pub-9407055650066012/8241169285");
-
 
         // Tìm ViewGroup để hiển thị quảng cáo
         ViewGroup adContainer = findViewById(R.id.bannerAdsExit);
@@ -57,13 +59,12 @@ public class LoadingDialogAppV2 extends Dialog {
                 config_ad.getTextContentColor(),
                 config_ad.getTextCTAColor()
         );
-        
 
         NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getContext(), adContainer,
                 config_ad.getLayoutTemplate(), config, "ca-app-pub-9407055650066012/2616387640", new AdLoad_NativeCallback() {
                     @Override
                     public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
-                        Log.d("fdjnfd","jfnsj");
+                        Log.d("fdjnfd", "jfnsj");
                     }
 
                     @Override
@@ -73,14 +74,19 @@ public class LoadingDialogAppV2 extends Dialog {
 
                     @Override
                     public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd) {
-                        Log.d("fdjnfd","jfnsj");
+                        Log.d("fdjnfd", "jfnsj");
                     }
                 });
-            runProgress(() -> {
+        runProgress(() -> {
             dismiss();
             onComplete.run();
         });
     }
+
+    public void preLoad() {
+
+    }
+
     public void runProgress(Runnable onComplete) {
         ProgressBar progressBar = findViewById(R.id.loading_progress);
         Handler handler = new Handler(Looper.getMainLooper());
