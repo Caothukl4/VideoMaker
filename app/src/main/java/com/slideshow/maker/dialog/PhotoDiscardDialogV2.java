@@ -1,5 +1,8 @@
 package com.slideshow.maker.dialog;
 
+import static android.view.View.GONE;
+import static android.view.View.VISIBLE;
+
 import android.app.Activity;
 import android.app.Dialog;
 import android.view.View;
@@ -57,11 +60,13 @@ public class PhotoDiscardDialogV2 extends Dialog {
         NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getContext(), adContainer, config_ad.getLayoutTemplate(), config, "ca-app-pub-9407055650066012/8241169285", new AdLoad_NativeCallback() {
             @Override
             public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
+//                adContainer.setVisibility(GONE); // Ẩn container chứa quảng cáo nếu không load được
 
             }
 
             @Override
             public void onAdLoaded() {
+//                adContainer.setVisibility(VISIBLE); // Ẩn container chứa quảng cáo nếu không load được
 
             }
 
@@ -70,11 +75,6 @@ public class PhotoDiscardDialogV2 extends Dialog {
 
             }
         });
-
-
-
-
-
         prewedding_addControls();
         prewedding_addEvents();
     }

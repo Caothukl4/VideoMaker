@@ -642,49 +642,60 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     }
 
     void showInterAds(String name) {
-        rewardAdManager.showAd(MovieActivity.this, new AdShow_RewardCallback() {
-            @Override
-            public void onAdClicked() {
+        //point
+        if(rewardAdManager!=null){
+            rewardAdManager.showAd(MovieActivity.this, new AdShow_RewardCallback() {
+                @Override
+                public void onAdClicked() {
 
-            }
+                }
 
-            @Override
-            public void onAdDismissed() {
+                @Override
+                public void onAdDismissed() {
 //                saveCreateVideo(finalNameVideo);
-                findViewById(R.id.btnBack).setEnabled(true);
-                Log.d("Tat qc", "here1");
-                // Kích hoạt lại các tab sau khi lưu xong
-                setTabsEnabled(true);
-                binding.bannerAds.setVisibility(View.VISIBLE);
-                saveCreateVideo(name);
-            }
+                    findViewById(R.id.btnBack).setEnabled(true);
+                    Log.d("Tat qc", "here1");
+                    // Kích hoạt lại các tab sau khi lưu xong
+                    setTabsEnabled(true);
+                    binding.bannerAds.setVisibility(View.VISIBLE);
+                    saveCreateVideo(name);
+                }
 
-            @Override
-            public void onAdFailedToShow(@NonNull AdError adError) {
+                @Override
+                public void onAdFailedToShow(@NonNull AdError adError) {
 //                saveCreateVideo(finalNameVideo);
-                findViewById(R.id.btnBack).setEnabled(true);
-                // Kích hoạt lại các tab sau khi lưu xong
-                setTabsEnabled(true);
-                Log.d("Tat qc", "here2");
-                binding.bannerAds.setVisibility(View.VISIBLE);
-                saveCreateVideo(name);
-            }
+                    findViewById(R.id.btnBack).setEnabled(true);
+                    // Kích hoạt lại các tab sau khi lưu xong
+                    setTabsEnabled(true);
+                    Log.d("Tat qc", "here2");
+                    binding.bannerAds.setVisibility(View.GONE);
+                    saveCreateVideo(name);
+                }
 
-            @Override
-            public void onAdImpression() {
+                @Override
+                public void onAdImpression() {
 
-            }
+                }
 
-            @Override
-            public void onAdShowed() {
+                @Override
+                public void onAdShowed() {
 
-            }
+                }
 
-            @Override
-            public void onUserEarnedReward(@NonNull RewardItem rewardItem) {
+                @Override
+                public void onUserEarnedReward(@NonNull RewardItem rewardItem) {
 
-            }
-        });
+                }
+            });
+
+        }else{
+            findViewById(R.id.btnBack).setEnabled(true);
+            // Kích hoạt lại các tab sau khi lưu xong
+            setTabsEnabled(true);
+            Log.d("Tat qc", "here2");
+//            binding.bannerAds.setVisibility(View.GONE);
+            saveCreateVideo(name);
+        }
 
     }
 

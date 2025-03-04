@@ -50,7 +50,7 @@
             android:layout_height="wrap_content"
             android:layout_above="@+id/rl_container"
             android:layout_below="@+id/toolBar"
-            android:background="@color/white">
+            android:background="@color/transparent">
 
             <com.slideshow.videomaker.photoeditor.VideoMaker_PreWedding_PhotoEditorView
                 android:id="@+id/imgPhotoEditor"
