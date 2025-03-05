@@ -48,6 +48,7 @@ import com.library.ads.code.admanager.AdLoad_BannerCallback;
 import com.library.ads.code.admanager.BannerAdManager;
 import com.slideshow.maker.Activitie.BaseSplitActivity;
 import com.slideshow.maker.Activitie.SelectedPhotoActivity;
+import com.slideshow.maker.analyze.AnalyticsHelper;
 import com.slideshow.maker.analyze.FirebaseLogAnalyze;
 import com.slideshow.maker.dialog.PhotoDiscardDialogV2;
 import com.slideshow.maker.helper.ColorFilterGenerator;
@@ -159,7 +160,8 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
     private ViewPager prewedding_viewPagerImageTools;
     private int prewedding_widthDevice;
     private int prewedding_widthStroke = 1;
-
+    private AnalyticsHelper analyticsHelper;
+    private long adRequestTime=0;
     public VideoMaker_PreWedding_StrokeTextView getPrewedding_textViewMain() {
         return prewedding_textViewMain;
     }
@@ -195,6 +197,8 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
         getWindow().setFlags(1024, 1024);
         setContentView(binding.getRoot());
         PhotoDiscardDialogV2.preLoad(this);
+        analyticsHelper=AnalyticsHelper.getInstance(this  );
+        analyticsHelper.logScreenView("Edit Photo","VideoMaker_PreWedding_EditPhotoActivity");
 //        AdAdmob adAdmob = new AdAdmob( this);
 //        adAdmob.FullscreenAd(this);
 //        adAdmob.BannerAd((RelativeLayout) findViewById(R.id.banner), this);
@@ -441,7 +445,8 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
                     }
                 case R.id.btnBackPhoto:
                     try {
-                        FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.EDIT_IMAGE,Contants.KEY_EDIT_IMAGE_BACK);
+                        analyticsHelper.logButtonClick("Button Back",Contants.KEY_EDIT_IMAGE_BACK, Contants.EDIT_IMAGE);
+//                        FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.EDIT_IMAGE,Contants.KEY_EDIT_IMAGE_BACK);
                         PhotoDiscardDialogV2 photoDiscardDialog = new PhotoDiscardDialogV2(VideoMaker_PreWedding_EditPhotoActivity.this);
                         Objects.requireNonNull(photoDiscardDialog.getWindow()).setBackgroundDrawable(new ColorDrawable(0));
                         photoDiscardDialog.setCancelable(false);
@@ -454,7 +459,8 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
                 default:
                     switch (id) {
                         case R.id.btnFinishPhoto:
-                            FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.EDIT_IMAGE,Contants.KEY_EDIT_IMAGE_DONE);
+//                            FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.EDIT_IMAGE,Contants.KEY_EDIT_IMAGE_DONE);
+                            analyticsHelper.logButtonClick("Button Finish",Contants.KEY_EDIT_IMAGE_DONE,Contants.EDIT_IMAGE);
                             prewedding_savePhoto();
                             return;
                         case R.id.btnRedo:
@@ -911,10 +917,15 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
     protected void onResume() {
         super.onResume();
         if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.IMAGE_EDIT_BANNER).isOn()) {
+
+            adRequestTime = SystemClock.elapsedRealtime();
+            analyticsHelper.logAdRequested(getString(R.string.image_edit_banner), "banner");
             new BannerAdManager().loadBannerAds(this, this, binding.bannerAds, getString(R.string.image_edit_banner), new AdLoad_BannerCallback() {
                 @Override
                 public void onAdLoaded(@NonNull String s) {
+                    long loadTime = SystemClock.elapsedRealtime() - adRequestTime;
 
+                    analyticsHelper.logAdLoaded(s,"Banner",loadTime,true);
                 }
 
                 @Override

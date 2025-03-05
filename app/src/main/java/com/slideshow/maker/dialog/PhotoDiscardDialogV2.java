@@ -5,6 +5,7 @@ import static android.view.View.VISIBLE;
 
 import android.app.Activity;
 import android.app.Dialog;
+import android.os.SystemClock;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
@@ -23,6 +24,7 @@ import com.library.ads.code.admanager.NativeAdManager;
 import com.library.ads.code.admanager_livedata_reloadImprove.NativeAdManager_preloadLiveData;
 import com.slideshow.maker.Activitie.MovieActivity;
 import com.slideshow.maker.Activitie.ResultActivity;
+import com.slideshow.maker.analyze.AnalyticsHelper;
 import com.slideshow.maker.analyze.FirebaseLogAnalyze;
 import com.slideshow.maker.imagepickerlib.ui.imagepicker.ImagePickerActivity;
 import com.slideshow.maker.remotev2.Config_ad;
@@ -38,6 +40,8 @@ public class PhotoDiscardDialogV2 extends Dialog {
     TextView prewedding_tvDiscard;
     TextView prewedding_tvKeep;
     List<String> adUnitIdsPre = new ArrayList<>();
+    AnalyticsHelper analyticsHelper;
+    private long  adRequestTime = 0;
    public static List<String> adUnitIdsPree = Arrays.asList("ca-app-pub-9407055650066012/8241169285");
     private static final MutableLiveData<Boolean> events = new MutableLiveData<>();
     public static LiveData<Boolean> getEvent(){
@@ -52,17 +56,21 @@ public class PhotoDiscardDialogV2 extends Dialog {
         setContentView(R.layout.dialog_discard2);
         adUnitIdsPre.add("ca-app-pub-9407055650066012/2616387640");
         getWindow().setLayout(dpToPx(350), ViewGroup.LayoutParams.WRAP_CONTENT);
-
+        analyticsHelper=AnalyticsHelper.getInstance(activity);
         // Tìm ViewGroup để hiển thị quảng cáo
         ViewGroup adContainer = findViewById(R.id.bannerAdsExit);
 
         // Load quảng cáo
         Config_ad config_ad = FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SAVING_PROCESS_NATIVE);
         NativeAdManager.NativeAdProperties config = new NativeAdManager.NativeAdProperties(config_ad.getCtaColor(), config_ad.getBackGroundColor(), config_ad.getTextContentColor(), config_ad.getTextCTAColor());
+        adRequestTime = SystemClock.elapsedRealtime();
+        analyticsHelper.logAdRequested(getContext().getString(R.string.AM_Popup_Saving_Process_native), "native");
         NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getContext(), adContainer, config_ad.getLayoutTemplate(), config, getContext().getString(R.string.AM_Popup_Saving_Process_native), new AdLoad_NativeCallback() {
             @Override
             public void onAdLoaded(@NonNull String s) {
+                long loadTime = SystemClock.elapsedRealtime() - adRequestTime;
 
+                analyticsHelper.logAdLoaded(s,"Native",loadTime,true);
             }
 
             @Override
@@ -105,7 +113,8 @@ public class PhotoDiscardDialogV2 extends Dialog {
         this.prewedding_tvDiscard.setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {
                 if(PhotoDiscardDialogV2.this.prewedding_context instanceof ImagePickerActivity){
-                    FirebaseLogAnalyze.logEvent(getContext(), Contants.MEDIA,Contants.KEY_MEDIA_POP_UP_DISCARD);
+//                    FirebaseLogAnalyze.logEvent(getContext(), Contants.MEDIA,Contants.KEY_MEDIA_POP_UP_DISCARD);
+                    analyticsHelper.logButtonClick("Button Discard",Contants.KEY_MEDIA_POP_UP_DISCARD,Contants.MEDIA);
                 }
                 PhotoDiscardDialogV2.this.dismiss();
 //                PhotoDiscardDialogV2.this.prewedding_context.onBackPressed();
@@ -128,7 +137,9 @@ public class PhotoDiscardDialogV2 extends Dialog {
         this.prewedding_tvKeep.setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {
                 if(PhotoDiscardDialogV2.this.prewedding_context instanceof ImagePickerActivity){
-                    FirebaseLogAnalyze.logEvent(getContext(), Contants.MEDIA,Contants.KEY_MEDIA_POP_UP_STAY);
+                    analyticsHelper.logButtonClick("Button Discard",Contants.KEY_MEDIA_POP_UP_STAY,Contants.MEDIA);
+
+//                    FirebaseLogAnalyze.logEvent(getContext(), Contants.MEDIA,Contants.KEY_MEDIA_POP_UP_STAY);
                 }
                 PhotoDiscardDialogV2.this.dismiss();
             }

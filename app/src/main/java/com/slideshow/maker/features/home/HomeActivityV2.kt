@@ -6,6 +6,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.util.Log
 import androidx.lifecycle.Observer
 import androidx.work.Data
@@ -30,6 +31,7 @@ import com.library.ads.code.admanager_livedata_reloadImprove.NativeAdManager_pre
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
 import com.slideshow.maker.ads.natip.NativeVideoCreationView
 import com.slideshow.maker.ads.popup.PopupManage
+import com.slideshow.maker.analyze.AnalyticsHelper
 import com.slideshow.maker.analyze.FirebaseLogAnalyze
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.dialog.LoadingDialogAppV2
@@ -57,11 +59,12 @@ import java.util.concurrent.TimeUnit
 
 
 class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
-
+    private var adRequestTime: Long = 0
+    private var adDisplayStartTime: Long = 0
     private var ratingDialogAppearingTime = 1
     private var locate = ""
     private lateinit var nativeCreateSuccess: NativeVideoCreationView
-
+    private lateinit var analyticsHelper: AnalyticsHelper
     private val recentProjectImageAdapter: RecentProjectImageAdapter by lazy {
         RecentProjectImageAdapter(
             this,
@@ -107,6 +110,9 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         LoadingDialogAppV2.preLoad(this)
+
+        analyticsHelper=AnalyticsHelper.getInstance(this)
+        analyticsHelper.logScreenView("Home Screen","Home Activity")
         if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
             val adconfig: Config_ad =
                 FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_NATIVE)
@@ -118,10 +124,10 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                     adconfig.textContentColor,
                     adconfig.textCTAColor
                 )
-
+            adRequestTime = SystemClock.elapsedRealtime();
+            analyticsHelper.logAdRequested(getString(R.string.AM_home_native_1), "native");
             val adUnitIdsNative: MutableList<String> = ArrayList()
             if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
-
                 NativeAdManager_preloadLiveData.showPreloadedAd(
                     this,
                     findViewById(R.id.bannerAds),
@@ -133,6 +139,9 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                         }
 
                         override fun onAdLoaded(adId: String) {
+                            val loadTime: Long = SystemClock.elapsedRealtime() - adRequestTime
+
+                            analyticsHelper.logAdLoaded(adId,"Native",loadTime,true)
 
                         }
 
@@ -195,55 +204,78 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
 
         // id bntHome them vao trong home.xml cho imagebutton
         binding.btnHome.setOnClickListener {
-            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_CREATE)
+//            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_CREATE)
+            analyticsHelper.logButtonClick("Button Home",Contants.KEY_HOME_CLICK_CREATE,Contants.HOME)
             showLoadingPopUp()
 
         }
         binding.myProject.setOnClickListener {
-            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_CREATE)
+//            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_CREATE)
+            analyticsHelper.logButtonClick("Button Project",Contants.KEY_HOME_CLICK_CREATE,Contants.HOME)
+
             showLoadingPopUp()
         }
         binding.filterVideo?.setOnClickListener {
-            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_VIDEO)
+//            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_VIDEO)
+            analyticsHelper.logButtonClick("Button Click Video",Contants.KEY_HOME_CLICK_VIDEO,Contants.HOME)
+
             showLoadingPopUp()
         }
         binding.btnCreateProject.setOnClickListener {
-            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_STUDIO)
+//            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_STUDIO)
+            analyticsHelper.logButtonClick("Button Studio",Contants.KEY_HOME_CLICK_STUDIO,Contants.HOME)
+
             openActivity(MyProjectActivity::class.java)
         }
         binding.filterVideoV2?.setOnClickListener {
-            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_FILTER)
+//            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_FILTER)
+            analyticsHelper.logButtonClick("Button Filter",Contants.KEY_HOME_CLICK_VIDEO,Contants.HOME)
+
             showLoadingPopUp()
         }
         binding.formatVd.setOnClickListener {
-            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_FORMAT)
+//            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_FORMAT)
+            analyticsHelper.logButtonClick("Button Format",Contants.KEY_HOME_CLICK_FORMAT,Contants.HOME)
+
             showLoadingPopUp()
 
         }
         binding.musicEd?.setOnClickListener {
-            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_MUSIC)
+//            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_MUSIC)
+            analyticsHelper.logButtonClick("Button Music",Contants.KEY_HOME_CLICK_MUSIC,Contants.HOME)
+
             showLoadingPopUp()
         }
         binding.musicEd1?.setOnClickListener {
-            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_ADJUST)
+//            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_ADJUST)
+            analyticsHelper.logButtonClick("Button Adjust",Contants.KEY_HOME_CLICK_ADJUST,Contants.HOME)
+
             showLoadingPopUp()
         }
         binding.duration1?.setOnClickListener {
-            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_DURATION)
+//            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_DURATION)
+            analyticsHelper.logButtonClick("Button Duration",Contants.KEY_HOME_CLICK_DURATION,Contants.HOME)
+
             showLoadingPopUp()
         }
 
         binding.trendingMain?.setOnClickListener {
             showLoadingPopUp()
-            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_FILTER_TREND)
+//            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_FILTER_TREND)
+            analyticsHelper.logButtonClick("Button Filter Trend",Contants.KEY_HOME_CLICK_FILTER_TREND,Contants.HOME)
+
         }
         binding.trendingFrameMain?.setOnClickListener {
-            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_FRAME_TREND)
+//            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_FRAME_TREND)
+            analyticsHelper.logButtonClick("Button Setting",Contants.KEY_HOME_CLICK_FRAME_TREND,Contants.HOME)
+
             showLoadingPopUp()
         }
         binding.ivSetting.setOnClickListener {
             openActivity(SettingActivity::class.java)
-            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_SETTING)
+//            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_SETTING)
+            analyticsHelper.logButtonClick("Button Setting",Contants.KEY_HOME_CLICK_SETTING,Contants.HOME)
+
         }
 
 

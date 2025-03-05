@@ -3,6 +3,7 @@ package com.slideshow.maker.features.project
 import android.content.Intent
 import android.graphics.drawable.ColorDrawable
 import android.os.Build
+import android.os.SystemClock
 import android.util.Log
 import android.view.View
 import android.widget.LinearLayout
@@ -26,6 +27,7 @@ import com.library.ads.code.admanager.NativeAdManager
 import com.library.ads.code.admanager_livedata_reloadImprove.NativeAdManager_preloadLiveData
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
 import com.slideshow.maker.ads.popup.PopupManage
+import com.slideshow.maker.analyze.AnalyticsHelper
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.dialog.PhotoDiscardDialogV2
 import com.slideshow.maker.dialog.SettingDialog
@@ -52,7 +54,9 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
     private var isDeleteMode = false
     private var listener: OnDeleteMode? = null
     private lateinit var videoAdapter: VideoAdapter
-
+    private var adRequestTime: Long = 0
+    private var adDisplayStartTime: Long = 0
+    private lateinit var analyticsHelper: AnalyticsHelper
     /*override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Khởi tạo adapter và RecyclerView
@@ -110,6 +114,8 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
 
     override fun initData() {
         initAdapter()
+        analyticsHelper=AnalyticsHelper.getInstance(this)
+        analyticsHelper.logScreenView("My Studio","MyProjectActivity")
         PhotoDiscardDialogV2.preLoad(this)
     }
 
@@ -169,6 +175,8 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
                 )
 
             if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.STUIO_NATIVE).isOn) {
+                adRequestTime = SystemClock.elapsedRealtime();
+                analyticsHelper.logAdRequested(getString(R.string.studio_native), "native");
                 NativeAdManager_preloadLiveData.loadAdNative(
                     this,
                     findViewById(R.id.nativeHomeView),
@@ -180,6 +188,9 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
                         }
 
                         override fun onAdLoaded(adId: String) {
+                            val loadTime: Long = SystemClock.elapsedRealtime() - adRequestTime
+
+                            analyticsHelper.logAdLoaded(adId,"Native",loadTime,true)
 
                         }
 

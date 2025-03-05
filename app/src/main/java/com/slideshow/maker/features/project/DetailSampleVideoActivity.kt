@@ -6,6 +6,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.view.ViewTreeObserver
 import android.widget.MediaController
 import android.widget.SeekBar
@@ -25,6 +26,7 @@ import com.library.ads.code.admanager.NativeAdManager
 import com.library.ads.code.admanager_livedata_reloadImprove.NativeAdManager_preloadLiveData
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
 import com.slideshow.maker.ads.popup.PopupManage
+import com.slideshow.maker.analyze.AnalyticsHelper
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.base.WorkingManager
 import com.slideshow.maker.dialog.PhotoDiscardDialogV2
@@ -44,8 +46,13 @@ class DetailSampleVideoActivity :
     private var videoUri: Uri? = null
     private var video: VideoModel? = null
     private lateinit var projectViewModel: MyProjectViewModel
+    private lateinit var analyticsHelper: AnalyticsHelper
     private var b: Int = 0
+    private var adRequestTime: Long = 0
+    private var adDisplayStartTime: Long = 0
     override fun initData() {
+        analyticsHelper=AnalyticsHelper.getInstance(this)
+        analyticsHelper.logScreenView("Sample Video","DetailSampleVideoActivity")
         PhotoDiscardDialogV2.preLoad(this)
         val videoName = intent.getStringExtra("VIDEO_NAME")?.toString() ?: ""
         binding.title.text = videoName
@@ -59,6 +66,8 @@ class DetailSampleVideoActivity :
         val adUnitIds: MutableList<String> = ArrayList()
         if (config_ad.isOn) {
             adUnitIds.add(getString(R.string.AM_Studio_Detail_Sample_Video_Native))
+            adRequestTime = SystemClock.elapsedRealtime();
+            analyticsHelper.logAdRequested(getString(R.string.AM_Studio_Detail_Sample_Video_Native), "native");
         }
         NativeAdManager_preloadLiveData.showPreloadedAd(
             applicationContext,binding.bannerAds,NativeAdManager.NativeAdType.SMALL_CTA_RIGHT
@@ -67,6 +76,10 @@ class DetailSampleVideoActivity :
                      }
 
                 override fun onAdLoaded(adId: String) {
+                    val loadTime: Long = SystemClock.elapsedRealtime() - adRequestTime
+
+                    analyticsHelper.logAdLoaded(adId,"Native",loadTime,true)
+
 
                 }
 

@@ -16,6 +16,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
+import android.os.SystemClock;
 import android.text.TextUtils;
 import android.util.DisplayMetrics;
 import android.util.Log;
@@ -75,6 +76,7 @@ import com.slideshow.maker.adaper.ViewPagerAdapter;
 import com.slideshow.maker.ads.AdsAppListener;
 import com.slideshow.maker.ads.natip.NativeVideoCreationView;
 import com.slideshow.maker.ads.reward.RewardManage;
+import com.slideshow.maker.analyze.AnalyticsHelper;
 import com.slideshow.maker.analyze.FirebaseLogAnalyze;
 import com.slideshow.maker.base.WorkingManager;
 import com.slideshow.maker.dialog.PhotoDiscardDialog;
@@ -210,7 +212,9 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     private NativeVideoCreationView nativeProgress;
     private NativeVideoCreationView nativeCreateSuccess;
     List<String> adUnitIdsPre = new ArrayList<>();
-
+    private long  adRequestTime = 0;
+    private long     adDisplayStartTime = 0;
+    private AnalyticsHelper analyticsHelper;
 
     public void onMovieEnd() {
     }
@@ -225,6 +229,8 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
+        analyticsHelper=AnalyticsHelper.getInstance(this);
+        analyticsHelper.logScreenView("Movie","Movie Activity");
         binding = ActivityMovieBinding.inflate(LayoutInflater.from(this));
         setContentView(binding.getRoot());
         hideNavigationBar();
@@ -250,9 +256,14 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
         if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.VIDEO_EDIT_BANNER).isOn()) {
 
+            adRequestTime = SystemClock.elapsedRealtime();
+            analyticsHelper.logAdRequested(getString(R.string.video_edit_banner), "banner");
             new BannerAdManager().loadBannerAds(this, this, binding.bannerAds, getString(R.string.video_edit_banner), new AdLoad_BannerCallback() {
                 @Override
                 public void onAdLoaded(@NonNull String s) {
+                    long loadTime = SystemClock.elapsedRealtime() - adRequestTime;
+
+                    analyticsHelper.logAdLoaded(s,"Banner",loadTime,true);
 
                 }
 
@@ -319,6 +330,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SELECT_IMAGE_INTER).isOn()) {
             ArrayList<String> interSelect = new ArrayList<String>();
             interSelect.add(getString(R.string.selected_image_inter));
+
             new InterAdManager(this, interSelect, new AdLoad_InterstitialCallback() {
                 @Override
                 public void onAdLoaded(@NonNull String s) {
@@ -399,7 +411,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd) {
 
             }
-        },10,2000);
+        },3,3000);
     }
 
     @SuppressWarnings("deprecation")
@@ -651,9 +663,14 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     void showInterAds(String name) {
         //point
         if(rewardAdManager!=null){
+            adRequestTime = SystemClock.elapsedRealtime();
+            analyticsHelper.logAdRequested(getString(R.string.video_edit_banner), "inter");
             rewardAdManager.showAd(MovieActivity.this, new AdShow_RewardCallback() {
                 @Override
                 public void onAdShowed(@NonNull String s) {
+                    long loadTime = SystemClock.elapsedRealtime() - adRequestTime;
+
+                    analyticsHelper.logAdLoaded(s,"Inter",loadTime,true);
 
                 }
 
@@ -715,7 +732,8 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             });
 
             binding.createNameVideo.saveVideoWithName.setOnClickListener(v -> {
-                FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.SAVE_VIDEO,Contants.KEY_VIDEO_NAME_CLICK_SAVE_VIDEO);
+//                FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.SAVE_VIDEO,Contants.KEY_VIDEO_NAME_CLICK_SAVE_VIDEO);
+                analyticsHelper.logButtonClick("Button Save Video",Contants.KEY_VIDEO_NAME_CLICK_SAVE_VIDEO,Contants.SAVE_VIDEO);
                 textViewApp.setVisibility(View.GONE);
                 String nameVideo = Objects.requireNonNull(edName.getText()).toString();
                 if (EmptyUtils.isNotEmpty(nameVideo)) {
@@ -738,7 +756,8 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             });
 
             binding.createNameVideo.cancelDialogSaveVideoBtn.setOnClickListener(v -> {
-                FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.SAVE_VIDEO,Contants.KEY_VIDEO_NAME_CLICK_DISCARD);
+//                FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.SAVE_VIDEO,Contants.KEY_VIDEO_NAME_CLICK_DISCARD);
+                analyticsHelper.logButtonClick("Button Cancel",Contants.KEY_VIDEO_NAME_CLICK_DISCARD,Contants.SAVE_VIDEO);
                 createdNameVideoLayoutpa.setVisibility(View.GONE);
                 binding.createNameVideo.edName.setText("");
                 findViewById(R.id.btnBack).setEnabled(true);
@@ -753,10 +772,14 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
             Config_ad config_ad = FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SAVE_NATIVE);
             NativeAdManager.NativeAdProperties config = new NativeAdManager.NativeAdProperties(config_ad.getCtaColor(), config_ad.getBackGroundColor(), config_ad.getTextContentColor(), config_ad.getTextCTAColor());
-
+            adRequestTime = SystemClock.elapsedRealtime();
+            analyticsHelper.logAdRequested(getString(R.string.AM_Popup_Save_native), "native");
             NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getApplicationContext(), binding.createNameVideo.bannerAds, config_ad.getLayoutTemplate(), config, getString(R.string.AM_Popup_Save_native), new AdLoad_NativeCallback() {
                 @Override
                 public void onAdLoaded(@NonNull String s) {
+                    long loadTime = SystemClock.elapsedRealtime() - adRequestTime;
+
+                    analyticsHelper.logAdLoaded(s,"Native",loadTime,true);
 
                 }
 
@@ -893,11 +916,15 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 config_ad.getTextContentColor(),
                 config_ad.getTextCTAColor()
         );
-
+        adRequestTime = SystemClock.elapsedRealtime();
+        analyticsHelper.logAdRequested(AdsId, "native");
         NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(this, adContainerf,
                 config_ad.getLayoutTemplate(), config, AdsId, new AdLoad_NativeCallback() {
                     @Override
                     public void onAdLoaded(@NonNull String s) {
+                        long loadTime = SystemClock.elapsedRealtime() - adRequestTime;
+
+                        analyticsHelper.logAdLoaded(s,"Native",loadTime,true);
 
                     }
 
@@ -1149,12 +1176,14 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     public void onClick(View view) {
         int id = view.getId();
         if (id == R.id.btnBack) {
-            FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.VIDEO_PREVIEW,Contants.KEY_VIDEO_PREVIEW_BACK);
+//            FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.VIDEO_PREVIEW,Contants.KEY_VIDEO_PREVIEW_BACK);
+            analyticsHelper.logButtonClick("Button Back",Contants.KEY_VIDEO_PREVIEW_BACK,Contants.VIDEO_PREVIEW);
             onBackPressed();
         } else if (id == R.id.btnFinish) {
 //            openActivity(MovieResuilt_Activity.class);
 //            gotoResuiltActivity();
-            FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.VIDEO_PREVIEW,Contants.KEY_VIDEO_PREVIEW_SAVE);
+//            FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.VIDEO_PREVIEW,Contants.KEY_VIDEO_PREVIEW_SAVE);
+            analyticsHelper.logButtonClick("Button Finish",Contants.KEY_VIDEO_PREVIEW_SAVE,Contants.VIDEO_PREVIEW);
 
             PhotoMoviePlayer photoMoviePlayer = this.prewedding_mPhotoMoviePlayer;
             if (photoMoviePlayer != null) {
@@ -1619,9 +1648,14 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SAVE_VIDEO_REWARD).isOn()) {
             List<String> rewardAds = new ArrayList<>();
             rewardAds.add(getString(R.string.save_video_reward));
+            adRequestTime = SystemClock.elapsedRealtime();
+            analyticsHelper.logAdRequested(getString(R.string.save_video_reward), "reward");
             rewardAdManager = new RewardAdManager(this, rewardAds, new AdLoad_RewardCallback() {
                 @Override
                 public void onAdLoaded(@NonNull String s) {
+                    long loadTime = SystemClock.elapsedRealtime() - adRequestTime;
+
+                    analyticsHelper.logAdLoaded(s,"Reward",loadTime,true);
 
                 }
 

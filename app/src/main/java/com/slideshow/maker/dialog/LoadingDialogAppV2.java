@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.app.Dialog;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.util.ArraySet;
 import android.util.Log;
 import android.view.ViewGroup;
@@ -21,6 +22,7 @@ import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
 import com.library.ads.code.admanager.AdLoad_NativeCallback;
 import com.library.ads.code.admanager.NativeAdManager;
 import com.library.ads.code.admanager_livedata_reloadImprove.NativeAdManager_preloadLiveData;
+import com.slideshow.maker.analyze.AnalyticsHelper;
 import com.slideshow.maker.remotev2.Config_ad;
 import com.triple.photo.video.maker.R;
 
@@ -38,7 +40,8 @@ public class LoadingDialogAppV2 extends Dialog {
     public static LiveData<Boolean> getEvent() {
         return events;
     }
-
+    AnalyticsHelper analyticsHelper;
+    private long  adRequestTime = 0;
     private int dpToPx(int dp) {
         return (int) (dp * getContext().getResources().getDisplayMetrics().density);
     }
@@ -50,7 +53,7 @@ public class LoadingDialogAppV2 extends Dialog {
         getWindow().setLayout(dpToPx(350), ViewGroup.LayoutParams.WRAP_CONTENT);
         getWindow().setBackgroundDrawableResource(R.drawable.bg_loading);
         adUnitIdsPre.add("ca-app-pub-9407055650066012/8241169285");
-
+        analyticsHelper=AnalyticsHelper.getInstance(activity);
         // Tìm ViewGroup để hiển thị quảng cáo
         ViewGroup adContainer = findViewById(R.id.bannerAdsExit);
 
@@ -62,6 +65,8 @@ public class LoadingDialogAppV2 extends Dialog {
                 config_ad.getTextContentColor(),
                 config_ad.getTextCTAColor()
         );
+        adRequestTime = SystemClock.elapsedRealtime();
+        analyticsHelper.logAdRequested(getContext().getString(R.string.AM_Popup_Saving_Process_native), "native");
 
         NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getContext(), adContainer,
                 config_ad.getLayoutTemplate(), config, getContext().getString(R.string.AM_Popup_Saving_Process_native), new AdLoad_NativeCallback() {
@@ -69,7 +74,9 @@ public class LoadingDialogAppV2 extends Dialog {
 
                     @Override
                     public void onAdLoaded(@NonNull String s) {
+                        long loadTime = SystemClock.elapsedRealtime() - adRequestTime;
 
+                        analyticsHelper.logAdLoaded(s,"Native",loadTime,true);
                     }
 
                     @Override

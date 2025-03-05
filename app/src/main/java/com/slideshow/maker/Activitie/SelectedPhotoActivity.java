@@ -141,7 +141,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
         prewedding_addRecyclerView();
         initDataPhotos();
         findViewById(R.id.back).setOnClickListener(v -> {
-            FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.SELECT_IMAGE,Contants.KEY_SELECT_IMAGE_CLICK_BACK);
+//            FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.SELECT_IMAGE,Contants.KEY_SELECT_IMAGE_CLICK_BACK);
             PhotoDiscardDialogV2 photoDiscardDialog = new PhotoDiscardDialogV2(SelectedPhotoActivity.this);
             Objects.requireNonNull(photoDiscardDialog.getWindow()).setBackgroundDrawable(new ColorDrawable(0));
             photoDiscardDialog.setCancelable(false);
@@ -150,7 +150,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
         });
 
         findViewById(R.id.btnNext).setOnClickListener(v -> {
-            FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.SELECT_IMAGE,Contants.KEY_SELECT_IMAGE_NEXT);
+//            FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.SELECT_IMAGE,Contants.KEY_SELECT_IMAGE_NEXT);
             show_popUp_before_OnScreen();
             //
         });
@@ -325,7 +325,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
     public void onClick(View view) {
         switch (view.getId()) {
             case R.id.btnEditPhoto:
-                FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.SELECT_IMAGE,Contants.KEY_SELECT_IMAGE_EDIT);
+//                FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.SELECT_IMAGE,Contants.KEY_SELECT_IMAGE_EDIT);
                 prewedding_gotoPhotoEditor();
                 return;
 

@@ -13,6 +13,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.util.Log
 import android.widget.Toast
 import androidx.core.app.ActivityCompat
@@ -35,13 +36,13 @@ import com.slideshow.maker.VideoMakerApp
 import com.slideshow.maker.ads.AdMobManage
 import com.slideshow.maker.ads.AdsConsentManager
 import com.slideshow.maker.ads.AppOpenController
+import com.slideshow.maker.analyze.AnalyticsHelper
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.base.viewmodel.NoneViewModel
 import com.slideshow.maker.features.home.HomeActivityV2
 import com.slideshow.maker.features.intro.AdsIntroUtils
 import com.slideshow.maker.features.intro.IntroActivity
 import com.slideshow.maker.features.language.LanguageActivity
-import com.slideshow.maker.local.SplashActivity
 import com.slideshow.maker.storage.data.StorageLocal
 import com.slideshow.maker.utils.KeyUtils
 import com.triple.photo.video.maker.BuildConfig
@@ -53,7 +54,13 @@ import com.triple.photo.video.maker.databinding.ActivitySplashBinding
 class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
     private var isAlive = true
     val NOTIFICATION_PERMISSION_CODE: Int = 1001
+    private lateinit var analyticsHelper: AnalyticsHelper
+    private var adRequestTime: Long = 0
+    private var adDisplayStartTime: Long = 0
+
     override fun initData() {
+        analyticsHelper=AnalyticsHelper.getInstance(this)
+        analyticsHelper.logScreenView("SplashScreen","Splash Activity")
         Handler(Looper.getMainLooper()).postDelayed({
             AdsConsentManager.getInstance()
                 .init(this@SplashActivity, object : AdsConsentManager.OnReloadAds {
@@ -122,8 +129,8 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                 AppOpenController.getInstance().init(VideoMakerApp.getInstance())
                 if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.SPLASHBANNER).isOn) {
                     var bannerids = getString(R.string.key_ads_banner_splash)
-
-
+                    adRequestTime = SystemClock.elapsedRealtime();
+                    analyticsHelper.logAdRequested(bannerids, "banner");
                     BannerAdManager().loadBannerAds(this, this, binding.banner, bannerids,
                         object : AdLoad_BannerCallback {
                             override fun onAdFailedToLoad(adId: String, adError: LoadAdError) {
@@ -131,6 +138,10 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                             }
 
                             override fun onAdLoaded(adId: String) {
+                                val loadTime: Long = SystemClock.elapsedRealtime() - adRequestTime
+
+                                analyticsHelper.logAdLoaded(adId,"Banner",loadTime,true)
+
                             }
 
                             override fun onPaidEvent(

@@ -17,6 +17,7 @@ import com.google.firebase.remoteconfig.get
 import com.google.firebase.remoteconfig.ktx.remoteConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
+import com.slideshow.maker.analyze.AnalyticsHelper
 import com.slideshow.maker.analyze.FirebaseLogAnalyze
 
 import com.slideshow.maker.base.BaseActivity
@@ -37,7 +38,7 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
 
     private var normalWidth: Float = 0f
     private var checkedWidth: Float = 0f
-
+    private lateinit var analyticsHelper: AnalyticsHelper
     private var introAdapter: IntroAdapter = IntroAdapter()
     private val remoteConfig=Firebase.remoteConfig
     private var countdownTime: Long = 0L
@@ -56,8 +57,11 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
     )
 
     override fun initData() {
+
         initIntroAdapter()
         initAdapterAds()
+        analyticsHelper=AnalyticsHelper.getInstance(this)
+        analyticsHelper.logScreenView("Onboarding","IntroActivity")
         remoteConfig.setDefaultsAsync(configDefaults)
         remoteConfig.fetchAndActivate().addOnCompleteListener { task ->
             if (task.isSuccessful) {
@@ -228,9 +232,12 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
             val nextPosition = binding.viewPager.currentItem + 1
             if (nextPosition <= getLastPosition()) {
                 binding.viewPager.setCurrentItem(nextPosition, true)
+//                FirebaseLogAnalyze.logEvent(this, Contants.ONBOARDING, Contants.KEY_ONBOARDING_CLICK_NEXT)
+                analyticsHelper.logButtonClick("Button Next",Contants.KEY_ONBOARDING_CLICK_NEXT,Contants.ONBOARDING)
                 updateUI(nextPosition)
             } else {
-                FirebaseLogAnalyze.logEvent(this, Contants.ONBOARDING, Contants.KEY_ONBOARDING_CLICK_STARTED)
+//                FirebaseLogAnalyze.logEvent(this, Contants.ONBOARDING, Contants.KEY_ONBOARDING_CLICK_STARTED)
+                analyticsHelper.logButtonClick("Button Next",Contants.KEY_ONBOARDING_CLICK_STARTED,Contants.ONBOARDING)
                 gotoMain()
             }
         }

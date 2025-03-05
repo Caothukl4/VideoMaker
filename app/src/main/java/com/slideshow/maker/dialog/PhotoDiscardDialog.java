@@ -2,6 +2,7 @@ package com.slideshow.maker.dialog;
 
 import android.app.Activity;
 import android.app.Dialog;
+import android.os.SystemClock;
 import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
@@ -22,6 +23,7 @@ import com.library.ads.code.admanager_livedata_reloadImprove.NativeAdManager_pre
 import com.slideshow.maker.Activitie.MovieActivity;
 import com.slideshow.maker.Activitie.ResultActivity;
 import com.slideshow.maker.VideoMakerApp;
+import com.slideshow.maker.analyze.AnalyticsHelper;
 import com.slideshow.maker.analyze.FirebaseLogAnalyze;
 import com.slideshow.maker.remotev2.Config_ad;
 import com.slideshow.maker.utils.Contants;
@@ -35,6 +37,8 @@ public class PhotoDiscardDialog extends Dialog {
     TextView prewedding_tvDiscard;
     TextView prewedding_tvKeep;
     List<String> adUnitIdsPre = new ArrayList<>();
+    AnalyticsHelper analyticsHelper;
+    private long  adRequestTime = 0;
     private static final MutableLiveData<Boolean> events = new MutableLiveData<>();
     public static LiveData<Boolean> getEvent(){
         return events;
@@ -47,6 +51,7 @@ public class PhotoDiscardDialog extends Dialog {
         this.prewedding_context = activity;
         setContentView(R.layout.dialog_discard3);
         getWindow().setLayout(dpToPx(350), ViewGroup.LayoutParams.WRAP_CONTENT);
+        analyticsHelper=AnalyticsHelper.getInstance(activity);
         adUnitIdsPre.add("ca-app-pub-9407055650066012/2616387640");
         // Tìm ViewGroup để hiển thị quảng cáo
         ViewGroup adContainer = findViewById(R.id.bannerAdsExit);
@@ -60,11 +65,14 @@ public class PhotoDiscardDialog extends Dialog {
                 config_ad.getTextCTAColor()
         );
 
-
+        adRequestTime = SystemClock.elapsedRealtime();
+        analyticsHelper.logAdRequested("ca-app-pub-9407055650066012/5272488493", "native");
             NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getContext(), adContainer, config_ad.getLayoutTemplate(), config, "ca-app-pub-9407055650066012/5272488493", new AdLoad_NativeCallback() {
                 @Override
                 public void onAdLoaded(@NonNull String s) {
+                    long loadTime = SystemClock.elapsedRealtime() - adRequestTime;
 
+                    analyticsHelper.logAdLoaded(s,"Natives",loadTime,true);
                 }
 
                 @Override
@@ -91,7 +99,8 @@ public class PhotoDiscardDialog extends Dialog {
         this.prewedding_tvDiscard.setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {
                 //refix
-                FirebaseLogAnalyze.logEvent(getContext(), Contants.VIDEO_PREVIEW,Contants.KEY_VIDEO_PREVIEW_POP_UP_DISCARD);
+//                FirebaseLogAnalyze.logEvent(getContext(), Contants.VIDEO_PREVIEW,Contants.KEY_VIDEO_PREVIEW_POP_UP_DISCARD);
+                analyticsHelper.logButtonClick("Button Discard",Contants.KEY_VIDEO_PREVIEW_POP_UP_DISCARD, Contants.VIDEO_PREVIEW);
                 PhotoDiscardDialog.this.dismiss();
                 PhotoDiscardDialog.this.prewedding_context.finish();
                 events.setValue(true);
@@ -106,7 +115,9 @@ public class PhotoDiscardDialog extends Dialog {
         });
         this.prewedding_tvKeep.setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {
-                FirebaseLogAnalyze.logEvent(getContext(), Contants.VIDEO_PREVIEW,Contants.KEY_VIDEO_PREVIEW_POP_UP_STAY);
+//                FirebaseLogAnalyze.logEvent(getContext(), Contants.VIDEO_PREVIEW,Contants.KEY_VIDEO_PREVIEW_POP_UP_STAY);
+                analyticsHelper.logButtonClick("Button Keep",Contants.KEY_VIDEO_PREVIEW_POP_UP_STAY, Contants.VIDEO_PREVIEW);
+
                 PhotoDiscardDialog.this.dismiss();
             }
         });

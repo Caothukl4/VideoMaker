@@ -2,6 +2,7 @@ package com.slideshow.maker.features.language
 
 import android.annotation.SuppressLint
 import android.os.Bundle
+import android.os.SystemClock
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.Toast
@@ -15,6 +16,7 @@ import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.findKey
 import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.NativeAdManager
 import com.library.ads.code.admanager_livedata_reloadImprove.NativeAdManager_preloadLiveData
+import com.slideshow.maker.analyze.AnalyticsHelper
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.base.WorkingManager
 import com.slideshow.maker.features.setting.SettingActivity
@@ -28,7 +30,8 @@ import com.triple.photo.video.maker.databinding.ActivityLanguageBinding
 class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewModel>() {
     private val languageAdapter by lazy { LanguageAdapter() }
     private var reloadAds = false
-
+    private lateinit var analyticsHelper: AnalyticsHelper
+    private var adRequestTime: Long = 0
     override fun initView() {
         intent?.extras?.let {
             if (it.containsKey(SettingActivity::class.java.name)) {
@@ -50,7 +53,8 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
 
     override fun initData() {
         RecyclerUtils.setLinearLayoutManager(this, binding.rcvLang, languageAdapter)
-
+        analyticsHelper= AnalyticsHelper.getInstance(this)
+        analyticsHelper.logScreenView("Language","LanguageActivity")
 
         languageAdapter.setOnClickItemRecyclerView { lang, pos ->
             if (binding.back.visibility == View.VISIBLE) {
@@ -81,6 +85,8 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
 
         val adUnitIdsNative: MutableList<String> = ArrayList()
         if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVELANGUAGE).isOn()) {
+            adRequestTime = SystemClock.elapsedRealtime();
+            analyticsHelper.logAdRequested(getString(R.string.key_ads_native_language), "native");
             NativeAdManager_preloadLiveData.showPreloadedAd(
                 this,
                 findViewById(R.id.bannerAds),
@@ -92,6 +98,9 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
                     }
 
                     override fun onAdLoaded(adId: String) {
+                        val loadTime: Long = SystemClock.elapsedRealtime() - adRequestTime
+
+                        analyticsHelper.logAdLoaded(adId,"Native",loadTime,true)
 
                     }
 

@@ -4,6 +4,7 @@ import android.content.res.ColorStateList
 import android.net.ConnectivityManager
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -18,6 +19,7 @@ import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.findKey
 import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.NativeAdManager
 import com.library.ads.code.admanager_livedata_reloadImprove.NativeAdManager_preloadLiveData
+import com.slideshow.maker.analyze.AnalyticsHelper
 
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.features.intro.IntroActivity
@@ -33,7 +35,8 @@ class LanguageDupActivity : BaseActivity<ActivityLanguageDupBinding, LanguageVie
     private val languageAdapter by lazy { LanguageAdapter() }
     private var reloadAds = false
     private var selectedLang: Int = -1
-
+    private lateinit var analyticsHelper: AnalyticsHelper
+    private var adRequestTime: Long = 0
     override fun initView() {
         binding.back.visibility = View.GONE
         binding.btnChecked.visibility = View.VISIBLE
@@ -61,6 +64,9 @@ class LanguageDupActivity : BaseActivity<ActivityLanguageDupBinding, LanguageVie
 
 
     override fun initData() {
+        analyticsHelper= AnalyticsHelper.getInstance(this)
+        analyticsHelper.logScreenView("LanguageDup","LanguageDupActivity")
+
         RecyclerUtils.setLinearLayoutManager(this, binding.rcvLang, languageAdapter)
         languageAdapter.setOnClickItemRecyclerView { lang, _ ->
             languageAdapter.setSelectLang(lang)
@@ -88,7 +94,8 @@ class LanguageDupActivity : BaseActivity<ActivityLanguageDupBinding, LanguageVie
         val adUnitIdsNative: MutableList<String> = ArrayList()
         if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVELANGUAGE_SELECT).isOn) {
 
-
+            adRequestTime = SystemClock.elapsedRealtime();
+            analyticsHelper.logAdRequested( getString(R.string.key_ads_native_language_dup), "native");
             NativeAdManager_preloadLiveData.showPreloadedAd(
                 this,
                 findViewById(R.id.bannerAds),
@@ -100,6 +107,9 @@ class LanguageDupActivity : BaseActivity<ActivityLanguageDupBinding, LanguageVie
                     }
 
                     override fun onAdLoaded(adId: String) {
+                        val loadTime: Long = SystemClock.elapsedRealtime() - adRequestTime
+
+                        analyticsHelper.logAdLoaded(adId,"Native",loadTime,true)
 
                     }
 

@@ -14,6 +14,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.view.Gravity
 import android.view.View
 import android.view.WindowMetrics
@@ -35,6 +36,7 @@ import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.library.ads.code.admanager.AdLoad_BannerCallback
 import com.library.ads.code.admanager.BannerAdManager
+import com.slideshow.maker.analyze.AnalyticsHelper
 import com.slideshow.maker.analyze.FirebaseLogAnalyze
 import com.slideshow.maker.dialog.PhotoDiscardDialogV2
 import com.slideshow.maker.imagepickerlib.helper.Constants
@@ -63,17 +65,19 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
 
     private lateinit var binding: ImagepickerActivityImagepickerBinding
     private lateinit var config: ImagePickerConfig
-
+    private lateinit var analyticsHelper: AnalyticsHelper
     private lateinit var viewModel: ImagePickerViewModel
     private val cameraModule = CameraModule()
-
+    private var adRequestTime: Long = 0
+    private var adDisplayStartTime: Long = 0
     private val backClickListener = View.OnClickListener {
         //confirm before back
-        FirebaseLogAnalyze.logEvent(
-            applicationContext,
-            Contants.MEDIA,
-            Contants.KEY_MEDIA_CLICK_BACK
-        )
+//        FirebaseLogAnalyze.logEvent(
+//            applicationContext,
+//            Contants.MEDIA,
+//            Contants.KEY_MEDIA_CLICK_BACK
+//        )
+        analyticsHelper.logButtonClick("Button Back", Contants.KEY_MEDIA_CLICK_BACK, Contants.MEDIA)
         val photoDiscardDialog =
             PhotoDiscardDialogV2(this)
         photoDiscardDialog.window?.setBackgroundDrawable(ColorDrawable(0))
@@ -85,7 +89,7 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
     private val cameraClickListener = View.OnClickListener { captureImageWithPermission() }
     private val selectAllClickListener = View.OnClickListener { handleSelectAllImages() }
     private val unselectAllClickListener = View.OnClickListener { handleUnselectAllImages() }
-    private val doneClickListener = View.OnClickListener { onDone()}
+    private val doneClickListener = View.OnClickListener { onDone() }
     private var popupWindow: PopupWindow? = null
 
     private val resultLauncher =
@@ -118,6 +122,8 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
             return
         }
         PhotoDiscardDialogV2.preLoad(this)
+        analyticsHelper = AnalyticsHelper.getInstance(this)
+        analyticsHelper.logScreenView("Pick Image", "ImagePickerActivity")
         config = intent.getParcelableExtra(Constants.EXTRA_CONFIG)!!
         config.initDefaultValues(this@ImagePickerActivity)
 
@@ -160,8 +166,10 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
                 }
             }
         }
+        adRequestTime = SystemClock.elapsedRealtime();
+        analyticsHelper.logAdRequested(getString(R.string.all_media_banner_collab), "banner");
         BannerAdManager().loadCollapsibleBanner(this,
-            binding.bannerCollapView,this,
+            binding.bannerCollapView, this,
             getString(R.string.all_media_banner_collab),
             object : AdLoad_BannerCallback {
 
@@ -170,6 +178,10 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
                 }
 
                 override fun onAdLoaded(adId: String) {
+                    val loadTime: Long = SystemClock.elapsedRealtime() - adRequestTime
+
+                    analyticsHelper.logAdLoaded(adId,"Banner",loadTime,true)
+
                 }
 
                 override fun onPaidEvent(adValue: AdValue, adUnitId: String, ad: AdView) {
@@ -321,11 +333,12 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
 
     private fun onDone() {
 
-        FirebaseLogAnalyze.logEvent(
-            applicationContext,
-            Contants.MEDIA,
-            Contants.KEY_MEDIA_CLICK_NEXT
-        )
+//        FirebaseLogAnalyze.logEvent(
+//            applicationContext,
+//            Contants.MEDIA,
+//            Contants.KEY_MEDIA_CLICK_NEXT
+//        )
+        analyticsHelper.logButtonClick("Button Next", Contants.KEY_MEDIA_CLICK_NEXT, Contants.MEDIA)
         val selectedImages = viewModel.selectedImages.value
         finishPickImages(selectedImages ?: arrayListOf())
         finish()

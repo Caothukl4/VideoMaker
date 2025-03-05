@@ -1,6 +1,7 @@
 package com.slideshow.maker.fragment.VideoMaker_Movie;
 
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -22,6 +23,7 @@ import com.library.ads.code.admanager.AdShow_InterstitialCallback;
 import com.library.ads.code.admanager.InterAdManager;
 import com.slideshow.maker.adaper.FilterAdapter;
 import com.slideshow.maker.adaper.FrameAdapter;
+import com.slideshow.maker.analyze.AnalyticsHelper;
 import com.slideshow.maker.model.FilterItem;
 import com.slideshow.maker.model.FilterType;
 import com.slideshow.maker.model.FrameItem;
@@ -46,7 +48,8 @@ public class FrameFragment extends Fragment {
     private ArrayList<FrameItem> dataSet5;
     private ArrayList<FrameItem> dataSet6;
     private final Set<Integer> viewedAdPositions = new HashSet<>();
-
+    AnalyticsHelper analyticsHelper;
+    private long  adRequestTime = 0;
     public interface FrameFragmentListener {
         void onFrame(FrameItem frameItem, int position);
     }
@@ -61,7 +64,7 @@ public class FrameFragment extends Fragment {
         // Ánh xạ RecyclerView
         this.prewedding_recyclerFrame = inflate.findViewById(R.id.frameRecyclerView);
         prewedding_setRecyclerFrame(dataSet1); // Hiển thị bộ dữ liệu mặc định (dataSet1)
-
+        analyticsHelper=AnalyticsHelper.getInstance(getActivity());
         // Ánh xạ các button
         btn1 = inflate.findViewById(R.id.btn1);
         btn2 = inflate.findViewById(R.id.btn2);
@@ -423,11 +426,15 @@ public class FrameFragment extends Fragment {
         }
         ArrayList<String> adIds = new ArrayList<>();
         adIds.add(getString(R.string.AM_frame_selected_inter));
+        adRequestTime = SystemClock.elapsedRealtime();
+        analyticsHelper.logAdRequested(getContext().getString(R.string.AM_frame_selected_inter), "inter");
 
         new InterAdManager(getActivity(), adIds, new AdLoad_InterstitialCallback() {
             @Override
             public void onAdLoaded(@NonNull String s) {
+                long loadTime = SystemClock.elapsedRealtime() - adRequestTime;
 
+                analyticsHelper.logAdLoaded(s,"Inter",loadTime,true);
             }
 
             @Override

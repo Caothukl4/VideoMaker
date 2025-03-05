@@ -1,6 +1,7 @@
 package com.slideshow.maker.fragment.VideoMaker_Movie;
 
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -22,6 +23,7 @@ import com.google.android.gms.ads.interstitial.InterstitialAd;
 import com.library.ads.code.admanager.AdLoad_InterstitialCallback;
 import com.library.ads.code.admanager.AdShow_InterstitialCallback;
 import com.library.ads.code.admanager.InterAdManager;
+import com.slideshow.maker.analyze.AnalyticsHelper;
 import com.slideshow.video.PhotoMovieFactory;
 import com.triple.photo.video.maker.R;
 import com.slideshow.maker.adaper.TransferAdapter;
@@ -32,6 +34,8 @@ public class TransferFragment extends Fragment {
     TransferFragmentListener prewedding_mListener;
     RecyclerView prewedding_recyclerTransfer;
     private final Set<String> viewedAdPositions = new HashSet<>();
+    AnalyticsHelper analyticsHelper;
+    private long  adRequestTime = 0;
 
     public interface TransferFragmentListener {
         void onTransfer(VideoMaker_TransferItem transferItem);
@@ -44,6 +48,8 @@ public class TransferFragment extends Fragment {
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         View inflate = layoutInflater.inflate(R.layout.fragment_movie_transfer, viewGroup, false);
         this.prewedding_recyclerTransfer = (RecyclerView) inflate.findViewById(R.id.recyclerTransfer);
+        analyticsHelper=AnalyticsHelper.getInstance(getActivity());
+
         prewedding_setRecyclerTransfer();
         return inflate;
     }
@@ -83,10 +89,15 @@ public class TransferFragment extends Fragment {
         }
         ArrayList<String> adIds = new ArrayList<>();
         adIds.add(getString(R.string.AM_transition_selected_inter));
+        adRequestTime = SystemClock.elapsedRealtime();
+        analyticsHelper.logAdRequested(getContext().getString(R.string.AM_transition_selected_inter), "inter");
 
         new InterAdManager(getActivity(), adIds, new AdLoad_InterstitialCallback() {
             @Override
             public void onAdLoaded(@NonNull String s) {
+                long loadTime = SystemClock.elapsedRealtime() - adRequestTime;
+
+                analyticsHelper.logAdLoaded(s,"Inter",loadTime,true);
 
             }
 
