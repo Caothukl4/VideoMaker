@@ -13,7 +13,7 @@ import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.findKeyConfig
 import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.NativeAdManager
-import com.library.ads.code.admanager_livedata.NativeAdManager_preloadLiveData
+import com.library.ads.code.admanager_livedata_reloadImprove.NativeAdManager_preloadLiveData
 import com.slideshow.maker.remotev2.Config_ad
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.FragmentVideoProcessingBinding
@@ -46,10 +46,13 @@ class VideoProcessingFragment : Fragment() {
                 adconfig.layoutTemplate,
                 nativeAdProperties,
                 getString(R.string.AM_Popup_Saving_Process_native), object : AdLoad_NativeCallback {
-                    override fun onAdFailedToLoad(loadAdError: LoadAdError) {
+
+                    override fun onAdFailedToLoad(adId: String, adError: LoadAdError) {
+
                     }
 
-                    override fun onAdLoaded() {
+                    override fun onAdLoaded(adId: String) {
+
                     }
 
                     override fun onPaidEvent(

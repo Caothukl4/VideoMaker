@@ -22,6 +22,7 @@ import com.karumi.dexter.listener.PermissionRequest
 import com.karumi.dexter.listener.multi.MultiplePermissionsListener
 import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.NativeAdManager
+import com.library.ads.code.admanager_livedata_reloadImprove.NativeAdManager_preloadLiveData
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
 import com.slideshow.maker.ads.popup.PopupManage
 import com.slideshow.maker.base.BaseActivity
@@ -45,6 +46,7 @@ class DetailSampleVideoActivity :
     private lateinit var projectViewModel: MyProjectViewModel
     private var b: Int = 0
     override fun initData() {
+        PhotoDiscardDialogV2.preLoad(this)
         val videoName = intent.getStringExtra("VIDEO_NAME")?.toString() ?: ""
         binding.title.text = videoName
         val config_ad = find_remoteConfig_ad(AdConfig.SAVE_NATIVE)
@@ -56,24 +58,42 @@ class DetailSampleVideoActivity :
         )
         val adUnitIds: MutableList<String> = ArrayList()
         if (config_ad.isOn) {
-            adUnitIds.add("ca-app-pub-9407055650066012/6928087614")
+            adUnitIds.add(getString(R.string.AM_Studio_Detail_Sample_Video_Native))
         }
-        NativeAdManager().loadAdNative(
-            applicationContext,
-            binding.bannerAds,
-            NativeAdManager.NativeAdType.SMALL_CTA_RIGHT,
-            config,
-            adUnitIds,
-            object : AdLoad_NativeCallback {
-                override fun onAdFailedToLoad(loadAdError: LoadAdError) {
+        NativeAdManager_preloadLiveData.showPreloadedAd(
+            applicationContext,binding.bannerAds,NativeAdManager.NativeAdType.SMALL_CTA_RIGHT
+            ,config,getString(R.string.AM_Studio_Detail_Sample_Video_Native),object :AdLoad_NativeCallback{
+                override fun onAdFailedToLoad(adId: String, adError: LoadAdError) {
+                     }
+
+                override fun onAdLoaded(adId: String) {
+
                 }
 
-                override fun onAdLoaded() {
-                }
+                override fun onPaidEvent(adValue: AdValue, adUnitId: String, ad: NativeAd) {
 
-                override fun onPaidEvent(adValue: AdValue, s: String, nativeAd: NativeAd) {
                 }
-            })
+            }
+        )
+//        NativeAdManager().loadAdNative(
+//            applicationContext,
+//            binding.bannerAds,
+//            NativeAdManager.NativeAdType.SMALL_CTA_RIGHT,
+//            config,
+//            adUnitIds,
+//            object : AdLoad_NativeCallback {
+//
+//                override fun onAdFailedToLoad(adId: String, adError: LoadAdError) {
+//
+//                }
+//
+//                override fun onAdLoaded(adId: String) {
+//
+//                }
+//
+//                override fun onPaidEvent(adValue: AdValue, s: String, nativeAd: NativeAd) {
+//                }
+//            })
     }
 
     override fun initListener() {

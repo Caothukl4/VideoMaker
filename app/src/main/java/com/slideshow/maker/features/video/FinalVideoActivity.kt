@@ -43,6 +43,7 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
     private var video: VideoModel? = null
     private lateinit var projectViewModel: MyProjectViewModel
     override fun initData() {
+        PhotoDiscardDialogV2.preLoad(this)
     }
 
     override fun initListener() {

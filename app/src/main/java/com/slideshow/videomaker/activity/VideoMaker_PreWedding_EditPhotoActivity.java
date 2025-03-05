@@ -194,7 +194,7 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
         VideoMaker_PreWedding_EditPhotoActivity.super.onCreate(bundle);
         getWindow().setFlags(1024, 1024);
         setContentView(binding.getRoot());
-
+        PhotoDiscardDialogV2.preLoad(this);
 //        AdAdmob adAdmob = new AdAdmob( this);
 //        adAdmob.FullscreenAd(this);
 //        adAdmob.BannerAd((RelativeLayout) findViewById(R.id.banner), this);
@@ -913,14 +913,17 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
         if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.IMAGE_EDIT_BANNER).isOn()) {
             new BannerAdManager().loadBannerAds(this, this, binding.bannerAds, getString(R.string.image_edit_banner), new AdLoad_BannerCallback() {
                 @Override
-                public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
+                public void onAdLoaded(@NonNull String s) {
 
                 }
 
                 @Override
-                public void onAdLoaded() {
+                public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError) {
 
                 }
+
+
+
 
                 @Override
                 public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull AdView adView) {

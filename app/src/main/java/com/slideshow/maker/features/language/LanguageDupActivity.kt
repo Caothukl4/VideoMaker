@@ -17,7 +17,7 @@ import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.findKeyConfig
 import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.NativeAdManager
-import com.library.ads.code.admanager_livedata.NativeAdManager_preloadLiveData
+import com.library.ads.code.admanager_livedata_reloadImprove.NativeAdManager_preloadLiveData
 
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.features.intro.IntroActivity
@@ -95,10 +95,12 @@ class LanguageDupActivity : BaseActivity<ActivityLanguageDupBinding, LanguageVie
                 adconfig.layoutTemplate,
                 nativeAdProperties,
                 getString(R.string.key_ads_native_language_dup), object : AdLoad_NativeCallback {
-                    override fun onAdFailedToLoad(loadAdError: LoadAdError) {
+                    override fun onAdFailedToLoad(adId: String, adError: LoadAdError) {
+
                     }
 
-                    override fun onAdLoaded() {
+                    override fun onAdLoaded(adId: String) {
+
                     }
 
                     override fun onPaidEvent(adValue: AdValue, s: String, nativeAd: NativeAd) {

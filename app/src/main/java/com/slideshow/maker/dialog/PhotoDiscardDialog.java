@@ -18,7 +18,7 @@ import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
 import com.library.ads.code.admanager.AdLoad_NativeCallback;
 import com.library.ads.code.admanager.NativeAdManager;
-import com.library.ads.code.admanager_livedata.NativeAdManager_preloadLiveData;
+import com.library.ads.code.admanager_livedata_reloadImprove.NativeAdManager_preloadLiveData;
 import com.slideshow.maker.Activitie.MovieActivity;
 import com.slideshow.maker.Activitie.ResultActivity;
 import com.slideshow.maker.VideoMakerApp;
@@ -63,20 +63,21 @@ public class PhotoDiscardDialog extends Dialog {
 
             NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getContext(), adContainer, config_ad.getLayoutTemplate(), config, "ca-app-pub-9407055650066012/5272488493", new AdLoad_NativeCallback() {
                 @Override
-                public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
-                    Log.d("fdjnfd","jfnsj");
+                public void onAdLoaded(@NonNull String s) {
+
                 }
 
                 @Override
-                public void onAdLoaded() {
+                public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError) {
 
                 }
+
 
                 @Override
                 public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd) {
                     Log.d("fdjnfd","jfnsj");
                 }
-            });
+            },3,2000);
 
 
 

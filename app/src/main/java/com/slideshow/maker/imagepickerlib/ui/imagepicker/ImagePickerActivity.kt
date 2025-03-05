@@ -117,6 +117,7 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
             finish()
             return
         }
+        PhotoDiscardDialogV2.preLoad(this)
         config = intent.getParcelableExtra(Constants.EXTRA_CONFIG)!!
         config.initDefaultValues(this@ImagePickerActivity)
 
@@ -160,14 +161,15 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
             }
         }
         BannerAdManager().loadCollapsibleBanner(this,
-            binding.bannerCollapView,
-            adSize,
+            binding.bannerCollapView,this,
             getString(R.string.all_media_banner_collab),
             object : AdLoad_BannerCallback {
-                override fun onAdFailedToLoad(adError: LoadAdError) {
+
+                override fun onAdFailedToLoad(adId: String, adError: LoadAdError) {
+
                 }
 
-                override fun onAdLoaded() {
+                override fun onAdLoaded(adId: String) {
                 }
 
                 override fun onPaidEvent(adValue: AdValue, adUnitId: String, ad: AdView) {
@@ -579,7 +581,7 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
                 }
 
                 override fun onClick() {
-                    TODO("Not yet implemented")
+
                 }
             })
             binding.bannerNative.loadAds()

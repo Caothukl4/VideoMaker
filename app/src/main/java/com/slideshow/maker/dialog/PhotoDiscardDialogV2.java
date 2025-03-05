@@ -20,7 +20,7 @@ import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
 import com.library.ads.code.admanager.AdLoad_NativeCallback;
 import com.library.ads.code.admanager.NativeAdManager;
-import com.library.ads.code.admanager_livedata.NativeAdManager_preloadLiveData;
+import com.library.ads.code.admanager_livedata_reloadImprove.NativeAdManager_preloadLiveData;
 import com.slideshow.maker.Activitie.MovieActivity;
 import com.slideshow.maker.Activitie.ResultActivity;
 import com.slideshow.maker.analyze.FirebaseLogAnalyze;
@@ -30,6 +30,7 @@ import com.slideshow.maker.utils.Contants;
 import com.triple.photo.video.maker.R;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class PhotoDiscardDialogV2 extends Dialog {
@@ -37,6 +38,7 @@ public class PhotoDiscardDialogV2 extends Dialog {
     TextView prewedding_tvDiscard;
     TextView prewedding_tvKeep;
     List<String> adUnitIdsPre = new ArrayList<>();
+   public static List<String> adUnitIdsPree = Arrays.asList("ca-app-pub-9407055650066012/8241169285");
     private static final MutableLiveData<Boolean> events = new MutableLiveData<>();
     public static LiveData<Boolean> getEvent(){
         return events;
@@ -57,16 +59,36 @@ public class PhotoDiscardDialogV2 extends Dialog {
         // Load quảng cáo
         Config_ad config_ad = FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SAVING_PROCESS_NATIVE);
         NativeAdManager.NativeAdProperties config = new NativeAdManager.NativeAdProperties(config_ad.getCtaColor(), config_ad.getBackGroundColor(), config_ad.getTextContentColor(), config_ad.getTextCTAColor());
-        NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getContext(), adContainer, config_ad.getLayoutTemplate(), config, "ca-app-pub-9407055650066012/8241169285", new AdLoad_NativeCallback() {
+        NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getContext(), adContainer, config_ad.getLayoutTemplate(), config, getContext().getString(R.string.AM_Popup_Saving_Process_native), new AdLoad_NativeCallback() {
             @Override
-            public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
-//                adContainer.setVisibility(GONE); // Ẩn container chứa quảng cáo nếu không load được
+            public void onAdLoaded(@NonNull String s) {
 
             }
 
             @Override
-            public void onAdLoaded() {
-//                adContainer.setVisibility(VISIBLE); // Ẩn container chứa quảng cáo nếu không load được
+            public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError) {
+
+            }
+
+
+
+            @Override
+            public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd) {
+
+            }
+        },3,2000);
+        prewedding_addControls();
+        prewedding_addEvents();
+    }
+    public static void preLoad(Activity activity) {
+        NativeAdManager_preloadLiveData.INSTANCE.preloadAd(activity,adUnitIdsPree , new AdLoad_NativeCallback() {
+            @Override
+            public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError) {
+
+            }
+
+            @Override
+            public void onAdLoaded(@NonNull String s) {
 
             }
 
@@ -74,10 +96,10 @@ public class PhotoDiscardDialogV2 extends Dialog {
             public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd) {
 
             }
-        });
-        prewedding_addControls();
-        prewedding_addEvents();
+
+        },10,2000);
     }
+
 
     private void prewedding_addEvents() {
         this.prewedding_tvDiscard.setOnClickListener(new View.OnClickListener() {

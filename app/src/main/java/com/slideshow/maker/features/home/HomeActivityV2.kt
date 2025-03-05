@@ -26,7 +26,7 @@ import com.karumi.dexter.listener.PermissionRequest
 import com.karumi.dexter.listener.multi.MultiplePermissionsListener
 import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.NativeAdManager
-import com.library.ads.code.admanager_livedata.NativeAdManager_preloadLiveData
+import com.library.ads.code.admanager_livedata_reloadImprove.NativeAdManager_preloadLiveData
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
 import com.slideshow.maker.ads.natip.NativeVideoCreationView
 import com.slideshow.maker.ads.popup.PopupManage
@@ -106,7 +106,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
+        LoadingDialogAppV2.preLoad(this)
         if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
             val adconfig: Config_ad =
                 FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_NATIVE)
@@ -121,22 +121,25 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
 
             val adUnitIdsNative: MutableList<String> = ArrayList()
             if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
+
                 NativeAdManager_preloadLiveData.showPreloadedAd(
                     this,
                     findViewById(R.id.bannerAds),
                     adconfig.layoutTemplate,
                     nativeAdProperties,
-                    getString(R.string.AM_home_native_1), object : AdLoad_NativeCallback {
-                        override fun onAdFailedToLoad(loadAdError: LoadAdError) {
+                    getString(R.string.AM_home_native_1), object: AdLoad_NativeCallback {
+                        override fun onAdFailedToLoad(adId: String, adError: LoadAdError) {
 
                         }
 
-                        override fun onAdLoaded() {
+                        override fun onAdLoaded(adId: String) {
 
                         }
 
-                        override fun onPaidEvent(adValue: AdValue, s: String, nativeAd: NativeAd) {
+                        override fun onPaidEvent(adValue: AdValue, adUnitId: String, ad: NativeAd) {
+
                         }
+
                     }
                 )
             }

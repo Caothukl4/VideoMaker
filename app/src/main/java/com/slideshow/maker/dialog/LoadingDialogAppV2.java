@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.app.Dialog;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.ArraySet;
 import android.util.Log;
 import android.view.ViewGroup;
 import android.widget.ProgressBar;
@@ -19,17 +20,19 @@ import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
 import com.library.ads.code.admanager.AdLoad_NativeCallback;
 import com.library.ads.code.admanager.NativeAdManager;
-import com.library.ads.code.admanager_livedata.NativeAdManager_preloadLiveData;
+import com.library.ads.code.admanager_livedata_reloadImprove.NativeAdManager_preloadLiveData;
 import com.slideshow.maker.remotev2.Config_ad;
 import com.triple.photo.video.maker.R;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class LoadingDialogAppV2 extends Dialog {
     private boolean hasRun = false;
     Activity prewedding_context;
     List<String> adUnitIdsPre = new ArrayList<>();
+   public static List<String> adUnitIdsPree = Arrays.asList("ca-app-pub-9407055650066012/2616387640");
     private static final MutableLiveData<Boolean> events = new MutableLiveData<>();
 
     public static LiveData<Boolean> getEvent() {
@@ -61,14 +64,16 @@ public class LoadingDialogAppV2 extends Dialog {
         );
 
         NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getContext(), adContainer,
-                config_ad.getLayoutTemplate(), config, "ca-app-pub-9407055650066012/2616387640", new AdLoad_NativeCallback() {
+                config_ad.getLayoutTemplate(), config, getContext().getString(R.string.AM_Popup_Saving_Process_native), new AdLoad_NativeCallback() {
+
+
                     @Override
-                    public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
-                        Log.d("fdjnfd", "jfnsj");
+                    public void onAdLoaded(@NonNull String s) {
+
                     }
 
                     @Override
-                    public void onAdLoaded() {
+                    public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError) {
 
                     }
 
@@ -76,15 +81,31 @@ public class LoadingDialogAppV2 extends Dialog {
                     public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd) {
                         Log.d("fdjnfd", "jfnsj");
                     }
-                });
+                },3,3000);
         runProgress(() -> {
             dismiss();
             onComplete.run();
         });
     }
 
-    public void preLoad() {
+    public static void preLoad(Activity activity) {
+        NativeAdManager_preloadLiveData.INSTANCE.preloadAd(activity,adUnitIdsPree , new AdLoad_NativeCallback() {
+            @Override
+            public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError) {
 
+            }
+
+            @Override
+            public void onAdLoaded(@NonNull String s) {
+
+            }
+
+            @Override
+            public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd) {
+
+            }
+
+        },10,2000);
     }
 
     public void runProgress(Runnable onComplete) {

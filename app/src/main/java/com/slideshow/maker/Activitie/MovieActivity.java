@@ -69,7 +69,7 @@ import com.library.ads.code.admanager.BannerAdManager;
 import com.library.ads.code.admanager.InterAdManager;
 import com.library.ads.code.admanager.NativeAdManager;
 import com.library.ads.code.admanager.RewardAdManager;
-import com.library.ads.code.admanager_livedata.NativeAdManager_preloadLiveData;
+import com.library.ads.code.admanager_livedata_reloadImprove.NativeAdManager_preloadLiveData;
 import com.slideshow.maker.VideoMaker_UriUtil;
 import com.slideshow.maker.adaper.ViewPagerAdapter;
 import com.slideshow.maker.ads.AdsAppListener;
@@ -141,6 +141,9 @@ import com.arthenica.ffmpegkit.FFmpegSession;
 
 import io.reactivex.Observable;
 import io.reactivex.schedulers.Schedulers;
+import kotlin.Unit;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.functions.Function2;
 
 public class MovieActivity extends BaseSplitActivity implements View.OnClickListener, IMovieTimer.MovieListener, FilterFragment.FilterFragmentListener, FrameFragment.FrameFragmentListener, TransferFragment.TransferFragmentListener, MusicFragment.MusicFragmentListener, DurationFragment.DurationFragmentListener, RatioFragment.RatioFragmentListener {
     private static final int REQUEST_MUSIC = 234;
@@ -249,14 +252,15 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
             new BannerAdManager().loadBannerAds(this, this, binding.bannerAds, getString(R.string.video_edit_banner), new AdLoad_BannerCallback() {
                 @Override
-                public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
+                public void onAdLoaded(@NonNull String s) {
 
                 }
 
                 @Override
-                public void onAdLoaded() {
+                public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError) {
 
                 }
+
 
                 @Override
                 public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull AdView adView) {
@@ -317,44 +321,47 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             interSelect.add(getString(R.string.selected_image_inter));
             new InterAdManager(this, interSelect, new AdLoad_InterstitialCallback() {
                 @Override
+                public void onAdLoaded(@NonNull String s) {
+
+                }
+
+                @Override
+                public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError) {
+
+                }
+
+                @Override
                 public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd) {
 
                 }
 
-                @Override
-                public void onAdLoaded() {
 
-                }
-
-                @Override
-                public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
-
-                }
             }).showAd(this, new AdShow_InterstitialCallback() {
                 @Override
-                public void onAdClicked() {
+                public void onAdShowed(@NonNull String s) {
 
                 }
 
                 @Override
-                public void onAdDismissed() {
+                public void onAdImpression(@NonNull String s) {
 
                 }
 
                 @Override
-                public void onAdFailedToShow(@NonNull AdError adError) {
+                public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError) {
 
                 }
 
                 @Override
-                public void onAdImpression() {
+                public void onAdDismissed(@NonNull String s) {
 
                 }
 
                 @Override
-                public void onAdShowed() {
+                public void onAdClicked(@NonNull String s) {
 
                 }
+
             });
         }
         Data data = new Data.Builder()
@@ -379,12 +386,12 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     private void preloadNativeAds(){
         NativeAdManager_preloadLiveData.INSTANCE.preloadAd(this, adUnitIdsPre, new AdLoad_NativeCallback() {
             @Override
-            public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
+            public void onAdLoaded(@NonNull String s) {
 
             }
 
             @Override
-            public void onAdLoaded() {
+            public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError) {
 
             }
 
@@ -392,7 +399,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd) {
 
             }
-        });
+        },10,2000);
     }
 
     @SuppressWarnings("deprecation")
@@ -646,24 +653,17 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         if(rewardAdManager!=null){
             rewardAdManager.showAd(MovieActivity.this, new AdShow_RewardCallback() {
                 @Override
-                public void onAdClicked() {
+                public void onAdShowed(@NonNull String s) {
 
                 }
 
                 @Override
-                public void onAdDismissed() {
-//                saveCreateVideo(finalNameVideo);
-                    findViewById(R.id.btnBack).setEnabled(true);
-                    Log.d("Tat qc", "here1");
-                    // Kích hoạt lại các tab sau khi lưu xong
-                    setTabsEnabled(true);
-                    binding.bannerAds.setVisibility(View.VISIBLE);
-                    saveCreateVideo(name);
+                public void onAdImpression(@NonNull String s) {
+
                 }
 
                 @Override
-                public void onAdFailedToShow(@NonNull AdError adError) {
-//                saveCreateVideo(finalNameVideo);
+                public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError) {
                     findViewById(R.id.btnBack).setEnabled(true);
                     // Kích hoạt lại các tab sau khi lưu xong
                     setTabsEnabled(true);
@@ -673,14 +673,22 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 }
 
                 @Override
-                public void onAdImpression() {
-
+                public void onAdDismissed(@NonNull String s) {
+                    findViewById(R.id.btnBack).setEnabled(true);
+                    Log.d("Tat qc", "here1");
+                    // Kích hoạt lại các tab sau khi lưu xong
+                    setTabsEnabled(true);
+                    binding.bannerAds.setVisibility(View.VISIBLE);
+                    saveCreateVideo(name);
                 }
 
                 @Override
-                public void onAdShowed() {
+                public void onAdClicked(@NonNull String s) {
 
                 }
+
+
+
 
                 @Override
                 public void onUserEarnedReward(@NonNull RewardItem rewardItem) {
@@ -748,20 +756,21 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
             NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getApplicationContext(), binding.createNameVideo.bannerAds, config_ad.getLayoutTemplate(), config, getString(R.string.AM_Popup_Save_native), new AdLoad_NativeCallback() {
                 @Override
-                public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
+                public void onAdLoaded(@NonNull String s) {
 
                 }
 
                 @Override
-                public void onAdLoaded() {
+                public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError) {
 
                 }
+
 
                 @Override
                 public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd) {
 
                 }
-            });
+            },10,2000);
 
         }
     }
@@ -888,12 +897,12 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(this, adContainerf,
                 config_ad.getLayoutTemplate(), config, AdsId, new AdLoad_NativeCallback() {
                     @Override
-                    public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
-                        Log.d("fdjnfd", "jfnsj");
+                    public void onAdLoaded(@NonNull String s) {
+
                     }
 
                     @Override
-                    public void onAdLoaded() {
+                    public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError) {
 
                     }
 
@@ -901,7 +910,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                     public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd) {
                         Log.d("fdjnfd", "jfnsj");
                     }
-                });
+                },10,2000);
     }
 
     private void finishRecordVideo(GLMovieRecorder gLMovieRecorder2, File file, String nameVideo, boolean z) {
@@ -1612,12 +1621,12 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             rewardAds.add(getString(R.string.save_video_reward));
             rewardAdManager = new RewardAdManager(this, rewardAds, new AdLoad_RewardCallback() {
                 @Override
-                public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
+                public void onAdLoaded(@NonNull String s) {
 
                 }
 
                 @Override
-                public void onAdLoaded() {
+                public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError) {
 
                 }
 
@@ -1626,14 +1635,18 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
                 }
             });
-            rewardAdManager.loadAd(
-                    () -> {
-                        return null;
-                    },
-                    error -> {
-                        return null;
-                    }
-            );
+
+            rewardAdManager.loadAd(new Function1<String, Unit>() {
+                @Override
+                public Unit invoke(String s) {
+                    return null;
+                }
+            }, new Function2<String, LoadAdError, Unit>() {
+                @Override
+                public Unit invoke(String s, LoadAdError loadAdError) {
+                    return null;
+                }
+            });
 
 
         }

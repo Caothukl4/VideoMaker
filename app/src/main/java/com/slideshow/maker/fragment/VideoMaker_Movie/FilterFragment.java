@@ -86,35 +86,47 @@ public class FilterFragment extends Fragment {
 
         new InterAdManager(getActivity(), adIds, new AdLoad_InterstitialCallback() {
             @Override
+            public void onAdLoaded(@NonNull String s) {
+
+            }
+
+            @Override
+            public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError) {
+                onAdDismissed.run();
+            }
+
+            @Override
             public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd) {}
 
-            @Override
-            public void onAdLoaded() {}
-
-            @Override
-            public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
-                onAdDismissed.run();
-            }
         }).showAd(getActivity(), new AdShow_InterstitialCallback() {
-            @Override
-            public void onAdShowed() {}
 
             @Override
-            public void onAdImpression() {}
+            public void onAdShowed(@NonNull String s) {
+
+            }
 
             @Override
-            public void onAdFailedToShow(@NonNull AdError adError) {
+            public void onAdImpression(@NonNull String s) {
+
+            }
+
+            @Override
+            public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError) {
                 onAdDismissed.run();
             }
 
             @Override
-            public void onAdDismissed() {
+            public void onAdDismissed(@NonNull String s) {
                 viewedAdPositions.add(type);
                 onAdDismissed.run();
             }
 
             @Override
-            public void onAdClicked() {}
+            public void onAdClicked(@NonNull String s) {
+
+            }
+
+
         });
     }
 

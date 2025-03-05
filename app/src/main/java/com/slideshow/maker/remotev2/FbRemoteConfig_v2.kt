@@ -35,6 +35,8 @@ enum class AdConfig(val configName: String) {
     STUIO_NATIVE("studio_native"),
     APP_RESUME_APP_OPEN("app_resume_app_open"),
     HOME_NATIVE("home_native"),
+//    POP_UP_DISCARD("pop_up_discard"),
+//    POP_UP_LOADING("pop_up_discard"),
     SAVE_NATIVE("Popup_Save_native");
 
 

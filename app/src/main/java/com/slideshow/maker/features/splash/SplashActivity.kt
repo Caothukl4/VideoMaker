@@ -29,7 +29,7 @@ import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.find_re
 import com.library.ads.code.admanager.AdLoad_BannerCallback
 import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.BannerAdManager
-import com.library.ads.code.admanager_livedata.NativeAdManager_preloadLiveData
+import com.library.ads.code.admanager_livedata_reloadImprove.NativeAdManager_preloadLiveData
 import com.slideshow.maker.AudienceNetworkInitializeHelper
 import com.slideshow.maker.VideoMakerApp
 import com.slideshow.maker.ads.AdMobManage
@@ -60,6 +60,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                     override fun reloadAds(canRequestAds: Boolean) {
                         initDataX()
                     }
+
                     override fun onDismiss() {
                         initDataX()
                     }
@@ -68,12 +69,13 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
 
     }
 
-    fun requestPermission(){
+    fun requestPermission() {
         Log.d("PermissionCheck", "Checking Android version: ${Build.VERSION.SDK_INT}")
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             Log.d("PermissionCheck", "Requesting notification permission")
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
-                != PackageManager.PERMISSION_GRANTED) {
+                != PackageManager.PERMISSION_GRANTED
+            ) {
                 ActivityCompat.requestPermissions(
                     this,
                     arrayOf(Manifest.permission.POST_NOTIFICATIONS),
@@ -86,6 +88,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
             Log.d("PermissionCheck", "Android version < 13, no need to request permission")
         }
     }
+
     override fun onRequestPermissionsResult(
         requestCode: Int,
         permissions: Array<out String>,
@@ -102,6 +105,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
             }
         }
     }
+
     @SuppressLint("Range")
     fun initDataX() {
         KeyUtils.printHashKey(this)
@@ -110,7 +114,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
         AudienceNetworkInitializeHelper.initialize(applicationContext, BuildConfig.DEBUG)
         FbRemoteConfig_v2.requestRemoteConfig {
             AppOpenController.getInstance().init(VideoMakerApp.getInstance())
-            AppOpenController.getInstance().SetAdsListener { gotoMain()}
+            AppOpenController.getInstance().SetAdsListener { gotoMain() }
             AppOpenController.getInstance().fetchAdWithId(
                 "ca-app-pub-9407055650066012/4412421719",
             )
@@ -119,12 +123,14 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                 if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.SPLASHBANNER).isOn) {
                     var bannerids = getString(R.string.key_ads_banner_splash)
 
-                    BannerAdManager().loadBannerAds(this,this,binding.banner,bannerids,
+
+                    BannerAdManager().loadBannerAds(this, this, binding.banner, bannerids,
                         object : AdLoad_BannerCallback {
-                            override fun onAdFailedToLoad(adError: LoadAdError) {
+                            override fun onAdFailedToLoad(adId: String, adError: LoadAdError) {
+
                             }
 
-                            override fun onAdLoaded() {
+                            override fun onAdLoaded(adId: String) {
                             }
 
                             override fun onPaidEvent(
@@ -143,7 +149,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                 if (isIntro != true) {
 
                     if (find_remoteConfig_ad(AdConfig.NATIVELANGUAGE).isOn) {
-                        if(findKeyConfig(getString(R.string.key_ads_native_language))){
+                        if (findKeyConfig(getString(R.string.key_ads_native_language))) {
                             nativeads.add(getString(R.string.key_ads_native_language))
                         }
 
@@ -151,20 +157,20 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                     }
                     if (find_remoteConfig_ad(AdConfig.NATIVELANGUAGE_SELECT).isOn) {
 
-                        if(findKeyConfig(getString(R.string.key_ads_native_language_dup))){
+                        if (findKeyConfig(getString(R.string.key_ads_native_language_dup))) {
                             nativeads.add(getString(R.string.key_ads_native_language_dup))
                         }
 
                     }
                     if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_1).isOn) {
-                        if(findKeyConfig(getString(R.string.key_ads_native_onboard_1_1))){
+                        if (findKeyConfig(getString(R.string.key_ads_native_onboard_1_1))) {
                             nativeads.add(getString(R.string.key_ads_native_onboard_1_1))
                         }
                     }
                     if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_2).isOn) {
 
 
-                        if(findKeyConfig(getString(R.string.key_ads_native_onboard_2_1))){
+                        if (findKeyConfig(getString(R.string.key_ads_native_onboard_2_1))) {
                             nativeads.add(getString(R.string.key_ads_native_onboard_2_1))
                         }
 
@@ -172,7 +178,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                     if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_3).isOn) {
 
 
-                        if(findKeyConfig(getString(R.string.key_ads_native_onboard_3_1))){
+                        if (findKeyConfig(getString(R.string.key_ads_native_onboard_3_1))) {
                             nativeads.add(getString(R.string.key_ads_native_onboard_3_1))
                         }
 
@@ -181,7 +187,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                     if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_4).isOn) {
 
 
-                        if(findKeyConfig(getString(R.string.key_ads_native_onboard_4_1))){
+                        if (findKeyConfig(getString(R.string.key_ads_native_onboard_4_1))) {
                             nativeads.add(getString(R.string.key_ads_native_onboard_4_1))
                         }
 
@@ -190,28 +196,48 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                     if (find_remoteConfig_ad(AdConfig.FULL_SCREEN_ONBOARDING).isOn) {
                         AdsIntroUtils.instance.loadAll()
                     }
-
-
+                    if (find_remoteConfig_ad(AdConfig.STUIO_NATIVE).isOn) {
+                        if (findKeyConfig(getString(R.string.studio_native))) {
+                            nativeads.add(getString(R.string.studio_native))
+                        }
+                    }
+                    if (findKeyConfig(getString(R.string.AM_Studio_Detail_Sample_Video_Native))) {
+                        nativeads.add(getString(R.string.AM_Studio_Detail_Sample_Video_Native))
+                    }
+                    if (findKeyConfig(getString(R.string.AM_Studio_Detail_Sample_Video_Native))) {
+                        nativeads.add(getString(R.string.AM_Studio_Detail_Sample_Video_Native))
+                    }
+                    if(findKeyConfig(getString(R.string.AM_Popup_Saving_Process_native))){
+                        nativeads.add(getString(R.string.AM_Popup_Saving_Process_native))
+                    }
                 }
                 if (find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
-                    if(findKeyConfig(getString(R.string.AM_home_native_1))){
+                    if (findKeyConfig(getString(R.string.AM_home_native_1))) {
                         nativeads.add(getString(R.string.AM_home_native_1))
                     }
 
                 }
-                NativeAdManager_preloadLiveData.preloadAd(this, nativeads, object : AdLoad_NativeCallback {
-                    override fun onAdFailedToLoad(adError: LoadAdError) {
-                    }
+                NativeAdManager_preloadLiveData.preloadAd(
+                    this,
+                    nativeads,
+                    object : AdLoad_NativeCallback {
+                        override fun onAdFailedToLoad(adId: String, adError: LoadAdError) {
 
-                    override fun onAdLoaded() {
-                    }
+                        }
 
-                    override fun onPaidEvent(adValue: AdValue, adUnitId: String, ad: NativeAd) {
+                        override fun onAdLoaded(adId: String) {
 
-                    }
+                        }
+
+                        override fun onPaidEvent(adValue: AdValue, adUnitId: String, ad: NativeAd) {
+
+                        }
 
 
-                })
+                    },
+                    10,
+                    2000
+                )
 
             }
 
@@ -241,9 +267,9 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
         val isIntro: Boolean? = StorageLocal.get(IntroActivity::class.java.simpleName, false)
 
         if (isIntro == true) {
-                openActivity(
-                    HomeActivityV2::class.java, true
-                )
+            openActivity(
+                HomeActivityV2::class.java, true
+            )
         } else {
             openActivity(LanguageActivity::class.java, true)
         }

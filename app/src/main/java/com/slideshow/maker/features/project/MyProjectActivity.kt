@@ -23,7 +23,7 @@ import com.karumi.dexter.listener.PermissionRequest
 import com.karumi.dexter.listener.multi.MultiplePermissionsListener
 import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.NativeAdManager
-import com.library.ads.code.admanager_livedata.NativeAdManager_preloadLiveData
+import com.library.ads.code.admanager_livedata_reloadImprove.NativeAdManager_preloadLiveData
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
 import com.slideshow.maker.ads.popup.PopupManage
 import com.slideshow.maker.base.BaseActivity
@@ -110,7 +110,7 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
 
     override fun initData() {
         initAdapter()
-
+        PhotoDiscardDialogV2.preLoad(this)
     }
 
     private fun initAdapter() {
@@ -175,10 +175,12 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
                     adconfig.layoutTemplate,
                     nativeAdProperties,
                     getString(R.string.studio_native), object : AdLoad_NativeCallback {
-                        override fun onAdFailedToLoad(loadAdError: LoadAdError) {
+                        override fun onAdFailedToLoad(adId: String, adError: LoadAdError) {
+
                         }
 
-                        override fun onAdLoaded() {
+                        override fun onAdLoaded(adId: String) {
+
                         }
 
                         override fun onPaidEvent(adValue: AdValue, s: String, nativeAd: NativeAd) {

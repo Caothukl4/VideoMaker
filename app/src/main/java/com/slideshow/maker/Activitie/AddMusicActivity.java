@@ -29,7 +29,7 @@ import com.library.ads.code.admanager.AdLoad_NativeCallback;
 import com.library.ads.code.admanager.AdShow_InterstitialCallback;
 import com.library.ads.code.admanager.InterAdManager;
 import com.library.ads.code.admanager.NativeAdManager;
-import com.library.ads.code.admanager_livedata.NativeAdManager_preloadLiveData;
+import com.library.ads.code.admanager_livedata_reloadImprove.NativeAdManager_preloadLiveData;
 import com.slideshow.maker.remotev2.Config_ad;
 import com.triple.photo.video.maker.R;
 
@@ -131,20 +131,20 @@ public class AddMusicActivity extends AppCompatActivity {
                         getString(R.string.AM_default_music_native),
                         new AdLoad_NativeCallback() {
                             @Override
-                            public void onAdFailedToLoad(LoadAdError loadAdError) {
-                                // Xử lý khi quảng cáo không tải được
+                            public void onAdLoaded(@NonNull String s) {
+
                             }
 
                             @Override
-                            public void onAdLoaded() {
-                                // Xử lý khi quảng cáo đã tải thành công
+                            public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError) {
+
                             }
 
                             @Override
                             public void onPaidEvent(AdValue adValue, String s, NativeAd nativeAd) {
                                 // Xử lý sự kiện trả phí quảng cáo (nếu cần)
                             }
-                        }
+                        },10,2000
                 );
             }
         }
@@ -159,32 +159,41 @@ public class AddMusicActivity extends AppCompatActivity {
             @Override
             public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd) {}
 
-            @Override
-            public void onAdLoaded() {}
+            public void onAdLoaded(@NonNull String s) {
+
+            }
 
             @Override
-            public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
+            public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError) {
                 onAdDismissed.run();
             }
         }).showAd(this, new AdShow_InterstitialCallback() {
             @Override
-            public void onAdShowed() {}
+            public void onAdShowed(@NonNull String s) {
+
+            }
 
             @Override
-            public void onAdImpression() {}
+            public void onAdImpression(@NonNull String s) {
+
+            }
 
             @Override
-            public void onAdFailedToShow(@NonNull AdError adError) {
+            public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError) {
                 onAdDismissed.run();
             }
 
             @Override
-            public void onAdDismissed() {
+            public void onAdDismissed(@NonNull String s) {
                 onAdDismissed.run();
             }
 
             @Override
-            public void onAdClicked() {}
+            public void onAdClicked(@NonNull String s) {
+
+            }
+
+
         });
     }
 

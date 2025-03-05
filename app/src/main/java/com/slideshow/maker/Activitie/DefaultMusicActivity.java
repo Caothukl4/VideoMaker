@@ -9,6 +9,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -23,7 +24,7 @@ import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
 import com.library.ads.code.admanager.AdLoad_NativeCallback;
 import com.library.ads.code.admanager.NativeAdManager;
-import com.library.ads.code.admanager_livedata.NativeAdManager_preloadLiveData;
+import com.library.ads.code.admanager_livedata_reloadImprove.NativeAdManager_preloadLiveData;
 import com.slideshow.maker.adaper.MusicsAdapter;
 import com.slideshow.maker.model.MusicFile;
 import com.slideshow.maker.remotev2.Config_ad;
@@ -112,20 +113,21 @@ public class DefaultMusicActivity extends AppCompatActivity {
                         getString(R.string.AM_list_music_native),
                         new AdLoad_NativeCallback() {
                             @Override
-                            public void onAdFailedToLoad(LoadAdError loadAdError) {
-                                // Xử lý khi quảng cáo không tải được
+                            public void onAdLoaded(@NonNull String s) {
+
                             }
 
                             @Override
-                            public void onAdLoaded() {
-                                // Xử lý khi quảng cáo đã tải thành công
+                            public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError) {
+
                             }
+
 
                             @Override
                             public void onPaidEvent(AdValue adValue, String s, NativeAd nativeAd) {
                                 // Xử lý sự kiện trả phí quảng cáo (nếu cần)
                             }
-                        }
+                        },10,2000
                 );
             }
         }

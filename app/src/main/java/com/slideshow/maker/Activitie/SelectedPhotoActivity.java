@@ -131,8 +131,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
         super.onCreate(bundle);
         setContentView(getBinding().getRoot());
         clickEdit = 0;
-
-
+        PhotoDiscardDialogV2.preLoad(this);
         Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
             public void uncaughtException(Thread thread, Throwable th) {
                 Log.e("EXCEPTION_IN_THREAD", thread.getName() + " : " + th.getMessage());
@@ -148,8 +147,6 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
             photoDiscardDialog.setCancelable(false);
             photoDiscardDialog.show();
 //            finish();
-
-
         });
 
         findViewById(R.id.btnNext).setOnClickListener(v -> {
@@ -514,33 +511,34 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
             new InterAdManager(this, adIds, new AdLoad_InterstitialCallback() {
 
                 @Override
+                public void onAdLoaded(@NonNull String s) {
+
+                }
+
+                @Override
+                public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError) {
+
+                }
+
+                @Override
                 public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd) {
 
                 }
 
-                @Override
-                public void onAdLoaded() {
-
-                }
-
-                @Override
-                public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
-
-                }
             }).showAd(this, new AdShow_InterstitialCallback() {
 
                 @Override
-                public void onAdShowed() {
+                public void onAdShowed(@NonNull String s) {
 
                 }
 
                 @Override
-                public void onAdImpression() {
+                public void onAdImpression(@NonNull String s) {
 
                 }
 
                 @Override
-                public void onAdFailedToShow(@NonNull AdError adError) {
+                public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError) {
                     ArrayList<String> arrayList = new ArrayList<String>();
                     for (int i = 0; i < SelectedPhotoActivity.this.prewedding_listPhoto.size(); i++) {
                         arrayList.add(SelectedPhotoActivity.this.prewedding_listPhoto.get(i).paths);
@@ -557,7 +555,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
                 }
 
                 @Override
-                public void onAdDismissed() {
+                public void onAdDismissed(@NonNull String s) {
                     ArrayList<String> arrayList = new ArrayList<String>();
                     for (int i = 0; i < SelectedPhotoActivity.this.prewedding_listPhoto.size(); i++) {
                         arrayList.add(SelectedPhotoActivity.this.prewedding_listPhoto.get(i).paths);
@@ -574,9 +572,11 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
                 }
 
                 @Override
-                public void onAdClicked() {
+                public void onAdClicked(@NonNull String s) {
 
                 }
+
+
             });
 
 
