@@ -177,7 +177,7 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
             if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.STUIO_NATIVE).isOn) {
                 adRequestTime = SystemClock.elapsedRealtime();
                 analyticsHelper.logAdRequested(getString(R.string.studio_native), "native");
-                NativeAdManager_preloadLiveData.loadAdNative(
+                NativeAdManager_preloadLiveData.showPreloadedAd(
                     this,
                     findViewById(R.id.nativeHomeView),
                     adconfig.layoutTemplate,

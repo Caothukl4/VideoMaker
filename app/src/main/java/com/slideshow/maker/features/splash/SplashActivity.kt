@@ -201,26 +201,61 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                         if (findKeyConfig(getString(R.string.key_ads_native_onboard_4_1))) {
                             nativeads.add(getString(R.string.key_ads_native_onboard_4_1))
                         }
-
-
                     }
                     if (find_remoteConfig_ad(AdConfig.FULL_SCREEN_ONBOARDING).isOn) {
                         AdsIntroUtils.instance.loadAll()
+                    }
+                    if(find_remoteConfig_ad(AdConfig.HOME_BANNER).isOn){
+                        if(findKeyConfig(getString(R.string.key_ads_home_banner))){
+                            nativeads.add(getString(R.string.key_ads_home_banner))
+                        }
                     }
                     if (find_remoteConfig_ad(AdConfig.STUIO_NATIVE).isOn) {
                         if (findKeyConfig(getString(R.string.studio_native))) {
                             nativeads.add(getString(R.string.studio_native))
                         }
                     }
-                    if (findKeyConfig(getString(R.string.AM_Studio_Detail_Sample_Video_Native))) {
-                        nativeads.add(getString(R.string.AM_Studio_Detail_Sample_Video_Native))
+                    if (find_remoteConfig_ad(AdConfig.ALL_MEDIA_BANNER_COLLAB).isOn) {
+                        if (findKeyConfig(getString(R.string.all_media_banner_collab))) {
+                            nativeads.add(getString(R.string.all_media_banner_collab))
+                        }
                     }
-                    if (findKeyConfig(getString(R.string.AM_Studio_Detail_Sample_Video_Native))) {
-                        nativeads.add(getString(R.string.AM_Studio_Detail_Sample_Video_Native))
+                    if (find_remoteConfig_ad(AdConfig.EDIT_IMAGE_INTER).isOn) {
+                        if (findKeyConfig(getString(R.string.edit_image_inter))) {
+                            nativeads.add(getString(R.string.edit_image_inter))
+                        }
                     }
-                    if(findKeyConfig(getString(R.string.AM_Popup_Saving_Process_native))){
-                        nativeads.add(getString(R.string.AM_Popup_Saving_Process_native))
+                    if (find_remoteConfig_ad(AdConfig.SELECT_IMAGE_INTER).isOn) {
+                        if (findKeyConfig(getString(R.string.selected_image_inter))) {
+                            nativeads.add(getString(R.string.selected_image_inter))
+                        }
                     }
+                    if (find_remoteConfig_ad(AdConfig.IMAGE_EDIT_BANNER).isOn) {
+                        if (findKeyConfig(getString(R.string.image_edit_banner))) {
+                            nativeads.add(getString(R.string.image_edit_banner))
+                        }
+                    }
+                    if (find_remoteConfig_ad(AdConfig.APP_RESUME_APP_OPEN).isOn) {
+                        if (findKeyConfig(getString(R.string.app_resume_app_open))) {
+                            nativeads.add(getString(R.string.app_resume_app_open))
+                        }
+                    }
+                    if(find_remoteConfig_ad(AdConfig.SAMPLE_VIDEO_NATIVE).isOn){
+                        if (findKeyConfig(getString(R.string.AM_Studio_Detail_Sample_Video_Native))) {
+                            nativeads.add(getString(R.string.AM_Studio_Detail_Sample_Video_Native))
+                        }
+                    }
+                    if(find_remoteConfig_ad(AdConfig.SAVING_PROCESS_NATIVE).isOn){
+                        if(findKeyConfig(getString(R.string.AM_Popup_Saving_Process_native))){
+                            nativeads.add(getString(R.string.AM_Popup_Saving_Process_native))
+                        }
+                    }
+                    if(find_remoteConfig_ad(AdConfig.SAVE_NATIVE).isOn){
+                        if(findKeyConfig(getString(R.string.AM_Popup_Save_native))){
+                            nativeads.add(getString(R.string.AM_Popup_Save_native))
+                        }
+                    }
+
                 }
                 if (find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
                     if (findKeyConfig(getString(R.string.AM_home_native_1))) {

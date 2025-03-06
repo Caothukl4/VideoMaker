@@ -1,7 +1,9 @@
 package com.ichime.photo.editor.collage.maker.remote_v2
 
 import android.content.SharedPreferences
+import android.util.Log
 import com.google.android.gms.tasks.Task
+import com.google.common.reflect.TypeToken
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
 import com.google.gson.Gson
@@ -35,8 +37,7 @@ enum class AdConfig(val configName: String) {
     STUIO_NATIVE("studio_native"),
     APP_RESUME_APP_OPEN("app_resume_app_open"),
     HOME_NATIVE("home_native"),
-//    POP_UP_DISCARD("pop_up_discard"),
-//    POP_UP_LOADING("pop_up_discard"),
+    SAMPLE_VIDEO_NATIVE("detail_sample_video"),
     SAVE_NATIVE("Popup_Save_native");
 
 

@@ -7,6 +7,7 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
+import android.util.Log
 import android.view.ViewTreeObserver
 import android.widget.MediaController
 import android.widget.SeekBar
@@ -56,13 +57,14 @@ class DetailSampleVideoActivity :
         PhotoDiscardDialogV2.preLoad(this)
         val videoName = intent.getStringExtra("VIDEO_NAME")?.toString() ?: ""
         binding.title.text = videoName
-        val config_ad = find_remoteConfig_ad(AdConfig.SAVE_NATIVE)
+        val config_ad = find_remoteConfig_ad(AdConfig.SAMPLE_VIDEO_NATIVE)
         val config: NativeAdManager.NativeAdProperties = NativeAdManager.NativeAdProperties(
             config_ad.ctaColor,
             config_ad.backGroundColor,
             config_ad.textContentColor,
             config_ad.textCTAColor
         )
+        Log.d("as",config_ad.toString())
         val adUnitIds: MutableList<String> = ArrayList()
         if (config_ad.isOn) {
             adUnitIds.add(getString(R.string.AM_Studio_Detail_Sample_Video_Native))
