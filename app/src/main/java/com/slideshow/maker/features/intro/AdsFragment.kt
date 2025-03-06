@@ -2,17 +2,13 @@ package com.slideshow.maker.features.intro
 
 import android.annotation.SuppressLint
 import android.os.SystemClock
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
 import com.google.android.gms.ads.AdValue
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.ResponseInfo
 import com.google.android.gms.ads.nativead.NativeAd
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
-import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.findKeyConfig
-import com.ironsource.th
 import com.library.ads.code.admanager.AdData
 import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.NativeAdManager
@@ -21,7 +17,6 @@ import com.slideshow.maker.analyze.AnalyticsHelper
 import com.slideshow.maker.base.BaseFragment
 import com.slideshow.maker.base.viewmodel.NoneViewModel
 import com.slideshow.maker.remotev2.Config_ad
-import com.slideshow.maker.utils.ThreadUtils
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.FragmentAdsBinding
 
@@ -52,7 +47,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                             adconfig.textCTAColor
                         )
                     adRequestTime = SystemClock.elapsedRealtime();
-                    analyticsHelper.logAdRequested(getString(R.string.key_ads_native_onboard_1_1), "native")
+//                    analyticsHelper.logAdRequested(getString(R.string.key_ads_native_onboard_1_1), "native")
                     NativeAdManager_preloadLiveData.showPreloadedAd(
                         requireContext(),
                         binding.bannerAds,
@@ -75,7 +70,8 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                             override fun onAdImpression(
                                 adId: String,
                                 logImpression: AdData.LogAdImpression
-                            ) {
+                            ) {                                analyticsHelper.logAdImpression(logImpression)
+
                             }
 
                             override fun onAdLoaded(
@@ -85,7 +81,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                             ) {
                                 val loadTime: Long = SystemClock.elapsedRealtime() - adRequestTime
 
-                                analyticsHelper.logAdLoaded(adId,"Native",loadTime,true)
+//                                analyticsHelper.logAdLoaded(adId,"Native",loadTime,true)
 
                             }
 
@@ -127,7 +123,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
 
                     val adUnitIdsNative2: MutableList<String> = ArrayList()
                     adRequestTime = SystemClock.elapsedRealtime();
-                    analyticsHelper.logAdRequested(getString(R.string.key_ads_native_onboard_2_1), "native")
+//                    analyticsHelper.logAdRequested(getString(R.string.key_ads_native_onboard_2_1), "native")
 
                     NativeAdManager_preloadLiveData.showPreloadedAd(
                         requireContext(),
@@ -157,6 +153,8 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 adId: String,
                                 logImpression: AdData.LogAdImpression
                             ) {
+                                analyticsHelper.logAdImpression(logImpression)
+
                             }
 
                             override fun onAdLoaded(
@@ -166,7 +164,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                             ) {
                                 val loadTime: Long = SystemClock.elapsedRealtime() - adRequestTime
 
-                                analyticsHelper.logAdLoaded(adId,"Native",loadTime,true)
+//                                analyticsHelper.logAdLoaded(adId,"Native",loadTime,true)
 
                             }
 
@@ -210,7 +208,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
 
                     val adUnitIdsNative3: MutableList<String> = ArrayList()
                     adRequestTime = SystemClock.elapsedRealtime();
-                    analyticsHelper.logAdRequested(getString(R.string.key_ads_native_onboard_3_1), "native")
+//                    analyticsHelper.logAdRequested(getString(R.string.key_ads_native_onboard_3_1), "native")
                     NativeAdManager_preloadLiveData.showPreloadedAd(
                         requireContext(),
                         binding.bannerAds,
@@ -248,7 +246,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                             ) {
                                 val loadTime: Long = SystemClock.elapsedRealtime() - adRequestTime
 
-                                analyticsHelper.logAdLoaded(adId,"Native",loadTime,true)
+//                                analyticsHelper.logAdLoaded(adId,"Native",loadTime,true)
 
                             }
 
@@ -291,7 +289,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                     val adUnitIdsNative3: MutableList<String> = ArrayList()
 
                     adRequestTime = SystemClock.elapsedRealtime();
-                    analyticsHelper.logAdRequested(getString(R.string.key_ads_native_onboard_4_1), "native")
+//                    analyticsHelper.logAdRequested(getString(R.string.key_ads_native_onboard_4_1), "native")
                     NativeAdManager_preloadLiveData.showPreloadedAd(
                         requireContext(),
                         binding.bannerAds,
@@ -322,6 +320,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 adId: String,
                                 logImpression: AdData.LogAdImpression
                             ) {
+                                analyticsHelper.logAdImpression(logImpression)
 
                             }
 
@@ -332,7 +331,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                             ) {
                                 val loadTime: Long = SystemClock.elapsedRealtime() - adRequestTime
 
-                                analyticsHelper.logAdLoaded(adId,"Native",loadTime,true)
+//                                analyticsHelper.logAdLoaded(adId,"Native",loadTime,true)
                             }
 
                             override fun onPaidEvent(
@@ -418,6 +417,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 adId: String,
                                 logImpression: AdData.LogAdImpression
                             ) {
+                                analyticsHelper.logAdImpression(logImpression)
 
                             }
 
@@ -492,6 +492,8 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 adId: String,
                                 logImpression: AdData.LogAdImpression
                             ) {
+                                analyticsHelper.logAdImpression(logImpression)
+
                             }
 
                             override fun onAdLoaded(
@@ -562,6 +564,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 adId: String,
                                 logImpression: AdData.LogAdImpression
                             ) {
+                                analyticsHelper.logAdImpression(logImpression)
 
                             }
 

@@ -127,7 +127,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                     adconfig.textCTAColor
                 )
             adRequestTime = SystemClock.elapsedRealtime();
-            analyticsHelper.logAdRequested(getString(R.string.AM_home_native_1), "native");
+//            analyticsHelper.logAdRequested(getString(R.string.AM_home_native_1), "native");
             val adUnitIdsNative: MutableList<String> = ArrayList()
             if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
                 NativeAdManager_preloadLiveData.showPreloadedAd(
@@ -153,6 +153,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                             adId: String,
                             logImpression: AdData.LogAdImpression
                         ) {
+                            analyticsHelper.logAdImpression(logImpression)
 
                         }
 
@@ -163,7 +164,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                         ) {
                             val loadTime: Long = SystemClock.elapsedRealtime() - adRequestTime
 
-                            analyticsHelper.logAdLoaded(adId,"Native",loadTime,true)
+//                            analyticsHelper.logAdLoaded(adId,"Native",loadTime,true)
 
                         }
 

@@ -32,6 +32,7 @@ import com.library.ads.code.admanager.AdShow_InterstitialCallback;
 import com.library.ads.code.admanager.InterAdManager;
 import com.library.ads.code.admanager.NativeAdManager;
 import com.library.ads.code.admanager_livedata_reloadImprove.NativeAdManager_preloadLiveData;
+import com.slideshow.maker.analyze.AnalyticsHelper;
 import com.slideshow.maker.remotev2.Config_ad;
 import com.triple.photo.video.maker.R;
 
@@ -52,6 +53,7 @@ public class AddMusicActivity extends AppCompatActivity {
     private LinearLayout itemIndia, itemPakistan, itemUnitedStates;
     private String selectedCountry = "general";
     ImageView btnBack;
+    AnalyticsHelper analyticsHelper;
     private final Map<String, Map<String, Integer>> countryMusicData = new HashMap<>();
     private TextView  txtSubTitleTrending, txtSubTitleLove, txtSubTitleBirthday, txtSubTitleNewYear, txtSubTitleChills, txtSubTitleCereMony,txtItemGeneral;
     private CardView btnTrending, btnLove, btnBirthday, btnNewYear, btnChills, btnCereMony;
@@ -65,6 +67,8 @@ public class AddMusicActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        analyticsHelper=AnalyticsHelper.getInstance(this);
+        analyticsHelper.logScreenView("Add Music","Add Music Activity");
         txtSubTitleTrending = findViewById(R.id.tvSubTitleTrending);
         txtSubTitleLove = findViewById(R.id.tvSubTitleLove);
         txtSubTitleBirthday = findViewById(R.id.tvSubTitleBirthday);
@@ -134,38 +138,43 @@ public class AddMusicActivity extends AppCompatActivity {
                         new AdLoad_NativeCallback() {
                             @Override
                             public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-
+                                analyticsHelper.logAdRequested(logAdRequested);
                             }
 
                             @Override
                             public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
+                                analyticsHelper.logAdImpression(logAdImpression);
 
                             }
 
                             @Override
                             public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
 
+                                analyticsHelper.logAdRevenue(logAdRevenue);
+
                             }
 
                             @Override
                             public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
+                                analyticsHelper.logAdLoaded(logAdLoaded);
 
                             }
 
                             @Override
                             public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
+                                analyticsHelper.logAdLoadFailure(logAdLoadFailure);
 
                             }
 
                             @Override
                             public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-
+                                analyticsHelper.logAdClick(logAdClick);
                             }
 
 
 
 
-                        },10,2000
+                        },3,2000
                 );
             }
         }
@@ -179,7 +188,7 @@ public class AddMusicActivity extends AppCompatActivity {
         new InterAdManager(this, adIds, new AdLoad_InterstitialCallback() {
             @Override
             public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-
+                analyticsHelper.logAdRequested(logAdRequested);
             }
 
             @Override
@@ -189,11 +198,14 @@ public class AddMusicActivity extends AppCompatActivity {
 
             @Override
             public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
+                analyticsHelper.logAdLoaded(logAdLoaded);
 
             }
 
             @Override
             public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
+                analyticsHelper.logAdLoadFailure(logAdLoadFailure);
+
                 onAdDismissed.run();
             }
 
@@ -201,12 +213,14 @@ public class AddMusicActivity extends AppCompatActivity {
         }).showAd(this, new AdShow_InterstitialCallback() {
             @Override
             public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
+                analyticsHelper.logAdImpression(logAdImpression);
 
             }
 
             @Override
             public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
                 onAdDismissed.run();
+
             }
 
             @Override

@@ -1,28 +1,19 @@
 package com.slideshow.maker.features.language
 
-import android.content.res.ColorStateList
 import android.net.ConnectivityManager
-import android.os.Handler
-import android.os.Looper
 import android.os.SystemClock
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
-import android.widget.Toast
 import com.google.android.gms.ads.AdValue
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.ResponseInfo
 import com.google.android.gms.ads.nativead.NativeAd
-import com.google.type.Color
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
-import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.findKeyConfig
 import com.library.ads.code.admanager.AdData
 import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.NativeAdManager
 import com.library.ads.code.admanager_livedata_reloadImprove.NativeAdManager_preloadLiveData
 import com.slideshow.maker.analyze.AnalyticsHelper
-
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.features.intro.IntroActivity
 import com.slideshow.maker.model.Lang
@@ -30,7 +21,6 @@ import com.slideshow.maker.remotev2.Config_ad
 import com.slideshow.maker.utils.LanguageUtils
 import com.slideshow.maker.utils.RecyclerUtils
 import com.triple.photo.video.maker.R
-import com.triple.photo.video.maker.databinding.ActivityLanguageBinding
 import com.triple.photo.video.maker.databinding.ActivityLanguageDupBinding
 
 class LanguageDupActivity : BaseActivity<ActivityLanguageDupBinding, LanguageViewModel>() {
@@ -97,7 +87,7 @@ class LanguageDupActivity : BaseActivity<ActivityLanguageDupBinding, LanguageVie
         if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVELANGUAGE_SELECT).isOn) {
 
             adRequestTime = SystemClock.elapsedRealtime();
-            analyticsHelper.logAdRequested( getString(R.string.key_ads_native_language_dup), "native");
+//            analyticsHelper.logAdRequested( getString(R.string.key_ads_native_language_dup), "native");
             NativeAdManager_preloadLiveData.showPreloadedAd(
                 this,
                 findViewById(R.id.bannerAds),
@@ -123,6 +113,7 @@ class LanguageDupActivity : BaseActivity<ActivityLanguageDupBinding, LanguageVie
                         adId: String,
                         logImpression: AdData.LogAdImpression
                     ) {
+                        analyticsHelper.logAdImpression(logImpression)
 
                     }
 
@@ -132,7 +123,7 @@ class LanguageDupActivity : BaseActivity<ActivityLanguageDupBinding, LanguageVie
                         logSuccess: AdData.LogAdLoaded
                     ) {                val loadTime: Long = SystemClock.elapsedRealtime() - adRequestTime
 
-                        analyticsHelper.logAdLoaded(adId,"Native",loadTime,true)
+//                        analyticsHelper.logAdLoaded(adId,"Native",loadTime,true)
 
                     }
 

@@ -178,7 +178,7 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
 
             if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.STUIO_NATIVE).isOn) {
                 adRequestTime = SystemClock.elapsedRealtime();
-                analyticsHelper.logAdRequested(getString(R.string.studio_native), "native");
+//                analyticsHelper.logAdRequested(getString(R.string.studio_native), "native");
                 NativeAdManager_preloadLiveData.showPreloadedAd(
                     this,
                     findViewById(R.id.nativeHomeView),
@@ -202,7 +202,8 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
                         override fun onAdImpression(
                             adId: String,
                             logImpression: AdData.LogAdImpression
-                        ) {
+                        ) {                            analyticsHelper.logAdImpression(logImpression)
+
                         }
 
                         override fun onAdLoaded(
@@ -212,7 +213,7 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
                         ) {
                             val loadTime: Long = SystemClock.elapsedRealtime() - adRequestTime
 
-                            analyticsHelper.logAdLoaded(adId,"Native",loadTime,true)
+//                            analyticsHelper.logAdLoaded(adId,"Native",loadTime,true)
                         }
 
                         override fun onPaidEvent(

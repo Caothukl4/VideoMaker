@@ -90,12 +90,12 @@ public class FilterFragment extends Fragment {
         ArrayList<String> adIds = new ArrayList<>();
         adIds.add(getString(R.string.AM_frame_selected_inter    ));
         adRequestTime = SystemClock.elapsedRealtime();
-        analyticsHelper.logAdRequested(getContext().getString(R.string.AM_frame_selected_inter), "inter");
+//        analyticsHelper.logAdRequested(getContext().getString(R.string.AM_frame_selected_inter), "inter");
 
         new InterAdManager(getActivity(), adIds, new AdLoad_InterstitialCallback() {
             @Override
             public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-
+                analyticsHelper.logAdRequested(logAdRequested);
             }
 
             @Override
@@ -106,13 +106,16 @@ public class FilterFragment extends Fragment {
             @Override
             public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
                 long loadTime = SystemClock.elapsedRealtime() - adRequestTime;
+                analyticsHelper.logAdLoaded(logAdLoaded);
 
-                analyticsHelper.logAdLoaded(s,"Inter",loadTime,true);
+//                analyticsHelper.logAdLoaded(s,"Inter",loadTime,true);
 
             }
 
             @Override
             public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
+                analyticsHelper.logAdLoadFailure(logAdLoadFailure);
+
                 onAdDismissed.run();
             }
 
@@ -122,6 +125,7 @@ public class FilterFragment extends Fragment {
 
             @Override
             public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
+                analyticsHelper.logAdImpression(logAdImpression);
 
             }
 

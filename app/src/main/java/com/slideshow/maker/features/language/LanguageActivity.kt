@@ -13,14 +13,12 @@ import com.google.android.gms.ads.nativead.NativeAd
 import com.google.android.material.snackbar.Snackbar
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
-import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.findKeyConfig
 import com.library.ads.code.admanager.AdData
 import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.NativeAdManager
 import com.library.ads.code.admanager_livedata_reloadImprove.NativeAdManager_preloadLiveData
 import com.slideshow.maker.analyze.AnalyticsHelper
 import com.slideshow.maker.base.BaseActivity
-import com.slideshow.maker.base.WorkingManager
 import com.slideshow.maker.features.setting.SettingActivity
 import com.slideshow.maker.model.Lang
 import com.slideshow.maker.remotev2.Config_ad
@@ -88,7 +86,7 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
         val adUnitIdsNative: MutableList<String> = ArrayList()
         if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVELANGUAGE).isOn()) {
             adRequestTime = SystemClock.elapsedRealtime();
-            analyticsHelper.logAdRequested(getString(R.string.key_ads_native_language), "native");
+//            analyticsHelper.logAdRequested(getString(R.string.key_ads_native_language), "native");
             NativeAdManager_preloadLiveData.showPreloadedAd(
                 this,
                 findViewById(R.id.bannerAds),
@@ -115,6 +113,8 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
                         adId: String,
                         logImpression: AdData.LogAdImpression
                     ) {
+                        analyticsHelper.logAdImpression(logImpression)
+
                     }
 
                     override fun onAdLoaded(
@@ -123,7 +123,7 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
                         logSuccess: AdData.LogAdLoaded
                     ) { val loadTime: Long = SystemClock.elapsedRealtime() - adRequestTime
 
-                        analyticsHelper.logAdLoaded(adId,"Native",loadTime,true)
+//                        analyticsHelper.logAdLoaded(adId,"Native",loadTime,true)
 
                     }
 

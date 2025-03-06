@@ -139,7 +139,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                 if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.SPLASHBANNER).isOn) {
                     var bannerids = getString(R.string.key_ads_banner_splash)
                     adRequestTime = SystemClock.elapsedRealtime();
-                    analyticsHelper.logAdRequested(bannerids, "banner");
+//                    analyticsHelper.logAdRequested(bannerids, "banner");
                     BannerAdManager().loadBannerAds(this, this, binding.banner, bannerids,
                         object : AdLoad_BannerCallback {
 
@@ -159,7 +159,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                             ) {
                                 val loadTime: Long = SystemClock.elapsedRealtime() - adRequestTime
 
-                                analyticsHelper.logAdLoaded(adId, "Banner", loadTime, true)
+//                                analyticsHelper.logAdLoaded(adId, "Banner", loadTime, true)
 
                             }
 
@@ -355,6 +355,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                             adId: String,
                             logImpression: AdData.LogAdImpression
                         ) {
+                            analyticsHelper.logAdImpression(logImpression)
                         }
 
                         override fun onAdLoaded(

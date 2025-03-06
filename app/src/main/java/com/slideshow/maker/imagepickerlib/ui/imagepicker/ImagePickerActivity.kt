@@ -169,7 +169,7 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
             }
         }
         adRequestTime = SystemClock.elapsedRealtime();
-        analyticsHelper.logAdRequested(getString(R.string.all_media_banner_collab), "banner");
+//        analyticsHelper.logAdRequested(getString(R.string.all_media_banner_collab), "banner");
         BannerAdManager().loadCollapsibleBanner(this,
             binding.bannerCollapView, this,
             getString(R.string.all_media_banner_collab),
@@ -192,7 +192,7 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
                 ) {
                     val loadTime: Long = SystemClock.elapsedRealtime() - adRequestTime
 
-                    analyticsHelper.logAdLoaded(adId,"Banner",loadTime,true)
+//                    analyticsHelper.logAdLoaded(adId,"Banner",loadTime,true)
 
                 }
 

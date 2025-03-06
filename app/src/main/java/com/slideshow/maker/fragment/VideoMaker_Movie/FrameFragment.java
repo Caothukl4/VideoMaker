@@ -429,28 +429,30 @@ public class FrameFragment extends Fragment {
         ArrayList<String> adIds = new ArrayList<>();
         adIds.add(getString(R.string.AM_frame_selected_inter));
         adRequestTime = SystemClock.elapsedRealtime();
-        analyticsHelper.logAdRequested(getContext().getString(R.string.AM_frame_selected_inter), "inter");
+//        analyticsHelper.logAdRequested(getContext().getString(R.string.AM_frame_selected_inter), "inter");
 
         new InterAdManager(getActivity(), adIds, new AdLoad_InterstitialCallback() {
             @Override
             public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-
+                analyticsHelper.logAdRequested(logAdRequested);
             }
 
             @Override
             public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-
+                analyticsHelper.logAdRevenue(logAdRevenue);
             }
 
             @Override
             public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
                 long loadTime = SystemClock.elapsedRealtime() - adRequestTime;
 
-                analyticsHelper.logAdLoaded(s,"Inter",loadTime,true);
+//                analyticsHelper.logAdLoaded(s,"Inter",loadTime,true);
+                analyticsHelper.logAdLoaded(logAdLoaded);
             }
 
             @Override
             public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
+                analyticsHelper.logAdLoadFailure(logAdLoadFailure);
                 onAdDismissed.run();
 
             }
@@ -461,23 +463,25 @@ public class FrameFragment extends Fragment {
         }).showAd(getActivity(), new AdShow_InterstitialCallback() {
             @Override
             public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-
+            analyticsHelper.logAdImpression(logAdImpression);
             }
 
             @Override
             public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
+                analyticsHelper.logAdShowFailure(logAdShowFailure);
                 onAdDismissed.run();
             }
 
             @Override
             public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
+                analyticsHelper.logAdClosed(logAdClosed);
                 viewedAdPositions.add(position);
                 onAdDismissed.run();
             }
 
             @Override
             public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-
+                analyticsHelper.logAdClick(logAdClick);
             }
 
             @Override

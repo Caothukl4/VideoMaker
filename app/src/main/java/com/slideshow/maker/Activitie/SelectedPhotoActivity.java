@@ -33,6 +33,7 @@ import com.library.ads.code.admanager.AdShow_InterstitialCallback;
 import com.library.ads.code.admanager.InterAdManager;
 import com.slideshow.maker.adaper.PhotoAdapter;
 import com.slideshow.maker.ads.natip.NativeVideoCreationView;
+import com.slideshow.maker.analyze.AnalyticsHelper;
 import com.slideshow.maker.analyze.FirebaseLogAnalyze;
 import com.slideshow.maker.base.BaseActivity;
 import com.slideshow.maker.base.viewmodel.NoneViewModel;
@@ -112,7 +113,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
 
     public ArrayList<VideoMaker_Photo> prewedding_listPhoto = new ArrayList<>();
     private VideoMaker_RoundRectView prewedding_llHolderRecyclerView;
-
+    private AnalyticsHelper analyticsHelper;
     public String prewedding_pathSelected;
     private VideoMaker_Photo prewedding_photo1;
 
@@ -133,6 +134,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
         super.onCreate(bundle);
         setContentView(getBinding().getRoot());
         clickEdit = 0;
+        analyticsHelper=AnalyticsHelper.getInstance(this);
         PhotoDiscardDialogV2.preLoad(this);
         Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
             public void uncaughtException(Thread thread, Throwable th) {
@@ -514,21 +516,23 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
 
                 @Override
                 public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-
+                    analyticsHelper.logAdRequested(logAdRequested);
                 }
 
                 @Override
                 public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-
+                    analyticsHelper.logAdRevenue(logAdRevenue);
                 }
 
                 @Override
                 public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
+                    analyticsHelper.logAdLoaded(logAdLoaded);
 
                 }
 
                 @Override
                 public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
+                    analyticsHelper.logAdLoadFailure(logAdLoadFailure);
 
                 }
 
@@ -538,11 +542,12 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
 
                 @Override
                 public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-
+                    analyticsHelper.logAdImpression(logAdImpression);
                 }
 
                 @Override
                 public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
+                    analyticsHelper.logAdShowFailure(logAdShowFailure);
                     ArrayList<String> arrayList = new ArrayList<String>();
                     for (int i = 0; i < SelectedPhotoActivity.this.prewedding_listPhoto.size(); i++) {
                         arrayList.add(SelectedPhotoActivity.this.prewedding_listPhoto.get(i).paths);
@@ -560,6 +565,8 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
 
                 @Override
                 public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
+                    analyticsHelper.logAdClosed(logAdClosed);
+
                     ArrayList<String> arrayList = new ArrayList<String>();
                     for (int i = 0; i < SelectedPhotoActivity.this.prewedding_listPhoto.size(); i++) {
                         arrayList.add(SelectedPhotoActivity.this.prewedding_listPhoto.get(i).paths);
@@ -577,7 +584,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
 
                 @Override
                 public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-
+                    analyticsHelper.logAdClick(logAdClick);
                 }
 
                 @Override

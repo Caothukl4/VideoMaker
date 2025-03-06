@@ -921,37 +921,40 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
         if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.IMAGE_EDIT_BANNER).isOn()) {
 
             adRequestTime = SystemClock.elapsedRealtime();
-            analyticsHelper.logAdRequested(getString(R.string.image_edit_banner), "banner");
+//            analyticsHelper.logAdRequested(getString(R.string.image_edit_banner), "banner");
             new BannerAdManager().loadBannerAds(this, this, binding.bannerAds, getString(R.string.image_edit_banner), new AdLoad_BannerCallback() {
                 @Override
                 public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-
+                    analyticsHelper.logAdRequested(logAdRequested);
                 }
 
                 @Override
                 public void onClick(@NonNull String s, @NonNull AdView adView, @NonNull AdData.LogAdClick logAdClick) {
-
+                    analyticsHelper.logAdClick(logAdClick);
                 }
 
                 @Override
                 public void onImpression(@NonNull String s, @NonNull AdView adView, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
+                    analyticsHelper.logAdImpression(logAdImpression);
 
                 }
 
                 @Override
                 public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull AdView adView, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-
+                    analyticsHelper.logAdRevenue(logAdRevenue);
                 }
 
                 @Override
                 public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
                     long loadTime = SystemClock.elapsedRealtime() - adRequestTime;
+                    analyticsHelper.logAdLoaded(logAdLoaded);
 
-                    analyticsHelper.logAdLoaded(s,"Banner",loadTime,true);
+//                    analyticsHelper.logAdLoaded(s,"Banner",loadTime,true);
                 }
 
                 @Override
                 public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
+                    analyticsHelper.logAdLoadFailure(logAdLoadFailure);
 
                 }
             });

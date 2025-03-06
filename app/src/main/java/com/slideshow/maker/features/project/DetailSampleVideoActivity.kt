@@ -71,7 +71,7 @@ class DetailSampleVideoActivity :
         if (config_ad.isOn) {
             adUnitIds.add(getString(R.string.AM_Studio_Detail_Sample_Video_Native))
             adRequestTime = SystemClock.elapsedRealtime();
-            analyticsHelper.logAdRequested(getString(R.string.AM_Studio_Detail_Sample_Video_Native), "native");
+//            analyticsHelper.logAdRequested(getString(R.string.AM_Studio_Detail_Sample_Video_Native), "native");
         }
         NativeAdManager_preloadLiveData.showPreloadedAd(
             applicationContext,binding.bannerAds,NativeAdManager.NativeAdType.SMALL_CTA_RIGHT
@@ -87,6 +87,8 @@ class DetailSampleVideoActivity :
                 }
 
                 override fun onAdImpression(adId: String, logImpression: AdData.LogAdImpression) {
+                    analyticsHelper.logAdImpression(logImpression)
+
                 }
 
                 override fun onAdLoaded(
@@ -96,7 +98,7 @@ class DetailSampleVideoActivity :
                 ) {
                     val loadTime: Long = SystemClock.elapsedRealtime() - adRequestTime
 
-                    analyticsHelper.logAdLoaded(adId,"Native",loadTime,true)
+//                    analyticsHelper.logAdLoaded(adId,"Native",loadTime,true)
 
                 }
 

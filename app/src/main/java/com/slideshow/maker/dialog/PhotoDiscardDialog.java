@@ -68,38 +68,39 @@ public class PhotoDiscardDialog extends Dialog {
         );
 
         adRequestTime = SystemClock.elapsedRealtime();
-        analyticsHelper.logAdRequested("ca-app-pub-9407055650066012/5272488493", "native");
+//        analyticsHelper.logAdRequested("ca-app-pub-9407055650066012/5272488493", "native");
             NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getContext(), adContainer, config_ad.getLayoutTemplate(), config, "ca-app-pub-9407055650066012/5272488493", new AdLoad_NativeCallback() {
                 @Override
                 public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-
+                    analyticsHelper.logAdRequested(logAdRequested);
                 }
 
                 @Override
                 public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
-
+                analyticsHelper.logAdImpression(logAdImpression);
                 }
 
                 @Override
                 public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-
+                analyticsHelper.logAdRevenue(logAdRevenue);
                 }
 
                 @Override
                 public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
                     long loadTime = SystemClock.elapsedRealtime() - adRequestTime;
 
-                    analyticsHelper.logAdLoaded(s,"Natives",loadTime,true);
+//                    analyticsHelper.logAdLoaded(s,"Natives",loadTime,true);
+                    analyticsHelper.logAdLoaded(logAdLoaded);
                 }
 
                 @Override
                 public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-
+                    analyticsHelper.logAdLoadFailure(logAdLoadFailure);
                 }
 
                 @Override
                 public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-
+                    analyticsHelper.logAdClick(logAdClick);
                 }
 
 

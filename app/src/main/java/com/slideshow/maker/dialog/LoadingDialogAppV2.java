@@ -68,7 +68,7 @@ public class LoadingDialogAppV2 extends Dialog {
                 config_ad.getTextCTAColor()
         );
         adRequestTime = SystemClock.elapsedRealtime();
-        analyticsHelper.logAdRequested(getContext().getString(R.string.AM_Popup_Saving_Process_native), "native");
+//        analyticsHelper.logAdRequested(getContext().getString(R.string.AM_Popup_Saving_Process_native), "native");
 
         NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getContext(), adContainer,
                 config_ad.getLayoutTemplate(), config, getContext().getString(R.string.AM_Popup_Saving_Process_native), new AdLoad_NativeCallback() {
@@ -76,34 +76,37 @@ public class LoadingDialogAppV2 extends Dialog {
 
                     @Override
                     public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-
+                        analyticsHelper.logAdRequested(logAdRequested);
                     }
 
                     @Override
                     public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
-
+                        analyticsHelper.logAdImpression(logAdImpression);
                     }
 
                     @Override
                     public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+                        analyticsHelper.logAdRevenue(logAdRevenue);
 
                     }
 
                     @Override
                     public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
                         long loadTime = SystemClock.elapsedRealtime() - adRequestTime;
+                        analyticsHelper.logAdLoaded(logAdLoaded);
 
-                        analyticsHelper.logAdLoaded(s,"Native",loadTime,true);
+//                        analyticsHelper.logAdLoaded(s,"Native",loadTime,true);
                     }
 
                     @Override
                     public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
+                        analyticsHelper.logAdLoadFailure(logAdLoadFailure);
 
                     }
 
                     @Override
                     public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-
+                        analyticsHelper.logAdClick(logAdClick);
                     }
 
 
@@ -124,20 +127,24 @@ public class LoadingDialogAppV2 extends Dialog {
             @Override
             public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
 
+
             }
 
             @Override
             public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+
 
             }
 
             @Override
             public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
 
+
             }
 
             @Override
             public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
+
 
             }
 

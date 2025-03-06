@@ -28,6 +28,7 @@ import com.library.ads.code.admanager.AdLoad_NativeCallback;
 import com.library.ads.code.admanager.NativeAdManager;
 import com.library.ads.code.admanager_livedata_reloadImprove.NativeAdManager_preloadLiveData;
 import com.slideshow.maker.adaper.MusicsAdapter;
+import com.slideshow.maker.analyze.AnalyticsHelper;
 import com.slideshow.maker.model.MusicFile;
 import com.slideshow.maker.remotev2.Config_ad;
 import com.triple.photo.video.maker.R;
@@ -48,7 +49,7 @@ public class DefaultMusicActivity extends AppCompatActivity {
     private String category = "trending"; // Mặc định
     private String selectedMusicName = null;
     private String selectedMusicPath = null;
-
+    AnalyticsHelper analyticsHelper;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -60,7 +61,7 @@ public class DefaultMusicActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-
+analyticsHelper=AnalyticsHelper.getInstance(this);
         rcvDefaultMusic = findViewById(R.id.rcvDefaultMusic);
         txtTypeDefault = findViewById(R.id.txtTypeDefault);
         btnFinish = findViewById(R.id.btnFinish);
@@ -116,32 +117,36 @@ public class DefaultMusicActivity extends AppCompatActivity {
                         new AdLoad_NativeCallback() {
                             @Override
                             public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-
+                                analyticsHelper.logAdRequested(logAdRequested);
                             }
 
                             @Override
                             public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
+                                analyticsHelper.logAdImpression(logAdImpression);
 
                             }
 
                             @Override
                             public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+                                analyticsHelper.logAdRevenue(logAdRevenue);
 
                             }
 
                             @Override
                             public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
+                                analyticsHelper.logAdLoaded(logAdLoaded);
 
                             }
 
                             @Override
                             public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
+                                analyticsHelper.logAdLoadFailure(logAdLoadFailure);
 
                             }
 
                             @Override
                             public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-
+                                analyticsHelper.logAdClick(logAdClick);
                             }
 
 

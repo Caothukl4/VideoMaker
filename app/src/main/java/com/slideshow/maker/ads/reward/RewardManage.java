@@ -117,6 +117,7 @@ public class RewardManage {
 
             @Override
             public void onAdImpression() {
+
                 // Called when an impression is recorded for an ad.
             }
 
