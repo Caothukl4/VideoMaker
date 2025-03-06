@@ -19,9 +19,11 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.gms.ads.AdValue;
 import com.google.android.gms.ads.LoadAdError;
+import com.google.android.gms.ads.ResponseInfo;
 import com.google.android.gms.ads.nativead.NativeAd;
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
+import com.library.ads.code.admanager.AdData;
 import com.library.ads.code.admanager.AdLoad_NativeCallback;
 import com.library.ads.code.admanager.NativeAdManager;
 import com.library.ads.code.admanager_livedata_reloadImprove.NativeAdManager_preloadLiveData;
@@ -113,20 +115,36 @@ public class DefaultMusicActivity extends AppCompatActivity {
                         getString(R.string.AM_list_music_native),
                         new AdLoad_NativeCallback() {
                             @Override
-                            public void onAdLoaded(@NonNull String s) {
+                            public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
 
                             }
 
                             @Override
-                            public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError) {
+                            public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
 
                             }
-
 
                             @Override
-                            public void onPaidEvent(AdValue adValue, String s, NativeAd nativeAd) {
-                                // Xử lý sự kiện trả phí quảng cáo (nếu cần)
+                            public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+
                             }
+
+                            @Override
+                            public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
+
+                            }
+
+                            @Override
+                            public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
+
+                            }
+
+                            @Override
+                            public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+
+                            }
+
+
                         },10,2000
                 );
             }

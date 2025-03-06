@@ -31,9 +31,11 @@ import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdValue
 import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.LoadAdError
+import com.google.android.gms.ads.ResponseInfo
 import com.google.android.material.imageview.ShapeableImageView
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
+import com.library.ads.code.admanager.AdData
 import com.library.ads.code.admanager.AdLoad_BannerCallback
 import com.library.ads.code.admanager.BannerAdManager
 import com.slideshow.maker.analyze.AnalyticsHelper
@@ -173,18 +175,48 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
             getString(R.string.all_media_banner_collab),
             object : AdLoad_BannerCallback {
 
-                override fun onAdFailedToLoad(adId: String, adError: LoadAdError) {
+
+
+                override fun onAdFailedToLoad(
+                    adId: String,
+                    adError: LoadAdError,
+                    logger: AdData.LogAdLoadFailure
+                ) {
 
                 }
 
-                override fun onAdLoaded(adId: String) {
+                override fun onAdLoaded(
+                    adId: String,
+                    responseInfo: ResponseInfo,
+                    logger: AdData.LogAdLoaded
+                ) {
                     val loadTime: Long = SystemClock.elapsedRealtime() - adRequestTime
 
                     analyticsHelper.logAdLoaded(adId,"Banner",loadTime,true)
 
                 }
 
-                override fun onPaidEvent(adValue: AdValue, adUnitId: String, ad: AdView) {
+                override fun onClick(adUnitId: String, ad: AdView, logger: AdData.LogAdClick) {
+                }
+
+                override fun onImpression(
+                    adUnitId: String,
+                    ad: AdView,
+                    logger: AdData.LogAdImpression,
+                    logger2: AdData.LogBidderPerformance
+                ) {
+                }
+
+                override fun onPaidEvent(
+                    adValue: AdValue,
+                    adUnitId: String,
+                    ad: AdView,
+                    logger: AdData.LogAdRevenue,
+                    logger2: AdData.LogBiddingAuction
+                ) {
+                }
+
+                override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
                 }
 
             })

@@ -20,10 +20,12 @@ import androidx.core.view.WindowInsetsCompat;
 import com.google.android.gms.ads.AdError;
 import com.google.android.gms.ads.AdValue;
 import com.google.android.gms.ads.LoadAdError;
+import com.google.android.gms.ads.ResponseInfo;
 import com.google.android.gms.ads.interstitial.InterstitialAd;
 import com.google.android.gms.ads.nativead.NativeAd;
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
+import com.library.ads.code.admanager.AdData;
 import com.library.ads.code.admanager.AdLoad_InterstitialCallback;
 import com.library.ads.code.admanager.AdLoad_NativeCallback;
 import com.library.ads.code.admanager.AdShow_InterstitialCallback;
@@ -131,19 +133,38 @@ public class AddMusicActivity extends AppCompatActivity {
                         getString(R.string.AM_default_music_native),
                         new AdLoad_NativeCallback() {
                             @Override
-                            public void onAdLoaded(@NonNull String s) {
+                            public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
 
                             }
 
                             @Override
-                            public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError) {
+                            public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
 
                             }
 
                             @Override
-                            public void onPaidEvent(AdValue adValue, String s, NativeAd nativeAd) {
-                                // Xử lý sự kiện trả phí quảng cáo (nếu cần)
+                            public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+
                             }
+
+                            @Override
+                            public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
+
+                            }
+
+                            @Override
+                            public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
+
+                            }
+
+                            @Override
+                            public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+
+                            }
+
+
+
+
                         },10,2000
                 );
             }
@@ -157,41 +178,53 @@ public class AddMusicActivity extends AppCompatActivity {
 
         new InterAdManager(this, adIds, new AdLoad_InterstitialCallback() {
             @Override
-            public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd) {}
-
-            public void onAdLoaded(@NonNull String s) {
+            public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
 
             }
 
             @Override
-            public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError) {
+            public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+
+            }
+
+            @Override
+            public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
+
+            }
+
+            @Override
+            public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
                 onAdDismissed.run();
             }
+
+
         }).showAd(this, new AdShow_InterstitialCallback() {
+            @Override
+            public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
+
+            }
+
+            @Override
+            public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
+                onAdDismissed.run();
+            }
+
+            @Override
+            public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
+                onAdDismissed.run();
+            }
+
+            @Override
+            public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+
+            }
+
             @Override
             public void onAdShowed(@NonNull String s) {
 
             }
 
-            @Override
-            public void onAdImpression(@NonNull String s) {
 
-            }
-
-            @Override
-            public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError) {
-                onAdDismissed.run();
-            }
-
-            @Override
-            public void onAdDismissed(@NonNull String s) {
-                onAdDismissed.run();
-            }
-
-            @Override
-            public void onAdClicked(@NonNull String s) {
-
-            }
 
 
         });

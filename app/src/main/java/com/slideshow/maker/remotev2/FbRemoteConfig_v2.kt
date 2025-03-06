@@ -38,6 +38,12 @@ enum class AdConfig(val configName: String) {
     APP_RESUME_APP_OPEN("app_resume_app_open"),
     HOME_NATIVE("home_native"),
     SAMPLE_VIDEO_NATIVE("detail_sample_video"),
+    FILTER_SELECTED_INTER("filter_selected_inter"),
+    FRAME_SELECTED_INTER("frame_selected_inter"),
+    TRANSITION_SELECTED_INTER("transition_selected_inter"),
+    DEFAULT_MUSIC_NATIVE("default_music_native"),
+    CATEGORY_MUSIC_INTER("category_music_inter"),
+    LIST_MUSIC_NATIVE("list_music_native"),
     SAVE_NATIVE("Popup_Save_native");
 
 

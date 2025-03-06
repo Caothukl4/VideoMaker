@@ -34,6 +34,8 @@ import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.google.android.gms.ads.ResponseInfo;
+import com.library.ads.code.admanager.AdData;
 import com.library.ads.code.admanager.InterAdManager;
 
 import androidx.annotation.NonNull;
@@ -260,7 +262,27 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             analyticsHelper.logAdRequested(getString(R.string.video_edit_banner), "banner");
             new BannerAdManager().loadBannerAds(this, this, binding.bannerAds, getString(R.string.video_edit_banner), new AdLoad_BannerCallback() {
                 @Override
-                public void onAdLoaded(@NonNull String s) {
+                public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
+
+                }
+
+                @Override
+                public void onClick(@NonNull String s, @NonNull AdView adView, @NonNull AdData.LogAdClick logAdClick) {
+
+                }
+
+                @Override
+                public void onImpression(@NonNull String s, @NonNull AdView adView, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
+
+                }
+
+                @Override
+                public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull AdView adView, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+
+                }
+
+                @Override
+                public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
                     long loadTime = SystemClock.elapsedRealtime() - adRequestTime;
 
                     analyticsHelper.logAdLoaded(s,"Banner",loadTime,true);
@@ -268,15 +290,10 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 }
 
                 @Override
-                public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError) {
+                public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
 
                 }
 
-
-                @Override
-                public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull AdView adView) {
-
-                }
             });
         }
 
@@ -333,46 +350,55 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
             new InterAdManager(this, interSelect, new AdLoad_InterstitialCallback() {
                 @Override
-                public void onAdLoaded(@NonNull String s) {
+                public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
 
                 }
 
                 @Override
-                public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError) {
+                public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
 
                 }
 
                 @Override
-                public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd) {
+                public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
 
                 }
+
+                @Override
+                public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
+
+                }
+
+
 
 
             }).showAd(this, new AdShow_InterstitialCallback() {
+                @Override
+                public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
+
+                }
+
+                @Override
+                public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
+
+                }
+
+                @Override
+                public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
+
+                }
+
+                @Override
+                public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+
+                }
+
                 @Override
                 public void onAdShowed(@NonNull String s) {
 
                 }
 
-                @Override
-                public void onAdImpression(@NonNull String s) {
 
-                }
-
-                @Override
-                public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError) {
-
-                }
-
-                @Override
-                public void onAdDismissed(@NonNull String s) {
-
-                }
-
-                @Override
-                public void onAdClicked(@NonNull String s) {
-
-                }
 
             });
         }
@@ -398,19 +424,37 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     private void preloadNativeAds(){
         NativeAdManager_preloadLiveData.INSTANCE.preloadAd(this, adUnitIdsPre, new AdLoad_NativeCallback() {
             @Override
-            public void onAdLoaded(@NonNull String s) {
+            public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
 
             }
 
             @Override
-            public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError) {
+            public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
 
             }
 
             @Override
-            public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd) {
+            public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
 
             }
+
+            @Override
+            public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
+
+            }
+
+            @Override
+            public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
+
+            }
+
+            @Override
+            public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+
+            }
+
+
+
         },3,3000);
     }
 
@@ -667,20 +711,17 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             analyticsHelper.logAdRequested(getString(R.string.video_edit_banner), "inter");
             rewardAdManager.showAd(MovieActivity.this, new AdShow_RewardCallback() {
                 @Override
-                public void onAdShowed(@NonNull String s) {
-                    long loadTime = SystemClock.elapsedRealtime() - adRequestTime;
-
-                    analyticsHelper.logAdLoaded(s,"Inter",loadTime,true);
+                public void onUserEarnedReward(@NonNull RewardItem rewardItem, @NonNull AdData.LogRewardEarned logRewardEarned) {
 
                 }
 
                 @Override
-                public void onAdImpression(@NonNull String s) {
+                public void onAdImpression(@NonNull String s, @NonNull AdData.LogBidderPerformance logBidderPerformance, @NonNull AdData.LogAdImpression logAdImpression) {
 
                 }
 
                 @Override
-                public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError) {
+                public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
                     findViewById(R.id.btnBack).setEnabled(true);
                     // Kích hoạt lại các tab sau khi lưu xong
                     setTabsEnabled(true);
@@ -690,7 +731,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 }
 
                 @Override
-                public void onAdDismissed(@NonNull String s) {
+                public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
                     findViewById(R.id.btnBack).setEnabled(true);
                     Log.d("Tat qc", "here1");
                     // Kích hoạt lại các tab sau khi lưu xong
@@ -700,17 +741,19 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 }
 
                 @Override
-                public void onAdClicked(@NonNull String s) {
+                public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
 
                 }
-
-
-
 
                 @Override
-                public void onUserEarnedReward(@NonNull RewardItem rewardItem) {
+                public void onAdShowed(@NonNull String s) {
+                    long loadTime = SystemClock.elapsedRealtime() - adRequestTime;
+
+                    analyticsHelper.logAdLoaded(s,"Inter",loadTime,true);
 
                 }
+
+
             });
 
         }else{
@@ -776,23 +819,40 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             analyticsHelper.logAdRequested(getString(R.string.AM_Popup_Save_native), "native");
             NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getApplicationContext(), binding.createNameVideo.bannerAds, config_ad.getLayoutTemplate(), config, getString(R.string.AM_Popup_Save_native), new AdLoad_NativeCallback() {
                 @Override
-                public void onAdLoaded(@NonNull String s) {
+                public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
+
+                }
+
+                @Override
+                public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
+
+                }
+
+                @Override
+                public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+
+                }
+
+                @Override
+                public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
                     long loadTime = SystemClock.elapsedRealtime() - adRequestTime;
 
                     analyticsHelper.logAdLoaded(s,"Native",loadTime,true);
+                }
+
+                @Override
+                public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
 
                 }
 
                 @Override
-                public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError) {
+                public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
 
                 }
 
 
-                @Override
-                public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd) {
 
-                }
+
             },10,2000);
 
         }
@@ -921,7 +981,22 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(this, adContainerf,
                 config_ad.getLayoutTemplate(), config, AdsId, new AdLoad_NativeCallback() {
                     @Override
-                    public void onAdLoaded(@NonNull String s) {
+                    public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
+
+                    }
+
+                    @Override
+                    public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
+
+                    }
+
+                    @Override
+                    public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+
+                    }
+
+                    @Override
+                    public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
                         long loadTime = SystemClock.elapsedRealtime() - adRequestTime;
 
                         analyticsHelper.logAdLoaded(s,"Native",loadTime,true);
@@ -929,14 +1004,16 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                     }
 
                     @Override
-                    public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError) {
+                    public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
 
                     }
 
                     @Override
-                    public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd) {
-                        Log.d("fdjnfd", "jfnsj");
+                    public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+
                     }
+
+
                 },10,2000);
     }
 

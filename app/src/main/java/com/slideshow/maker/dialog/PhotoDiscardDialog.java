@@ -14,9 +14,11 @@ import androidx.lifecycle.MutableLiveData;
 
 import com.google.android.gms.ads.AdValue;
 import com.google.android.gms.ads.LoadAdError;
+import com.google.android.gms.ads.ResponseInfo;
 import com.google.android.gms.ads.nativead.NativeAd;
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
+import com.library.ads.code.admanager.AdData;
 import com.library.ads.code.admanager.AdLoad_NativeCallback;
 import com.library.ads.code.admanager.NativeAdManager;
 import com.library.ads.code.admanager_livedata_reloadImprove.NativeAdManager_preloadLiveData;
@@ -69,22 +71,38 @@ public class PhotoDiscardDialog extends Dialog {
         analyticsHelper.logAdRequested("ca-app-pub-9407055650066012/5272488493", "native");
             NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getContext(), adContainer, config_ad.getLayoutTemplate(), config, "ca-app-pub-9407055650066012/5272488493", new AdLoad_NativeCallback() {
                 @Override
-                public void onAdLoaded(@NonNull String s) {
+                public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
+
+                }
+
+                @Override
+                public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
+
+                }
+
+                @Override
+                public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+
+                }
+
+                @Override
+                public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
                     long loadTime = SystemClock.elapsedRealtime() - adRequestTime;
 
                     analyticsHelper.logAdLoaded(s,"Natives",loadTime,true);
                 }
 
                 @Override
-                public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError) {
+                public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
 
                 }
-
 
                 @Override
-                public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd) {
-                    Log.d("fdjnfd","jfnsj");
+                public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+
                 }
+
+
             },3,2000);
 
 

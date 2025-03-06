@@ -7,10 +7,12 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.google.android.gms.ads.AdValue
 import com.google.android.gms.ads.LoadAdError
+import com.google.android.gms.ads.ResponseInfo
 import com.google.android.gms.ads.nativead.NativeAd
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.findKeyConfig
+import com.library.ads.code.admanager.AdData
 import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.NativeAdManager
 import com.library.ads.code.admanager_livedata_reloadImprove.NativeAdManager_preloadLiveData
@@ -47,19 +49,41 @@ class VideoProcessingFragment : Fragment() {
                 nativeAdProperties,
                 getString(R.string.AM_Popup_Saving_Process_native), object : AdLoad_NativeCallback {
 
-                    override fun onAdFailedToLoad(adId: String, adError: LoadAdError) {
 
+
+                    override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
                     }
 
-                    override fun onAdLoaded(adId: String) {
+                    override fun onAdFailedToLoad(
+                        adId: String,
+                        adError: LoadAdError,
+                        logAdLoadFailure: AdData.LogAdLoadFailure
+                    ) {
+                    }
 
+                    override fun onAdImpression(
+                        adId: String,
+                        logImpression: AdData.LogAdImpression
+                    ) {
+                    }
+
+                    override fun onAdLoaded(
+                        adId: String,
+                        responseInfo: ResponseInfo,
+                        logSuccess: AdData.LogAdLoaded
+                    ) {
                     }
 
                     override fun onPaidEvent(
                         adValue: AdValue,
-                        s: String,
-                        nativeAd: NativeAd
+                        adUnitId: String,
+                        ad: NativeAd,
+                        logPaid: AdData.LogAdRevenue,
+                        logBiddingAuction: AdData.LogBiddingAuction
                     ) {
+                    }
+
+                    override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
                     }
                 }
             )

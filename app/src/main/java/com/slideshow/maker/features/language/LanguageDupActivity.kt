@@ -11,11 +11,13 @@ import android.view.ViewGroup
 import android.widget.Toast
 import com.google.android.gms.ads.AdValue
 import com.google.android.gms.ads.LoadAdError
+import com.google.android.gms.ads.ResponseInfo
 import com.google.android.gms.ads.nativead.NativeAd
 import com.google.type.Color
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.findKeyConfig
+import com.library.ads.code.admanager.AdData
 import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.NativeAdManager
 import com.library.ads.code.admanager_livedata_reloadImprove.NativeAdManager_preloadLiveData
@@ -102,18 +104,48 @@ class LanguageDupActivity : BaseActivity<ActivityLanguageDupBinding, LanguageVie
                 adconfig.layoutTemplate,
                 nativeAdProperties,
                 getString(R.string.key_ads_native_language_dup), object : AdLoad_NativeCallback {
-                    override fun onAdFailedToLoad(adId: String, adError: LoadAdError) {
+
+
+
+                    override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
 
                     }
 
-                    override fun onAdLoaded(adId: String) {
-                        val loadTime: Long = SystemClock.elapsedRealtime() - adRequestTime
+                    override fun onAdFailedToLoad(
+                        adId: String,
+                        adError: LoadAdError,
+                        logAdLoadFailure: AdData.LogAdLoadFailure
+                    ) {
+
+                    }
+
+                    override fun onAdImpression(
+                        adId: String,
+                        logImpression: AdData.LogAdImpression
+                    ) {
+
+                    }
+
+                    override fun onAdLoaded(
+                        adId: String,
+                        responseInfo: ResponseInfo,
+                        logSuccess: AdData.LogAdLoaded
+                    ) {                val loadTime: Long = SystemClock.elapsedRealtime() - adRequestTime
 
                         analyticsHelper.logAdLoaded(adId,"Native",loadTime,true)
 
                     }
 
-                    override fun onPaidEvent(adValue: AdValue, s: String, nativeAd: NativeAd) {
+                    override fun onPaidEvent(
+                        adValue: AdValue,
+                        adUnitId: String,
+                        ad: NativeAd,
+                        logPaid: AdData.LogAdRevenue,
+                        logBiddingAuction: AdData.LogBiddingAuction
+                    ) {
+                    }
+
+                    override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
                     }
                 }
             )
