@@ -98,7 +98,7 @@ class LanguageDupActivity : BaseActivity<ActivityLanguageDupBinding, LanguageVie
 
 
                     override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
-
+                        analyticsHelper.logAdClick(logImpression)
                     }
 
                     override fun onAdFailedToLoad(
@@ -106,7 +106,7 @@ class LanguageDupActivity : BaseActivity<ActivityLanguageDupBinding, LanguageVie
                         adError: LoadAdError,
                         logAdLoadFailure: AdData.LogAdLoadFailure
                     ) {
-
+                analyticsHelper.logAdLoadFailure(logAdLoadFailure)
                     }
 
                     override fun onAdImpression(
@@ -123,7 +123,7 @@ class LanguageDupActivity : BaseActivity<ActivityLanguageDupBinding, LanguageVie
                         logSuccess: AdData.LogAdLoaded
                     ) {                val loadTime: Long = SystemClock.elapsedRealtime() - adRequestTime
 
-//                        analyticsHelper.logAdLoaded(adId,"Native",loadTime,true)
+                        analyticsHelper.logAdLoaded(logSuccess)
 
                     }
 
@@ -134,9 +134,11 @@ class LanguageDupActivity : BaseActivity<ActivityLanguageDupBinding, LanguageVie
                         logPaid: AdData.LogAdRevenue,
                         logBiddingAuction: AdData.LogBiddingAuction
                     ) {
+                        analyticsHelper.logAdRevenue(logPaid)
                     }
 
                     override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
+                        analyticsHelper.logAdRequested(logger)
                     }
                 }
             )

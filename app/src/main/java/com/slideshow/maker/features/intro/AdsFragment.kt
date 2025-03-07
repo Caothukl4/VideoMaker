@@ -19,6 +19,7 @@ import com.slideshow.maker.base.viewmodel.NoneViewModel
 import com.slideshow.maker.remotev2.Config_ad
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.FragmentAdsBinding
+import kotlin.math.log
 
 class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
     private var position: Int = 0
@@ -57,6 +58,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                         object : AdLoad_NativeCallback {
 
                             override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
+                                analyticsHelper.logAdClick(logImpression)
 
                             }
 
@@ -64,13 +66,14 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 adId: String,
                                 adError: LoadAdError,
                                 logAdLoadFailure: AdData.LogAdLoadFailure
-                            ) {
+                            ) {analyticsHelper.logAdLoadFailure(logAdLoadFailure)
                             }
 
                             override fun onAdImpression(
                                 adId: String,
                                 logImpression: AdData.LogAdImpression
-                            ) {                                analyticsHelper.logAdImpression(logImpression)
+                            ) {
+                                analyticsHelper.logAdImpression(logImpression)
 
                             }
 
@@ -80,6 +83,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 logSuccess: AdData.LogAdLoaded
                             ) {
                                 val loadTime: Long = SystemClock.elapsedRealtime() - adRequestTime
+                                analyticsHelper.logAdLoaded(logSuccess)
 
 //                                analyticsHelper.logAdLoaded(adId,"Native",loadTime,true)
 
@@ -91,13 +95,15 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 ad: NativeAd,
                                 logPaid: AdData.LogAdRevenue,
                                 logBiddingAuction: AdData.LogBiddingAuction
-                            ) {
+                            ) {            analyticsHelper.logAdRevenue(logPaid)
+
                             }
 
                             override fun onRequest(
                                 adUnitId: String,
                                 logger: AdData.LogAdRequested
                             ) {
+                                analyticsHelper.logAdRequested(logger)
                             }
                         }
                     )
@@ -138,6 +144,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
 
 
                             override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
+                                analyticsHelper.logAdClick(logImpression)
 
                             }
 
@@ -146,7 +153,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 adError: LoadAdError,
                                 logAdLoadFailure: AdData.LogAdLoadFailure
                             ) {
-
+                                analyticsHelper.logAdLoadFailure(logAdLoadFailure)
                             }
 
                             override fun onAdImpression(
@@ -163,6 +170,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 logSuccess: AdData.LogAdLoaded
                             ) {
                                 val loadTime: Long = SystemClock.elapsedRealtime() - adRequestTime
+                                analyticsHelper.logAdLoaded(logSuccess)
 
 //                                analyticsHelper.logAdLoaded(adId,"Native",loadTime,true)
 
@@ -175,6 +183,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 logPaid: AdData.LogAdRevenue,
                                 logBiddingAuction: AdData.LogBiddingAuction
                             ) {
+                                analyticsHelper.logAdRevenue(logPaid)
 
                             }
 
@@ -182,6 +191,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 adUnitId: String,
                                 logger: AdData.LogAdRequested
                             ) {
+                                analyticsHelper.logAdRequested(logger)
 
                             }
                         }
@@ -221,6 +231,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
 
 
                             override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
+                                analyticsHelper.logAdClick(logImpression)
 
                             }
 
@@ -229,13 +240,14 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 adError: LoadAdError,
                                 logAdLoadFailure: AdData.LogAdLoadFailure
                             ) {
-
+                                analyticsHelper.logAdLoadFailure(logAdLoadFailure)
                             }
 
                             override fun onAdImpression(
                                 adId: String,
                                 logImpression: AdData.LogAdImpression
                             ) {
+                                analyticsHelper.logAdImpression(logImpression)
 
                             }
 
@@ -245,6 +257,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 logSuccess: AdData.LogAdLoaded
                             ) {
                                 val loadTime: Long = SystemClock.elapsedRealtime() - adRequestTime
+                                analyticsHelper.logAdLoaded(logSuccess)
 
 //                                analyticsHelper.logAdLoaded(adId,"Native",loadTime,true)
 
@@ -257,6 +270,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 logPaid: AdData.LogAdRevenue,
                                 logBiddingAuction: AdData.LogBiddingAuction
                             ) {
+                                analyticsHelper.logAdRevenue(logPaid)
 
                             }
 
@@ -264,6 +278,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 adUnitId: String,
                                 logger: AdData.LogAdRequested
                             ) {
+                                analyticsHelper.logAdRequested(logger)
 
                             }
                         }
@@ -305,6 +320,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
 
 
                             override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
+                                analyticsHelper.logAdClick(logImpression)
 
                             }
 
@@ -313,7 +329,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 adError: LoadAdError,
                                 logAdLoadFailure: AdData.LogAdLoadFailure
                             ) {
-
+                                analyticsHelper.logAdLoadFailure(logAdLoadFailure)
                             }
 
                             override fun onAdImpression(
@@ -330,7 +346,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 logSuccess: AdData.LogAdLoaded
                             ) {
                                 val loadTime: Long = SystemClock.elapsedRealtime() - adRequestTime
-
+                                analyticsHelper.logAdLoaded(logSuccess)
 //                                analyticsHelper.logAdLoaded(adId,"Native",loadTime,true)
                             }
 
@@ -341,6 +357,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 logPaid: AdData.LogAdRevenue,
                                 logBiddingAuction: AdData.LogBiddingAuction
                             ) {
+                                analyticsHelper.logAdRevenue(logPaid)
 
                             }
 
@@ -348,6 +365,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 adUnitId: String,
                                 logger: AdData.LogAdRequested
                             ) {
+                                analyticsHelper.logAdRequested(logger)
 
                             }
                         }
@@ -402,7 +420,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
 
 
                             override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
-
+                                analyticsHelper.logAdClick(logImpression)
                             }
 
                             override fun onAdFailedToLoad(
@@ -410,7 +428,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 adError: LoadAdError,
                                 logAdLoadFailure: AdData.LogAdLoadFailure
                             ) {
-
+                                analyticsHelper.logAdLoadFailure(logAdLoadFailure)
                             }
 
                             override fun onAdImpression(
@@ -426,7 +444,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 responseInfo: ResponseInfo,
                                 logSuccess: AdData.LogAdLoaded
                             ) {
-
+                                analyticsHelper.logAdLoaded(logSuccess)
                             }
 
                             override fun onPaidEvent(
@@ -435,7 +453,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 ad: NativeAd,
                                 logPaid: AdData.LogAdRevenue,
                                 logBiddingAuction: AdData.LogBiddingAuction
-                            ) {
+                            ) { analyticsHelper.logAdRevenue(logPaid)
 
                             }
 
@@ -443,7 +461,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 adUnitId: String,
                                 logger: AdData.LogAdRequested
                             ) {
-
+                            analyticsHelper.logAdRequested(logger)
 
                             }
                         }
@@ -479,6 +497,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
 
 
                             override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
+                                analyticsHelper.logAdClick(logImpression)
                             }
 
                             override fun onAdFailedToLoad(
@@ -486,6 +505,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 adError: LoadAdError,
                                 logAdLoadFailure: AdData.LogAdLoadFailure
                             ) {
+                                analyticsHelper.logAdLoadFailure(logAdLoadFailure)
                             }
 
                             override fun onAdImpression(
@@ -501,6 +521,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 responseInfo: ResponseInfo,
                                 logSuccess: AdData.LogAdLoaded
                             ) {
+                                analyticsHelper.logAdLoaded(logSuccess)
                             }
 
                             override fun onPaidEvent(
@@ -510,12 +531,14 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 logPaid: AdData.LogAdRevenue,
                                 logBiddingAuction: AdData.LogBiddingAuction
                             ) {
+                                analyticsHelper.logAdRevenue(logPaid)
                             }
 
                             override fun onRequest(
                                 adUnitId: String,
                                 logger: AdData.LogAdRequested
                             ) {
+                                analyticsHelper.logAdRequested(logger)
                             }
                         }
                     )
@@ -549,14 +572,14 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
 
 
                             override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
-
+                                analyticsHelper.logAdClick(logImpression)
                             }
 
                             override fun onAdFailedToLoad(
                                 adId: String,
                                 adError: LoadAdError,
                                 logAdLoadFailure: AdData.LogAdLoadFailure
-                            ) {
+                            ) { analyticsHelper.logAdLoadFailure(logAdLoadFailure)
 
                             }
 
@@ -573,7 +596,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 responseInfo: ResponseInfo,
                                 logSuccess: AdData.LogAdLoaded
                             ) {
-
+                            analyticsHelper.logAdLoaded(logSuccess)
                             }
 
                             override fun onPaidEvent(
@@ -583,14 +606,14 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 logPaid: AdData.LogAdRevenue,
                                 logBiddingAuction: AdData.LogBiddingAuction
                             ) {
-
+            analyticsHelper.logAdRevenue(logPaid)
                             }
 
                             override fun onRequest(
                                 adUnitId: String,
                                 logger: AdData.LogAdRequested
                             ) {
-
+                                analyticsHelper.logAdRequested(logger)
                             }
                         }
                     )

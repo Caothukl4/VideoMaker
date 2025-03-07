@@ -214,8 +214,8 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     private NativeVideoCreationView nativeProgress;
     private NativeVideoCreationView nativeCreateSuccess;
     List<String> adUnitIdsPre = new ArrayList<>();
-    private long  adRequestTime = 0;
-    private long     adDisplayStartTime = 0;
+    private long adRequestTime = 0;
+    private long adDisplayStartTime = 0;
     private AnalyticsHelper analyticsHelper;
 
     public void onMovieEnd() {
@@ -231,8 +231,8 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        analyticsHelper=AnalyticsHelper.getInstance(this);
-        analyticsHelper.logScreenView("Movie","Movie Activity");
+        analyticsHelper = AnalyticsHelper.getInstance(this);
+        analyticsHelper.logScreenView("Movie", "Movie Activity");
         binding = ActivityMovieBinding.inflate(LayoutInflater.from(this));
         setContentView(binding.getRoot());
         hideNavigationBar();
@@ -354,36 +354,34 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             new InterAdManager(this, interSelect, new AdLoad_InterstitialCallback() {
                 @Override
                 public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-                        analyticsHelper.logAdRequested(logAdRequested);
+                    analyticsHelper.logAdRequested(logAdRequested);
                 }
 
                 @Override
                 public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                analyticsHelper.logAdRevenue(logAdRevenue);
+                    analyticsHelper.logAdRevenue(logAdRevenue);
                 }
 
                 @Override
                 public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-                analyticsHelper.logAdLoaded(logAdLoaded);
+                    analyticsHelper.logAdLoaded(logAdLoaded);
                 }
 
                 @Override
                 public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-                analyticsHelper.logAdLoadFailure(logAdLoadFailure);
+                    analyticsHelper.logAdLoadFailure(logAdLoadFailure);
                 }
-
-
 
 
             }).showAd(this, new AdShow_InterstitialCallback() {
                 @Override
                 public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-                analyticsHelper.logAdImpression(logAdImpression);
+                    analyticsHelper.logAdImpression(logAdImpression);
                 }
 
                 @Override
                 public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
-                analyticsHelper.logAdShowFailure(logAdShowFailure);
+                    analyticsHelper.logAdShowFailure(logAdShowFailure);
                 }
 
                 @Override
@@ -402,7 +400,6 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 }
 
 
-
             });
         }
         Data data = new Data.Builder()
@@ -419,12 +416,13 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         Log.d("MovieActivity", WorkManager.getInstance(this).cancelAllWorkByTag("case1").getResult().toString());
         PeriodicWorkRequest reminderWork = new PeriodicWorkRequest.Builder(ReminderWorker.class, 3, TimeUnit.HOURS)
                 .setInputData(data)
-                .setInitialDelay(15,TimeUnit.MINUTES)
+                .setInitialDelay(15, TimeUnit.MINUTES)
                 .build();
         Log.d("MovieActivity", "ReminderWorker has been scheduled!");
-        WorkManager.getInstance(this).enqueueUniquePeriodicWork("video_edit_reminder_editing", ExistingPeriodicWorkPolicy.REPLACE,reminderWork);
+        WorkManager.getInstance(this).enqueueUniquePeriodicWork("video_edit_reminder_editing", ExistingPeriodicWorkPolicy.REPLACE, reminderWork);
     }
-    private void preloadNativeAds(){
+
+    private void preloadNativeAds() {
         NativeAdManager_preloadLiveData.INSTANCE.preloadAd(this, adUnitIdsPre, new AdLoad_NativeCallback() {
             @Override
             public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
@@ -461,8 +459,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             }
 
 
-
-        },3,3000);
+        }, 3, 3000);
     }
 
     @SuppressWarnings("deprecation")
@@ -713,13 +710,13 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
     void showInterAds(String name) {
         //point
-        if(rewardAdManager!=null){
+        if (rewardAdManager != null) {
             adRequestTime = SystemClock.elapsedRealtime();
 //            analyticsHelper.logAdRequested(getString(R.string.video_edit_banner), "inter");
             rewardAdManager.showAd(MovieActivity.this, new AdShow_RewardCallback() {
                 @Override
                 public void onUserEarnedReward(@NonNull RewardItem rewardItem, @NonNull AdData.LogRewardEarned logRewardEarned) {
-
+                    analyticsHelper.logRewardEarned(logRewardEarned);
                 }
 
                 @Override
@@ -767,7 +764,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
             });
 
-        }else{
+        } else {
             findViewById(R.id.btnBack).setEnabled(true);
             // Kích hoạt lại các tab sau khi lưu xong
             setTabsEnabled(true);
@@ -787,7 +784,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
             binding.createNameVideo.saveVideoWithName.setOnClickListener(v -> {
 //                FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.SAVE_VIDEO,Contants.KEY_VIDEO_NAME_CLICK_SAVE_VIDEO);
-                analyticsHelper.logButtonClick("Button Save Video",Contants.KEY_VIDEO_NAME_CLICK_SAVE_VIDEO,Contants.SAVE_VIDEO);
+                analyticsHelper.logButtonClick("Button Save Video", Contants.KEY_VIDEO_NAME_CLICK_SAVE_VIDEO, Contants.SAVE_VIDEO);
                 textViewApp.setVisibility(View.GONE);
                 String nameVideo = Objects.requireNonNull(edName.getText()).toString();
                 if (EmptyUtils.isNotEmpty(nameVideo)) {
@@ -811,7 +808,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
             binding.createNameVideo.cancelDialogSaveVideoBtn.setOnClickListener(v -> {
 //                FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.SAVE_VIDEO,Contants.KEY_VIDEO_NAME_CLICK_DISCARD);
-                analyticsHelper.logButtonClick("Button Cancel",Contants.KEY_VIDEO_NAME_CLICK_DISCARD,Contants.SAVE_VIDEO);
+                analyticsHelper.logButtonClick("Button Cancel", Contants.KEY_VIDEO_NAME_CLICK_DISCARD, Contants.SAVE_VIDEO);
                 createdNameVideoLayoutpa.setVisibility(View.GONE);
                 binding.createNameVideo.edName.setText("");
                 findViewById(R.id.btnBack).setEnabled(true);
@@ -828,6 +825,8 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             NativeAdManager.NativeAdProperties config = new NativeAdManager.NativeAdProperties(config_ad.getCtaColor(), config_ad.getBackGroundColor(), config_ad.getTextContentColor(), config_ad.getTextCTAColor());
             adRequestTime = SystemClock.elapsedRealtime();
 //            analyticsHelper.logAdRequested(getString(R.string.AM_Popup_Save_native), "native");
+
+
             NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getApplicationContext(), binding.createNameVideo.bannerAds, config_ad.getLayoutTemplate(), config, getString(R.string.AM_Popup_Save_native), new AdLoad_NativeCallback() {
                 @Override
                 public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
@@ -836,7 +835,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
                 @Override
                 public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
-
+                    analyticsHelper.logAdImpression(logAdImpression);
                 }
 
                 @Override
@@ -865,9 +864,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 }
 
 
-
-
-            },10,2000);
+            }, 10, 2000);
 
         }
     }
@@ -996,7 +993,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 config_ad.getLayoutTemplate(), config, AdsId, new AdLoad_NativeCallback() {
                     @Override
                     public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-                            analyticsHelper.logAdRequested(logAdRequested);
+                        analyticsHelper.logAdRequested(logAdRequested);
                     }
 
                     @Override
@@ -1006,29 +1003,29 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
                     @Override
                     public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                    analyticsHelper.logAdRevenue(logAdRevenue);
+                        analyticsHelper.logAdRevenue(logAdRevenue);
                     }
 
                     @Override
                     public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
                         long loadTime = SystemClock.elapsedRealtime() - adRequestTime;
-                    analyticsHelper.logAdLoaded(logAdLoaded);
+                        analyticsHelper.logAdLoaded(logAdLoaded);
 //                        analyticsHelper.logAdLoaded(s,"Native",loadTime,true);
 
                     }
 
                     @Override
                     public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-analyticsHelper.logAdLoadFailure(logAdLoadFailure);
+                        analyticsHelper.logAdLoadFailure(logAdLoadFailure);
                     }
 
                     @Override
                     public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                analyticsHelper.logAdClick(logAdClick);
+                        analyticsHelper.logAdClick(logAdClick);
                     }
 
 
-                },10,2000);
+                }, 10, 2000);
     }
 
     private void finishRecordVideo(GLMovieRecorder gLMovieRecorder2, File file, String nameVideo, boolean z) {
@@ -1268,13 +1265,13 @@ analyticsHelper.logAdLoadFailure(logAdLoadFailure);
         int id = view.getId();
         if (id == R.id.btnBack) {
 //            FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.VIDEO_PREVIEW,Contants.KEY_VIDEO_PREVIEW_BACK);
-            analyticsHelper.logButtonClick("Button Back",Contants.KEY_VIDEO_PREVIEW_BACK,Contants.VIDEO_PREVIEW);
+            analyticsHelper.logButtonClick("Button Back", Contants.KEY_VIDEO_PREVIEW_BACK, Contants.VIDEO_PREVIEW);
             onBackPressed();
         } else if (id == R.id.btnFinish) {
 //            openActivity(MovieResuilt_Activity.class);
 //            gotoResuiltActivity();
 //            FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.VIDEO_PREVIEW,Contants.KEY_VIDEO_PREVIEW_SAVE);
-            analyticsHelper.logButtonClick("Button Finish",Contants.KEY_VIDEO_PREVIEW_SAVE,Contants.VIDEO_PREVIEW);
+            analyticsHelper.logButtonClick("Button Finish", Contants.KEY_VIDEO_PREVIEW_SAVE, Contants.VIDEO_PREVIEW);
 
             PhotoMoviePlayer photoMoviePlayer = this.prewedding_mPhotoMoviePlayer;
             if (photoMoviePlayer != null) {
@@ -1337,11 +1334,13 @@ analyticsHelper.logAdLoadFailure(logAdLoadFailure);
         intent.setAction("android.intent.action.GET_CONTENT");
         startActivityForResult(intent, REQUEST_MUSIC);
     }
+
     public void onMusicSelected(String name, String path) {
         Log.d("pathms", path);
         prewedding_musicPath = path;  // Lưu đường dẫn assets
         setMusicFromAssets(prewedding_musicPath);
     }
+
     private void setMusicFromAssets(String assetPath) {
         String fileName = assetPath.substring(assetPath.lastIndexOf("/") + 1) + ".m4r";
 
@@ -1362,6 +1361,7 @@ analyticsHelper.logAdLoadFailure(logAdLoadFailure);
             Log.e("MusicError", "Không thể sao chép file nhạc từ assets");
         }
     }
+
     public void onTypeMusic(int i) {
         getMusicData(i);
         setMusic(this.prewedding_mMusicUri);
@@ -1709,11 +1709,11 @@ analyticsHelper.logAdLoadFailure(logAdLoadFailure);
             this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 3.0f, 4.0f);
             createVideo(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType);
         } else if (i == 43) {
-            Log.d("Key",String.valueOf(i));
+            Log.d("Key", String.valueOf(i));
             this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 4.0f, 3.0f);
             createVideo(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType);
         } else if (i == 169) {
-             this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 16.0f, 9.0f);
+            this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 16.0f, 9.0f);
             createVideo(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType);
         } else if (i == 916) {
             this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 9.0f, 12.0f);

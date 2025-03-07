@@ -149,7 +149,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                                 adError: LoadAdError,
                                 logger: AdData.LogAdLoadFailure
                             ) {
-
+                                analyticsHelper.logAdLoadFailure(logger)
                             }
 
                             override fun onAdLoaded(
@@ -158,7 +158,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                                 logger: AdData.LogAdLoaded
                             ) {
                                 val loadTime: Long = SystemClock.elapsedRealtime() - adRequestTime
-
+                                    analyticsHelper.logAdLoaded(logger)
 //                                analyticsHelper.logAdLoaded(adId, "Banner", loadTime, true)
 
                             }
@@ -168,6 +168,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                                 ad: AdView,
                                 logger: AdData.LogAdClick
                             ) {
+                                analyticsHelper.logAdClick(logger)
                             }
 
                             override fun onImpression(
@@ -176,6 +177,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                                 logger: AdData.LogAdImpression,
                                 logger2: AdData.LogBidderPerformance
                             ) {
+                                    analyticsHelper.logAdImpression(logger)
                             }
 
                             override fun onPaidEvent(
@@ -185,12 +187,14 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                                 logger: AdData.LogAdRevenue,
                                 logger2: AdData.LogBiddingAuction
                             ) {
+                                analyticsHelper.logAdRevenue(logger)
                             }
 
                             override fun onRequest(
                                 adUnitId: String,
                                 logger: AdData.LogAdRequested
                             ) {
+                                analyticsHelper.logAdRequested(logger)
                             }
 
                         })
@@ -277,6 +281,11 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                             nativeads.add(getString(R.string.image_edit_banner))
                         }
                     }
+                    if (find_remoteConfig_ad(AdConfig.VIDEO_EDIT_BANNER).isOn) {
+                        if (findKeyConfig(getString(R.string.video_edit_banner))) {
+                            nativeads.add(getString(R.string.video_edit_banner))
+                        }
+                    }
                     if (find_remoteConfig_ad(AdConfig.APP_RESUME_APP_OPEN).isOn) {
                         if (findKeyConfig(getString(R.string.app_resume_app_open))) {
                             nativeads.add(getString(R.string.app_resume_app_open))
@@ -305,6 +314,11 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                     if (find_remoteConfig_ad(AdConfig.FILTER_SELECTED_INTER).isOn) {
                         if (findKeyConfig(getString(R.string.AM_filter_selected_inter))) {
                             nativeads.add(getString(R.string.AM_filter_selected_inter))
+                        }
+                    }
+                    if(find_remoteConfig_ad(AdConfig.SAVE_VIDEO_REWARD).isOn){
+                        if (findKeyConfig(getString(R.string.save_video_reward))) {
+                            nativeads.add(getString(R.string.save_video_reward))
                         }
                     }
                     if (find_remoteConfig_ad(AdConfig.TRANSITION_SELECTED_INTER).isOn) {
@@ -342,6 +356,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
 
 
                         override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
+                            analyticsHelper.logAdClick(logImpression)
                         }
 
                         override fun onAdFailedToLoad(
@@ -349,6 +364,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                             adError: LoadAdError,
                             logAdLoadFailure: AdData.LogAdLoadFailure
                         ) {
+                            analyticsHelper.logAdLoadFailure(logAdLoadFailure)
                         }
 
                         override fun onAdImpression(
@@ -363,6 +379,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                             responseInfo: ResponseInfo,
                             logSuccess: AdData.LogAdLoaded
                         ) {
+                            analyticsHelper.logAdLoaded(logSuccess)
                         }
 
                         override fun onPaidEvent(
@@ -372,9 +389,11 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                             logPaid: AdData.LogAdRevenue,
                             logBiddingAuction: AdData.LogBiddingAuction
                         ) {
+                            analyticsHelper.logAdRevenue(logPaid)
                         }
 
                         override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
+                            analyticsHelper.logAdRequested(logger)
                         }
 
 

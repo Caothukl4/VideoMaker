@@ -193,7 +193,7 @@ public class AddMusicActivity extends AppCompatActivity {
 
             @Override
             public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-
+            analyticsHelper.logAdRevenue(logAdRevenue);
             }
 
             @Override
@@ -219,23 +219,24 @@ public class AddMusicActivity extends AppCompatActivity {
 
             @Override
             public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
+                analyticsHelper.logAdShowFailure(logAdShowFailure);
                 onAdDismissed.run();
 
             }
 
             @Override
             public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
+                    analyticsHelper.logAdClosed(logAdClosed);
                 onAdDismissed.run();
             }
 
             @Override
             public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-
+                analyticsHelper.logAdClick(logAdClick);
             }
 
             @Override
             public void onAdShowed(@NonNull String s) {
-
             }
 
 

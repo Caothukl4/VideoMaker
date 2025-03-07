@@ -182,7 +182,7 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
                     adError: LoadAdError,
                     logger: AdData.LogAdLoadFailure
                 ) {
-
+                    analyticsHelper.logAdLoadFailure(logger)
                 }
 
                 override fun onAdLoaded(
@@ -192,11 +192,12 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
                 ) {
                     val loadTime: Long = SystemClock.elapsedRealtime() - adRequestTime
 
-//                    analyticsHelper.logAdLoaded(adId,"Banner",loadTime,true)
+                    analyticsHelper.logAdLoaded(logger)
 
                 }
 
                 override fun onClick(adUnitId: String, ad: AdView, logger: AdData.LogAdClick) {
+                    analyticsHelper.logAdClick(logger)
                 }
 
                 override fun onImpression(
@@ -205,6 +206,7 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
                     logger: AdData.LogAdImpression,
                     logger2: AdData.LogBidderPerformance
                 ) {
+                    analyticsHelper.logAdImpression(logger)
                 }
 
                 override fun onPaidEvent(
@@ -214,9 +216,11 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
                     logger: AdData.LogAdRevenue,
                     logger2: AdData.LogBiddingAuction
                 ) {
+                    analyticsHelper.logAdRevenue(logger)
                 }
 
                 override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
+                    analyticsHelper.logAdRequested(logger)
                 }
 
             })

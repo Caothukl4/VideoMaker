@@ -138,7 +138,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                     getString(R.string.AM_home_native_1), object: AdLoad_NativeCallback {
 
                         override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
-
+                        analyticsHelper.logAdClick(logImpression)
                         }
 
                         override fun onAdFailedToLoad(
@@ -146,7 +146,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                             adError: LoadAdError,
                             logAdLoadFailure: AdData.LogAdLoadFailure
                         ) {
-
+                            analyticsHelper.logAdLoadFailure(logAdLoadFailure)
                         }
 
                         override fun onAdImpression(
@@ -164,7 +164,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                         ) {
                             val loadTime: Long = SystemClock.elapsedRealtime() - adRequestTime
 
-//                            analyticsHelper.logAdLoaded(adId,"Native",loadTime,true)
+                            analyticsHelper.logAdLoaded(logSuccess)
 
                         }
 
@@ -175,11 +175,11 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                             logPaid: AdData.LogAdRevenue,
                             logBiddingAuction: AdData.LogBiddingAuction
                         ) {
-
+                            analyticsHelper.logAdRevenue(logPaid)
                         }
 
                         override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
-
+                            analyticsHelper.logAdRequested(logger)
                         }
 
                     }

@@ -16,17 +16,22 @@ import com.library.ads.code.admanager.AdData
 import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.NativeAdManager
 import com.library.ads.code.admanager_livedata_reloadImprove.NativeAdManager_preloadLiveData
+import com.slideshow.maker.analyze.AnalyticsHelper
 import com.slideshow.maker.remotev2.Config_ad
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.FragmentVideoProcessingBinding
+import kotlin.math.log
 
 class VideoProcessingFragment : Fragment() {
+    private lateinit var analyticsHelper: AnalyticsHelper
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
+
         val binding = FragmentVideoProcessingBinding.inflate(inflater, container, false)
+        analyticsHelper=AnalyticsHelper.getInstance(requireActivity())
         if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.SAVING_PROCESS_NATIVE).isOn) {
             val adconfig: Config_ad =
                 FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.SAVING_PROCESS_NATIVE)
@@ -52,6 +57,7 @@ class VideoProcessingFragment : Fragment() {
 
 
                     override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
+                        analyticsHelper.logAdClick(logImpression)
                     }
 
                     override fun onAdFailedToLoad(
@@ -59,12 +65,14 @@ class VideoProcessingFragment : Fragment() {
                         adError: LoadAdError,
                         logAdLoadFailure: AdData.LogAdLoadFailure
                     ) {
+                        analyticsHelper.logAdLoadFailure(logAdLoadFailure)
                     }
 
                     override fun onAdImpression(
                         adId: String,
                         logImpression: AdData.LogAdImpression
                     ) {
+                        analyticsHelper.logAdImpression(logImpression)
                     }
 
                     override fun onAdLoaded(
@@ -72,6 +80,7 @@ class VideoProcessingFragment : Fragment() {
                         responseInfo: ResponseInfo,
                         logSuccess: AdData.LogAdLoaded
                     ) {
+                        analyticsHelper.logAdLoaded(logSuccess)
                     }
 
                     override fun onPaidEvent(
@@ -81,9 +90,11 @@ class VideoProcessingFragment : Fragment() {
                         logPaid: AdData.LogAdRevenue,
                         logBiddingAuction: AdData.LogBiddingAuction
                     ) {
+                        analyticsHelper.logAdRevenue(logPaid)
                     }
 
                     override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
+                        analyticsHelper.logAdRequested(logger)
                     }
                 }
             )
