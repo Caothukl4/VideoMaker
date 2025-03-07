@@ -25,7 +25,11 @@ import com.google.android.gms.ads.AdValue
 import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.ResponseInfo
+import com.google.android.gms.ads.appopen.AppOpenAd
+import com.google.android.gms.ads.interstitial.InterstitialAd
 import com.google.android.gms.ads.nativead.NativeAd
+import com.google.android.gms.ads.rewarded.RewardedAd
+import com.google.android.gms.ads.rewardedinterstitial.RewardedInterstitialAd
 import com.google.firebase.ktx.Firebase
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
 import com.google.firebase.remoteconfig.ktx.remoteConfig
@@ -35,9 +39,14 @@ import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.findKey
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.find_remoteConfig_ad
 import com.library.ads.code.admanager.AdData
 import com.library.ads.code.admanager.AdLoad_BannerCallback
+import com.library.ads.code.admanager.AdLoad_InterstitialCallback
 import com.library.ads.code.admanager.AdLoad_NativeCallback
+import com.library.ads.code.admanager.AdLoad_RewardCallback
+import com.library.ads.code.admanager.AdLoad_RewardInterCallback
 import com.library.ads.code.admanager.BannerAdManager
+import com.library.ads.code.admanager_livedata_reloadImprove.InterAdManager_preloadLiveData
 import com.library.ads.code.admanager_livedata_reloadImprove.NativeAdManager_preloadLiveData
+import com.library.ads.code.admanager_livedata_reloadImprove.RewardAdManager_preloadLiveData
 import com.slideshow.maker.AudienceNetworkInitializeHelper
 import com.slideshow.maker.VideoMakerApp
 import com.slideshow.maker.ads.AdMobManage
@@ -223,6 +232,9 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                 val isIntro: Boolean? =
                     StorageLocal.get(IntroActivity::class.java.simpleName, false)
                 var nativeads = mutableListOf<String>()
+                var interAds= mutableListOf<String>()
+                var rewaAds= mutableListOf<String>()
+                var bannerAds= mutableListOf<String>()
                 if (isIntro != true) {
 
                     if (find_remoteConfig_ad(AdConfig.NATIVELANGUAGE).isOn) {
@@ -273,7 +285,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                     }
                     if (find_remoteConfig_ad(AdConfig.HOME_BANNER).isOn) {
                         if (findKeyConfig(getString(R.string.key_ads_home_banner))) {
-                            nativeads.add(getString(R.string.key_ads_home_banner))
+                            bannerAds.add(getString(R.string.key_ads_home_banner))
                         }
                     }
                     if (find_remoteConfig_ad(AdConfig.STUIO_NATIVE).isOn) {
@@ -281,29 +293,29 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                             nativeads.add(getString(R.string.studio_native))
                         }
                     }
-                    if (find_remoteConfig_ad(AdConfig.ALL_MEDIA_BANNER_COLLAB).isOn) {
-                        if (findKeyConfig(getString(R.string.all_media_banner_collab))) {
-                            nativeads.add(getString(R.string.all_media_banner_collab))
-                        }
-                    }
+//                    if (find_remoteConfig_ad(AdConfig.ALL_MEDIA_BANNER_COLLAB).isOn) {
+//                        if (findKeyConfig(getString(R.string.all_media_banner_collab))) {
+//                            nativeads.add(getString(R.string.all_media_banner_collab))
+//                        }
+//                    }
                     if (find_remoteConfig_ad(AdConfig.EDIT_IMAGE_INTER).isOn) {
                         if (findKeyConfig(getString(R.string.edit_image_inter))) {
-                            nativeads.add(getString(R.string.edit_image_inter))
+                            interAds.add(getString(R.string.edit_image_inter))
                         }
                     }
                     if (find_remoteConfig_ad(AdConfig.SELECT_IMAGE_INTER).isOn) {
                         if (findKeyConfig(getString(R.string.selected_image_inter))) {
-                            nativeads.add(getString(R.string.selected_image_inter))
+                            interAds.add(getString(R.string.selected_image_inter))
                         }
                     }
                     if (find_remoteConfig_ad(AdConfig.IMAGE_EDIT_BANNER).isOn) {
                         if (findKeyConfig(getString(R.string.image_edit_banner))) {
-                            nativeads.add(getString(R.string.image_edit_banner))
+                            bannerAds.add(getString(R.string.image_edit_banner))
                         }
                     }
                     if (find_remoteConfig_ad(AdConfig.VIDEO_EDIT_BANNER).isOn) {
                         if (findKeyConfig(getString(R.string.video_edit_banner))) {
-                            nativeads.add(getString(R.string.video_edit_banner))
+                            bannerAds.add(getString(R.string.video_edit_banner))
                         }
                     }
                     if (find_remoteConfig_ad(AdConfig.APP_RESUME_APP_OPEN).isOn) {
@@ -328,22 +340,22 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                     }
                     if (find_remoteConfig_ad(AdConfig.FRAME_SELECTED_INTER).isOn) {
                         if (findKeyConfig(getString(R.string.AM_frame_selected_inter))) {
-                            nativeads.add(getString(R.string.AM_frame_selected_inter))
+                            interAds.add(getString(R.string.AM_frame_selected_inter))
                         }
                     }
                     if (find_remoteConfig_ad(AdConfig.FILTER_SELECTED_INTER).isOn) {
                         if (findKeyConfig(getString(R.string.AM_filter_selected_inter))) {
-                            nativeads.add(getString(R.string.AM_filter_selected_inter))
+                            interAds.add(getString(R.string.AM_filter_selected_inter))
                         }
                     }
                     if (find_remoteConfig_ad(AdConfig.SAVE_VIDEO_REWARD).isOn) {
                         if (findKeyConfig(getString(R.string.save_video_reward))) {
-                            nativeads.add(getString(R.string.save_video_reward))
+                            rewaAds.add(getString(R.string.save_video_reward))
                         }
                     }
                     if (find_remoteConfig_ad(AdConfig.TRANSITION_SELECTED_INTER).isOn) {
                         if (findKeyConfig(getString(R.string.AM_transition_selected_inter))) {
-                            nativeads.add(getString(R.string.AM_transition_selected_inter))
+                            interAds.add(getString(R.string.AM_transition_selected_inter))
                         }
                     }
                     if (find_remoteConfig_ad(AdConfig.DEFAULT_MUSIC_NATIVE).isOn) {
@@ -353,7 +365,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                     }
                     if (find_remoteConfig_ad(AdConfig.CATEGORY_MUSIC_INTER).isOn) {
                         if (findKeyConfig(getString(R.string.AM_category_music_inter))) {
-                            nativeads.add(getString(R.string.AM_category_music_inter))
+                            interAds.add(getString(R.string.AM_category_music_inter))
                         }
                     }
                     if (find_remoteConfig_ad(AdConfig.LIST_MUSIC_NATIVE).isOn) {
@@ -386,6 +398,72 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                     }
 
                 }
+
+                RewardAdManager_preloadLiveData.preloadAd(this,rewaAds, object : AdLoad_RewardInterCallback {
+
+
+                    override fun onAdFailedToLoad(
+                        adId: String,
+                        adError: LoadAdError,
+                        logAdClosed: AdData.LogAdLoadFailure
+                    ) {
+                        analyticsHelper.logAdLoadFailure(logAdClosed)
+                    }
+
+                    override fun onAdLoaded(
+                        adId: String,
+                        responseInfo: ResponseInfo,
+                        logSuccess: AdData.LogAdLoaded
+                    ) {
+                        analyticsHelper.logAdLoaded(logSuccess)
+                    }
+
+                    override fun onPaidEvent(
+                        adValue: AdValue,
+                        adUnitId: String,
+                        ad: RewardedInterstitialAd,
+                        logPaid: AdData.LogAdRevenue,
+                        logBiddingAuction: AdData.LogBiddingAuction
+                    ) {
+                        analyticsHelper.logAdRevenue(logPaid)
+                    }
+
+                    override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
+                        analyticsHelper.logAdRequested(logger)
+                    }
+
+                },2)
+                InterAdManager_preloadLiveData.preloadAd(this,interAds,object :AdLoad_InterstitialCallback{
+                    override fun onAdFailedToLoad(
+                        id: String,
+                        adError: LoadAdError,
+                        logFalse: AdData.LogAdLoadFailure
+                    ) {
+                        analyticsHelper.logAdLoadFailure(logFalse)
+                    }
+
+                    override fun onAdLoaded(
+                        id: String,
+                        responseInfo: ResponseInfo,
+                        logSuccess: AdData.LogAdLoaded
+                    ) {
+                        analyticsHelper.logAdLoaded(logSuccess)
+                    }
+
+                    override fun onPaidEvent(
+                        adValue: AdValue,
+                        adUnitId: String,
+                        ad: InterstitialAd,
+                        logPaid: AdData.LogAdRevenue,
+                        logBiddingAuction: AdData.LogBiddingAuction
+                    ) {
+                        analyticsHelper.logAdRevenue(logPaid)
+                    }
+
+                    override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
+                        analyticsHelper.logAdRequested(logger)
+                    }
+                })
                 NativeAdManager_preloadLiveData.preloadAd(
                     this,
                     nativeads,
