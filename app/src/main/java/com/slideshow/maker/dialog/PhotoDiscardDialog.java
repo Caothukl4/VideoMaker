@@ -69,7 +69,8 @@ public class PhotoDiscardDialog extends Dialog {
 
         adRequestTime = SystemClock.elapsedRealtime();
 //        analyticsHelper.logAdRequested("ca-app-pub-9407055650066012/5272488493", "native");
-            NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getContext(), adContainer, config_ad.getLayoutTemplate(), config, "ca-app-pub-9407055650066012/5272488493", new AdLoad_NativeCallback() {
+            NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getContext(), adContainer,
+                    NativeAdManager.NativeAdType.MEDIUM_CTA_RIGHT, config, "ca-app-pub-9407055650066012/5272488493", new AdLoad_NativeCallback() {
                 @Override
                 public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
                     analyticsHelper.logAdRequested(logAdRequested);

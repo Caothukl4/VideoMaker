@@ -25,6 +25,7 @@ import com.slideshow.maker.base.viewmodel.NoneViewModel
 import com.slideshow.maker.eventbus.EventBusData
 import com.slideshow.maker.eventbus.RxBus
 import com.slideshow.maker.features.home.HomeActivityV2
+import com.slideshow.maker.features.splash.SplashActivity
 import com.slideshow.maker.model.SliderItem
 import com.slideshow.maker.remote.FbRemoteConfig
 import com.slideshow.maker.storage.data.StorageLocal
@@ -62,23 +63,24 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
         initAdapterAds()
         analyticsHelper=AnalyticsHelper.getInstance(this)
         analyticsHelper.logScreenView("Onboarding","IntroActivity")
-        remoteConfig.setDefaultsAsync(configDefaults)
-        remoteConfig.fetchAndActivate().addOnCompleteListener { task ->
-            if (task.isSuccessful) {
-                Log.d("RemoteIntro","Success");
-                countdownTime = remoteConfig.getLong("countdown_btn")
-                updateUI(0)
-            }else{
-                Log.d("RemoteIntro","Fail1");
-
-//                countdownTime=configDefaults["countdown_btn"]?:5L
-                updateUI(0)
-            }
-        }.addOnFailureListener{exception->
-            Log.d("RemoteIntro","Fail2");
-//            countdownTime=configDefaults["countdown_btn"]?:5L
-            updateUI(0)
-        }
+        countdownTime=SplashActivity.AppConfig.countdownTime
+        updateUI(0)
+//        remoteConfig.setDefaultsAsync(configDefaults)
+//        remoteConfig.fetchAndActivate().addOnCompleteListener { task ->
+//            if (task.isSuccessful) {
+//                Log.d("RemoteIntro","Success");
+//                countdownTime = remoteConfig.getLong("countdown_btn")
+//                updateUI(0)
+//            }else{
+//                Log.d("RemoteIntro","Fail1");
+//                updateUI(0)
+//            }
+//        }.addOnFailureListener{exception->
+//            Log.d("RemoteIntro","Fail2");
+////            countdownTime=configDefaults["countdown_btn"]?:5L
+//            updateUI(0)
+//        }
+//        startCountdown()
     }
 
     private fun initAdapterAds() {
@@ -274,15 +276,6 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
             else getString(R.string.label_next)
         }
     }
-    private fun handleRelease() {
-        android.os.Handler(Looper.getMainLooper()).postDelayed({
-            binding.next.isEnabled = true
-        }, 3000L)
-
-        android.os.Handler(Looper.getMainLooper()).postDelayed({
-           binding.tvSkip.isEnabled = true
-        }, 3000L)
-    }
     private fun gotoMain() {
         StorageLocal.put(IntroActivity::class.java.simpleName, true)
         val locate = StorageLocal.get<String>("countryLocate")
@@ -319,4 +312,5 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
 //            AdMobManage.getInstance().loadPopupAds(getString(R.string.key_ads_inter_home))
 //        }
     }
+
 }

@@ -53,9 +53,6 @@ class VideoProcessingFragment : Fragment() {
                 adconfig.layoutTemplate,
                 nativeAdProperties,
                 getString(R.string.AM_Popup_Saving_Process_native), object : AdLoad_NativeCallback {
-
-
-
                     override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
                         analyticsHelper.logAdClick(logImpression)
                     }

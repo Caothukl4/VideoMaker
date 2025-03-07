@@ -44,7 +44,7 @@ public class PhotoDiscardDialogV2 extends Dialog {
     List<String> adUnitIdsPre = new ArrayList<>();
     AnalyticsHelper analyticsHelper;
     private long  adRequestTime = 0;
-   public static List<String> adUnitIdsPree = Arrays.asList("ca-app-pub-9407055650066012/8241169285");
+   public static List<String> adUnitIdsPree = Arrays.asList("ca-app-pub-9407055650066012/4768863528");
     private static final MutableLiveData<Boolean> events = new MutableLiveData<>();
     public static LiveData<Boolean> getEvent(){
         return events;
@@ -63,11 +63,13 @@ public class PhotoDiscardDialogV2 extends Dialog {
         ViewGroup adContainer = findViewById(R.id.bannerAdsExit);
 
         // Load quảng cáo
-        Config_ad config_ad = FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SAVING_PROCESS_NATIVE);
-        NativeAdManager.NativeAdProperties config = new NativeAdManager.NativeAdProperties(config_ad.getCtaColor(), config_ad.getBackGroundColor(), config_ad.getTextContentColor(), config_ad.getTextCTAColor());
+        Config_ad config_ad = FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.POP_UP_DISCARD);
+        NativeAdManager.NativeAdProperties config = new NativeAdManager.NativeAdProperties(config_ad.getCtaColor(),
+                config_ad.getBackGroundColor(), config_ad.getTextContentColor(), config_ad.getTextCTAColor());
         adRequestTime = SystemClock.elapsedRealtime();
 //        analyticsHelper.logAdRequested(getContext().getString(R.string.AM_Popup_Saving_Process_native), "native");
-        NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getContext(), adContainer, config_ad.getLayoutTemplate(), config, getContext().getString(R.string.AM_Popup_Saving_Process_native), new AdLoad_NativeCallback() {
+        NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getContext(), adContainer,
+                NativeAdManager.NativeAdType.MEDIUM_CTA_RIGHT, config, getContext().getString(R.string.pop_up_discard), new AdLoad_NativeCallback() {
             @Override
             public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
                 analyticsHelper.logAdRequested(logAdRequested);

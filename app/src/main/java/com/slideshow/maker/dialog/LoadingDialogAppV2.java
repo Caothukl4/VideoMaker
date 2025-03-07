@@ -36,7 +36,7 @@ public class LoadingDialogAppV2 extends Dialog {
     private boolean hasRun = false;
     Activity prewedding_context;
     List<String> adUnitIdsPre = new ArrayList<>();
-   public static List<String> adUnitIdsPree = Arrays.asList("ca-app-pub-9407055650066012/2616387640");
+   public static List<String> adUnitIdsPree = Arrays.asList("ca-app-pub-9407055650066012/1159925039");
     private static final MutableLiveData<Boolean> events = new MutableLiveData<>();
 
     public static LiveData<Boolean> getEvent() {
@@ -60,7 +60,7 @@ public class LoadingDialogAppV2 extends Dialog {
         ViewGroup adContainer = findViewById(R.id.bannerAdsExit);
 
         // Load quảng cáo
-        Config_ad config_ad = FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SAVING_PROCESS_NATIVE);
+        Config_ad config_ad = FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.POP_UP_LOADING);
         NativeAdManager.NativeAdProperties config = new NativeAdManager.NativeAdProperties(
                 config_ad.getCtaColor(),
                 config_ad.getBackGroundColor(),
@@ -71,8 +71,7 @@ public class LoadingDialogAppV2 extends Dialog {
 //        analyticsHelper.logAdRequested(getContext().getString(R.string.AM_Popup_Saving_Process_native), "native");
 
         NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getContext(), adContainer,
-                config_ad.getLayoutTemplate(), config, getContext().getString(R.string.AM_Popup_Saving_Process_native), new AdLoad_NativeCallback() {
-
+                NativeAdManager.NativeAdType.MEDIUM_CTA_RIGHT, config, getContext().getString(R.string.pop_up_loading), new AdLoad_NativeCallback() {
 
                     @Override
                     public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {

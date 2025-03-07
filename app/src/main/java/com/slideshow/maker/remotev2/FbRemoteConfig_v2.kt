@@ -44,6 +44,9 @@ enum class AdConfig(val configName: String) {
     DEFAULT_MUSIC_NATIVE("default_music_native"),
     CATEGORY_MUSIC_INTER("category_music_inter"),
     LIST_MUSIC_NATIVE("list_music_native"),
+    POP_UP_LOADING("Popup_loading"),
+    POP_UP_DISCARD("Popup_discard"),
+    POP_UP_HOORAY("Popup_hooray"),
     SAVE_NATIVE("Popup_Save_native");
 
 
@@ -89,6 +92,7 @@ object FbRemoteConfig_v2 {
                     val configRemote = ConfigRemote_V2()
 
                     configRemote.AD_CONFIG = remoteConfig.getString(AD_CONFIG)
+                    Log.d("Json",configRemote.AD_CONFIG)
                     configRemote.COUNTRY_LIST = remoteConfig.getString(COUNTRY_LIST)
                     configRemote.isOnboardingEnable = remoteConfig.getBoolean(isOnboardingEnable)
 

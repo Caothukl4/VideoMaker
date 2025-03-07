@@ -781,7 +781,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             createdNameVideoLayoutpa.setVisibility(View.VISIBLE);
             binding.createNameVideo.exitName.setOnClickListener(v -> {
             });
-
+            //point1
             binding.createNameVideo.saveVideoWithName.setOnClickListener(v -> {
 //                FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.SAVE_VIDEO,Contants.KEY_VIDEO_NAME_CLICK_SAVE_VIDEO);
                 analyticsHelper.logButtonClick("Button Save Video", Contants.KEY_VIDEO_NAME_CLICK_SAVE_VIDEO, Contants.SAVE_VIDEO);
@@ -990,7 +990,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         adRequestTime = SystemClock.elapsedRealtime();
 //        analyticsHelper.logAdRequested(AdsId, "native");
         NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(this, adContainerf,
-                config_ad.getLayoutTemplate(), config, AdsId, new AdLoad_NativeCallback() {
+                NativeAdManager.NativeAdType.MEDIUM_CTA_RIGHT, config, AdsId, new AdLoad_NativeCallback() {
                     @Override
                     public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
                         analyticsHelper.logAdRequested(logAdRequested);
@@ -1057,7 +1057,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
             //load ad native refix
             ViewGroup adContainer = findViewById(R.id.bannerAdsExitSaved);
-            load_adNative("ca-app-pub-9407055650066012/2616387640", AdConfig.SAVING_PROCESS_NATIVE, adContainer);
+            load_adNative(getString(R.string.pop_up_hooray), AdConfig.POP_UP_HOORAY, adContainer);
             findViewById(R.id.btn_go_to_home).setOnClickListener(view -> {
                 VideoStoreManager.saveVideo(new VideoModel(nameVideo, System.currentTimeMillis(), file.getPath(), prewedding_tvControlTotalTime.getText().toString(), thumbnailPath, ratioVideo));
                 WorkingManager.goToBackHome();

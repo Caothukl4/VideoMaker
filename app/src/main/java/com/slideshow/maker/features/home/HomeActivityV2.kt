@@ -133,7 +133,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                 NativeAdManager_preloadLiveData.showPreloadedAd(
                     this,
                     findViewById(R.id.bannerAds),
-                    adconfig.layoutTemplate,
+                    adconfig.layoutTemplate,    
                     nativeAdProperties,
                     getString(R.string.AM_home_native_1), object: AdLoad_NativeCallback {
 

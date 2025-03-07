@@ -103,6 +103,9 @@
     <string name="AM_default_music_native" translatable="false">ca-app-pub-9407055650066012/2288212441</string>//done
     <string name="AM_category_music_inter" translatable="false">ca-app-pub-9407055650066012/7756161548</string>//done
     <string name="AM_list_music_native" translatable="false">ca-app-pub-9407055650066012/2657470427</string>//done
+    <string name="pop_up_discard" translatable="false">ca-app-pub-9407055650066012/4768863528</string>
+    <string name="pop_up_loading" translatable="false">ca-app-pub-9407055650066012/1159925039</string>
+    <string name="pop_up_hooray" translatable="false">ca-app-pub-9407055650066012/6137189041</string>
 </resources>
 
 

@@ -26,6 +26,9 @@ import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.ResponseInfo
 import com.google.android.gms.ads.nativead.NativeAd
+import com.google.firebase.ktx.Firebase
+import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
+import com.google.firebase.remoteconfig.ktx.remoteConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.findKeyConfig
@@ -61,7 +64,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
     private lateinit var analyticsHelper: AnalyticsHelper
     private var adRequestTime: Long = 0
     private var adDisplayStartTime: Long = 0
-
+    private val remoteConfig = Firebase.remoteConfig
     override fun initData() {
         analyticsHelper = AnalyticsHelper.getInstance(this)
         analyticsHelper.logScreenView("SplashScreen", "Splash Activity")
@@ -134,6 +137,24 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
             AppOpenController.getInstance().fetchAdWithId(
                 "ca-app-pub-9407055650066012/4412421719",
             )
+            val configSettings = FirebaseRemoteConfigSettings.Builder()
+                .setMinimumFetchIntervalInSeconds(0) // Fetch mỗi lần mở app
+                .build()
+            remoteConfig.setConfigSettingsAsync(configSettings)
+            remoteConfig.fetchAndActivate().addOnCompleteListener { task ->
+                if (task.isSuccessful) {
+                    Log.d("RemoteIntro", "Success");
+                    AppConfig.countdownTime = remoteConfig.getLong("countdown_btn")
+
+                } else {
+                    Log.d("RemoteIntro", "Fail1");
+
+                }
+            }.addOnFailureListener { exception ->
+                Log.d("RemoteIntro", "Fail2");
+
+            }
+
             this@SplashActivity.runOnUiThread {
                 AppOpenController.getInstance().init(VideoMakerApp.getInstance())
                 if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.SPLASHBANNER).isOn) {
@@ -157,8 +178,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                                 responseInfo: ResponseInfo,
                                 logger: AdData.LogAdLoaded
                             ) {
-                                val loadTime: Long = SystemClock.elapsedRealtime() - adRequestTime
-                                    analyticsHelper.logAdLoaded(logger)
+                                analyticsHelper.logAdLoaded(logger)
 //                                analyticsHelper.logAdLoaded(adId, "Banner", loadTime, true)
 
                             }
@@ -177,7 +197,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                                 logger: AdData.LogAdImpression,
                                 logger2: AdData.LogBidderPerformance
                             ) {
-                                    analyticsHelper.logAdImpression(logger)
+                                analyticsHelper.logAdImpression(logger)
                             }
 
                             override fun onPaidEvent(
@@ -316,7 +336,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                             nativeads.add(getString(R.string.AM_filter_selected_inter))
                         }
                     }
-                    if(find_remoteConfig_ad(AdConfig.SAVE_VIDEO_REWARD).isOn){
+                    if (find_remoteConfig_ad(AdConfig.SAVE_VIDEO_REWARD).isOn) {
                         if (findKeyConfig(getString(R.string.save_video_reward))) {
                             nativeads.add(getString(R.string.save_video_reward))
                         }
@@ -341,11 +361,28 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                             nativeads.add(getString(R.string.AM_list_music_native))
                         }
                     }
+                    if (find_remoteConfig_ad(AdConfig.POP_UP_HOORAY).isOn) {
+                        if (findKeyConfig(getString(R.string.pop_up_hooray))) {
+                            nativeads.add(getString(R.string.pop_up_hooray))
+                        }
+                    }
 
                 }
                 if (find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
                     if (findKeyConfig(getString(R.string.AM_home_native_1))) {
                         nativeads.add(getString(R.string.AM_home_native_1))
+                    }
+
+                }
+                if (find_remoteConfig_ad(AdConfig.POP_UP_DISCARD).isOn) {
+                    if (findKeyConfig(getString(R.string.pop_up_discard))) {
+                        nativeads.add(getString(R.string.pop_up_discard))
+                    }
+
+                }
+                if (find_remoteConfig_ad(AdConfig.POP_UP_LOADING).isOn) {
+                    if (findKeyConfig(getString(R.string.pop_up_loading))) {
+                        nativeads.add(getString(R.string.pop_up_loading))
                     }
 
                 }
@@ -453,4 +490,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
         AppOpenController.getInstance().DeleteAdsListener()
     }
 
+    object AppConfig {
+        var countdownTime: Long = 0L // Giá trị mặc định
+    }
 }
