@@ -46,6 +46,7 @@ import com.library.ads.code.admanager.AdLoad_RewardInterCallback
 import com.library.ads.code.admanager.BannerAdManager
 import com.library.ads.code.admanager_livedata_reloadImprove.InterAdManager_preloadLiveData
 import com.library.ads.code.admanager_livedata_reloadImprove.NativeAdManager_preloadLiveData
+import com.library.ads.code.admanager_livedata_reloadImprove.RewardNormalManager_preloadLiveData
 import com.library.ads.code.admanager_livedata_reloadImprove.RewardAdManager_preloadLiveData
 import com.slideshow.maker.AudienceNetworkInitializeHelper
 import com.slideshow.maker.VideoMakerApp
@@ -232,9 +233,10 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                 val isIntro: Boolean? =
                     StorageLocal.get(IntroActivity::class.java.simpleName, false)
                 var nativeads = mutableListOf<String>()
-                var interAds= mutableListOf<String>()
-                var rewaAds= mutableListOf<String>()
-                var bannerAds= mutableListOf<String>()
+                var interAds = mutableListOf<String>()
+                var rewaAds = mutableListOf<String>()
+                var bannerAds = mutableListOf<String>()
+
                 if (isIntro != true) {
 
                     if (find_remoteConfig_ad(AdConfig.NATIVELANGUAGE).isOn) {
@@ -265,17 +267,11 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
 
                     }
                     if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_3).isOn) {
-
-
                         if (findKeyConfig(getString(R.string.key_ads_native_onboard_3_1))) {
                             nativeads.add(getString(R.string.key_ads_native_onboard_3_1))
                         }
-
-
                     }
                     if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_4).isOn) {
-
-
                         if (findKeyConfig(getString(R.string.key_ads_native_onboard_4_1))) {
                             nativeads.add(getString(R.string.key_ads_native_onboard_4_1))
                         }
@@ -295,7 +291,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                     }
 //                    if (find_remoteConfig_ad(AdConfig.ALL_MEDIA_BANNER_COLLAB).isOn) {
 //                        if (findKeyConfig(getString(R.string.all_media_banner_collab))) {
-//                            nativeads.add(getString(R.string.all_media_banner_collab))
+//                            bannerAds.add(getString(R.string.all_media_banner_collab))
 //                        }
 //                    }
                     if (find_remoteConfig_ad(AdConfig.EDIT_IMAGE_INTER).isOn) {
@@ -399,71 +395,81 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
 
                 }
 
-                RewardAdManager_preloadLiveData.preloadAd(this,rewaAds, object : AdLoad_RewardInterCallback {
+                RewardNormalManager_preloadLiveData.preloadAd(
+                    this,
+                    rewaAds,
+                    object : AdLoad_RewardCallback {
 
 
-                    override fun onAdFailedToLoad(
-                        adId: String,
-                        adError: LoadAdError,
-                        logAdClosed: AdData.LogAdLoadFailure
-                    ) {
-                        analyticsHelper.logAdLoadFailure(logAdClosed)
-                    }
+                        override fun onAdFailedToLoad(
+                            adId: String,
+                            adError: LoadAdError,
+                            logAdClosed: AdData.LogAdLoadFailure
+                        ) {
+                            analyticsHelper.logAdLoadFailure(logAdClosed)
+                        }
 
-                    override fun onAdLoaded(
-                        adId: String,
-                        responseInfo: ResponseInfo,
-                        logSuccess: AdData.LogAdLoaded
-                    ) {
-                        analyticsHelper.logAdLoaded(logSuccess)
-                    }
+                        override fun onAdLoaded(
+                            adId: String,
+                            responseInfo: ResponseInfo,
+                            logSuccess: AdData.LogAdLoaded
+                        ) {
+                            analyticsHelper.logAdLoaded(logSuccess)
+                        }
 
-                    override fun onPaidEvent(
-                        adValue: AdValue,
-                        adUnitId: String,
-                        ad: RewardedInterstitialAd,
-                        logPaid: AdData.LogAdRevenue,
-                        logBiddingAuction: AdData.LogBiddingAuction
-                    ) {
-                        analyticsHelper.logAdRevenue(logPaid)
-                    }
+                        override fun onPaidEvent(
+                            adValue: AdValue,
+                            adUnitId: String,
+                            ad: RewardedAd,
+                            logPaid: AdData.LogAdRevenue,
+                            logBiddingAuction: AdData.LogBiddingAuction
+                        ) {
+                            analyticsHelper.logAdRevenue(logPaid)
+                        }
 
-                    override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
-                        analyticsHelper.logAdRequested(logger)
-                    }
 
-                },2)
-                InterAdManager_preloadLiveData.preloadAd(this,interAds,object :AdLoad_InterstitialCallback{
-                    override fun onAdFailedToLoad(
-                        id: String,
-                        adError: LoadAdError,
-                        logFalse: AdData.LogAdLoadFailure
-                    ) {
-                        analyticsHelper.logAdLoadFailure(logFalse)
-                    }
 
-                    override fun onAdLoaded(
-                        id: String,
-                        responseInfo: ResponseInfo,
-                        logSuccess: AdData.LogAdLoaded
-                    ) {
-                        analyticsHelper.logAdLoaded(logSuccess)
-                    }
+                        override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
+                            analyticsHelper.logAdRequested(logger)
+                        }
 
-                    override fun onPaidEvent(
-                        adValue: AdValue,
-                        adUnitId: String,
-                        ad: InterstitialAd,
-                        logPaid: AdData.LogAdRevenue,
-                        logBiddingAuction: AdData.LogBiddingAuction
-                    ) {
-                        analyticsHelper.logAdRevenue(logPaid)
-                    }
+                    },
+                    2
+                )
+                InterAdManager_preloadLiveData.preloadAd(
+                    this,
+                    interAds,
+                    object : AdLoad_InterstitialCallback {
+                        override fun onAdFailedToLoad(
+                            id: String,
+                            adError: LoadAdError,
+                            logFalse: AdData.LogAdLoadFailure
+                        ) {
+                            analyticsHelper.logAdLoadFailure(logFalse)
+                        }
 
-                    override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
-                        analyticsHelper.logAdRequested(logger)
-                    }
-                })
+                        override fun onAdLoaded(
+                            id: String,
+                            responseInfo: ResponseInfo,
+                            logSuccess: AdData.LogAdLoaded
+                        ) {
+                            analyticsHelper.logAdLoaded(logSuccess)
+                        }
+
+                        override fun onPaidEvent(
+                            adValue: AdValue,
+                            adUnitId: String,
+                            ad: InterstitialAd,
+                            logPaid: AdData.LogAdRevenue,
+                            logBiddingAuction: AdData.LogBiddingAuction
+                        ) {
+                            analyticsHelper.logAdRevenue(logPaid)
+                        }
+
+                        override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
+                            analyticsHelper.logAdRequested(logger)
+                        }
+                    })
                 NativeAdManager_preloadLiveData.preloadAd(
                     this,
                     nativeads,
@@ -513,7 +519,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
 
 
                     },
-                    10,
+                    3,
                     2000
                 )
 

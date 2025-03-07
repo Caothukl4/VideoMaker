@@ -1743,22 +1743,26 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 //            analyticsHelper.logAdRequested(getString(R.string.save_video_reward), "reward");
             rewardAdManager = new RewardAdManager(this, rewardAds, new AdLoad_RewardCallback() {
                 @Override
-                public void onAdLoaded(@NonNull String s) {
-                    long loadTime = SystemClock.elapsedRealtime() - adRequestTime;
-
-//                    analyticsHelper.logAdLoaded(s,"Reward",loadTime,true);
-
+                public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
+                    analyticsHelper.logAdRequested(logAdRequested);
                 }
 
                 @Override
-                public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError) {
-
+                public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull RewardedAd rewardedAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+                    analyticsHelper.logAdRevenue(logAdRevenue);
                 }
 
                 @Override
-                public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull RewardedAd rewardedAd) {
-
+                public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
+                        analyticsHelper.logAdLoaded(logAdLoaded);
                 }
+
+                @Override
+                public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
+                        analyticsHelper.logAdLoadFailure(logAdLoadFailure);
+                }
+
+
             });
 
             rewardAdManager.loadAd(new Function1<String, Unit>() {

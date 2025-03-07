@@ -59,6 +59,7 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
     private var adRequestTime: Long = 0
     private var adDisplayStartTime: Long = 0
     private lateinit var analyticsHelper: AnalyticsHelper
+
     /*override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Khởi tạo adapter và RecyclerView
@@ -116,8 +117,8 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
 
     override fun initData() {
         initAdapter()
-        analyticsHelper=AnalyticsHelper.getInstance(this)
-        analyticsHelper.logScreenView("My Studio","MyProjectActivity")
+        analyticsHelper = AnalyticsHelper.getInstance(this)
+        analyticsHelper.logScreenView("My Studio", "MyProjectActivity")
         PhotoDiscardDialogV2.preLoad(this)
     }
 
@@ -146,15 +147,6 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
             binding.llEmpty.visibility =
                 if (EmptyUtils.isEmpty(projectList)) View.VISIBLE else View.GONE
             recentProjectAdapter.setList(projectList) // Cập nhật danh sách vào adapter
-
-            // Quản lý hiển thị quảng cáo
-            // if (recentProjectAdapter.itemCount >= 1) {
-//                binding.nativeHomeView.visibility = View.VISIBLE
-//            binding.nativeHomeView.setConfig_ad(FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.STUIO_NATIVE))
-//                binding.nativeHomeView.loadAds()
-            //  } else {
-            //   binding.nativeHomeView.visibility = View.GONE
-            // }
         }
         binding.llEmpty.visibility =
             if (recentProjectAdapter.itemCount == 0) View.VISIBLE else View.GONE
@@ -177,7 +169,7 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
                 )
 
             if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.STUIO_NATIVE).isOn) {
-                adRequestTime = SystemClock.elapsedRealtime();
+                adRequestTime = SystemClock.elapsedRealtime()
 //                analyticsHelper.logAdRequested(getString(R.string.studio_native), "native");
                 NativeAdManager_preloadLiveData.showPreloadedAd(
                     this,
@@ -185,7 +177,6 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
                     adconfig.layoutTemplate,
                     nativeAdProperties,
                     getString(R.string.studio_native), object : AdLoad_NativeCallback {
-
 
 
                         override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
@@ -203,7 +194,8 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
                         override fun onAdImpression(
                             adId: String,
                             logImpression: AdData.LogAdImpression
-                        ) {                            analyticsHelper.logAdImpression(logImpression)
+                        ) {
+                            analyticsHelper.logAdImpression(logImpression)
 
                         }
 
@@ -212,7 +204,7 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
                             responseInfo: ResponseInfo,
                             logSuccess: AdData.LogAdLoaded
                         ) {
-                           analyticsHelper.logAdLoaded(logSuccess)
+                            analyticsHelper.logAdLoaded(logSuccess)
 
 //                            analyticsHelper.logAdLoaded(adId,"Native",loadTime,true)
                         }
@@ -299,7 +291,7 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
 
                         // Always show ads when this function is triggered
 //                        AdMobManage.getInstance().showAdsPopup(AdsManager.interstitialAdHome) {
-                            gotoListPhoto() // Proceed to the next screen after ad is closed
+                        gotoListPhoto() // Proceed to the next screen after ad is closed
 //                        }
                     }
 
