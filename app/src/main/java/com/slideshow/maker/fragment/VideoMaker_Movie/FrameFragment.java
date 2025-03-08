@@ -460,7 +460,7 @@ public class FrameFragment extends Fragment {
 
 
 
-        }).showAd(getActivity(), new AdShow_InterstitialCallback() {
+        }).showPreloadedAd(getActivity(), new AdShow_InterstitialCallback() {
             @Override
             public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
             analyticsHelper.logAdImpression(logAdImpression);
@@ -492,7 +492,7 @@ public class FrameFragment extends Fragment {
 
 
 
-        });
+        },true);
     }
 
     private void apply(FrameItem frameItem, int position) {

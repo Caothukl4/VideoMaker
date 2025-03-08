@@ -73,6 +73,7 @@ import com.library.ads.code.admanager.InterAdManager;
 import com.library.ads.code.admanager.NativeAdManager;
 import com.library.ads.code.admanager.RewardAdManager;
 import com.library.ads.code.admanager_livedata_reloadImprove.NativeAdManager_preloadLiveData;
+import com.library.ads.code.admanager_livedata_reloadImprove.RewardNormalManager_preloadLiveData;
 import com.slideshow.maker.VideoMaker_UriUtil;
 import com.slideshow.maker.adaper.ViewPagerAdapter;
 import com.slideshow.maker.ads.AdsAppListener;
@@ -373,7 +374,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 }
 
 
-            }).showAd(this, new AdShow_InterstitialCallback() {
+            }).showPreloadedAd(this, new AdShow_InterstitialCallback() {
                 @Override
                 public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
                     analyticsHelper.logAdImpression(logAdImpression);
@@ -400,7 +401,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 }
 
 
-            });
+            },true);
         }
         Data data = new Data.Builder()
                 .putString("reminder_type", "edit_video")
@@ -1739,43 +1740,39 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SAVE_VIDEO_REWARD).isOn()) {
             List<String> rewardAds = new ArrayList<>();
             rewardAds.add(getString(R.string.save_video_reward));
-            adRequestTime = SystemClock.elapsedRealtime();
-//            analyticsHelper.logAdRequested(getString(R.string.save_video_reward), "reward");
-            rewardAdManager = new RewardAdManager(this, rewardAds, new AdLoad_RewardCallback() {
+            RewardNormalManager_preloadLiveData.INSTANCE.showPreloadedAd(this, getString(R.string.save_video_reward), new AdShow_RewardCallback() {
                 @Override
-                public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-                    analyticsHelper.logAdRequested(logAdRequested);
+                public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+                            analyticsHelper.logAdClick(logAdClick);
                 }
 
                 @Override
-                public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull RewardedAd rewardedAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                    analyticsHelper.logAdRevenue(logAdRevenue);
+                public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
+                    analyticsHelper.logAdClosed(logAdClosed);
                 }
 
                 @Override
-                public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-                        analyticsHelper.logAdLoaded(logAdLoaded);
+                public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
+                    analyticsHelper.logAdShowFailure(logAdShowFailure);
                 }
 
                 @Override
-                public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-                        analyticsHelper.logAdLoadFailure(logAdLoadFailure);
+                public void onAdImpression(@NonNull String s, @NonNull AdData.LogBidderPerformance logBidderPerformance, @NonNull AdData.LogAdImpression logAdImpression) {
+                        analyticsHelper.logAdImpression(logAdImpression);
                 }
 
-
-            });
-
-            rewardAdManager.loadAd(new Function1<String, Unit>() {
                 @Override
-                public Unit invoke(String s) {
-                    return null;
+                public void onAdShowed(@NonNull String s) {
+
                 }
-            }, new Function2<String, LoadAdError, Unit>() {
+
                 @Override
-                public Unit invoke(String s, LoadAdError loadAdError) {
-                    return null;
+                public void onUserEarnedReward(@NonNull RewardItem rewardItem, @NonNull AdData.LogRewardEarned logRewardEarned) {
+                        analyticsHelper.logRewardEarned(logRewardEarned);
                 }
-            });
+            },true,3);
+
+
 
 
         }

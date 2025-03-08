@@ -121,7 +121,7 @@ public class FilterFragment extends Fragment {
 
 
 
-                 }).showAd(getActivity(), new AdShow_InterstitialCallback() {
+                 }).showPreloadedAd(getActivity(), new AdShow_InterstitialCallback() {
 
             @Override
             public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
@@ -152,7 +152,7 @@ public class FilterFragment extends Fragment {
 
             }
 
-        });
+        },true);
     }
 
     private void apply(FilterItem filterItem) {

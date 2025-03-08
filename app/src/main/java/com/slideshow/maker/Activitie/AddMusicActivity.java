@@ -210,7 +210,7 @@ public class AddMusicActivity extends AppCompatActivity {
             }
 
 
-        }).showAd(this, new AdShow_InterstitialCallback() {
+        }).showPreloadedAd(this, new AdShow_InterstitialCallback() {
             @Override
             public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
                 analyticsHelper.logAdImpression(logAdImpression);
@@ -242,7 +242,7 @@ public class AddMusicActivity extends AppCompatActivity {
 
 
 
-        });
+        },true);
     }
 
 

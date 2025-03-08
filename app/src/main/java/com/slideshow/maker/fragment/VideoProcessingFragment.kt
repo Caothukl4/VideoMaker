@@ -47,7 +47,7 @@ class VideoProcessingFragment : Fragment() {
 
 
 
-            NativeAdManager_preloadLiveData.loadAdNative(
+            NativeAdManager_preloadLiveData.showPreloadedAd(
                 requireContext(),
                 binding.bannerAdsProcess,
                 adconfig.layoutTemplate,

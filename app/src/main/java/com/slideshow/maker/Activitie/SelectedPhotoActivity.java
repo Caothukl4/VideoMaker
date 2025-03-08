@@ -538,7 +538,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
 
 
 
-            }).showAd(this, new AdShow_InterstitialCallback() {
+            }).showPreloadedAd(this, new AdShow_InterstitialCallback() {
 
                 @Override
                 public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
@@ -596,7 +596,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
 
 
 
-            });
+            },true);
 
 
         });
