@@ -72,6 +72,7 @@ import com.library.ads.code.admanager.BannerAdManager;
 import com.library.ads.code.admanager.InterAdManager;
 import com.library.ads.code.admanager.NativeAdManager;
 import com.library.ads.code.admanager.RewardAdManager;
+import com.library.ads.code.admanager_livedata_reloadImprove.InterAdManager_preloadLiveData;
 import com.library.ads.code.admanager_livedata_reloadImprove.NativeAdManager_preloadLiveData;
 import com.library.ads.code.admanager_livedata_reloadImprove.RewardNormalManager_preloadLiveData;
 import com.slideshow.maker.VideoMaker_UriUtil;
@@ -348,61 +349,88 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         initMoviePlayer();
         onPhotoPick(stringArrayList);
 
-        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SELECT_IMAGE_INTER).isOn()) {
-            ArrayList<String> interSelect = new ArrayList<String>();
-            interSelect.add(getString(R.string.selected_image_inter));
-
-            new InterAdManager(this, interSelect, new AdLoad_InterstitialCallback() {
-                @Override
-                public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-                    analyticsHelper.logAdRequested(logAdRequested);
-                }
-
-                @Override
-                public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                    analyticsHelper.logAdRevenue(logAdRevenue);
-                }
-
-                @Override
-                public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-                    analyticsHelper.logAdLoaded(logAdLoaded);
-                }
-
-                @Override
-                public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-                    analyticsHelper.logAdLoadFailure(logAdLoadFailure);
-                }
-
-
-            }).showPreloadedAd(this, new AdShow_InterstitialCallback() {
-                @Override
-                public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-                    analyticsHelper.logAdImpression(logAdImpression);
-                }
-
-                @Override
-                public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
-                    analyticsHelper.logAdShowFailure(logAdShowFailure);
-                }
-
-                @Override
-                public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
-                    analyticsHelper.logAdClosed(logAdClosed);
-                }
-
-                @Override
-                public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                    analyticsHelper.logAdClick(logAdClick);
-                }
-
-                @Override
-                public void onAdShowed(@NonNull String s) {
-
-                }
-
-
-            },true);
-        }
+//        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SELECT_IMAGE_INTER).isOn()) {
+//            ArrayList<String> interSelect = new ArrayList<String>();
+//            interSelect.add(getString(R.string.selected_image_inter));
+//            //interads2
+//            InterAdManager_preloadLiveData.INSTANCE.showPreloadedAd(this, getString(R.string.selected_image_inter),
+//                    new AdShow_InterstitialCallback() {
+//                        @Override
+//                        public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+//                            analyticsHelper.logAdClick(logAdClick);
+//                        }
+//
+//                        @Override
+//                        public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
+//                            analyticsHelper.logAdClosed(logAdClosed);
+//                        }
+//
+//                        @Override
+//                        public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
+//                            analyticsHelper.logAdShowFailure(logAdShowFailure);
+//                        }
+//
+//                        @Override
+//                        public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
+//                            analyticsHelper.logAdImpression(logAdImpression);
+//                        }
+//
+//                        @Override
+//                        public void onAdShowed(@NonNull String s) {
+//
+//                        }
+//                    }, true);
+////            new InterAdManager(this, interSelect, new AdLoad_InterstitialCallback() {
+////                @Override
+////                public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
+////                    analyticsHelper.logAdRequested(logAdRequested);
+////                }
+////
+////                @Override
+////                public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+////                    analyticsHelper.logAdRevenue(logAdRevenue);
+////                }
+////
+////                @Override
+////                public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
+////                    analyticsHelper.logAdLoaded(logAdLoaded);
+////                }
+////
+////                @Override
+////                public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
+////                    analyticsHelper.logAdLoadFailure(logAdLoadFailure);
+////                }
+////
+////
+////            }).showPreloadedAd(this, new AdShow_InterstitialCallback() {
+////                @Override
+////                public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
+////                    analyticsHelper.logAdImpression(logAdImpression);
+////                }
+////
+////                @Override
+////                public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
+////                    analyticsHelper.logAdShowFailure(logAdShowFailure);
+////                }
+////
+////                @Override
+////                public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
+////                    analyticsHelper.logAdClosed(logAdClosed);
+////                }
+////
+////                @Override
+////                public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+////                    analyticsHelper.logAdClick(logAdClick);
+////                }
+////
+////                @Override
+////                public void onAdShowed(@NonNull String s) {
+////
+////                }
+////
+////
+////            },false);
+//        }
         Data data = new Data.Builder()
                 .putString("reminder_type", "edit_video")
                 .build();
@@ -732,6 +760,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
             @Override
             public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
+                Log.d("Reward1","onAdFailedToShow");
                 analyticsHelper.logAdShowFailure(logAdShowFailure);
                 findViewById(R.id.btnBack).setEnabled(true);
                 // Kích hoạt lại các tab sau khi lưu xong
@@ -1778,6 +1807,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
                 @Override
                 public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
+                    Log.d("Reward2","onAdFailedToShow");
                     analyticsHelper.logAdShowFailure(logAdShowFailure);
                 }
 

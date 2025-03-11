@@ -1,13 +1,13 @@
 package com.slideshow.maker.features.video
 
 import android.annotation.SuppressLint
-import android.app.Activity
 import android.app.Dialog
 import android.content.Intent
 import android.graphics.drawable.ColorDrawable
 import android.net.Uri
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import android.view.ViewTreeObserver
 import android.widget.Button
 import android.widget.MediaController
@@ -15,15 +15,20 @@ import android.widget.SeekBar
 import android.widget.Toast
 import androidx.core.content.FileProvider
 import androidx.lifecycle.ViewModelProvider
+import com.google.android.gms.ads.AdError
+import com.google.android.gms.ads.rewarded.RewardItem
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
+import com.library.ads.code.admanager.AdData
+import com.library.ads.code.admanager.AdShow_RewardCallback
+import com.library.ads.code.admanager_livedata_reloadImprove.RewardNormalManager_preloadLiveData
 import com.slideshow.maker.ads.reward.RewardManage
+import com.slideshow.maker.analyze.AnalyticsHelper
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.base.WorkingManager
 import com.slideshow.maker.dialog.LoadingDialogApp
 import com.slideshow.maker.dialog.PhotoDiscardDialogV2
 import com.slideshow.maker.ex.getParcelable
-import com.slideshow.maker.features.home.adapter.RecentProjectAdapter
 import com.slideshow.maker.features.project.MyProjectActivity
 import com.slideshow.maker.features.project.MyProjectViewModel
 import com.slideshow.maker.features.widget.cropvideoview.MediaPlayerListener
@@ -41,12 +46,15 @@ import java.util.concurrent.TimeUnit
 class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectViewModel>() {
     private var videoUri: Uri? = null
     private var video: VideoModel? = null
+    private lateinit var analyticsHelper: AnalyticsHelper;
     private lateinit var projectViewModel: MyProjectViewModel
     override fun initData() {
         PhotoDiscardDialogV2.preLoad(this)
     }
 
     override fun initListener() {
+        analyticsHelper=AnalyticsHelper.getInstance(this)
+        analyticsHelper.logScreenView("Final Video","FinalVideoActivity")
         binding.back.setOnClickListener {
             val photoDiscardDialog =
                 PhotoDiscardDialogV2(this)
@@ -106,34 +114,97 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
 
 
 
+    private fun initToLoad(){
+        val loadingDialogApp = LoadingDialogApp()
+        loadingDialogApp.show(supportFragmentManager, LoadingDialogApp::class.java.name)
+        Thread.sleep(300L)
+        val file = video?.pathVideo?.let { path -> File(path) }
+        moveFile(file).subscribe({ _: Boolean ->
+            println(
+                "Download video successfully"
+            )
+            runOnUiThread {
+                Toast.makeText(applicationContext, "Download video successfully", Toast.LENGTH_SHORT).show()
+                loadingDialogApp.dismissAllowingStateLoss()
+            }
 
+        }, { error: Throwable ->
+            System.err.println(
+                "Download video error" + error.message
+            )
+            runOnUiThread {
+                Toast.makeText(applicationContext, "Download video error", Toast.LENGTH_SHORT).show()
+                loadingDialogApp.dismissAllowingStateLoss()
+            }
+        })
+    }
     @SuppressLint("CheckResult")
     private fun downloadVideo(){
-        RewardManage.getInstance().showVideoAdsRewarded(this) {
-            val loadingDialogApp = LoadingDialogApp()
-            loadingDialogApp.show(supportFragmentManager, LoadingDialogApp::class.java.name)
-            Thread.sleep(300L)
-            val file = video?.pathVideo?.let { path -> File(path) }
-            moveFile(file).subscribe({ _: Boolean ->
-                println(
-                    "Download video successfully"
-                )
-                runOnUiThread {
-                    Toast.makeText(this, "Download video successfully", Toast.LENGTH_SHORT)
-                        .show()
-                    loadingDialogApp.dismissAllowingStateLoss()
-                }
+        RewardNormalManager_preloadLiveData.showPreloadedAd(this,getString(R.string.save_video_reward_final),object:AdShow_RewardCallback{
+            override fun onAdClicked(adId: String, logClick: AdData.LogAdClick) {
+                analyticsHelper.logAdClick(logClick)
+            }
 
-            }, { error: Throwable ->
-                System.err.println(
-                    "Download video error" + error.message
-                )
-                runOnUiThread {
-                    Toast.makeText(this, "Download video error", Toast.LENGTH_SHORT).show()
-                    loadingDialogApp.dismissAllowingStateLoss()
-                }
-            })
-        }
+            override fun onAdDismissed(adId: String, logDissmiss: AdData.LogAdClosed) {
+                analyticsHelper.logAdClosed(logDissmiss)
+                initToLoad()
+            }
+
+            override fun onAdFailedToShow(
+                adId: String,
+                adError: AdError,
+                logFailedToShow: AdData.LogAdShowFailure
+
+            ) {
+               analyticsHelper.logAdShowFailure(logFailedToShow)
+                Log.d("Reward3", "onAdFailedToShow")
+                initToLoad()
+            }
+
+            override fun onAdImpression(
+                adId: String,
+                logBiddingAuction: AdData.LogBidderPerformance,
+                logAdImpression: AdData.LogAdImpression
+            ) {
+                analyticsHelper.logAdImpression(logAdImpression)
+            }
+
+            override fun onAdShowed(adId: String) {
+
+            }
+
+            override fun onUserEarnedReward(
+                rewardItem: RewardItem,
+                logUserEarned: AdData.LogRewardEarned
+            ) {
+               analyticsHelper.logRewardEarned(logUserEarned)
+            }
+        })
+//        RewardManage.getInstance().showVideoAdsRewarded(this) {
+//            val loadingDialogApp = LoadingDialogApp()
+//            loadingDialogApp.show(supportFragmentManager, LoadingDialogApp::class.java.name)
+//            Thread.sleep(300L)
+//            val file = video?.pathVideo?.let { path -> File(path) }
+//            moveFile(file).subscribe({ _: Boolean ->
+//                println(
+//                    "Download video successfully"
+//                )
+//                runOnUiThread {
+//                    Toast.makeText(this, "Download video successfully", Toast.LENGTH_SHORT)
+//                        .show()
+//                    loadingDialogApp.dismissAllowingStateLoss()
+//                }
+//
+//            }, { error: Throwable ->
+//                System.err.println(
+//                    "Download video error" + error.message
+//                )
+//                runOnUiThread {
+//                    Toast.makeText(this, "Download video error", Toast.LENGTH_SHORT).show()
+//                    loadingDialogApp.dismissAllowingStateLoss()
+//                }
+//            })
+//        }
     }
 
     private fun moveFile(sourceFile: File?): Observable<Boolean> {

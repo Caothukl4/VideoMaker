@@ -31,6 +31,7 @@ import com.library.ads.code.admanager.AdData;
 import com.library.ads.code.admanager.AdLoad_InterstitialCallback;
 import com.library.ads.code.admanager.AdShow_InterstitialCallback;
 import com.library.ads.code.admanager.InterAdManager;
+import com.library.ads.code.admanager_livedata_reloadImprove.InterAdManager_preloadLiveData;
 import com.slideshow.maker.adaper.PhotoAdapter;
 import com.slideshow.maker.ads.natip.NativeVideoCreationView;
 import com.slideshow.maker.analyze.AnalyticsHelper;
@@ -512,91 +513,149 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
 
             ArrayList<String> adIds = new ArrayList<>();
             adIds.add(getString(R.string.edit_image_inter));
-            new InterAdManager(this, adIds, new AdLoad_InterstitialCallback() {
 
-                @Override
-                public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-                    analyticsHelper.logAdRequested(logAdRequested);
-                }
-
-                @Override
-                public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                    analyticsHelper.logAdRevenue(logAdRevenue);
-                }
-
-                @Override
-                public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-                    analyticsHelper.logAdLoaded(logAdLoaded);
-
-                }
-
-                @Override
-                public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-                    analyticsHelper.logAdLoadFailure(logAdLoadFailure);
-
-                }
-
-
-
-            }).showPreloadedAd(this, new AdShow_InterstitialCallback() {
-
-                @Override
-                public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-                    analyticsHelper.logAdImpression(logAdImpression);
-                }
-
-                @Override
-                public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
-                    analyticsHelper.logAdShowFailure(logAdShowFailure);
-                    ArrayList<String> arrayList = new ArrayList<String>();
-                    for (int i = 0; i < SelectedPhotoActivity.this.prewedding_listPhoto.size(); i++) {
-                        arrayList.add(SelectedPhotoActivity.this.prewedding_listPhoto.get(i).paths);
-                    }
-                    new Handler().postDelayed(() -> {
-                        Intent intent = new Intent(SelectedPhotoActivity.this, VideoMaker_PreWedding_EditPhotoActivity.class);
-                        intent.putStringArrayListExtra("PHOTO", arrayList);
-                        intent.putExtra("POSITION", SelectedPhotoActivity.this.prewedding_positionSelected);
-                        if (SelectedPhotoActivity.this.prewedding_positionSelected < arrayList.size()) {
-
-                            startActivityForResult(intent, 113);
+            //interads1
+            InterAdManager_preloadLiveData.INSTANCE.showPreloadedAd(
+                    this, getString(R.string.edit_image_inter), new AdShow_InterstitialCallback() {
+                        @Override
+                        public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+                            analyticsHelper.logAdClick(logAdClick);
                         }
-                    }, 10L);
-                }
 
-                @Override
-                public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
-                    analyticsHelper.logAdClosed(logAdClosed);
+                        @Override
+                        public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
+                            analyticsHelper.logAdClosed(logAdClosed);
 
-                    ArrayList<String> arrayList = new ArrayList<String>();
-                    for (int i = 0; i < SelectedPhotoActivity.this.prewedding_listPhoto.size(); i++) {
-                        arrayList.add(SelectedPhotoActivity.this.prewedding_listPhoto.get(i).paths);
-                    }
-                    new Handler().postDelayed(() -> {
-                        Intent intent = new Intent(SelectedPhotoActivity.this, VideoMaker_PreWedding_EditPhotoActivity.class);
-                        intent.putStringArrayListExtra("PHOTO", arrayList);
-                        intent.putExtra("POSITION", SelectedPhotoActivity.this.prewedding_positionSelected);
-                        if (SelectedPhotoActivity.this.prewedding_positionSelected < arrayList.size()) {
+                            ArrayList<String> arrayList = new ArrayList<String>();
+                            for (int i = 0; i < SelectedPhotoActivity.this.prewedding_listPhoto.size(); i++) {
+                                arrayList.add(SelectedPhotoActivity.this.prewedding_listPhoto.get(i).paths);
+                            }
+                            new Handler().postDelayed(() -> {
+                                Intent intent = new Intent(SelectedPhotoActivity.this, VideoMaker_PreWedding_EditPhotoActivity.class);
+                                intent.putStringArrayListExtra("PHOTO", arrayList);
+                                intent.putExtra("POSITION", SelectedPhotoActivity.this.prewedding_positionSelected);
+                                if (SelectedPhotoActivity.this.prewedding_positionSelected < arrayList.size()) {
 
-                            startActivityForResult(intent, 113);
+                                    startActivityForResult(intent, 113);
+                                }
+                            }, 10L);
                         }
-                    }, 10L);
-                }
 
-                @Override
-                public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                    analyticsHelper.logAdClick(logAdClick);
-                }
+                        @Override
+                        public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
+                            analyticsHelper.logAdShowFailure(logAdShowFailure);
+                            ArrayList<String> arrayList = new ArrayList<String>();
+                            for (int i = 0; i < SelectedPhotoActivity.this.prewedding_listPhoto.size(); i++) {
+                                arrayList.add(SelectedPhotoActivity.this.prewedding_listPhoto.get(i).paths);
+                            }
+                            new Handler().postDelayed(() -> {
+                                Intent intent = new Intent(SelectedPhotoActivity.this, VideoMaker_PreWedding_EditPhotoActivity.class);
+                                intent.putStringArrayListExtra("PHOTO", arrayList);
+                                intent.putExtra("POSITION", SelectedPhotoActivity.this.prewedding_positionSelected);
+                                if (SelectedPhotoActivity.this.prewedding_positionSelected < arrayList.size()) {
 
-                @Override
-                public void onAdShowed(@NonNull String s) {
+                                    startActivityForResult(intent, 113);
+                                }
+                            }, 10L);
+                        }
 
-                }
+                        @Override
+                        public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
+                            analyticsHelper.logAdImpression(logAdImpression);
 
+                        }
 
+                        @Override
+                        public void onAdShowed(@NonNull String s) {
 
-
-
-            },true);
+                        }
+                    },true
+            );
+//            new InterAdManager(this, adIds, new AdLoad_InterstitialCallback() {
+//
+//                @Override
+//                public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
+//                    analyticsHelper.logAdRequested(logAdRequested);
+//                }
+//
+//                @Override
+//                public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+//                    analyticsHelper.logAdRevenue(logAdRevenue);
+//                }
+//
+//                @Override
+//                public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
+//                    analyticsHelper.logAdLoaded(logAdLoaded);
+//
+//                }
+//
+//                @Override
+//                public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
+//                    analyticsHelper.logAdLoadFailure(logAdLoadFailure);
+//
+//                }
+//
+//
+//
+//            }).showPreloadedAd(this, new AdShow_InterstitialCallback() {
+//
+//                @Override
+//                public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
+//                    analyticsHelper.logAdImpression(logAdImpression);
+//                }
+//
+//                @Override
+//                public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
+//                    analyticsHelper.logAdShowFailure(logAdShowFailure);
+//                    ArrayList<String> arrayList = new ArrayList<String>();
+//                    for (int i = 0; i < SelectedPhotoActivity.this.prewedding_listPhoto.size(); i++) {
+//                        arrayList.add(SelectedPhotoActivity.this.prewedding_listPhoto.get(i).paths);
+//                    }
+//                    new Handler().postDelayed(() -> {
+//                        Intent intent = new Intent(SelectedPhotoActivity.this, VideoMaker_PreWedding_EditPhotoActivity.class);
+//                        intent.putStringArrayListExtra("PHOTO", arrayList);
+//                        intent.putExtra("POSITION", SelectedPhotoActivity.this.prewedding_positionSelected);
+//                        if (SelectedPhotoActivity.this.prewedding_positionSelected < arrayList.size()) {
+//
+//                            startActivityForResult(intent, 113);
+//                        }
+//                    }, 10L);
+//                }
+//
+//                @Override
+//                public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
+//                    analyticsHelper.logAdClosed(logAdClosed);
+//
+//                    ArrayList<String> arrayList = new ArrayList<String>();
+//                    for (int i = 0; i < SelectedPhotoActivity.this.prewedding_listPhoto.size(); i++) {
+//                        arrayList.add(SelectedPhotoActivity.this.prewedding_listPhoto.get(i).paths);
+//                    }
+//                    new Handler().postDelayed(() -> {
+//                        Intent intent = new Intent(SelectedPhotoActivity.this, VideoMaker_PreWedding_EditPhotoActivity.class);
+//                        intent.putStringArrayListExtra("PHOTO", arrayList);
+//                        intent.putExtra("POSITION", SelectedPhotoActivity.this.prewedding_positionSelected);
+//                        if (SelectedPhotoActivity.this.prewedding_positionSelected < arrayList.size()) {
+//
+//                            startActivityForResult(intent, 113);
+//                        }
+//                    }, 10L);
+//                }
+//
+//                @Override
+//                public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+//                    analyticsHelper.logAdClick(logAdClick);
+//                }
+//
+//                @Override
+//                public void onAdShowed(@NonNull String s) {
+//
+//                }
+//
+//
+//
+//
+//
+//            },true);
 
 
         });

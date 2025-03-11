@@ -47,6 +47,7 @@ enum class AdConfig(val configName: String) {
     POP_UP_LOADING("Popup_loading"),
     POP_UP_DISCARD("Popup_discard"),
     POP_UP_HOORAY("Popup_hooray"),
+    SAVE_VIDEO_REWARD_FINAL("save_video_reward_final"),
     SAVE_NATIVE("Popup_Save_native");
 
 

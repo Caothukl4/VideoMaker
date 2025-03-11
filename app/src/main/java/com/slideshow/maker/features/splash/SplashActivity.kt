@@ -294,16 +294,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
 //                            bannerAds.add(getString(R.string.all_media_banner_collab))
 //                        }
 //                    }
-                    if (find_remoteConfig_ad(AdConfig.EDIT_IMAGE_INTER).isOn) {
-                        if (findKeyConfig(getString(R.string.edit_image_inter))) {
-                            interAds.add(getString(R.string.edit_image_inter))
-                        }
-                    }
-                    if (find_remoteConfig_ad(AdConfig.SELECT_IMAGE_INTER).isOn) {
-                        if (findKeyConfig(getString(R.string.selected_image_inter))) {
-                            interAds.add(getString(R.string.selected_image_inter))
-                        }
-                    }
                     if (find_remoteConfig_ad(AdConfig.IMAGE_EDIT_BANNER).isOn) {
                         if (findKeyConfig(getString(R.string.image_edit_banner))) {
                             bannerAds.add(getString(R.string.image_edit_banner))
@@ -344,6 +334,21 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                             interAds.add(getString(R.string.AM_filter_selected_inter))
                         }
                     }
+                    if (find_remoteConfig_ad(AdConfig.EDIT_IMAGE_INTER).isOn) {
+                        if (findKeyConfig(getString(R.string.edit_image_inter))) {
+                            interAds.add(getString(R.string.edit_image_inter))
+                        }
+                    }
+                    if (find_remoteConfig_ad(AdConfig.SELECT_IMAGE_INTER).isOn) {
+                        if (findKeyConfig(getString(R.string.selected_image_inter))) {
+                            interAds.add(getString(R.string.selected_image_inter))
+                        }
+                    }
+                    if (find_remoteConfig_ad(AdConfig.CATEGORY_MUSIC_INTER).isOn) {
+                        if (findKeyConfig(getString(R.string.AM_category_music_inter))) {
+                            interAds.add(getString(R.string.AM_category_music_inter))
+                        }
+                    }
                     if (find_remoteConfig_ad(AdConfig.SAVE_VIDEO_REWARD).isOn) {
                         if (findKeyConfig(getString(R.string.save_video_reward))) {
                             rewaAds.add(getString(R.string.save_video_reward))
@@ -359,11 +364,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                             nativeads.add(getString(R.string.AM_default_music_native))
                         }
                     }
-                    if (find_remoteConfig_ad(AdConfig.CATEGORY_MUSIC_INTER).isOn) {
-                        if (findKeyConfig(getString(R.string.AM_category_music_inter))) {
-                            interAds.add(getString(R.string.AM_category_music_inter))
-                        }
-                    }
+
                     if (find_remoteConfig_ad(AdConfig.LIST_MUSIC_NATIVE).isOn) {
                         if (findKeyConfig(getString(R.string.AM_list_music_native))) {
                             nativeads.add(getString(R.string.AM_list_music_native))
@@ -372,6 +373,11 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                     if (find_remoteConfig_ad(AdConfig.POP_UP_HOORAY).isOn) {
                         if (findKeyConfig(getString(R.string.pop_up_hooray))) {
                             nativeads.add(getString(R.string.pop_up_hooray))
+                        }
+                    }
+                    if (find_remoteConfig_ad(AdConfig.SAVE_VIDEO_REWARD_FINAL).isOn) {
+                        if (findKeyConfig(getString(R.string.save_video_reward_final))) {
+                            nativeads.add(getString(R.string.save_video_reward_final))
                         }
                     }
 
@@ -426,16 +432,14 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                         ) {
                             analyticsHelper.logAdRevenue(logPaid)
                         }
-
-
-
                         override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
                             analyticsHelper.logAdRequested(logger)
                         }
 
                     },
-                    2
+                    10
                 )
+//
                 InterAdManager_preloadLiveData.preloadAd(
                     this,
                     interAds,
