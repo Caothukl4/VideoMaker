@@ -349,88 +349,88 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         initMoviePlayer();
         onPhotoPick(stringArrayList);
 
-//        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SELECT_IMAGE_INTER).isOn()) {
-//            ArrayList<String> interSelect = new ArrayList<String>();
-//            interSelect.add(getString(R.string.selected_image_inter));
-//            //interads2
-//            InterAdManager_preloadLiveData.INSTANCE.showPreloadedAd(this, getString(R.string.selected_image_inter),
-//                    new AdShow_InterstitialCallback() {
-//                        @Override
-//                        public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-//                            analyticsHelper.logAdClick(logAdClick);
-//                        }
+        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SELECT_IMAGE_INTER).isOn()) {
+            ArrayList<String> interSelect = new ArrayList<String>();
+            interSelect.add(getString(R.string.selected_image_inter));
+            //interads2
+            InterAdManager_preloadLiveData.INSTANCE.showPreloadedAd(this, getString(R.string.selected_image_inter),
+                    new AdShow_InterstitialCallback() {
+                        @Override
+                        public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+                            analyticsHelper.logAdClick(logAdClick);
+                        }
+
+                        @Override
+                        public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
+                            analyticsHelper.logAdClosed(logAdClosed);
+                        }
+
+                        @Override
+                        public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
+                            analyticsHelper.logAdShowFailure(logAdShowFailure);
+                        }
+
+                        @Override
+                        public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
+                            analyticsHelper.logAdImpression(logAdImpression);
+                        }
+
+                        @Override
+                        public void onAdShowed(@NonNull String s) {
+
+                        }
+                    }, true);
+//            new InterAdManager(this, interSelect, new AdLoad_InterstitialCallback() {
+//                @Override
+//                public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
+//                    analyticsHelper.logAdRequested(logAdRequested);
+//                }
 //
-//                        @Override
-//                        public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
-//                            analyticsHelper.logAdClosed(logAdClosed);
-//                        }
+//                @Override
+//                public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+//                    analyticsHelper.logAdRevenue(logAdRevenue);
+//                }
 //
-//                        @Override
-//                        public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
-//                            analyticsHelper.logAdShowFailure(logAdShowFailure);
-//                        }
+//                @Override
+//                public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
+//                    analyticsHelper.logAdLoaded(logAdLoaded);
+//                }
 //
-//                        @Override
-//                        public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-//                            analyticsHelper.logAdImpression(logAdImpression);
-//                        }
+//                @Override
+//                public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
+//                    analyticsHelper.logAdLoadFailure(logAdLoadFailure);
+//                }
 //
-//                        @Override
-//                        public void onAdShowed(@NonNull String s) {
 //
-//                        }
-//                    }, true);
-////            new InterAdManager(this, interSelect, new AdLoad_InterstitialCallback() {
-////                @Override
-////                public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-////                    analyticsHelper.logAdRequested(logAdRequested);
-////                }
-////
-////                @Override
-////                public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-////                    analyticsHelper.logAdRevenue(logAdRevenue);
-////                }
-////
-////                @Override
-////                public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-////                    analyticsHelper.logAdLoaded(logAdLoaded);
-////                }
-////
-////                @Override
-////                public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-////                    analyticsHelper.logAdLoadFailure(logAdLoadFailure);
-////                }
-////
-////
-////            }).showPreloadedAd(this, new AdShow_InterstitialCallback() {
-////                @Override
-////                public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-////                    analyticsHelper.logAdImpression(logAdImpression);
-////                }
-////
-////                @Override
-////                public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
-////                    analyticsHelper.logAdShowFailure(logAdShowFailure);
-////                }
-////
-////                @Override
-////                public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
-////                    analyticsHelper.logAdClosed(logAdClosed);
-////                }
-////
-////                @Override
-////                public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-////                    analyticsHelper.logAdClick(logAdClick);
-////                }
-////
-////                @Override
-////                public void onAdShowed(@NonNull String s) {
-////
-////                }
-////
-////
-////            },false);
-//        }
+//            }).showPreloadedAd(this, new AdShow_InterstitialCallback() {
+//                @Override
+//                public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
+//                    analyticsHelper.logAdImpression(logAdImpression);
+//                }
+//
+//                @Override
+//                public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
+//                    analyticsHelper.logAdShowFailure(logAdShowFailure);
+//                }
+//
+//                @Override
+//                public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
+//                    analyticsHelper.logAdClosed(logAdClosed);
+//                }
+//
+//                @Override
+//                public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+//                    analyticsHelper.logAdClick(logAdClick);
+//                }
+//
+//                @Override
+//                public void onAdShowed(@NonNull String s) {
+//
+//                }
+//
+//
+//            },false);
+        }
         Data data = new Data.Builder()
                 .putString("reminder_type", "edit_video")
                 .build();
@@ -1791,46 +1791,46 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         if (!FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.VIDEO_EDIT_BANNER).isOn()) {
             binding.itemAds.removeAllViews();
         }
-        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SAVE_VIDEO_REWARD).isOn()) {
-            List<String> rewardAds = new ArrayList<>();
-            rewardAds.add(getString(R.string.save_video_reward));
-            RewardNormalManager_preloadLiveData.INSTANCE.showPreloadedAd(this, getString(R.string.save_video_reward), new AdShow_RewardCallback() {
-                @Override
-                public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                            analyticsHelper.logAdClick(logAdClick);
-                }
-
-                @Override
-                public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
-                    analyticsHelper.logAdClosed(logAdClosed);
-                }
-
-                @Override
-                public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
-                    Log.d("Reward2","onAdFailedToShow");
-                    analyticsHelper.logAdShowFailure(logAdShowFailure);
-                }
-
-                @Override
-                public void onAdImpression(@NonNull String s, @NonNull AdData.LogBidderPerformance logBidderPerformance, @NonNull AdData.LogAdImpression logAdImpression) {
-                        analyticsHelper.logAdImpression(logAdImpression);
-                }
-
-                @Override
-                public void onAdShowed(@NonNull String s) {
-
-                }
-
-                @Override
-                public void onUserEarnedReward(@NonNull RewardItem rewardItem, @NonNull AdData.LogRewardEarned logRewardEarned) {
-                        analyticsHelper.logRewardEarned(logRewardEarned);
-                }
-            },true,3);
-
-
+//        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SAVE_VIDEO_REWARD).isOn()) {
+//            List<String> rewardAds = new ArrayList<>();
+//            rewardAds.add(getString(R.string.save_video_reward));
+//            RewardNormalManager_preloadLiveData.INSTANCE.showPreloadedAd(this, getString(R.string.save_video_reward), new AdShow_RewardCallback() {
+//                @Override
+//                public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+//                            analyticsHelper.logAdClick(logAdClick);
+//                }
+//
+//                @Override
+//                public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
+//                    analyticsHelper.logAdClosed(logAdClosed);
+//                }
+//
+//                @Override
+//                public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
+//                    Log.d("Reward2","onAdFailedToShow");
+//                    analyticsHelper.logAdShowFailure(logAdShowFailure);
+//                }
+//
+//                @Override
+//                public void onAdImpression(@NonNull String s, @NonNull AdData.LogBidderPerformance logBidderPerformance, @NonNull AdData.LogAdImpression logAdImpression) {
+//                        analyticsHelper.logAdImpression(logAdImpression);
+//                }
+//
+//                @Override
+//                public void onAdShowed(@NonNull String s) {
+//
+//                }
+//
+//                @Override
+//                public void onUserEarnedReward(@NonNull RewardItem rewardItem, @NonNull AdData.LogRewardEarned logRewardEarned) {
+//                        analyticsHelper.logRewardEarned(logRewardEarned);
+//                }
+//            },true,3);
 
 
-        }
+
+
+//        }
     }
 
     @Override
