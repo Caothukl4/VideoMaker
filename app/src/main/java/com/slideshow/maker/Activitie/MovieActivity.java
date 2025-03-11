@@ -72,9 +72,9 @@ import com.library.ads.code.admanager.BannerAdManager;
 import com.library.ads.code.admanager.InterAdManager;
 import com.library.ads.code.admanager.NativeAdManager;
 import com.library.ads.code.admanager.RewardAdManager;
-import com.library.ads.code.admanager_livedata_reloadImprove.InterAdManager_preloadLiveData;
-import com.library.ads.code.admanager_livedata_reloadImprove.NativeAdManager_preloadLiveData;
-import com.library.ads.code.admanager_livedata_reloadImprove.RewardNormalManager_preloadLiveData;
+import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData;
+import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData;
+import com.library.ads.code.admanager_v1_9.RewardNormalAdManager_preloadLiveData;
 import com.slideshow.maker.VideoMaker_UriUtil;
 import com.slideshow.maker.adaper.ViewPagerAdapter;
 import com.slideshow.maker.ads.AdsAppListener;
@@ -488,7 +488,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             }
 
 
-        }, 3, 3000);
+        });
     }
 
     @SuppressWarnings("deprecation")
@@ -740,7 +740,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     void showRewaAds(String name) {
         //point
         
-        RewardNormalManager_preloadLiveData.INSTANCE.showPreloadedAd(MovieActivity.this, getString(R.string.save_video_reward), new AdShow_RewardCallback() {
+        RewardNormalAdManager_preloadLiveData.INSTANCE.showPreloadedAd(MovieActivity.this, getString(R.string.save_video_reward), new AdShow_RewardCallback() {
             @Override
             public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
                 analyticsHelper.logAdClick(logAdClick);
@@ -784,7 +784,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             public void onUserEarnedReward(@NonNull RewardItem rewardItem, @NonNull AdData.LogRewardEarned logRewardEarned) {
                 analyticsHelper.logRewardEarned(logRewardEarned);
             }
-        },true,3);
+        });
 //        if (rewardAdManager != null) {
 //            rewardAdManager.showAd(MovieActivity.this, new AdShow_RewardCallback() {
 //                @Override
@@ -919,7 +919,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 }
 
 
-            }, 3, 2000);
+            });
 
         }
     }
@@ -1080,7 +1080,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                     }
 
 
-                }, 10, 2000);
+                });
     }
 
     private void finishRecordVideo(GLMovieRecorder gLMovieRecorder2, File file, String nameVideo, boolean z) {

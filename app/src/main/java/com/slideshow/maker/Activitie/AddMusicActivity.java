@@ -32,8 +32,8 @@ import com.library.ads.code.admanager.AdLoad_NativeCallback;
 import com.library.ads.code.admanager.AdShow_InterstitialCallback;
 import com.library.ads.code.admanager.InterAdManager;
 import com.library.ads.code.admanager.NativeAdManager;
-import com.library.ads.code.admanager_livedata_reloadImprove.InterAdManager_preloadLiveData;
-import com.library.ads.code.admanager_livedata_reloadImprove.NativeAdManager_preloadLiveData;
+import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData;
+import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData;
 import com.slideshow.maker.analyze.AnalyticsHelper;
 import com.slideshow.maker.remotev2.Config_ad;
 import com.triple.photo.video.maker.R;
@@ -176,7 +176,7 @@ public class AddMusicActivity extends AppCompatActivity {
 
 
 
-                        },3,2000
+                        }
                 );
             }
         }

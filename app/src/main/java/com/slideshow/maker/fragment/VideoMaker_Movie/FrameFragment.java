@@ -23,7 +23,7 @@ import com.library.ads.code.admanager.AdData;
 import com.library.ads.code.admanager.AdLoad_InterstitialCallback;
 import com.library.ads.code.admanager.AdShow_InterstitialCallback;
 import com.library.ads.code.admanager.InterAdManager;
-import com.library.ads.code.admanager_livedata_reloadImprove.InterAdManager_preloadLiveData;
+import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData;
 import com.slideshow.maker.adaper.FilterAdapter;
 import com.slideshow.maker.adaper.FrameAdapter;
 import com.slideshow.maker.analyze.AnalyticsHelper;

@@ -23,7 +23,7 @@ import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
 import com.library.ads.code.admanager.AdData;
 import com.library.ads.code.admanager.AdLoad_NativeCallback;
 import com.library.ads.code.admanager.NativeAdManager;
-import com.library.ads.code.admanager_livedata_reloadImprove.NativeAdManager_preloadLiveData;
+import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData;
 import com.slideshow.maker.Activitie.MovieActivity;
 import com.slideshow.maker.Activitie.ResultActivity;
 import com.slideshow.maker.analyze.AnalyticsHelper;
@@ -108,7 +108,7 @@ public class PhotoDiscardDialogV2 extends Dialog {
 
 
 
-        },3,2000);
+        });
         prewedding_addControls();
         prewedding_addEvents();
     }

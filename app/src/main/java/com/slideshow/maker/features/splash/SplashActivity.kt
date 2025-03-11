@@ -44,10 +44,10 @@ import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.AdLoad_RewardCallback
 import com.library.ads.code.admanager.AdLoad_RewardInterCallback
 import com.library.ads.code.admanager.BannerAdManager
-import com.library.ads.code.admanager_livedata_reloadImprove.InterAdManager_preloadLiveData
-import com.library.ads.code.admanager_livedata_reloadImprove.NativeAdManager_preloadLiveData
-import com.library.ads.code.admanager_livedata_reloadImprove.RewardNormalManager_preloadLiveData
-import com.library.ads.code.admanager_livedata_reloadImprove.RewardAdManager_preloadLiveData
+import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData
+import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData
+import com.library.ads.code.admanager_v1_9.RewardNormalAdManager_preloadLiveData
+import com.library.ads.code.admanager_v1_9.RewardAdManager_preloadLiveData
 import com.slideshow.maker.AudienceNetworkInitializeHelper
 import com.slideshow.maker.VideoMakerApp
 import com.slideshow.maker.ads.AdMobManage
@@ -400,7 +400,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
 
                 }
 
-                RewardNormalManager_preloadLiveData.preloadAd(
+                RewardNormalAdManager_preloadLiveData.preloadAd(
                     this,
                     rewaAds,
                     object : AdLoad_RewardCallback {
@@ -435,8 +435,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                             analyticsHelper.logAdRequested(logger)
                         }
 
-                    },
-                    10
+                    }
                 )
 //
                 InterAdManager_preloadLiveData.preloadAd(
@@ -521,9 +520,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                         }
 
 
-                    },
-                    3,
-                    2000
+                    }
                 )
 
             }

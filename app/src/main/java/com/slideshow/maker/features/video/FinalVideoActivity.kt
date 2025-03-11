@@ -21,7 +21,7 @@ import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.library.ads.code.admanager.AdData
 import com.library.ads.code.admanager.AdShow_RewardCallback
-import com.library.ads.code.admanager_livedata_reloadImprove.RewardNormalManager_preloadLiveData
+import com.library.ads.code.admanager_v1_9.RewardNormalAdManager_preloadLiveData
 import com.slideshow.maker.ads.reward.RewardManage
 import com.slideshow.maker.analyze.AnalyticsHelper
 import com.slideshow.maker.base.BaseActivity
@@ -140,7 +140,7 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
     }
     @SuppressLint("CheckResult")
     private fun downloadVideo(){
-        RewardNormalManager_preloadLiveData.showPreloadedAd(this,getString(R.string.save_video_reward_final),object:AdShow_RewardCallback{
+        RewardNormalAdManager_preloadLiveData.showPreloadedAd(this,getString(R.string.save_video_reward_final),object:AdShow_RewardCallback{
             override fun onAdClicked(adId: String, logClick: AdData.LogAdClick) {
                 analyticsHelper.logAdClick(logClick)
             }

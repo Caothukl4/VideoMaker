@@ -25,7 +25,7 @@ import com.library.ads.code.admanager.AdData;
 import com.library.ads.code.admanager.AdLoad_InterstitialCallback;
 import com.library.ads.code.admanager.AdShow_InterstitialCallback;
 import com.library.ads.code.admanager.InterAdManager;
-import com.library.ads.code.admanager_livedata_reloadImprove.InterAdManager_preloadLiveData;
+import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData;
 import com.slideshow.maker.analyze.AnalyticsHelper;
 import com.slideshow.video.PhotoMovieFactory;
 import com.triple.photo.video.maker.R;
@@ -124,7 +124,7 @@ public class TransferFragment extends Fragment {
                     public void onAdShowed(@NonNull String s) {
 
                     }
-                },false
+                },true
         );
 //        new InterAdManager(getActivity(), adIds, new AdLoad_InterstitialCallback() {
 //            @Override
