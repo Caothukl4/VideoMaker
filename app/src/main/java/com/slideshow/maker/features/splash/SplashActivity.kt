@@ -141,30 +141,29 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
         AdMobManage.getInstance().onDestroy()
         requestPermission()
         AudienceNetworkInitializeHelper.initialize(applicationContext, BuildConfig.DEBUG)
+        val configSettings = FirebaseRemoteConfigSettings.Builder()
+            .setMinimumFetchIntervalInSeconds(0) // Fetch mỗi lần mở app
+            .build()
+        remoteConfig.setConfigSettingsAsync(configSettings)
+        remoteConfig.fetchAndActivate().addOnCompleteListener { task ->
+            if (task.isSuccessful) {
+                Log.d("RemoteIntro", "Success");
+                AppConfig.countdownTime = remoteConfig.getLong("countdown_btn")
+
+            } else {
+                Log.d("RemoteIntro", "Fail1");
+
+            }
+        }.addOnFailureListener { exception ->
+            Log.d("RemoteIntro", "Fail2");
+
+        }
         FbRemoteConfig_v2.requestRemoteConfig {
             AppOpenController.getInstance().init(VideoMakerApp.getInstance())
             AppOpenController.getInstance().SetAdsListener { gotoMain() }
             AppOpenController.getInstance().fetchAdWithId(
                 "ca-app-pub-9407055650066012/4412421719",
             )
-            val configSettings = FirebaseRemoteConfigSettings.Builder()
-                .setMinimumFetchIntervalInSeconds(0) // Fetch mỗi lần mở app
-                .build()
-            remoteConfig.setConfigSettingsAsync(configSettings)
-            remoteConfig.fetchAndActivate().addOnCompleteListener { task ->
-                if (task.isSuccessful) {
-                    Log.d("RemoteIntro", "Success");
-                    AppConfig.countdownTime = remoteConfig.getLong("countdown_btn")
-
-                } else {
-                    Log.d("RemoteIntro", "Fail1");
-
-                }
-            }.addOnFailureListener { exception ->
-                Log.d("RemoteIntro", "Fail2");
-
-            }
-
             this@SplashActivity.runOnUiThread {
                 AppOpenController.getInstance().init(VideoMakerApp.getInstance())
                 if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.SPLASHBANNER).isOn) {
