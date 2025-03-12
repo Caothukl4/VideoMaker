@@ -239,8 +239,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                         if (findKeyConfig(getString(R.string.key_ads_native_language))) {
                             nativeads.add(getString(R.string.key_ads_native_language))
                         }
-
-
                     }
                     if (find_remoteConfig_ad(AdConfig.NATIVELANGUAGE_SELECT).isOn) {
 
@@ -294,11 +292,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                 if (find_remoteConfig_ad(AdConfig.VIDEO_EDIT_BANNER).isOn) {
                     if (findKeyConfig(getString(R.string.video_edit_banner))) {
                         bannerAds.add(getString(R.string.video_edit_banner))
-                    }
-                }
-                if (find_remoteConfig_ad(AdConfig.APP_RESUME_APP_OPEN).isOn) {
-                    if (findKeyConfig(getString(R.string.app_resume_app_open))) {
-                        nativeads.add(getString(R.string.app_resume_app_open))
                     }
                 }
                 if (find_remoteConfig_ad(AdConfig.SAMPLE_VIDEO_NATIVE).isOn) {
@@ -402,7 +395,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                             logAdClosed: AdData.LogAdLoadFailure
                         ) {
                             analyticsHelper.logAdLoadFailure(logAdClosed)
-                            Log.d("Splash", "Reward failed")
+                            Log.d("Spa", "Reward failed")
                         }
 
                         override fun onAdLoaded(
@@ -411,7 +404,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                             logSuccess: AdData.LogAdLoaded
                         ) {
                             analyticsHelper.logAdLoaded(logSuccess)
-                            Log.d("Splash", adId)
+                            Log.d("SplashActivity","RewardId:"+ adId)
                         }
 
                         override fun onPaidEvent(
@@ -448,6 +441,8 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                             logSuccess: AdData.LogAdLoaded
                         ) {
                             analyticsHelper.logAdLoaded(logSuccess)
+                            Log.d("SplashActivity","Inter:"+ id)
+
                         }
 
                         override fun onPaidEvent(
@@ -493,7 +488,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                             logSuccess: AdData.LogAdLoaded
                         ) {
                             analyticsHelper.logAdLoaded(logSuccess)
-                            Log.d("isIntro",adId)
+                            Log.d("SplashActivity","NativeID:"+ adId)
                         }
 
                         override fun onPaidEvent(
