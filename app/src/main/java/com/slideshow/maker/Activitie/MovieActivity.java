@@ -1043,9 +1043,9 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 config_ad.getTextCTAColor()
         );
         adRequestTime = SystemClock.elapsedRealtime();
-//        analyticsHelper.logAdRequested(AdsId, "native");
+
         NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(this, adContainerf,
-                NativeAdManager.NativeAdType.MEDIUM_CTA_RIGHT, config, AdsId, new AdLoad_NativeCallback() {
+                config_ad.getLayoutTemplate(), config, AdsId, new AdLoad_NativeCallback() {
                     @Override
                     public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
                         analyticsHelper.logAdRequested(logAdRequested);

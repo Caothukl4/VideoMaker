@@ -67,9 +67,8 @@ public class PhotoDiscardDialogV2 extends Dialog {
         NativeAdManager.NativeAdProperties config = new NativeAdManager.NativeAdProperties(config_ad.getCtaColor(),
                 config_ad.getBackGroundColor(), config_ad.getTextContentColor(), config_ad.getTextCTAColor());
         adRequestTime = SystemClock.elapsedRealtime();
-//        analyticsHelper.logAdRequested(getContext().getString(R.string.AM_Popup_Saving_Process_native), "native");
         NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getContext(), adContainer,
-                NativeAdManager.NativeAdType.MEDIUM_CTA_RIGHT, config, getContext().getString(R.string.pop_up_discard), new AdLoad_NativeCallback() {
+                config_ad.getLayoutTemplate(), config, getContext().getString(R.string.pop_up_discard), new AdLoad_NativeCallback() {
             @Override
             public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
                 analyticsHelper.logAdRequested(logAdRequested);

@@ -74,7 +74,7 @@ class DetailSampleVideoActivity :
 //            analyticsHelper.logAdRequested(getString(R.string.AM_Studio_Detail_Sample_Video_Native), "native");
         }
         NativeAdManager_preloadLiveData.showPreloadedAd(
-            applicationContext,binding.bannerAds,NativeAdManager.NativeAdType.MEDIUM_CTA_RIGHT
+            applicationContext,binding.bannerAds,  config_ad.getLayoutTemplate()
             ,config,getString(R.string.AM_Studio_Detail_Sample_Video_Native),object :AdLoad_NativeCallback{
                 override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
                 }

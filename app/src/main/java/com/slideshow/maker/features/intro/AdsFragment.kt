@@ -48,7 +48,6 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                             adconfig.textCTAColor
                         )
                     adRequestTime = SystemClock.elapsedRealtime();
-//                    analyticsHelper.logAdRequested(getString(R.string.key_ads_native_onboard_1_1), "native")
                     NativeAdManager_preloadLiveData.showPreloadedAd(
                         requireContext(),
                         binding.bannerAds,
