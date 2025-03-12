@@ -278,6 +278,7 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
     }
     private fun gotoMain() {
         StorageLocal.put(IntroActivity::class.java.simpleName, true)
+        StorageLocal.put("Key", true)
         val locate = StorageLocal.get<String>("countryLocate")
 //        if (FbRemoteConfig_v2.IsV1ListCountry.contains(locate.lowercase())) {
 //            openActivity(

@@ -16,12 +16,23 @@ import android.widget.Toast
 import androidx.core.content.FileProvider
 import androidx.lifecycle.ViewModelProvider
 import com.google.android.gms.ads.AdError
+import com.google.android.gms.ads.AdValue
+import com.google.android.gms.ads.LoadAdError
+import com.google.android.gms.ads.ResponseInfo
 import com.google.android.gms.ads.rewarded.RewardItem
+import com.google.android.gms.ads.rewarded.RewardedAd
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.library.ads.code.admanager.AdData
+import com.library.ads.code.admanager.AdData.LogAdLoadFailure
+import com.library.ads.code.admanager.AdData.LogAdLoaded
+import com.library.ads.code.admanager.AdData.LogAdRequested
+import com.library.ads.code.admanager.AdData.LogAdRevenue
+import com.library.ads.code.admanager.AdData.LogBiddingAuction
+import com.library.ads.code.admanager.AdLoad_RewardCallback
 import com.library.ads.code.admanager.AdShow_RewardCallback
 import com.library.ads.code.admanager_v1_9.RewardNormalAdManager_preloadLiveData
+import com.library.ads.code.admanager_v1_9.RewardNormalAdManager_preloadLiveData.preloadAd
 import com.slideshow.maker.ads.reward.RewardManage
 import com.slideshow.maker.analyze.AnalyticsHelper
 import com.slideshow.maker.base.BaseActivity
@@ -53,8 +64,8 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
     }
 
     override fun initListener() {
-        analyticsHelper=AnalyticsHelper.getInstance(this)
-        analyticsHelper.logScreenView("Final Video","FinalVideoActivity")
+        analyticsHelper = AnalyticsHelper.getInstance(this)
+        analyticsHelper.logScreenView("Final Video", "FinalVideoActivity")
         binding.back.setOnClickListener {
             val photoDiscardDialog =
                 PhotoDiscardDialogV2(this)
@@ -70,7 +81,7 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
             downloadVideo()
         }
 
-        binding.delFinalVid.setOnClickListener{
+        binding.delFinalVid.setOnClickListener {
             val dialog = Dialog(this, R.style.AppDialogTheme)
             dialog.setContentView(R.layout.dialog_delete_project)
             dialog.show()
@@ -84,13 +95,16 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
             confirmBtn.setOnClickListener {
                 dialog.dismiss()
                 projectViewModel = ViewModelProvider(this).get(MyProjectViewModel::class.java)
-            projectViewModel = MyProjectViewModel()
-            video?.let { it1 ->
-                projectViewModel.deleteProject(it1){
-                    val intent = Intent(this, MyProjectActivity::class.java)
-                    intent.putExtra("videoDeleted", true) // Optional: Indicate that a video was deleted
-                    startActivity(intent)
-                    finish()
+                projectViewModel = MyProjectViewModel()
+                video?.let { it1 ->
+                    projectViewModel.deleteProject(it1) {
+                        val intent = Intent(this, MyProjectActivity::class.java)
+                        intent.putExtra(
+                            "videoDeleted",
+                            true
+                        ) // Optional: Indicate that a video was deleted
+                        startActivity(intent)
+                        finish()
 
 
 //                viewModel.deleteProject(){
@@ -99,7 +113,9 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
 //                    startActivity(intent)
 //                    finish()
 //                }
-                }}}
+                    }
+                }
+            }
 //            projectViewModel = ViewModelProvider(this).get(MyProjectViewModel::class.java)
 //            projectViewModel = MyProjectViewModel()
 //            video?.let { it1 ->
@@ -110,11 +126,11 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
 //                    finish()
 //                }
 //            }
-            }}
+        }
+    }
 
 
-
-    private fun initToLoad(){
+    private fun initToLoad() {
         val loadingDialogApp = LoadingDialogApp()
         loadingDialogApp.show(supportFragmentManager, LoadingDialogApp::class.java.name)
         Thread.sleep(300L)
@@ -124,7 +140,11 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
                 "Download video successfully"
             )
             runOnUiThread {
-                Toast.makeText(applicationContext, "Download video successfully", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    applicationContext,
+                    "Download video successfully",
+                    Toast.LENGTH_SHORT
+                ).show()
                 loadingDialogApp.dismissAllowingStateLoss()
             }
 
@@ -133,79 +153,60 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
                 "Download video error" + error.message
             )
             runOnUiThread {
-                Toast.makeText(applicationContext, "Download video error", Toast.LENGTH_SHORT).show()
+                Toast.makeText(applicationContext, "Download video error", Toast.LENGTH_SHORT)
+                    .show()
                 loadingDialogApp.dismissAllowingStateLoss()
             }
         })
     }
+
     @SuppressLint("CheckResult")
-    private fun downloadVideo(){
+    private fun downloadVideo() {
+        RewardNormalAdManager_preloadLiveData.showPreloadedAd(
+            this,
+            getString(R.string.save_video_reward_final),
+            object : AdShow_RewardCallback {
+                override fun onAdClicked(adId: String, logClick: AdData.LogAdClick) {
+                    analyticsHelper.logAdClick(logClick)
+                }
 
-        RewardNormalAdManager_preloadLiveData.showPreloadedAd(this,getString(R.string.save_video_reward_final),object:AdShow_RewardCallback{
-            override fun onAdClicked(adId: String, logClick: AdData.LogAdClick) {
-                analyticsHelper.logAdClick(logClick)
-            }
+                override fun onAdDismissed(adId: String, logDissmiss: AdData.LogAdClosed) {
+                    analyticsHelper.logAdClosed(logDissmiss)
+                    initToLoad()
+                }
 
-            override fun onAdDismissed(adId: String, logDissmiss: AdData.LogAdClosed) {
-                analyticsHelper.logAdClosed(logDissmiss)
-                initToLoad()
-            }
+                override fun onAdFailedToShow(
+                    adId: String,
+                    adError: AdError,
+                    logFailedToShow: AdData.LogAdShowFailure
 
-            override fun onAdFailedToShow(
-                adId: String,
-                adError: AdError,
-                logFailedToShow: AdData.LogAdShowFailure
+                ) {
+                    analyticsHelper.logAdShowFailure(logFailedToShow)
+                     Log.d("RewardActivity", "onAdFailedToShow")
+                    initToLoad()
+                }
 
-            ) {
-               analyticsHelper.logAdShowFailure(logFailedToShow)
-                Log.d("RewardActivity", "onAdFailedToShow")
-                initToLoad()
-            }
+                override fun onAdImpression(
+                    adId: String,
+                    logBiddingAuction: AdData.LogBidderPerformance,
+                    logAdImpression: AdData.LogAdImpression
+                ) {
+                    analyticsHelper.logAdImpression(logAdImpression)
+                }
 
-            override fun onAdImpression(
-                adId: String,
-                logBiddingAuction: AdData.LogBidderPerformance,
-                logAdImpression: AdData.LogAdImpression
-            ) {
-                analyticsHelper.logAdImpression(logAdImpression)
-            }
+                override fun onAdShowed(adId: String) {
+                    Log.d("Final", "Movie")
+                }
 
-            override fun onAdShowed(adId: String) {
-
-            }
-
-            override fun onUserEarnedReward(
-                rewardItem: RewardItem,
-                logUserEarned: AdData.LogRewardEarned
-            ) {
-               analyticsHelper.logRewardEarned(logUserEarned)
-            }
-        },true)
-//        RewardManage.getInstance().showVideoAdsRewarded(this) {
-//            val loadingDialogApp = LoadingDialogApp()
-//            loadingDialogApp.show(supportFragmentManager, LoadingDialogApp::class.java.name)
-//            Thread.sleep(300L)
-//            val file = video?.pathVideo?.let { path -> File(path) }
-//            moveFile(file).subscribe({ _: Boolean ->
-//                println(
-//                    "Download video successfully"
-//                )
-//                runOnUiThread {
-//                    Toast.makeText(this, "Download video successfully", Toast.LENGTH_SHORT)
-//                        .show()
-//                    loadingDialogApp.dismissAllowingStateLoss()
-//                }
-//
-//            }, { error: Throwable ->
-//                System.err.println(
-//                    "Download video error" + error.message
-//                )
-//                runOnUiThread {
-//                    Toast.makeText(this, "Download video error", Toast.LENGTH_SHORT).show()
-//                    loadingDialogApp.dismissAllowingStateLoss()
-//                }
-//            })
-//        }
+                override fun onUserEarnedReward(
+                    rewardItem: RewardItem,
+                    logUserEarned: AdData.LogRewardEarned
+                ) {
+                    analyticsHelper.logRewardEarned(logUserEarned)
+                }
+            },
+            true
+        )
     }
 
     private fun moveFile(sourceFile: File?): Observable<Boolean> {
@@ -323,7 +324,7 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
 
                         // Cập nhật tổng thời gian video phan nay duoc them vao de cap nhap tong so thoi gian
                         binding.textAllDuration.text = String.format(
-                            "/"+"%02d:%02d",
+                            "/" + "%02d:%02d",
                             TimeUnit.MILLISECONDS.toMinutes(binding.videoView.duration.toLong()),
                             TimeUnit.MILLISECONDS.toSeconds(binding.videoView.duration.toLong()) - TimeUnit.MINUTES.toSeconds(
                                 TimeUnit.MILLISECONDS.toMinutes(binding.videoView.duration.toLong())
@@ -371,21 +372,25 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
                 if (file.exists()) {
                     // Lấy URI an toàn từ FileProvider
                     val uri: Uri =
-                        FileProvider.getUriForFile(applicationContext, "${applicationContext.packageName}.fileprovider", file)
+                        FileProvider.getUriForFile(
+                            applicationContext,
+                            "${applicationContext.packageName}.fileprovider",
+                            file
+                        )
                     type = "video/*" // Hoặc sử dụng "video/mp4" nếu biết chính xác định dạng
                     putExtra(Intent.EXTRA_SUBJECT, video?.nameVideo ?: "Sharing Video")
                     putExtra(Intent.EXTRA_TITLE, str2)
-                    putExtra(Intent.EXTRA_STREAM,uri)
+                    putExtra(Intent.EXTRA_STREAM, uri)
                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION) // Thêm quyền đọc
                 }
             }
 
             startActivity(Intent.createChooser(intent, getString(R.string.share_this)))
         } else {
-            Toast.makeText(this, "Invalid video path", Toast.LENGTH_SHORT).show() // Thông báo nếu đường dẫn không hợp lệ
+            Toast.makeText(this, "Invalid video path", Toast.LENGTH_SHORT)
+                .show() // Thông báo nếu đường dẫn không hợp lệ
         }
     }
-
 
 
     @SuppressLint("MissingSuperCall")
