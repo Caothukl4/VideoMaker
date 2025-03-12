@@ -42,12 +42,10 @@ import com.library.ads.code.admanager.AdLoad_BannerCallback
 import com.library.ads.code.admanager.AdLoad_InterstitialCallback
 import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.AdLoad_RewardCallback
-import com.library.ads.code.admanager.AdLoad_RewardInterCallback
 import com.library.ads.code.admanager.BannerAdManager
 import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData
 import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData
 import com.library.ads.code.admanager_v1_9.RewardNormalAdManager_preloadLiveData
-import com.library.ads.code.admanager_v1_9.RewardAdManager_preloadLiveData
 import com.slideshow.maker.AudienceNetworkInitializeHelper
 import com.slideshow.maker.VideoMakerApp
 import com.slideshow.maker.ads.AdMobManage
@@ -376,7 +374,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                     }
                     if (find_remoteConfig_ad(AdConfig.SAVE_VIDEO_REWARD_FINAL).isOn) {
                         if (findKeyConfig(getString(R.string.save_video_reward_final))) {
-                            nativeads.add(getString(R.string.save_video_reward_final))
+                            rewaAds.add(getString(R.string.save_video_reward_final))
                         }
                     }
 
@@ -412,6 +410,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                             logAdClosed: AdData.LogAdLoadFailure
                         ) {
                             analyticsHelper.logAdLoadFailure(logAdClosed)
+                            Log.d("Splash","Reward failed")
                         }
 
                         override fun onAdLoaded(

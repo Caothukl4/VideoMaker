@@ -116,47 +116,43 @@ public class LoadingDialogAppV2 extends Dialog {
     }
 
     public static void preLoad(Activity activity) {
-//        NativeAdManager_preloadLiveData.INSTANCE.preloadAd(activity,adUnitIdsPree , new AdLoad_NativeCallback() {
-//            @Override
-//            public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-//
-//            }
-//
-//            @Override
-//            public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
-//
-//
-//            }
-//
-//            @Override
-//            public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-//
-//
-//            }
-//
-//            @Override
-//            public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-//
-//
-//            }
-//
-//            @Override
-//            public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-//
-//
-//            }
-//
-//            @Override
-//            public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-//
-//            }
-//
-//
-//
-//
-//
-//
-//        },10,2000);
+        NativeAdManager_preloadLiveData.INSTANCE.preloadAd(activity,adUnitIdsPree , new AdLoad_NativeCallback() {
+            @Override
+            public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
+
+            }
+
+            @Override
+            public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
+
+
+            }
+
+            @Override
+            public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+
+
+            }
+
+            @Override
+            public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
+
+
+            }
+
+            @Override
+            public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
+
+
+            }
+
+            @Override
+            public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+
+            }
+
+
+        });
     }
 
     public void runProgress(Runnable onComplete) {

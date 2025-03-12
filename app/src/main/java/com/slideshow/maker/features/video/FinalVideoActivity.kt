@@ -140,6 +140,7 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
     }
     @SuppressLint("CheckResult")
     private fun downloadVideo(){
+
         RewardNormalAdManager_preloadLiveData.showPreloadedAd(this,getString(R.string.save_video_reward_final),object:AdShow_RewardCallback{
             override fun onAdClicked(adId: String, logClick: AdData.LogAdClick) {
                 analyticsHelper.logAdClick(logClick)
@@ -157,7 +158,7 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
 
             ) {
                analyticsHelper.logAdShowFailure(logFailedToShow)
-                Log.d("Reward3", "onAdFailedToShow")
+                Log.d("RewardActivity", "onAdFailedToShow")
                 initToLoad()
             }
 
@@ -179,7 +180,7 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
             ) {
                analyticsHelper.logRewardEarned(logUserEarned)
             }
-        })
+        },true)
 //        RewardManage.getInstance().showVideoAdsRewarded(this) {
 //            val loadingDialogApp = LoadingDialogApp()
 //            loadingDialogApp.show(supportFragmentManager, LoadingDialogApp::class.java.name)

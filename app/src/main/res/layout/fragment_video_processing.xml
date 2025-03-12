@@ -86,7 +86,7 @@
               />
             <FrameLayout
                 android:layout_width="wrap_content"
-                android:layout_height="@dimen/_160sdp">
+                android:layout_height="wrap_content">
             <FrameLayout
                 android:id="@+id/bannerAdsProcess"
                 android:layout_width="match_parent"

@@ -62,7 +62,6 @@
             <FrameLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content">
-
                 <FrameLayout
                     android:id="@+id/bannerAdsExit"
                     android:layout_width="match_parent"
@@ -71,7 +70,6 @@
                     android:layout_marginRight="2dp"
                     android:layout_marginBottom="2dp"
                     android:layout_marginLeft="2dp"
-
                     />
             </FrameLayout>
         </LinearLayout>
