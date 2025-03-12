@@ -32,8 +32,8 @@ android {
         applicationId "com.fotoapps.videoeditor.videomaker.slideshow.shortvideo"
         minSdk 24
         targetSdk 34
-        versionCode 12
-        versionName "1.1.6"
+        versionCode 15
+        versionName "1.1.1"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {

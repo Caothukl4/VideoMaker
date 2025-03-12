@@ -72,7 +72,6 @@ public class LoadingDialogAppV2 extends Dialog {
 
         NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getContext(), adContainer,
                 NativeAdManager.NativeAdType.MEDIUM_CTA_RIGHT, config, getContext().getString(R.string.pop_up_loading), new AdLoad_NativeCallback() {
-
                     @Override
                     public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
                         analyticsHelper.logAdRequested(logAdRequested);
