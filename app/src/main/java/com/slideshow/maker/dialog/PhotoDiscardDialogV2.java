@@ -44,7 +44,6 @@ public class PhotoDiscardDialogV2 extends Dialog {
     List<String> adUnitIdsPre = new ArrayList<>();
     AnalyticsHelper analyticsHelper;
     private long  adRequestTime = 0;
-   public static List<String> adUnitIdsPree = Arrays.asList("ca-app-pub-9407055650066012/4768863528");
     private static final MutableLiveData<Boolean> events = new MutableLiveData<>();
     public static LiveData<Boolean> getEvent(){
         return events;
@@ -67,88 +66,51 @@ public class PhotoDiscardDialogV2 extends Dialog {
         NativeAdManager.NativeAdProperties config = new NativeAdManager.NativeAdProperties(config_ad.getCtaColor(),
                 config_ad.getBackGroundColor(), config_ad.getTextContentColor(), config_ad.getTextCTAColor());
         adRequestTime = SystemClock.elapsedRealtime();
-        NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getContext(), adContainer,
+        if(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.POP_UP_DISCARD).isOn())
+        { NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getContext(), adContainer,
                 config_ad.getLayoutTemplate(), config, getContext().getString(R.string.pop_up_discard), new AdLoad_NativeCallback() {
-            @Override
-            public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-                analyticsHelper.logAdRequested(logAdRequested);
-            }
+                    @Override
+                    public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
+                        analyticsHelper.logAdRequested(logAdRequested);
+                    }
 
-            @Override
-            public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
-                analyticsHelper.logAdImpression(logAdImpression);
+                    @Override
+                    public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
+                        analyticsHelper.logAdImpression(logAdImpression);
 
-            }
+                    }
 
-            @Override
-            public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                analyticsHelper.logAdRevenue(logAdRevenue);
+                    @Override
+                    public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+                        analyticsHelper.logAdRevenue(logAdRevenue);
 
-            }
+                    }
 
-            @Override
-            public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-                long loadTime = SystemClock.elapsedRealtime() - adRequestTime;
-                analyticsHelper.logAdLoaded(logAdLoaded);
+                    @Override
+                    public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
+                        long loadTime = SystemClock.elapsedRealtime() - adRequestTime;
+                        analyticsHelper.logAdLoaded(logAdLoaded);
 
 //                analyticsHelper.logAdLoaded(s,"Native",loadTime,true);
-            }
+                    }
 
-            @Override
-            public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-                analyticsHelper.logAdLoadFailure(logAdLoadFailure);
+                    @Override
+                    public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
+                        analyticsHelper.logAdLoadFailure(logAdLoadFailure);
 
-            }
+                    }
 
-            @Override
-            public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                analyticsHelper.logAdClick(logAdClick);
-            }
+                    @Override
+                    public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+                        analyticsHelper.logAdClick(logAdClick);
+                    }
 
 
 
-        });
+                });}
+
         prewedding_addControls();
         prewedding_addEvents();
-    }
-    public static void preLoad(Activity activity) {
-//        NativeAdManager_preloadLiveData.INSTANCE.preloadAd(activity,adUnitIdsPree , new AdLoad_NativeCallback() {
-//            @Override
-//            public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-//
-//            }
-//
-//            @Override
-//            public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
-//
-//
-//            }
-//
-//            @Override
-//            public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-//
-//
-//            }
-//
-//            @Override
-//            public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-//
-//            }
-//
-//            @Override
-//            public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-//
-//
-//            }
-//
-//            @Override
-//            public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-//
-//            }
-//
-//
-//
-//        });
     }
 
 
@@ -156,11 +118,9 @@ public class PhotoDiscardDialogV2 extends Dialog {
         this.prewedding_tvDiscard.setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {
                 if(PhotoDiscardDialogV2.this.prewedding_context instanceof ImagePickerActivity){
-//                    FirebaseLogAnalyze.logEvent(getContext(), Contants.MEDIA,Contants.KEY_MEDIA_POP_UP_DISCARD);
                     analyticsHelper.logButtonClick("Button Discard",Contants.KEY_MEDIA_POP_UP_DISCARD,Contants.MEDIA);
                 }
                 PhotoDiscardDialogV2.this.dismiss();
-//                PhotoDiscardDialogV2.this.prewedding_context.onBackPressed();
                 PhotoDiscardDialogV2.this.prewedding_context.finish();
                 events.setValue(true);
                 if (PhotoDiscardDialogV2.this.prewedding_context instanceof MovieActivity) {
@@ -181,8 +141,6 @@ public class PhotoDiscardDialogV2 extends Dialog {
             public void onClick(View view) {
                 if(PhotoDiscardDialogV2.this.prewedding_context instanceof ImagePickerActivity){
                     analyticsHelper.logButtonClick("Button Discard",Contants.KEY_MEDIA_POP_UP_STAY,Contants.MEDIA);
-
-//                    FirebaseLogAnalyze.logEvent(getContext(), Contants.MEDIA,Contants.KEY_MEDIA_POP_UP_STAY);
                 }
                 PhotoDiscardDialogV2.this.dismiss();
             }

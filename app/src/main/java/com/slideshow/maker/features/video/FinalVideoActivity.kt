@@ -60,7 +60,7 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
     private lateinit var analyticsHelper: AnalyticsHelper;
     private lateinit var projectViewModel: MyProjectViewModel
     override fun initData() {
-        PhotoDiscardDialogV2.preLoad(this)
+
     }
 
     override fun initListener() {
@@ -162,6 +162,7 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
 
     @SuppressLint("CheckResult")
     private fun downloadVideo() {
+
         RewardNormalAdManager_preloadLiveData.showPreloadedAd(
             this,
             getString(R.string.save_video_reward_final),

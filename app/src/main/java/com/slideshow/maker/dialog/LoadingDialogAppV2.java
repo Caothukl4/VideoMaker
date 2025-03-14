@@ -36,14 +36,12 @@ public class LoadingDialogAppV2 extends Dialog {
     private boolean hasRun = false;
     Activity prewedding_context;
     List<String> adUnitIdsPre = new ArrayList<>();
-   public static List<String> adUnitIdsPree = Arrays.asList("ca-app-pub-9407055650066012/1159925039");
     private static final MutableLiveData<Boolean> events = new MutableLiveData<>();
 
     public static LiveData<Boolean> getEvent() {
         return events;
     }
     AnalyticsHelper analyticsHelper;
-    private long  adRequestTime = 0;
     private int dpToPx(int dp) {
         return (int) (dp * getContext().getResources().getDisplayMetrics().density);
     }
@@ -67,98 +65,50 @@ public class LoadingDialogAppV2 extends Dialog {
                 config_ad.getTextContentColor(),
                 config_ad.getTextCTAColor()
         );
-        adRequestTime = SystemClock.elapsedRealtime();
-//        analyticsHelper.logAdRequested(getContext().getString(R.string.AM_Popup_Saving_Process_native), "native");
+        if(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.POP_UP_LOADING).isOn())
+        {
+            NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getContext(), adContainer,
+                    config_ad.getLayoutTemplate(), config, getContext().getString(R.string.pop_up_loading), new AdLoad_NativeCallback() {
+                        @Override
+                        public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
+                            analyticsHelper.logAdRequested(logAdRequested);
+                        }
 
-        NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getContext(), adContainer,
-                config_ad.getLayoutTemplate(), config, getContext().getString(R.string.pop_up_loading), new AdLoad_NativeCallback() {
-                    @Override
-                    public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-                        analyticsHelper.logAdRequested(logAdRequested);
-                    }
+                        @Override
+                        public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
+                            analyticsHelper.logAdImpression(logAdImpression);
+                        }
 
-                    @Override
-                    public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
-                        analyticsHelper.logAdImpression(logAdImpression);
-                    }
+                        @Override
+                        public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+                            analyticsHelper.logAdRevenue(logAdRevenue);
+                        }
+                        @Override
+                        public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
+                            analyticsHelper.logAdLoaded(logAdLoaded);
+                        }
 
-                    @Override
-                    public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                        analyticsHelper.logAdRevenue(logAdRevenue);
+                        @Override
+                        public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
+                            analyticsHelper.logAdLoadFailure(logAdLoadFailure);
+                        }
 
-                    }
-
-                    @Override
-                    public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-                        long loadTime = SystemClock.elapsedRealtime() - adRequestTime;
-                        analyticsHelper.logAdLoaded(logAdLoaded);
-
-//                        analyticsHelper.logAdLoaded(s,"Native",loadTime,true);
-                    }
-
-                    @Override
-                    public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-                        analyticsHelper.logAdLoadFailure(logAdLoadFailure);
-
-                    }
-
-                    @Override
-                    public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                        analyticsHelper.logAdClick(logAdClick);
-                    }
+                        @Override
+                        public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+                            analyticsHelper.logAdClick(logAdClick);
+                        }
 
 
-                });
+                    });
+        }
         runProgress(() -> {
             dismiss();
             onComplete.run();
         });
     }
-
-    public static void preLoad(Activity activity) {
-//        NativeAdManager_preloadLiveData.INSTANCE.preloadAd(activity,adUnitIdsPree , new AdLoad_NativeCallback() {
-//            @Override
-//            public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-//
-//            }
-//
-//            @Override
-//            public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
-//
-//
-//            }
-//
-//            @Override
-//            public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-//
-//
-//            }
-//
-//            @Override
-//            public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-//
-//
-//            }
-//
-//            @Override
-//            public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-//
-//
-//            }
-//
-//            @Override
-//            public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-//
-//            }
-//
-//
-//        });
-    }
-
     public void runProgress(Runnable onComplete) {
         ProgressBar progressBar = findViewById(R.id.loading_progress);
         Handler handler = new Handler(Looper.getMainLooper());
-
         new Thread(() -> {
             int progress = 0;
             while (progress <= 100) {
@@ -172,11 +122,6 @@ public class LoadingDialogAppV2 extends Dialog {
                 }
                 progress += 2;
             }
-//                if (!hasRun) {
-//                    hasRun = true;
-//                    onComplete.run();
-//                }
-
         }).start();
     }
 }

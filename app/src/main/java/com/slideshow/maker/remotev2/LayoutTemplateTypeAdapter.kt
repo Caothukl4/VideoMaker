@@ -19,6 +19,7 @@ class LayoutTemplateTypeAdapter :TypeAdapter<NativeAdManager.NativeAdType>() {
             "Medium_cta_bot" to NativeAdManager.NativeAdType.MEDIUM_CTA_BOT,
             "Medium_cta_right" to NativeAdManager.NativeAdType.MEDIUM_CTA_RIGHT,
             "Small_cta_right" to NativeAdManager.NativeAdType.SMALL_CTA_RIGHT,
+            "Small_cta_bot" to NativeAdManager.NativeAdType.SMALL_CTA_BOT,
             "Only_cta" to NativeAdManager.NativeAdType.ONLY_CTA,
         )
 

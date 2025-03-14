@@ -233,154 +233,94 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                 var interAds = mutableListOf<String>()
                 var rewaAds = mutableListOf<String>()
                 var bannerAds = mutableListOf<String>()
-                Log.d("isIntro",isIntro.toString())
+                Log.d("isIntro", isIntro.toString())
                 if (isIntro != true) {
                     if (find_remoteConfig_ad(AdConfig.NATIVELANGUAGE).isOn) {
-                        if (findKeyConfig(getString(R.string.key_ads_native_language))) {
-                            nativeads.add(getString(R.string.key_ads_native_language))
-                        }
+                        nativeads.add(getString(R.string.key_ads_native_language))
                     }
                     if (find_remoteConfig_ad(AdConfig.NATIVELANGUAGE_SELECT).isOn) {
-
-                        if (findKeyConfig(getString(R.string.key_ads_native_language_dup))) {
-                            nativeads.add(getString(R.string.key_ads_native_language_dup))
-                        }
-
+                        nativeads.add(getString(R.string.key_ads_native_language_dup))
                     }
                     if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_1).isOn) {
-                        if (findKeyConfig(getString(R.string.key_ads_native_onboard_1_1))) {
-                            nativeads.add(getString(R.string.key_ads_native_onboard_1_1))
-                        }
+                        nativeads.add(getString(R.string.key_ads_native_onboard_1_1))
                     }
                     if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_2).isOn) {
-
-
-                        if (findKeyConfig(getString(R.string.key_ads_native_onboard_2_1))) {
-                            nativeads.add(getString(R.string.key_ads_native_onboard_2_1))
-                        }
-
+                        nativeads.add(getString(R.string.key_ads_native_onboard_2_1))
                     }
                     if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_3).isOn) {
-                        if (findKeyConfig(getString(R.string.key_ads_native_onboard_3_1))) {
-                            nativeads.add(getString(R.string.key_ads_native_onboard_3_1))
-                        }
+                        nativeads.add(getString(R.string.key_ads_native_onboard_3_1))
                     }
                     if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_4).isOn) {
-                        if (findKeyConfig(getString(R.string.key_ads_native_onboard_4_1))) {
-                            nativeads.add(getString(R.string.key_ads_native_onboard_4_1))
-                        }
+                        nativeads.add(getString(R.string.key_ads_native_onboard_4_1))
                     }
                     if (find_remoteConfig_ad(AdConfig.FULL_SCREEN_ONBOARDING).isOn) {
                         AdsIntroUtils.instance.loadAll()
                     }
                 }
                 if (find_remoteConfig_ad(AdConfig.HOME_BANNER).isOn) {
-                    if (findKeyConfig(getString(R.string.key_ads_home_banner))) {
-                        bannerAds.add(getString(R.string.key_ads_home_banner))
-                    }
+
+                    bannerAds.add(getString(R.string.key_ads_home_banner))
                 }
                 if (find_remoteConfig_ad(AdConfig.STUIO_NATIVE).isOn) {
-                    if (findKeyConfig(getString(R.string.studio_native))) {
-                        nativeads.add(getString(R.string.studio_native))
-                    }
+                    nativeads.add(getString(R.string.studio_native))
+
                 }
                 if (find_remoteConfig_ad(AdConfig.IMAGE_EDIT_BANNER).isOn) {
-                    if (findKeyConfig(getString(R.string.image_edit_banner))) {
-                        bannerAds.add(getString(R.string.image_edit_banner))
-                    }
+                    bannerAds.add(getString(R.string.image_edit_banner))
                 }
                 if (find_remoteConfig_ad(AdConfig.VIDEO_EDIT_BANNER).isOn) {
-                    if (findKeyConfig(getString(R.string.video_edit_banner))) {
-                        bannerAds.add(getString(R.string.video_edit_banner))
-                    }
+                    bannerAds.add(getString(R.string.video_edit_banner))
                 }
                 if (find_remoteConfig_ad(AdConfig.SAMPLE_VIDEO_NATIVE).isOn) {
-                    if (findKeyConfig(getString(R.string.AM_Studio_Detail_Sample_Video_Native))) {
-                        nativeads.add(getString(R.string.AM_Studio_Detail_Sample_Video_Native))
-                    }
+                    nativeads.add(getString(R.string.AM_Studio_Detail_Sample_Video_Native))
                 }
                 if (find_remoteConfig_ad(AdConfig.SAVING_PROCESS_NATIVE).isOn) {
-                    if (findKeyConfig(getString(R.string.AM_Popup_Saving_Process_native))) {
-                        nativeads.add(getString(R.string.AM_Popup_Saving_Process_native))
-                    }
+                    nativeads.add(getString(R.string.AM_Popup_Saving_Process_native))
                 }
                 if (find_remoteConfig_ad(AdConfig.SAVE_NATIVE).isOn) {
-                    if (findKeyConfig(getString(R.string.AM_Popup_Save_native))) {
-                        nativeads.add(getString(R.string.AM_Popup_Save_native))
-                    }
+                    nativeads.add(getString(R.string.AM_Popup_Save_native))
                 }
                 if (find_remoteConfig_ad(AdConfig.FRAME_SELECTED_INTER).isOn) {
-                    if (findKeyConfig(getString(R.string.AM_frame_selected_inter))) {
-                        interAds.add(getString(R.string.AM_frame_selected_inter))
-                    }
+                    interAds.add(getString(R.string.AM_frame_selected_inter))
                 }
                 if (find_remoteConfig_ad(AdConfig.FILTER_SELECTED_INTER).isOn) {
-                    if (findKeyConfig(getString(R.string.AM_filter_selected_inter))) {
-                        interAds.add(getString(R.string.AM_filter_selected_inter))
-                    }
+                    interAds.add(getString(R.string.AM_filter_selected_inter))
                 }
                 if (find_remoteConfig_ad(AdConfig.EDIT_IMAGE_INTER).isOn) {
-                    if (findKeyConfig(getString(R.string.edit_image_inter))) {
-                        interAds.add(getString(R.string.edit_image_inter))
-                    }
+                    interAds.add(getString(R.string.edit_image_inter))
                 }
                 if (find_remoteConfig_ad(AdConfig.SELECT_IMAGE_INTER).isOn) {
-                    if (findKeyConfig(getString(R.string.selected_image_inter))) {
-                        interAds.add(getString(R.string.selected_image_inter))
-                    }
+                    interAds.add(getString(R.string.selected_image_inter))
                 }
                 if (find_remoteConfig_ad(AdConfig.CATEGORY_MUSIC_INTER).isOn) {
-                    if (findKeyConfig(getString(R.string.AM_category_music_inter))) {
-                        interAds.add(getString(R.string.AM_category_music_inter))
-                    }
+                    interAds.add(getString(R.string.AM_category_music_inter))
                 }
                 if (find_remoteConfig_ad(AdConfig.SAVE_VIDEO_REWARD).isOn) {
-                    if (findKeyConfig(getString(R.string.save_video_reward))) {
-                        rewaAds.add(getString(R.string.save_video_reward))
-                    }
+                    rewaAds.add(getString(R.string.save_video_reward))
                 }
                 if (find_remoteConfig_ad(AdConfig.TRANSITION_SELECTED_INTER).isOn) {
-                    if (findKeyConfig(getString(R.string.AM_transition_selected_inter))) {
-                        interAds.add(getString(R.string.AM_transition_selected_inter))
-                    }
+                    interAds.add(getString(R.string.AM_transition_selected_inter))
                 }
                 if (find_remoteConfig_ad(AdConfig.DEFAULT_MUSIC_NATIVE).isOn) {
-                    if (findKeyConfig(getString(R.string.AM_default_music_native))) {
-                        nativeads.add(getString(R.string.AM_default_music_native))
-                    }
+                    nativeads.add(getString(R.string.AM_default_music_native))
                 }
                 if (find_remoteConfig_ad(AdConfig.LIST_MUSIC_NATIVE).isOn) {
-                    if (findKeyConfig(getString(R.string.AM_list_music_native))) {
-                        nativeads.add(getString(R.string.AM_list_music_native))
-                    }
+                    nativeads.add(getString(R.string.AM_list_music_native))
                 }
                 if (find_remoteConfig_ad(AdConfig.POP_UP_HOORAY).isOn) {
-                    if (findKeyConfig(getString(R.string.pop_up_hooray))) {
-                        nativeads.add(getString(R.string.pop_up_hooray))
-                    }
+                    nativeads.add(getString(R.string.pop_up_hooray))
                 }
                 if (find_remoteConfig_ad(AdConfig.SAVE_VIDEO_REWARD_FINAL).isOn) {
-                    if (findKeyConfig(getString(R.string.save_video_reward_final))) {
-                        rewaAds.add(getString(R.string.save_video_reward_final))
-                    }
+                    rewaAds.add(getString(R.string.save_video_reward_final))
                 }
                 if (find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
-                    if (findKeyConfig(getString(R.string.AM_home_native_1))) {
-                        nativeads.add(getString(R.string.AM_home_native_1))
-                    }
-
+                    nativeads.add(getString(R.string.AM_home_native_1))
                 }
                 if (find_remoteConfig_ad(AdConfig.POP_UP_DISCARD).isOn) {
-                    if (findKeyConfig(getString(R.string.pop_up_discard))) {
-                        nativeads.add(getString(R.string.pop_up_discard))
-                    }
-
+                    nativeads.add(getString(R.string.pop_up_discard))
                 }
                 if (find_remoteConfig_ad(AdConfig.POP_UP_LOADING).isOn) {
-                    if (findKeyConfig(getString(R.string.pop_up_loading))) {
-                        nativeads.add(getString(R.string.pop_up_loading))
-                    }
-
+                    nativeads.add(getString(R.string.pop_up_loading))
                 }
 
                 RewardNormalAdManager_preloadLiveData.preloadAd(
@@ -404,7 +344,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                             logSuccess: AdData.LogAdLoaded
                         ) {
                             analyticsHelper.logAdLoaded(logSuccess)
-                            Log.d("SplashActivity","RewardId:"+ adId)
+                            Log.d("SplashActivity", "RewardId:" + adId)
                         }
 
                         override fun onPaidEvent(
@@ -441,7 +381,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                             logSuccess: AdData.LogAdLoaded
                         ) {
                             analyticsHelper.logAdLoaded(logSuccess)
-                            Log.d("SplashActivity","Inter:"+ id)
+                            Log.d("SplashActivity", "Inter:" + id)
 
                         }
 
@@ -488,7 +428,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                             logSuccess: AdData.LogAdLoaded
                         ) {
                             analyticsHelper.logAdLoaded(logSuccess)
-                            Log.d("SplashActivity","NativeID:"+ adId)
+                            Log.d("SplashActivity", "NativeID:" + adId)
                         }
 
                         override fun onPaidEvent(
@@ -539,7 +479,8 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
         //isIntro == true&&isIntrNew==true
         if (isIntro == true) {
             openActivity(
-                HomeActivityV2::class.java, true)
+                HomeActivityV2::class.java, true
+            )
         } else {
             openActivity(LanguageActivity::class.java, true)
         }

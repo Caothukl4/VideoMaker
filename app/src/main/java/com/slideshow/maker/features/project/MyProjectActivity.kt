@@ -119,7 +119,6 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
         initAdapter()
         analyticsHelper = AnalyticsHelper.getInstance(this)
         analyticsHelper.logScreenView("My Studio", "MyProjectActivity")
-        PhotoDiscardDialogV2.preLoad(this)
     }
 
     private fun initAdapter() {

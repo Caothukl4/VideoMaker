@@ -32,8 +32,8 @@ android {
         applicationId "com.fotoapps.videoeditor.videomaker.slideshow.shortvideo"
         minSdk 24
         targetSdk 34
-        versionCode 17
-        versionName "1.1.1"
+        versionCode 18
+        versionName "1.1.2"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -115,8 +115,6 @@ android {
         }
     }
 }
-
-
 dependencies {
     implementation(files("libs/ichime.ads.wrapper.library.v1.9.aar"))
     implementation project(path: ':matisse')

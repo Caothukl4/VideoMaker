@@ -21,6 +21,8 @@ import com.google.android.gms.ads.AdValue;
 import com.google.android.gms.ads.LoadAdError;
 import com.google.android.gms.ads.ResponseInfo;
 import com.google.android.gms.ads.interstitial.InterstitialAd;
+import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
 import com.library.ads.code.admanager.AdData;
 import com.library.ads.code.admanager.AdLoad_InterstitialCallback;
 import com.library.ads.code.admanager.AdShow_InterstitialCallback;
@@ -93,8 +95,8 @@ public class TransferFragment extends Fragment {
         ArrayList<String> adIds = new ArrayList<>();
         adIds.add(getString(R.string.AM_transition_selected_inter));
         adRequestTime = SystemClock.elapsedRealtime();
-//        analyticsHelper.logAdRequested(getContext().getString(R.string.AM_transition_selected_inter), "inter");
-        //interads5
+        if(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.TRANSITION_SELECTED_INTER).isOn())
+        {
         InterAdManager_preloadLiveData.INSTANCE.showPreloadedAd(
                 getActivity(), getString(R.string.AM_transition_selected_inter), new AdShow_InterstitialCallback() {
                     @Override
@@ -124,66 +126,13 @@ public class TransferFragment extends Fragment {
                     public void onAdShowed(@NonNull String s) {
 
                     }
-                },true
-        );
-//        new InterAdManager(getActivity(), adIds, new AdLoad_InterstitialCallback() {
-//            @Override
-//            public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-//                analyticsHelper.logAdRequested(logAdRequested);
-//            }
-//
-//            @Override
-//            public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-//                analyticsHelper.logAdRevenue(logAdRevenue);
-//            }
-//
-//            @Override
-//            public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-//                long loadTime = SystemClock.elapsedRealtime() - adRequestTime;
-//                analyticsHelper.logAdLoaded(logAdLoaded);
-////                analyticsHelper.logAdLoaded(s,"Inter",loadTime,true);
-//
-//            }
-//
-//            @Override
-//            public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-//                analyticsHelper.logAdLoadFailure(logAdLoadFailure);
-//                onAdDismissed.run();
-//            }
-//
-//
-//
-//
-//        }).showPreloadedAd(getActivity(), new AdShow_InterstitialCallback() {
-//            @Override
-//            public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-//                analyticsHelper.logAdImpression(logAdImpression);
-//            }
-//
-//            @Override
-//            public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
-//                analyticsHelper.logAdShowFailure(logAdShowFailure);
-//                onAdDismissed.run();
-//            }
-//
-//            @Override
-//            public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
-//                analyticsHelper.logAdClosed(logAdClosed);
-//                viewedAdPositions.add(name);
-//                onAdDismissed.run();
-//            }
-//
-//            @Override
-//            public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-//                analyticsHelper.logAdClick(logAdClick);
-//            }
-//
-//            @Override
-//            public void onAdShowed(@NonNull String s) {
-//
-//            }
-//
-//    },true);
+                },true);
+        }else
+        {
+//            viewedAdPositions.add(name);
+            onAdDismissed.run();
+        }
+
     }
 
     private void apply(VideoMaker_TransferItem transferItem) {

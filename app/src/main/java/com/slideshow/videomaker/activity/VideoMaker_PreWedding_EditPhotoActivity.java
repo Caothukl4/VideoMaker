@@ -198,13 +198,8 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
         VideoMaker_PreWedding_EditPhotoActivity.super.onCreate(bundle);
         getWindow().setFlags(1024, 1024);
         setContentView(binding.getRoot());
-        PhotoDiscardDialogV2.preLoad(this);
         analyticsHelper=AnalyticsHelper.getInstance(this  );
         analyticsHelper.logScreenView("Edit Photo","VideoMaker_PreWedding_EditPhotoActivity");
-//        AdAdmob adAdmob = new AdAdmob( this);
-//        adAdmob.FullscreenAd(this);
-//        adAdmob.BannerAd((RelativeLayout) findViewById(R.id.banner), this);
-
         Log.d("XXXXXX", "Time1 " + (SystemClock.currentThreadTimeMillis() - currentThreadTimeMillis));
         long currentThreadTimeMillis2 = SystemClock.currentThreadTimeMillis();
         prewedding_addControls();
@@ -919,9 +914,7 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
     protected void onResume() {
         super.onResume();
         if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.IMAGE_EDIT_BANNER).isOn()) {
-
             adRequestTime = SystemClock.elapsedRealtime();
-//            analyticsHelper.logAdRequested(getString(R.string.image_edit_banner), "banner");
             new BannerAdManager().loadBannerAds(this, this, binding.bannerAds, getString(R.string.image_edit_banner), new AdLoad_BannerCallback() {
                 @Override
                 public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {

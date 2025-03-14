@@ -107,7 +107,7 @@ analyticsHelper=AnalyticsHelper.getInstance(this);
 
             List<String> adUnitIdsNative = new ArrayList<>();
 
-            if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn()) {
+            if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.LIST_MUSIC_NATIVE).isOn()) {
                 NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(
                         this,
                         findViewById(R.id.bannerAds),

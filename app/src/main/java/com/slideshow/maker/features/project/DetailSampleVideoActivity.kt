@@ -56,7 +56,6 @@ class DetailSampleVideoActivity :
     override fun initData() {
         analyticsHelper=AnalyticsHelper.getInstance(this)
         analyticsHelper.logScreenView("Sample Video","DetailSampleVideoActivity")
-        PhotoDiscardDialogV2.preLoad(this)
         val videoName = intent.getStringExtra("VIDEO_NAME")?.toString() ?: ""
         binding.title.text = videoName
         val config_ad = find_remoteConfig_ad(AdConfig.SAMPLE_VIDEO_NATIVE)
@@ -73,67 +72,59 @@ class DetailSampleVideoActivity :
             adRequestTime = SystemClock.elapsedRealtime();
 //            analyticsHelper.logAdRequested(getString(R.string.AM_Studio_Detail_Sample_Video_Native), "native");
         }
-        NativeAdManager_preloadLiveData.showPreloadedAd(
-            applicationContext,binding.bannerAds,  config_ad.getLayoutTemplate()
-            ,config,getString(R.string.AM_Studio_Detail_Sample_Video_Native),object :AdLoad_NativeCallback{
-                override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
+        if (find_remoteConfig_ad(AdConfig.SAMPLE_VIDEO_NATIVE).isOn) {
+            NativeAdManager_preloadLiveData.showPreloadedAd(
+                applicationContext,
+                binding.bannerAds,
+                config_ad.getLayoutTemplate(),
+                config,
+                getString(R.string.AM_Studio_Detail_Sample_Video_Native),
+                object : AdLoad_NativeCallback {
+                    override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
+                    }
+
+                    override fun onAdFailedToLoad(
+                        adId: String,
+                        adError: LoadAdError,
+                        logAdLoadFailure: AdData.LogAdLoadFailure
+
+                    ) {
+                        analyticsHelper.logAdLoadFailure(logAdLoadFailure)
+                    }
+
+                    override fun onAdImpression(
+                        adId: String,
+                        logImpression: AdData.LogAdImpression
+                    ) {
+                        analyticsHelper.logAdImpression(logImpression)
+
+                    }
+
+                    override fun onAdLoaded(
+                        adId: String,
+                        responseInfo: ResponseInfo,
+                        logSuccess: AdData.LogAdLoaded
+                    ) {
+                        analyticsHelper.logAdLoaded(logSuccess)
+
+                    }
+
+                    override fun onPaidEvent(
+                        adValue: AdValue,
+                        adUnitId: String,
+                        ad: NativeAd,
+                        logPaid: AdData.LogAdRevenue,
+                        logBiddingAuction: AdData.LogBiddingAuction
+                    ) {
+                        analyticsHelper.logAdRevenue(logPaid)
+                    }
+
+                    override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
+                        analyticsHelper.logAdRequested(logger)
+                    }
                 }
-
-                override fun onAdFailedToLoad(
-                    adId: String,
-                    adError: LoadAdError,
-                    logAdLoadFailure: AdData.LogAdLoadFailure
-                ) {
-                }
-
-                override fun onAdImpression(adId: String, logImpression: AdData.LogAdImpression) {
-                    analyticsHelper.logAdImpression(logImpression)
-
-                }
-
-                override fun onAdLoaded(
-                    adId: String,
-                    responseInfo: ResponseInfo,
-                    logSuccess: AdData.LogAdLoaded
-                ) {
-                    val loadTime: Long = SystemClock.elapsedRealtime() - adRequestTime
-
-//                    analyticsHelper.logAdLoaded(adId,"Native",loadTime,true)
-
-                }
-
-                override fun onPaidEvent(
-                    adValue: AdValue,
-                    adUnitId: String,
-                    ad: NativeAd,
-                    logPaid: AdData.LogAdRevenue,
-                    logBiddingAuction: AdData.LogBiddingAuction
-                ) {
-                }
-
-                override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
-                }
-            }
-        )
-//        NativeAdManager().loadAdNative(
-//            applicationContext,
-//            binding.bannerAds,
-//            NativeAdManager.NativeAdType.SMALL_CTA_RIGHT,
-//            config,
-//            adUnitIds,
-//            object : AdLoad_NativeCallback {
-//
-//                override fun onAdFailedToLoad(adId: String, adError: LoadAdError) {
-//
-//                }
-//
-//                override fun onAdLoaded(adId: String) {
-//
-//                }
-//
-//                override fun onPaidEvent(adValue: AdValue, s: String, nativeAd: NativeAd) {
-//                }
-//            })
+            )
+        }
     }
 
     override fun initListener() {

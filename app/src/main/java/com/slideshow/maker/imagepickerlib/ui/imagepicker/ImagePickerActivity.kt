@@ -123,7 +123,6 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
             finish()
             return
         }
-        PhotoDiscardDialogV2.preLoad(this)
         analyticsHelper = AnalyticsHelper.getInstance(this)
         analyticsHelper.logScreenView("Pick Image", "ImagePickerActivity")
         config = intent.getParcelableExtra(Constants.EXTRA_CONFIG)!!
@@ -169,7 +168,6 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
             }
         }
         adRequestTime = SystemClock.elapsedRealtime();
-//        analyticsHelper.logAdRequested(getString(R.string.all_media_banner_collab), "banner");
         BannerAdManager().loadCollapsibleBanner(this,
             binding.bannerCollapView, this,
             getString(R.string.all_media_banner_collab),

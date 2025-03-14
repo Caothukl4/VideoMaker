@@ -741,6 +741,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         //point
         ArrayList<String> list=new ArrayList<>();
         list.add(getString(R.string.save_video_reward));
+
         RewardNormalAdManager_preloadLiveData.INSTANCE.showPreloadedAd(MovieActivity.this, getString(R.string.save_video_reward), new AdShow_RewardCallback() {
             @Override
             public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
@@ -840,46 +841,43 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             adRequestTime = SystemClock.elapsedRealtime();
 //            analyticsHelper.logAdRequested(getString(R.string.AM_Popup_Save_native), "native");
 
+            if(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SAVE_NATIVE).isOn()) {
+                NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getApplicationContext(), binding.createNameVideo.bannerAds, config_ad.getLayoutTemplate(), config, getString(R.string.AM_Popup_Save_native), new AdLoad_NativeCallback() {
+                    @Override
+                    public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
+                        analyticsHelper.logAdRequested(logAdRequested);
+                    }
 
-            NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getApplicationContext(), binding.createNameVideo.bannerAds, config_ad.getLayoutTemplate(), config, getString(R.string.AM_Popup_Save_native), new AdLoad_NativeCallback() {
-                @Override
-                public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-                    analyticsHelper.logAdRequested(logAdRequested);
-                }
+                    @Override
+                    public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
+                        analyticsHelper.logAdImpression(logAdImpression);
+                    }
 
-                @Override
-                public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
-                    analyticsHelper.logAdImpression(logAdImpression);
-                }
+                    @Override
+                    public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+                        analyticsHelper.logAdRevenue(logAdRevenue);
 
-                @Override
-                public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                    analyticsHelper.logAdRevenue(logAdRevenue);
+                    }
 
-                }
+                    @Override
+                    public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
+                        analyticsHelper.logAdLoaded(logAdLoaded);
+                    }
 
-                @Override
-                public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-                    long loadTime = SystemClock.elapsedRealtime() - adRequestTime;
-                    analyticsHelper.logAdLoaded(logAdLoaded);
+                    @Override
+                    public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
+                        analyticsHelper.logAdLoadFailure(logAdLoadFailure);
 
-//                    analyticsHelper.logAdLoaded(s,"Native",loadTime,true);
-                }
+                    }
 
-                @Override
-                public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-                    analyticsHelper.logAdLoadFailure(logAdLoadFailure);
-
-                }
-
-                @Override
-                public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                    analyticsHelper.logAdClick(logAdClick);
-                }
+                    @Override
+                    public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+                        analyticsHelper.logAdClick(logAdClick);
+                    }
 
 
-            });
-
+                });
+            }
         }
     }
 
@@ -1002,44 +1000,42 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 config_ad.getTextCTAColor()
         );
         adRequestTime = SystemClock.elapsedRealtime();
+        if(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.POP_UP_HOORAY).isOn()) {
+            NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(this, adContainerf,
+                    config_ad.getLayoutTemplate(), config, AdsId, new AdLoad_NativeCallback() {
+                        @Override
+                        public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
+                            analyticsHelper.logAdRequested(logAdRequested);
+                        }
 
-        NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(this, adContainerf,
-                config_ad.getLayoutTemplate(), config, AdsId, new AdLoad_NativeCallback() {
-                    @Override
-                    public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-                        analyticsHelper.logAdRequested(logAdRequested);
-                    }
+                        @Override
+                        public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
+                            analyticsHelper.logAdImpression(logAdImpression);
+                        }
 
-                    @Override
-                    public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
-                        analyticsHelper.logAdImpression(logAdImpression);
-                    }
+                        @Override
+                        public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+                            analyticsHelper.logAdRevenue(logAdRevenue);
+                        }
 
-                    @Override
-                    public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                        analyticsHelper.logAdRevenue(logAdRevenue);
-                    }
+                        @Override
+                        public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
+                            analyticsHelper.logAdLoaded(logAdLoaded);
+                        }
 
-                    @Override
-                    public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-                        long loadTime = SystemClock.elapsedRealtime() - adRequestTime;
-                        analyticsHelper.logAdLoaded(logAdLoaded);
-//                        analyticsHelper.logAdLoaded(s,"Native",loadTime,true);
+                        @Override
+                        public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
+                            analyticsHelper.logAdLoadFailure(logAdLoadFailure);
+                        }
 
-                    }
-
-                    @Override
-                    public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-                        analyticsHelper.logAdLoadFailure(logAdLoadFailure);
-                    }
-
-                    @Override
-                    public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                        analyticsHelper.logAdClick(logAdClick);
-                    }
+                        @Override
+                        public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+                            analyticsHelper.logAdClick(logAdClick);
+                        }
 
 
-                });
+                    });
+        }
     }
 
     private void finishRecordVideo(GLMovieRecorder gLMovieRecorder2, File file, String nameVideo, boolean z) {
@@ -1103,14 +1099,6 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
         MovieActivity.this.binding.frVideoProcessing.setVisibility(View.GONE);
     }
-
-//    private Observable<Object> moveFile(File sourceFile) {
-//        return Observable.create(emitter -> {
-//            FileUtils.moveFileNew(sourceFile);
-//            emitter.onNext(true); // Emit true if move was successful
-//            emitter.onComplete();
-//        }).subscribeOn(Schedulers.io());
-//    }
 
     private void addOverlayImageToVideo(File inputVideo, int resourceId) {
         // Create temporary image file from resources

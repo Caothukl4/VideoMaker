@@ -303,7 +303,6 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                     val adUnitIdsNative3: MutableList<String> = ArrayList()
 
                     adRequestTime = SystemClock.elapsedRealtime();
-//                    analyticsHelper.logAdRequested(getString(R.string.key_ads_native_onboard_4_1), "native")
                     NativeAdManager_preloadLiveData.showPreloadedAd(
                         requireContext(),
                         binding.bannerAds,

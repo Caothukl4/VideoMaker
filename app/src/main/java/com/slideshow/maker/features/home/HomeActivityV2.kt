@@ -110,9 +110,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
         WorkManager.getInstance(this).enqueueUniquePeriodicWork("video_edit_reminder",ExistingPeriodicWorkPolicy.REPLACE,reminderWork)
     }
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        LoadingDialogAppV2.preLoad(this)
-
+        super.onCreate(savedInstanceState);
         analyticsHelper=AnalyticsHelper.getInstance(this)
         analyticsHelper.logScreenView("Home Screen","Home Activity")
         if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
@@ -127,7 +125,6 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                     adconfig.textCTAColor
                 )
             adRequestTime = SystemClock.elapsedRealtime();
-//            analyticsHelper.logAdRequested(getString(R.string.AM_home_native_1), "native");
             val adUnitIdsNative: MutableList<String> = ArrayList()
             if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
                 NativeAdManager_preloadLiveData.showPreloadedAd(
