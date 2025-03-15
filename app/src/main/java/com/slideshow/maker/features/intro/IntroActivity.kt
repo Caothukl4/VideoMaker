@@ -132,10 +132,10 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
 
             System.out.println("XXXXXXXX_1" + AdsIntroUtils.instance?.nativeAdsPool?.pop())
             list.add(SliderItem(R.drawable.cici))
-            list.add(SliderItem(R.drawable.cici6))
+            list.add(SliderItem(R.drawable.onb2))
 //            list.add(SliderItem(0, AdsIntroUtils.instance?.nativeAdsPool?.pop()))
-            list.add(SliderItem(R.drawable.cici7))
-            list.add(SliderItem(R.drawable.cici8))
+            list.add(SliderItem(R.drawable.onb3))
+            list.add(SliderItem(R.drawable.onb4))
             reloadNativeAd()
 
         introAdapter.setList(list)
