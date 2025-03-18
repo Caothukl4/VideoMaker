@@ -11,6 +11,8 @@ import android.widget.TextView;
 
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
 import com.slideshow.maker.model.FilterItem;
 import com.slideshow.maker.model.FilterType;
 import com.slideshow.maker.model.VideoMaker_TransferItem;
@@ -63,7 +65,7 @@ public class TransferAdapter extends RecyclerView.Adapter<TransferAdapter.ViewHo
         viewHolderTransfer.prewedding_imgTransfer.setBorderColor(Color.TRANSPARENT);
         viewHolderTransfer.prewedding_nameTransfer.setText(this.prewedding_transferItemArrayList.get(i).getName());
         viewHolderTransfer.prewedding_nameTransfer.setTextColor(this.prewedding_mContext.getResources().getColor(R.color.black));
-        if (shouldShowAd(mTransferItem.getName()) && !viewedAdPositions.contains(i)) {
+        if (shouldShowAd(mTransferItem.getName()) && !viewedAdPositions.contains(i)&& FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.TRANSITION_SELECTED_INTER).isOn()) {
             viewHolderTransfer.ic_ads.setVisibility(View.VISIBLE);
         } else {
             viewHolderTransfer.ic_ads.setVisibility(View.GONE);

@@ -76,9 +76,6 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             })
     };
 
-//    private val appFeatureAdapter : AppFeatureAdapter by lazy {
-//        AppFeatureAdapter(this, getListAppFeature(), AppFeatureAdapter.OnItemClickListener {createNewProject()})
-//    }
 
 
     private val launcher = registerImagePicker { imageList ->
@@ -100,7 +97,6 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
     )
 
     private fun initReminder(data:Data) {
-//        WorkManager.getInstance(this).cancelUniqueWork("video_edit_reminder_editing")
         val reminderWork: PeriodicWorkRequest = PeriodicWorkRequestBuilder<ReminderWorker>(3, TimeUnit.HOURS)
             .setInputData(data)
             .setInitialDelay(15,TimeUnit.MINUTES)

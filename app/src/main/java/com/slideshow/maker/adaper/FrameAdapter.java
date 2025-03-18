@@ -12,6 +12,8 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
+import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
 import com.slideshow.maker.model.FilterItem;
 import com.slideshow.maker.model.FilterType;
 import com.slideshow.maker.model.FrameItem;
@@ -60,7 +62,7 @@ public class FrameAdapter extends RecyclerView.Adapter<FrameAdapter.ViewHolderFr
         Glide.with(this.prewedding_mContext).load(Integer.valueOf(this.prewedding_frameArrayList.get(i).getImgRes())).thumbnail(0.1f).into(viewHolderFilter.frame_section);
         viewHolderFilter.frameContainer.setBorderWidth(0.0f);
         viewHolderFilter.frameContainer.setprewedding_borderColor(this.prewedding_mContext.getResources().getColor(17170445));
-        if (shouldShowAd(i) && !viewedAdPositions.contains(i)) {
+        if (shouldShowAd(i) && !viewedAdPositions.contains(i)&& FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.FRAME_SELECTED_INTER).isOn()) {
             viewHolderFilter.ic_ads.setVisibility(View.VISIBLE);
         } else {
             viewHolderFilter.ic_ads.setVisibility(View.GONE);

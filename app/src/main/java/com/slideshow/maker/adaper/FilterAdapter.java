@@ -16,6 +16,8 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
 
+import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
 import com.slideshow.maker.model.FilterType;
 import com.triple.photo.video.maker.R;
 import com.slideshow.maker.model.FilterItem;
@@ -58,7 +60,7 @@ public class FilterAdapter extends RecyclerView.Adapter<FilterAdapter.ViewHolder
         viewHolderFilter.filterContainer.setprewedding_borderColor(this.prewedding_mContext.getResources().getColor(17170445));
         viewHolderFilter.filter_name.setText(this.prewedding_filterArrayList.get(i).getName());
         viewHolderFilter.filter_name.setTextColor(this.prewedding_mContext.getResources().getColor(R.color.black));
-        if (shouldShowAd(filterItem.getType()) && !viewedAdPositions.contains(i)) {
+        if (shouldShowAd(filterItem.getType()) && !viewedAdPositions.contains(i)&& FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.FILTER_SELECTED_INTER).isOn()) {
             viewHolderFilter.ic_ads.setVisibility(View.VISIBLE);
         } else {
             viewHolderFilter.ic_ads.setVisibility(View.GONE);
