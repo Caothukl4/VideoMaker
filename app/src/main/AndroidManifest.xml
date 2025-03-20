@@ -94,14 +94,11 @@
             android:exported="false" />
 
         <meta-data
-            android:name="com.yandex.metrica.AppMetricaConfig.AppKey"
-            android:value="@string/id_appmetriaca" />
-        <meta-data
             android:name="com.facebook.sdk.ApplicationId"
-            android:value="1007945671198935" />
+            android:value="1667952710468577" />
         <meta-data
             android:name="com.facebook.sdk.ClientToken"
-            android:value="b03b95b14fb482bfb3398fc398369df5" />
+            android:value="9b9a0598f8fcaffb48880097a7e09f73" />
 
         <activity
             android:name="com.slideshow.maker.features.splash.SplashActivity"

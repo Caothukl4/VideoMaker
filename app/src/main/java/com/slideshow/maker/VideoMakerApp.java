@@ -4,6 +4,7 @@ import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.res.Configuration;
 import android.os.Build;
+import android.util.Log;
 import android.webkit.WebView;
 
 import androidx.annotation.NonNull;
@@ -88,6 +89,13 @@ public class VideoMakerApp extends MultiDexApplication {
 //                            .setLogLevel(TikTokBusinessSdk.LogLevel.DEBUG);
 //            TikTokBusinessSdk.initializeSdk(ttConfig);
 //        }
+        FacebookSdk.sdkInitialize(getApplicationContext());
+        FacebookSdk.setAutoInitEnabled(true);
+        FacebookSdk.fullyInitialize();
+        FacebookSdk.setAdvertiserIDCollectionEnabled(true);
+        FacebookSdk.setAutoLogAppEventsEnabled(true);
+        FacebookSdk.setIsDebugEnabled(true);
+        FacebookSdk.addLoggingBehavior(LoggingBehavior.APP_EVENTS);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             String processName = getProcessName();
             String packageName = this.getPackageName();
@@ -95,6 +103,8 @@ public class VideoMakerApp extends MultiDexApplication {
                 WebView.setDataDirectorySuffix(processName);
             }
         }
+
+
         StorageLocal.init(this).build();
         if (StorageLocal.get("countryLocate") == null) {
             Configuration locateConfig = getResources().getConfiguration();
