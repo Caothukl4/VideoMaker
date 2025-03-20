@@ -2,7 +2,6 @@ package com.slideshow.maker.Activitie;
 
 import android.animation.Animator;
 import android.annotation.SuppressLint;
-import android.app.Application;
 import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.Intent;
@@ -12,20 +11,19 @@ import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
+import java.io.IOException;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
 import android.os.SystemClock;
 import android.text.TextUtils;
-import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
-import android.view.WindowMetrics;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
@@ -36,25 +34,20 @@ import android.widget.Toast;
 
 import com.google.android.gms.ads.ResponseInfo;
 import com.library.ads.code.admanager.AdData;
-import com.library.ads.code.admanager.InterAdManager;
 
 import androidx.annotation.NonNull;
 import androidx.viewpager.widget.ViewPager;
 import androidx.work.Data;
 import androidx.work.ExistingPeriodicWorkPolicy;
-import androidx.work.OneTimeWorkRequest;
 import androidx.work.PeriodicWorkRequest;
 import androidx.work.WorkManager;
-import androidx.work.WorkRequest;
 
 import com.arthenica.ffmpegkit.ReturnCode;
 import com.bumptech.glide.Glide;
 import com.google.android.gms.ads.AdError;
-import com.google.android.gms.ads.AdSize;
 import com.google.android.gms.ads.AdValue;
 import com.google.android.gms.ads.AdView;
 import com.google.android.gms.ads.LoadAdError;
-import com.google.android.gms.ads.interstitial.InterstitialAd;
 import com.google.android.gms.ads.nativead.NativeAd;
 import com.google.android.gms.ads.rewarded.RewardItem;
 import com.google.android.gms.ads.rewarded.RewardedAd;
@@ -63,13 +56,11 @@ import com.google.android.material.tabs.TabLayout;
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
 import com.library.ads.code.admanager.AdLoad_BannerCallback;
-import com.library.ads.code.admanager.AdLoad_InterstitialCallback;
 import com.library.ads.code.admanager.AdLoad_NativeCallback;
 import com.library.ads.code.admanager.AdLoad_RewardCallback;
 import com.library.ads.code.admanager.AdShow_InterstitialCallback;
 import com.library.ads.code.admanager.AdShow_RewardCallback;
 import com.library.ads.code.admanager.BannerAdManager;
-import com.library.ads.code.admanager.InterAdManager;
 import com.library.ads.code.admanager.NativeAdManager;
 import com.library.ads.code.admanager.RewardAdManager;
 import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData;
@@ -77,15 +68,11 @@ import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData;
 import com.library.ads.code.admanager_v1_9.RewardNormalAdManager_preloadLiveData;
 import com.slideshow.maker.VideoMaker_UriUtil;
 import com.slideshow.maker.adaper.ViewPagerAdapter;
-import com.slideshow.maker.ads.AdsAppListener;
 import com.slideshow.maker.ads.natip.NativeVideoCreationView;
-import com.slideshow.maker.ads.reward.RewardManage;
 import com.slideshow.maker.analyze.AnalyticsHelper;
-import com.slideshow.maker.analyze.FirebaseLogAnalyze;
 import com.slideshow.maker.base.WorkingManager;
+import com.slideshow.maker.dialog.LoadingDialogApp;
 import com.slideshow.maker.dialog.PhotoDiscardDialog;
-import com.slideshow.maker.eventbus.EventBusData;
-import com.slideshow.maker.eventbus.RxBus;
 import com.slideshow.maker.features.reminder.ReminderWorker;
 import com.slideshow.maker.features.widget.EditTextApp;
 import com.slideshow.maker.features.widget.TextViewApp;
@@ -100,7 +87,6 @@ import com.slideshow.maker.model.FilterItem;
 import com.slideshow.maker.model.FrameItem;
 import com.slideshow.maker.model.VideoMaker_TransferItem;
 import com.slideshow.maker.model.VideoModel;
-import com.slideshow.maker.remote.FbRemoteConfig;
 import com.slideshow.maker.remotev2.Config_ad;
 import com.slideshow.maker.storage.VideoStoreManager;
 import com.slideshow.maker.utils.Contants;
@@ -125,13 +111,11 @@ import com.slideshow.video.render.GLTextureMovieRender;
 import com.slideshow.video.render.GLTextureView;
 import com.slideshow.video.timer.IMovieTimer;
 import com.slideshow.video.util._MLog;
-import com.slideshow.videomaker.activity.VideoMaker_PreWedding_EditPhotoActivity;
 import com.triple.photo.video.maker.R;
 import com.triple.photo.video.maker.databinding.ActivityMovieBinding;
 
 import java.io.File;
 import java.io.FileOutputStream;
-import java.io.IOException;
 import java.io.InputStream;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -143,13 +127,11 @@ import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 
 import com.arthenica.ffmpegkit.FFmpegKit;
-import com.arthenica.ffmpegkit.FFmpegSession;
 
 import io.reactivex.Observable;
+import io.reactivex.ObservableEmitter;
+import io.reactivex.ObservableOnSubscribe;
 import io.reactivex.schedulers.Schedulers;
-import kotlin.Unit;
-import kotlin.jvm.functions.Function1;
-import kotlin.jvm.functions.Function2;
 
 public class MovieActivity extends BaseSplitActivity implements View.OnClickListener, IMovieTimer.MovieListener, FilterFragment.FilterFragmentListener, FrameFragment.FrameFragmentListener, TransferFragment.TransferFragmentListener, MusicFragment.MusicFragmentListener, DurationFragment.DurationFragmentListener, RatioFragment.RatioFragmentListener {
     private static final int REQUEST_MUSIC = 234;
@@ -1016,8 +998,55 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 });
             }
         });
+
+    }
+    @SuppressLint("CheckResult")
+    private void initToLoad(VideoModel video) {
+        LoadingDialogApp loadingDialogApp = new LoadingDialogApp();
+        loadingDialogApp.show(getSupportFragmentManager(), LoadingDialogApp.class.getName());
+
+        try {
+            Thread.sleep(300);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        File file = (video != null && video.getPathVideo() != null) ? new File(video.getPathVideo()) : null;
+
+        if (file != null) {
+            moveFile(file)
+                    .subscribe(success -> {
+                        System.out.println("Download video successfully");
+                        runOnUiThread(() -> {
+                            Toast.makeText(getApplicationContext(), "Download video successfully", Toast.LENGTH_SHORT).show();
+                            loadingDialogApp.dismissAllowingStateLoss();
+                        });
+                    }, error -> {
+                        System.err.println("Download video error: " + error.getMessage());
+                        runOnUiThread(() -> {
+                            Toast.makeText(getApplicationContext(), "Download video error", Toast.LENGTH_SHORT).show();
+                            loadingDialogApp.dismissAllowingStateLoss();
+                        });
+                    });
+        } else {
+            System.err.println("File is null, unable to proceed.");
+            runOnUiThread(() -> {
+                Toast.makeText(getApplicationContext(), "File is null", Toast.LENGTH_SHORT).show();
+                loadingDialogApp.dismissAllowingStateLoss();
+            });
+        }
     }
 
+    private Observable<Boolean> moveFile(File sourceFile){
+        return Observable.create(new ObservableOnSubscribe<Boolean>() {
+            @Override
+            public void subscribe(ObservableEmitter<Boolean> emitter) throws Exception {
+                FileUtils.moveFileNew(sourceFile);
+                emitter.onNext(true); // Emit true if move was successful
+                emitter.onComplete();
+            }
+        });
+    }
     private void load_adNative(String AdsId, AdConfig adConfig, ViewGroup adContainerf) {
         // Load quảng cáo
         Config_ad config_ad = FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(adConfig);
@@ -1096,8 +1125,13 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             //load ad native refix
             ViewGroup adContainer = findViewById(R.id.bannerAdsExitSaved);
             load_adNative(getString(R.string.pop_up_hooray), AdConfig.POP_UP_HOORAY, adContainer);
+            VideoModel videoModel=new VideoModel(nameVideo, System.currentTimeMillis(), file.getPath(), prewedding_tvControlTotalTime.getText().toString(), thumbnailPath, ratioVideo);
+
+            initToLoad(videoModel);
             findViewById(R.id.btn_go_to_home).setOnClickListener(view -> {
-                VideoStoreManager.saveVideo(new VideoModel(nameVideo, System.currentTimeMillis(), file.getPath(), prewedding_tvControlTotalTime.getText().toString(), thumbnailPath, ratioVideo));
+//                VideoModel videoModel=new VideoModel(nameVideo, System.currentTimeMillis(), file.getPath(), prewedding_tvControlTotalTime.getText().toString(), thumbnailPath, ratioVideo);
+                VideoStoreManager.saveVideo(videoModel);
+
                 WorkingManager.goToBackHome();
             });
 
