@@ -17,19 +17,26 @@ import androidx.work.WorkManager
 import com.google.android.gms.ads.AdValue
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.ResponseInfo
+import com.google.android.gms.ads.interstitial.InterstitialAd
 import com.google.android.gms.ads.nativead.NativeAd
+import com.google.android.gms.ads.rewarded.RewardedAd
 import com.google.android.play.core.review.ReviewManagerFactory
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.find_remoteConfig_ad
 import com.karumi.dexter.Dexter
 import com.karumi.dexter.MultiplePermissionsReport
 import com.karumi.dexter.PermissionToken
 import com.karumi.dexter.listener.PermissionRequest
 import com.karumi.dexter.listener.multi.MultiplePermissionsListener
 import com.library.ads.code.admanager.AdData
+import com.library.ads.code.admanager.AdLoad_InterstitialCallback
 import com.library.ads.code.admanager.AdLoad_NativeCallback
+import com.library.ads.code.admanager.AdLoad_RewardCallback
 import com.library.ads.code.admanager.NativeAdManager
+import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData
 import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData
+import com.library.ads.code.admanager_v1_9.RewardNormalAdManager_preloadLiveData
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
 import com.slideshow.maker.ads.natip.NativeVideoCreationView
 import com.slideshow.maker.ads.popup.PopupManage
@@ -43,6 +50,7 @@ import com.slideshow.maker.eventbus.EventBusData
 import com.slideshow.maker.eventbus.RxBus
 import com.slideshow.maker.ex.pushBundle
 import com.slideshow.maker.features.home.adapter.RecentProjectImageAdapter
+import com.slideshow.maker.features.intro.AdsIntroUtils
 import com.slideshow.maker.features.project.MyProjectActivity
 import com.slideshow.maker.features.reminder.ReminderWorker
 import com.slideshow.maker.features.setting.SettingActivity
@@ -107,7 +115,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState);
-        analyticsHelper=AnalyticsHelper.getInstance(this)
+        analyticsHelper = AnalyticsHelper.getInstance(this)
         analyticsHelper.logScreenView("Home Screen","Home Activity")
         if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
             val adconfig: Config_ad =
@@ -178,11 +186,68 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                     }
                 )
             }
-
-
-
-
         }
+
+        var nativeads = mutableListOf<String>()
+        if (find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
+            nativeads.add(getString(R.string.AM_home_native_1))
+        }
+        if (find_remoteConfig_ad(AdConfig.POP_UP_DISCARD).isOn) {
+            nativeads.add(getString(R.string.pop_up_discard))
+        }
+        if (find_remoteConfig_ad(AdConfig.POP_UP_LOADING).isOn) {
+            nativeads.add(getString(R.string.pop_up_loading))
+        }
+
+        NativeAdManager_preloadLiveData.preloadAd(
+            this,
+            nativeads,
+            object : AdLoad_NativeCallback {
+                override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
+                    analyticsHelper.logAdClick(logImpression)
+                }
+
+                override fun onAdFailedToLoad(
+                    adId: String,
+                    adError: LoadAdError,
+                    logAdLoadFailure: AdData.LogAdLoadFailure
+                ) {
+                    analyticsHelper.logAdLoadFailure(logAdLoadFailure)
+                }
+
+                override fun onAdImpression(
+                    adId: String,
+                    logImpression: AdData.LogAdImpression
+                ) {
+                    analyticsHelper.logAdImpression(logImpression)
+                }
+
+                override fun onAdLoaded(
+                    adId: String,
+                    responseInfo: ResponseInfo,
+                    logSuccess: AdData.LogAdLoaded
+                ) {
+                    analyticsHelper.logAdLoaded(logSuccess)
+                    Log.d("SplashActivity", "NativeID:" + adId)
+                }
+
+                override fun onPaidEvent(
+                    adValue: AdValue,
+                    adUnitId: String,
+                    ad: NativeAd,
+                    logPaid: AdData.LogAdRevenue,
+                    logBiddingAuction: AdData.LogBiddingAuction
+                ) {
+                    analyticsHelper.logAdRevenue(logPaid)
+                }
+
+                override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
+                    analyticsHelper.logAdRequested(logger)
+                }
+
+
+            }
+        )
 
         Log.d("AdsDebug", "Loading ads in HomeActivity")
 

@@ -71,7 +71,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
     val NOTIFICATION_PERMISSION_CODE: Int = 1001
     private lateinit var analyticsHelper: AnalyticsHelper
     private var adRequestTime: Long = 0
-    private var adDisplayStartTime: Long = 0
     private val remoteConfig = Firebase.remoteConfig
     override fun initData() {
         analyticsHelper = AnalyticsHelper.getInstance(this)
@@ -164,10 +163,9 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
             )
             this@SplashActivity.runOnUiThread {
                 AppOpenController.getInstance().init(VideoMakerApp.getInstance())
-                if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.SPLASHBANNER).isOn) {
+                if (find_remoteConfig_ad(AdConfig.SPLASHBANNER).isOn) {
                     var bannerids = getString(R.string.key_ads_banner_splash)
                     adRequestTime = SystemClock.elapsedRealtime();
-//                    analyticsHelper.logAdRequested(bannerids, "banner");
                     BannerAdManager().loadBannerAds(this, this, binding.banner, bannerids,
                         object : AdLoad_BannerCallback {
 
@@ -256,10 +254,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                     if (find_remoteConfig_ad(AdConfig.FULL_SCREEN_ONBOARDING).isOn) {
                         AdsIntroUtils.instance.loadAll()
                     }
-                }
-                if (find_remoteConfig_ad(AdConfig.HOME_BANNER).isOn) {
-
-                    bannerAds.add(getString(R.string.key_ads_home_banner))
                 }
                 if (find_remoteConfig_ad(AdConfig.STUIO_NATIVE).isOn) {
                     nativeads.add(getString(R.string.studio_native))

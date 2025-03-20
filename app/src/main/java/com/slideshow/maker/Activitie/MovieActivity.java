@@ -156,6 +156,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     private GLMovieRecorder gLMovieRecorder;
     private File initVideoFile;
     private ArrayList<String> stringArrayList;
+    List<String> rewaAds = new ArrayList<>();
     public static final String TAG = MovieActivity.class.getSimpleName();
     private final Runnable alphaRunnable = new Runnable() {
         public void run() {
@@ -217,7 +218,6 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     private NativeVideoCreationView nativeCreateSuccess;
     List<String> adUnitIdsPre = new ArrayList<>();
     private long adRequestTime = 0;
-    private long adDisplayStartTime = 0;
     private AnalyticsHelper analyticsHelper;
 
     public void onMovieEnd() {
@@ -241,6 +241,8 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         showStatusBar();
         adUnitIdsPre.add(getString(R.string.AM_Popup_Save_native));
         adUnitIdsPre.add(getString(R.string.AM_Popup_Not_Save_native));
+        rewaAds.add(getString(R.string.save_video_reward));
+
         preloadNativeAds();
         ProgressDialog progressDialog2 = new ProgressDialog(this);
         this.prewedding_progressDialog = progressDialog2;
@@ -301,6 +303,35 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
             });
         }
+
+        RewardNormalAdManager_preloadLiveData.INSTANCE.preloadAd(
+                this,
+                rewaAds,
+                new AdLoad_RewardCallback() {
+                    @Override
+                    public void onAdFailedToLoad(@NonNull String adId, @NonNull LoadAdError adError, @NonNull AdData.LogAdLoadFailure logAdClosed) {
+                        analyticsHelper.logAdLoadFailure(logAdClosed);
+                        Log.d("Spa", "Reward failed");
+                    }
+
+                    @Override
+                    public void onAdLoaded(@NonNull String adId, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logSuccess) {
+                        analyticsHelper.logAdLoaded(logSuccess);
+                        Log.d("SplashActivity", "RewardId:" + adId);
+                    }
+
+                    @Override
+                    public void onPaidEvent(@NonNull AdValue adValue, @NonNull String adUnitId, @NonNull RewardedAd ad, @NonNull AdData.LogAdRevenue logPaid, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+                        analyticsHelper.logAdRevenue(logPaid);
+                    }
+
+                    @Override
+                    public void onRequest(@NonNull String adUnitId, @NonNull AdData.LogAdRequested logger) {
+                        analyticsHelper.logAdRequested(logger);
+                    }
+                }
+        );
+
 
 
         stringArrayList = getIntent().getExtras().getStringArrayList("PHOTO");
@@ -738,55 +769,52 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     }
 
     void showRewaAds(String name) {
-        //point
         ArrayList<String> list=new ArrayList<>();
         list.add(getString(R.string.save_video_reward));
 
-        RewardNormalAdManager_preloadLiveData.INSTANCE.showPreloadedAd(MovieActivity.this, getString(R.string.save_video_reward), new AdShow_RewardCallback() {
-            @Override
-            public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                analyticsHelper.logAdClick(logAdClick);
-            }
+        RewardNormalAdManager_preloadLiveData.INSTANCE.showPreloadedAd(
+                this,
+                getString(R.string.save_video_reward_final),
+                new AdShow_RewardCallback() {
+                    @Override
+                    public void onAdClicked(@NonNull String adId, @NonNull AdData.LogAdClick logClick) {
+                        analyticsHelper.logAdClick(logClick);
+                    }
 
-            @Override
-            public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
-                findViewById(R.id.btnBack).setEnabled(true);
-                analyticsHelper.logAdClosed(logAdClosed);
+                    @Override
+                    public void onAdDismissed(@NonNull String adId, @NonNull AdData.LogAdClosed logAdClosed) {
+                        analyticsHelper.logAdClosed(logAdClosed);
+                        saveCreateVideo(name);
+                    }
 
-                Log.d("MovieActivity", "onAdDismissed");
-                // Kích hoạt lại các tab sau khi lưu xong
-                setTabsEnabled(true);
-                binding.bannerAds.setVisibility(View.VISIBLE);
-                saveCreateVideo(name);
-            }
+                    @Override
+                    public void onAdFailedToShow(@NonNull String adId, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
+                        Log.d("MovieActivity","onAdFailedToShow");
+                        analyticsHelper.logAdShowFailure(logAdShowFailure);
+                        findViewById(R.id.btnBack).setEnabled(true);
+                        setTabsEnabled(true);
+                        binding.bannerAds.setVisibility(View.GONE);
+                        saveCreateVideo(name);
+                    }
 
-            @Override
-            public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
-                Log.d("MovieActivity","onAdFailedToShow");
-                analyticsHelper.logAdShowFailure(logAdShowFailure);
-                findViewById(R.id.btnBack).setEnabled(true);
-                // Kích hoạt lại các tab sau khi lưu xong
-                setTabsEnabled(true);
-                binding.bannerAds.setVisibility(View.GONE);
-                saveCreateVideo(name);
-            }
+                    @Override
+                    public void onAdImpression(@NonNull String adId, @NonNull AdData.LogBidderPerformance logBiddingAuction, @NonNull AdData.LogAdImpression logAdImpression) {
+                        analyticsHelper.logAdImpression(logAdImpression);
+                    }
 
-            @Override
-            public void onAdImpression(@NonNull String s, @NonNull AdData.LogBidderPerformance logBidderPerformance, @NonNull AdData.LogAdImpression logAdImpression) {
-                analyticsHelper.logAdImpression(logAdImpression);
-                Log.d("MovieActivity","onAdImpression");
-            }
+                    @Override
+                    public void onAdShowed(@NonNull String adId) {
+                        Log.d("Final", "Movie");
+                    }
 
-            @Override
-            public void onAdShowed(@NonNull String s) {
-                Log.d("MovieActivity","onAdShowed");
-            }
+                    @Override
+                    public void onUserEarnedReward(@NonNull RewardItem rewardItem, @NonNull AdData.LogRewardEarned logUserEarned) {
+                        analyticsHelper.logRewardEarned(logUserEarned);
+                    }
+                },
+                true
+        );
 
-            @Override
-            public void onUserEarnedReward(@NonNull RewardItem rewardItem, @NonNull AdData.LogRewardEarned logRewardEarned) {
-                analyticsHelper.logRewardEarned(logRewardEarned);
-            }
-        },true);
 
     }
 
