@@ -1,5 +1,7 @@
 package com.slideshow.maker.adaper;
 
+import static android.view.View.GONE;
+
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Color;
@@ -48,6 +50,7 @@ public class TransferAdapter extends RecyclerView.Adapter<TransferAdapter.ViewHo
     @SuppressLint("ResourceType")
     public void onBindViewHolder(ViewHolderTransfer viewHolderTransfer, int i) {
         VideoMaker_TransferItem mTransferItem=prewedding_transferItemArrayList.get(i);
+        viewHolderTransfer.ic_ads.setVisibility(GONE);
         if (this.prewedding_row_selected == i) {
             viewHolderTransfer.prewedding_imgTransfer.setImageResource(this.prewedding_transferItemArrayList.get(i).getImgRes());
             viewHolderTransfer.prewedding_imgTransfer.setBorderWidth(4);
@@ -68,7 +71,7 @@ public class TransferAdapter extends RecyclerView.Adapter<TransferAdapter.ViewHo
         if (shouldShowAd(mTransferItem.getName()) && !viewedAdPositions.contains(i)&& FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.TRANSITION_SELECTED_INTER).isOn()) {
             viewHolderTransfer.ic_ads.setVisibility(View.VISIBLE);
         } else {
-            viewHolderTransfer.ic_ads.setVisibility(View.GONE);
+            viewHolderTransfer.ic_ads.setVisibility(GONE);
         }
 
     }
