@@ -41,7 +41,6 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
     private var checkedWidth: Float = 0f
     private lateinit var analyticsHelper: AnalyticsHelper
     private var introAdapter: IntroAdapter = IntroAdapter()
-    private val remoteConfig=Firebase.remoteConfig
     private var countdownTime: Long = 0L
     override fun initView() {
 //        binding.next.isEnabled = false
@@ -53,9 +52,6 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
         window.statusBarColor = Color.TRANSPARENT
 
     }
-    val configDefaults= mapOf(
-        "countdown_btn" to 5L
-    )
 
     override fun initData() {
 
@@ -65,24 +61,7 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
         analyticsHelper.logScreenView("Onboarding","IntroActivity")
         countdownTime=SplashActivity.AppConfig.countdownTime
         updateUI(0)
-//        remoteConfig.setDefaultsAsync(configDefaults)
-//        remoteConfig.fetchAndActivate().addOnCompleteListener { task ->
-//            if (task.isSuccessful) {
-//                Log.d("RemoteIntro","Success");
-//                countdownTime = remoteConfig.getLong("countdown_btn")
-//                updateUI(0)
-//            }else{
-//                Log.d("RemoteIntro","Fail1");
-//                updateUI(0)
-//            }
-//        }.addOnFailureListener{exception->
-//            Log.d("RemoteIntro","Fail2");
-////            countdownTime=configDefaults["countdown_btn"]?:5L
-//            updateUI(0)
-//        }
-//        startCountdown()
     }
-
     private fun initAdapterAds() {
         if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_1).isOn || FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_2).isOn || FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_3).isOn ) {
             val adsViewAdapter = AdsViewAdapter(this@IntroActivity)
@@ -101,7 +80,6 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
             })
             binding.viewPagerAds.offscreenPageLimit = 1
             binding.viewPagerAds.isUserInputEnabled = false
-
         }
     }
 
@@ -169,6 +147,13 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
                     }
                 }
             }
+
+            override fun onPageSelected(position: Int) {
+                super.onPageSelected(position)
+                if (binding.viewPagerAds.currentItem != position) {
+                    binding.viewPagerAds.setCurrentItem(position, false)  // Không dùng animation để tránh loop
+                }
+            }
         })
         binding.viewPager.isUserInputEnabled=false
         binding.dotsIndicator.setupWithViewPager(binding.viewPager)
@@ -234,11 +219,9 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
             val nextPosition = binding.viewPager.currentItem + 1
             if (nextPosition <= getLastPosition()) {
                 binding.viewPager.setCurrentItem(nextPosition, true)
-//                FirebaseLogAnalyze.logEvent(this, Contants.ONBOARDING, Contants.KEY_ONBOARDING_CLICK_NEXT)
                 analyticsHelper.logButtonClick("Button Next",Contants.KEY_ONBOARDING_CLICK_NEXT,Contants.ONBOARDING)
                 updateUI(nextPosition)
             } else {
-//                FirebaseLogAnalyze.logEvent(this, Contants.ONBOARDING, Contants.KEY_ONBOARDING_CLICK_STARTED)
                 analyticsHelper.logButtonClick("Button Next",Contants.KEY_ONBOARDING_CLICK_STARTED,Contants.ONBOARDING)
                 gotoMain()
             }
