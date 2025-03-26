@@ -1,5 +1,7 @@
 package com.slideshow.maker.adaper;
 
+import static android.view.View.GONE;
+
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.view.LayoutInflater;
@@ -47,6 +49,7 @@ public class FilterAdapter extends RecyclerView.Adapter<FilterAdapter.ViewHolder
     @SuppressLint("ResourceType")
     public void onBindViewHolder(ViewHolderFilter viewHolderFilter, int i) {
         FilterItem filterItem = prewedding_filterArrayList.get(i);
+        viewHolderFilter.ic_ads.setVisibility(GONE);
         if (this.prewedding_row_selected == i) {
             Glide.with(this.prewedding_mContext).load(Integer.valueOf(this.prewedding_filterArrayList.get(i).getImgRes())).thumbnail(0.1f).into(viewHolderFilter.filter_section);
             viewHolderFilter.filterContainer.setBorderWidth(this.prewedding_mContext.getResources().getDimension(R.dimen.border_width));
