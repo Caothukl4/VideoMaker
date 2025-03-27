@@ -28,7 +28,7 @@ import com.library.ads.code.admanager.AdLoad_InterstitialCallback;
 import com.library.ads.code.admanager.AdShow_InterstitialCallback;
 import com.library.ads.code.admanager.InterAdManager;
 import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData;
-import com.slideshow.maker.analyze.AnalyticsHelper;
+import com.slideshow.maker.VideoMakerApp;
 import com.triple.photo.video.maker.R;
 import com.slideshow.maker.adaper.FilterAdapter;
 import com.slideshow.maker.model.FilterItem;
@@ -39,7 +39,7 @@ public class FilterFragment extends Fragment {
     FilterFragmentListener prewedding_mfilterFragmentListener;
     RecyclerView prewedding_recyclerFilter;
     private final Set<FilterType> viewedAdPositions = new HashSet<>();
-    AnalyticsHelper analyticsHelper;
+    private String currentScreen="FilterScreen";
     private long  adRequestTime = 0;
     public interface FilterFragmentListener {
         void onFilter(FilterItem filterItem);
@@ -52,7 +52,7 @@ public class FilterFragment extends Fragment {
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         View inflate = layoutInflater.inflate(R.layout.fragment_movie_filter, viewGroup, false);
         this.prewedding_recyclerFilter = (RecyclerView) inflate.findViewById(R.id.recyclerFilter);
-        analyticsHelper=AnalyticsHelper.getInstance(getActivity());
+        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen);
         prewedding_setRecyclerFilter();
         return inflate;
     }
@@ -100,25 +100,29 @@ public class FilterFragment extends Fragment {
             InterAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getActivity(), getString(R.string.AM_frame_selected_inter), new AdShow_InterstitialCallback() {
                 @Override
                 public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                    analyticsHelper.logAdClick(logAdClick);
+                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
+                    VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"interstitial",logAdClick.getAdType(),currentScreen);
+
 
                 }
                 @Override
                 public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
-                    analyticsHelper.logAdClosed(logAdClosed);
                     viewedAdPositions.add(type);
                     onAdDismissed.run();
                 }
 
                 @Override
                 public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
-                    analyticsHelper.logAdShowFailure(logAdShowFailure);
+                    VideoMakerApp.getAdEventTracker().logAdShowFailure(logAdShowFailure.getAdUnitId(),"interstitial",logAdShowFailure.getAdType(),currentScreen, logAdShowFailure.getErrorCode(), logAdShowFailure.getErrorMessage());
                     onAdDismissed.run();
                 }
 
                 @Override
                 public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-                    analyticsHelper.logAdImpression(logAdImpression);
+                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
+                    VideoMakerApp.getAdEventTracker().logAdImpression(logAdImpression.getAdUnitId(),"interstitial", logAdImpression.getRevenue(), logAdImpression.getCurrency(),logAdImpression.getAdType(),currentScreen);
+                    VideoMakerApp.getRoasManager().addAdImpression("interstitial");
+
                 }
 
                 @Override

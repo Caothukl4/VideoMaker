@@ -27,8 +27,9 @@ import com.library.ads.code.admanager.AdData;
 import com.library.ads.code.admanager.AdLoad_NativeCallback;
 import com.library.ads.code.admanager.NativeAdManager;
 import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData;
+import com.slideshow.maker.VideoMakerApp;
 import com.slideshow.maker.adaper.MusicsAdapter;
-import com.slideshow.maker.analyze.AnalyticsHelper;
+
 import com.slideshow.maker.model.MusicFile;
 import com.slideshow.maker.remotev2.Config_ad;
 import com.triple.photo.video.maker.R;
@@ -49,19 +50,20 @@ public class DefaultMusicActivity extends AppCompatActivity {
     private String category = "trending"; // Mặc định
     private String selectedMusicName = null;
     private String selectedMusicPath = null;
-    AnalyticsHelper analyticsHelper;
+    private String getCurrentScreen="DefaultMusicScreen";
+    private String currentScreen="DefaultMusicScreen";
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_default_music);
-
+        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-analyticsHelper=AnalyticsHelper.getInstance(this);
+
         rcvDefaultMusic = findViewById(R.id.rcvDefaultMusic);
         txtTypeDefault = findViewById(R.id.txtTypeDefault);
         btnFinish = findViewById(R.id.btnFinish);
@@ -117,36 +119,43 @@ analyticsHelper=AnalyticsHelper.getInstance(this);
                         new AdLoad_NativeCallback() {
                             @Override
                             public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-                                analyticsHelper.logAdRequested(logAdRequested);
+
+                                VideoMakerApp.getAdEventTracker().logAdRequested(logAdRequested.getAdUnitId(),"native",logAdRequested.getAdType(),currentScreen);
                             }
 
                             @Override
                             public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
-                                analyticsHelper.logAdImpression(logAdImpression);
+                                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
+                                VideoMakerApp.getAdEventTracker().logAdImpression(logAdImpression.getAdUnitId(),"native", logAdImpression.getRevenue(), logAdImpression.getCurrency(),logAdImpression.getAdType(),currentScreen);
+                                VideoMakerApp.getRoasManager().addAdImpression("native");
 
                             }
 
                             @Override
                             public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                                analyticsHelper.logAdRevenue(logAdRevenue);
+                                VideoMakerApp.getAdEventTracker().logOnPaidEvent(logAdRevenue.getAdUnitId(),"native",logAdRevenue.getRevenue(),logAdRevenue.getCurrency(),logAdRevenue.getAdType(),currentScreen);
 
                             }
 
                             @Override
                             public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-                                analyticsHelper.logAdLoaded(logAdLoaded);
+                                VideoMakerApp.getAdEventTracker().logAdLoaded(logAdLoaded.getAdUnitId(),"native",logAdLoaded.getAdType(),currentScreen);
+
 
                             }
 
                             @Override
                             public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-                                analyticsHelper.logAdLoadFailure(logAdLoadFailure);
+                                VideoMakerApp.getAdEventTracker().logAdFailed(logAdLoadFailure.getAdUnitId(),"native",logAdLoadFailure.getAdType(),currentScreen, logAdLoadFailure.getErrorCode(), logAdLoadFailure.getErrorMessage());
+
 
                             }
 
                             @Override
                             public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                                analyticsHelper.logAdClick(logAdClick);
+                                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
+                                VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"native",logAdClick.getAdType(),currentScreen);
+
                             }
 
 

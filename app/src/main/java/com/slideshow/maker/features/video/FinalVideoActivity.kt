@@ -33,8 +33,8 @@ import com.library.ads.code.admanager.AdLoad_RewardCallback
 import com.library.ads.code.admanager.AdShow_RewardCallback
 import com.library.ads.code.admanager_v1_9.RewardNormalAdManager_preloadLiveData
 import com.library.ads.code.admanager_v1_9.RewardNormalAdManager_preloadLiveData.preloadAd
+import com.slideshow.maker.VideoMakerApp
 import com.slideshow.maker.ads.reward.RewardManage
-import com.slideshow.maker.analyze.AnalyticsHelper
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.base.WorkingManager
 import com.slideshow.maker.dialog.LoadingDialogApp
@@ -53,19 +53,19 @@ import io.reactivex.schedulers.Schedulers
 import java.io.File
 import java.io.IOException
 import java.util.concurrent.TimeUnit
+import kotlin.math.log
 
 class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectViewModel>() {
     private var videoUri: Uri? = null
     private var video: VideoModel? = null
-    private lateinit var analyticsHelper: AnalyticsHelper;
+private var currentScreen="FinalVideoScreen"
     private lateinit var projectViewModel: MyProjectViewModel
     override fun initData() {
 
     }
 
     override fun initListener() {
-        analyticsHelper = AnalyticsHelper.getInstance(this)
-        analyticsHelper.logScreenView("Final Video", "FinalVideoActivity")
+        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen)
         binding.back.setOnClickListener {
             val photoDiscardDialog =
                 PhotoDiscardDialogV2(this)
@@ -168,11 +168,12 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
             getString(R.string.save_video_reward_final),
             object : AdShow_RewardCallback {
                 override fun onAdClicked(adId: String, logClick: AdData.LogAdClick) {
-                    analyticsHelper.logAdClick(logClick)
+                    VideoMakerApp.getAdEventTracker().logAdClick(logClick.adUnitId,"reward",logClick.adType,currentScreen)
+                 VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
                 }
 
                 override fun onAdDismissed(adId: String, logDissmiss: AdData.LogAdClosed) {
-                    analyticsHelper.logAdClosed(logDissmiss)
+
                     initToLoad()
                 }
 
@@ -182,7 +183,7 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
                     logFailedToShow: AdData.LogAdShowFailure
 
                 ) {
-                    analyticsHelper.logAdShowFailure(logFailedToShow)
+                    VideoMakerApp.getAdEventTracker().logAdShowFailure(logFailedToShow.adUnitId,"reward",logFailedToShow.adType,currentScreen,logFailedToShow.errorCode,logFailedToShow.errorMessage)
                      Log.d("RewardActivity", "onAdFailedToShow")
                     initToLoad()
                 }
@@ -192,7 +193,7 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
                     logBiddingAuction: AdData.LogBidderPerformance,
                     logAdImpression: AdData.LogAdImpression
                 ) {
-                    analyticsHelper.logAdImpression(logAdImpression)
+                    VideoMakerApp.getAdEventTracker().logAdImpression(logAdImpression.adUnitId,"reward",logAdImpression.revenue,logAdImpression.currency,logAdImpression.adType,currentScreen)
                 }
 
                 override fun onAdShowed(adId: String) {
@@ -203,7 +204,7 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
                     rewardItem: RewardItem,
                     logUserEarned: AdData.LogRewardEarned
                 ) {
-                    analyticsHelper.logRewardEarned(logUserEarned)
+                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("conversion")
                 }
             },
             true

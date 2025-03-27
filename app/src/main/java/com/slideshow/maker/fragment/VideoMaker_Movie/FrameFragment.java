@@ -26,9 +26,10 @@ import com.library.ads.code.admanager.AdLoad_InterstitialCallback;
 import com.library.ads.code.admanager.AdShow_InterstitialCallback;
 import com.library.ads.code.admanager.InterAdManager;
 import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData;
+import com.slideshow.maker.VideoMakerApp;
 import com.slideshow.maker.adaper.FilterAdapter;
 import com.slideshow.maker.adaper.FrameAdapter;
-import com.slideshow.maker.analyze.AnalyticsHelper;
+
 import com.slideshow.maker.model.FilterItem;
 import com.slideshow.maker.model.FilterType;
 import com.slideshow.maker.model.FrameItem;
@@ -53,12 +54,12 @@ public class FrameFragment extends Fragment {
     private ArrayList<FrameItem> dataSet5;
     private ArrayList<FrameItem> dataSet6;
     private final Set<Integer> viewedAdPositions = new HashSet<>();
-    AnalyticsHelper analyticsHelper;
+
     private long  adRequestTime = 0;
     public interface FrameFragmentListener {
         void onFrame(FrameItem frameItem, int position);
     }
-
+private String currentScreen="FrameScreen";
     public void setFrameFragmentListener(FrameFragmentListener frameFragmentListener) {
         this.prewedding_mframeFragmentListener = frameFragmentListener;
     }
@@ -69,7 +70,7 @@ public class FrameFragment extends Fragment {
         // Ánh xạ RecyclerView
         this.prewedding_recyclerFrame = inflate.findViewById(R.id.frameRecyclerView);
         prewedding_setRecyclerFrame(dataSet1); // Hiển thị bộ dữ liệu mặc định (dataSet1)
-        analyticsHelper=AnalyticsHelper.getInstance(getActivity());
+        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen);
         // Ánh xạ các button
         btn1 = inflate.findViewById(R.id.btn1);
         btn2 = inflate.findViewById(R.id.btn2);
@@ -438,25 +439,30 @@ public class FrameFragment extends Fragment {
                     getActivity(), getString(R.string.AM_frame_selected_inter), new AdShow_InterstitialCallback() {
                         @Override
                         public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                            analyticsHelper.logAdClick(logAdClick);
+                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
+                            VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"interstitial",logAdClick.getAdType(),currentScreen);
+
                         }
 
                         @Override
                         public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
-                            analyticsHelper.logAdClosed(logAdClosed);
+
                             viewedAdPositions.add(position);
                             onAdDismissed.run();
                         }
 
                         @Override
                         public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
-                            analyticsHelper.logAdShowFailure(logAdShowFailure);
+                            VideoMakerApp.getAdEventTracker().logAdShowFailure(logAdShowFailure.getAdUnitId(),"interstitial",logAdShowFailure.getAdType(),currentScreen, logAdShowFailure.getErrorCode(), logAdShowFailure.getErrorMessage());
                             onAdDismissed.run();
                         }
 
                         @Override
                         public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-                            analyticsHelper.logAdImpression(logAdImpression);
+                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
+                            VideoMakerApp.getAdEventTracker().logAdImpression(logAdImpression.getAdUnitId(),"interstitial", logAdImpression.getRevenue(), logAdImpression.getCurrency(),logAdImpression.getAdType(),currentScreen);
+                            VideoMakerApp.getRoasManager().addAdImpression("interstitial");
+
 
                         }
 

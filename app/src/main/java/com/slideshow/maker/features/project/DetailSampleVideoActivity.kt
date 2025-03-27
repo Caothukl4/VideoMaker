@@ -28,8 +28,8 @@ import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.NativeAdManager
 import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
+import com.slideshow.maker.VideoMakerApp
 import com.slideshow.maker.ads.popup.PopupManage
-import com.slideshow.maker.analyze.AnalyticsHelper
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.base.WorkingManager
 import com.slideshow.maker.dialog.PhotoDiscardDialogV2
@@ -49,13 +49,12 @@ class DetailSampleVideoActivity :
     private var videoUri: Uri? = null
     private var video: VideoModel? = null
     private lateinit var projectViewModel: MyProjectViewModel
-    private lateinit var analyticsHelper: AnalyticsHelper
     private var b: Int = 0
     private var adRequestTime: Long = 0
     private var adDisplayStartTime: Long = 0
+    private var currentScreen="SampleVideoScreen"
     override fun initData() {
-        analyticsHelper=AnalyticsHelper.getInstance(this)
-        analyticsHelper.logScreenView("Sample Video","DetailSampleVideoActivity")
+        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen)
         val videoName = intent.getStringExtra("VIDEO_NAME")?.toString() ?: ""
         binding.title.text = videoName
         val config_ad = find_remoteConfig_ad(AdConfig.SAMPLE_VIDEO_NATIVE)
@@ -81,6 +80,8 @@ class DetailSampleVideoActivity :
                 getString(R.string.AM_Studio_Detail_Sample_Video_Native),
                 object : AdLoad_NativeCallback {
                     override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
+                        VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
+                        VideoMakerApp.getAdEventTracker().logAdClick(logImpression.adUnitId,"native",logImpression.adType,currentScreen)
                     }
 
                     override fun onAdFailedToLoad(
@@ -89,14 +90,16 @@ class DetailSampleVideoActivity :
                         logAdLoadFailure: AdData.LogAdLoadFailure
 
                     ) {
-                        analyticsHelper.logAdLoadFailure(logAdLoadFailure)
+                        VideoMakerApp.getAdEventTracker().logAdFailed(logAdLoadFailure.adUnitId,"native",logAdLoadFailure.adType,currentScreen,logAdLoadFailure.errorCode,logAdLoadFailure.errorMessage)
                     }
 
                     override fun onAdImpression(
                         adId: String,
                         logImpression: AdData.LogAdImpression
                     ) {
-                        analyticsHelper.logAdImpression(logImpression)
+                        VideoMakerApp.getRoasManager().addAdImpression("native")
+                        VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression")
+                        VideoMakerApp.getAdEventTracker().logAdImpression(logImpression.adUnitId,"native",logImpression.revenue,logImpression.currency,logImpression.adType,currentScreen)
 
                     }
 
@@ -105,8 +108,7 @@ class DetailSampleVideoActivity :
                         responseInfo: ResponseInfo,
                         logSuccess: AdData.LogAdLoaded
                     ) {
-                        analyticsHelper.logAdLoaded(logSuccess)
-
+                        VideoMakerApp.getAdEventTracker().logAdLoaded(logSuccess.adUnitId,"native",logSuccess.adType,currentScreen)
                     }
 
                     override fun onPaidEvent(
@@ -116,11 +118,11 @@ class DetailSampleVideoActivity :
                         logPaid: AdData.LogAdRevenue,
                         logBiddingAuction: AdData.LogBiddingAuction
                     ) {
-                        analyticsHelper.logAdRevenue(logPaid)
+                        VideoMakerApp.getAdEventTracker().logOnPaidEvent(logPaid.adUnitId,"native",logPaid.revenue,logPaid.currency,logPaid.adType,currentScreen)
                     }
 
                     override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
-                        analyticsHelper.logAdRequested(logger)
+                        VideoMakerApp.getAdEventTracker().logAdRequested(logger.adUnitId,"native",logger.adType,currentScreen)
                     }
                 }
             )

@@ -25,8 +25,7 @@ import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData;
 import com.slideshow.maker.Activitie.MovieActivity;
 import com.slideshow.maker.Activitie.ResultActivity;
 import com.slideshow.maker.VideoMakerApp;
-import com.slideshow.maker.analyze.AnalyticsHelper;
-import com.slideshow.maker.analyze.FirebaseLogAnalyze;
+
 import com.slideshow.maker.remotev2.Config_ad;
 import com.slideshow.maker.utils.Contants;
 import com.triple.photo.video.maker.R;
@@ -39,8 +38,7 @@ public class PhotoDiscardDialog extends Dialog {
     TextView prewedding_tvDiscard;
     TextView prewedding_tvKeep;
     List<String> adUnitIdsPre = new ArrayList<>();
-    AnalyticsHelper analyticsHelper;
-    private long  adRequestTime = 0;
+    private String currentScreen="DiscardDialog";
     private static final MutableLiveData<Boolean> events = new MutableLiveData<>();
     public static LiveData<Boolean> getEvent(){
         return events;
@@ -53,7 +51,7 @@ public class PhotoDiscardDialog extends Dialog {
         this.prewedding_context = activity;
         setContentView(R.layout.dialog_discard3);
         getWindow().setLayout(dpToPx(350), ViewGroup.LayoutParams.WRAP_CONTENT);
-        analyticsHelper=AnalyticsHelper.getInstance(activity);
+        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen);
         adUnitIdsPre.add("ca-app-pub-9407055650066012/2616387640");
         // Tìm ViewGroup để hiển thị quảng cáo
         ViewGroup adContainer = findViewById(R.id.bannerAdsExit);
@@ -67,41 +65,45 @@ public class PhotoDiscardDialog extends Dialog {
                 config_ad.getTextCTAColor()
         );
 
-        adRequestTime = SystemClock.elapsedRealtime();
+
 //        analyticsHelper.logAdRequested("ca-app-pub-9407055650066012/5272488493", "native");
             NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getContext(), adContainer,
                     config_ad.getLayoutTemplate(), config, "ca-app-pub-9407055650066012/5272488493", new AdLoad_NativeCallback() {
                 @Override
                 public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-                    analyticsHelper.logAdRequested(logAdRequested);
+                    VideoMakerApp.getAdEventTracker().logAdRequested(logAdRequested.getAdUnitId(),"native",logAdRequested.getAdType(),currentScreen);
+
                 }
 
                 @Override
                 public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
-                analyticsHelper.logAdImpression(logAdImpression);
+                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
+                    VideoMakerApp.getAdEventTracker().logAdImpression(logAdImpression.getAdUnitId(),"native", logAdImpression.getRevenue(), logAdImpression.getCurrency(),logAdImpression.getAdType(),currentScreen);
+                    VideoMakerApp.getRoasManager().addAdImpression("native");
                 }
 
                 @Override
                 public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                analyticsHelper.logAdRevenue(logAdRevenue);
+                    VideoMakerApp.getAdEventTracker().logOnPaidEvent(logAdRevenue.getAdUnitId(),"native",logAdRevenue.getRevenue(),logAdRevenue.getCurrency(),logAdRevenue.getAdType(),currentScreen);
                 }
 
                 @Override
                 public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-                    long loadTime = SystemClock.elapsedRealtime() - adRequestTime;
+                    VideoMakerApp.getAdEventTracker().logAdLoaded(logAdLoaded.getAdUnitId(),"native",logAdLoaded.getAdType(),currentScreen);
 
-//                    analyticsHelper.logAdLoaded(s,"Natives",loadTime,true);
-                    analyticsHelper.logAdLoaded(logAdLoaded);
                 }
 
                 @Override
                 public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-                    analyticsHelper.logAdLoadFailure(logAdLoadFailure);
+                    VideoMakerApp.getAdEventTracker().logAdFailed(logAdLoadFailure.getAdUnitId(),"native",logAdLoadFailure.getAdType(),currentScreen, logAdLoadFailure.getErrorCode(), logAdLoadFailure.getErrorMessage());
+
                 }
 
                 @Override
                 public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                    analyticsHelper.logAdClick(logAdClick);
+                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
+                    VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"native",logAdClick.getAdType(),currentScreen);
+
                 }
 
             });
@@ -119,7 +121,7 @@ public class PhotoDiscardDialog extends Dialog {
             public void onClick(View view) {
                 //refix
 //                FirebaseLogAnalyze.logEvent(getContext(), Contants.VIDEO_PREVIEW,Contants.KEY_VIDEO_PREVIEW_POP_UP_DISCARD);
-                analyticsHelper.logButtonClick("Button Discard",Contants.KEY_VIDEO_PREVIEW_POP_UP_DISCARD, Contants.VIDEO_PREVIEW);
+                VideoMakerApp.getAdEventTracker().logButtonClick(String.valueOf(R.id.tvStayHere),Contants.KEY_VIDEO_PREVIEW_POP_UP_DISCARD,Contants.MEDIA);
                 PhotoDiscardDialog.this.dismiss();
                 PhotoDiscardDialog.this.prewedding_context.finish();
                 events.setValue(true);
@@ -135,7 +137,8 @@ public class PhotoDiscardDialog extends Dialog {
         this.prewedding_tvKeep.setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {
 //                FirebaseLogAnalyze.logEvent(getContext(), Contants.VIDEO_PREVIEW,Contants.KEY_VIDEO_PREVIEW_POP_UP_STAY);
-                analyticsHelper.logButtonClick("Button Keep",Contants.KEY_VIDEO_PREVIEW_POP_UP_STAY, Contants.VIDEO_PREVIEW);
+
+                VideoMakerApp.getAdEventTracker().logButtonClick(String.valueOf(R.id.tvStayHere),Contants.KEY_VIDEO_PREVIEW_POP_UP_STAY,Contants.MEDIA);
 
                 PhotoDiscardDialog.this.dismiss();
             }

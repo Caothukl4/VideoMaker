@@ -38,8 +38,8 @@ import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.library.ads.code.admanager.AdData
 import com.library.ads.code.admanager.AdLoad_BannerCallback
 import com.library.ads.code.admanager.BannerAdManager
-import com.slideshow.maker.analyze.AnalyticsHelper
-import com.slideshow.maker.analyze.FirebaseLogAnalyze
+import com.slideshow.maker.VideoMakerApp
+
 import com.slideshow.maker.dialog.PhotoDiscardDialogV2
 import com.slideshow.maker.imagepickerlib.helper.Constants
 import com.slideshow.maker.imagepickerlib.helper.DeviceHelper
@@ -67,8 +67,8 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
 
     private lateinit var binding: ImagepickerActivityImagepickerBinding
     private lateinit var config: ImagePickerConfig
-    private lateinit var analyticsHelper: AnalyticsHelper
     private lateinit var viewModel: ImagePickerViewModel
+    private var currentScreen="PickImageScreen"
     private val cameraModule = CameraModule()
     private var adRequestTime: Long = 0
     private var adDisplayStartTime: Long = 0
@@ -79,7 +79,7 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
 //            Contants.MEDIA,
 //            Contants.KEY_MEDIA_CLICK_BACK
 //        )
-        analyticsHelper.logButtonClick("Button Back", Contants.KEY_MEDIA_CLICK_BACK, Contants.MEDIA)
+        VideoMakerApp.getAdEventTracker().logButtonClick(R.id.back.toString(),Contants.KEY_MEDIA_CLICK_BACK, Contants.MEDIA)
         val photoDiscardDialog =
             PhotoDiscardDialogV2(this)
         photoDiscardDialog.window?.setBackgroundDrawable(ColorDrawable(0))
@@ -123,8 +123,7 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
             finish()
             return
         }
-        analyticsHelper = AnalyticsHelper.getInstance(this)
-        analyticsHelper.logScreenView("Pick Image", "ImagePickerActivity")
+VideoMakerApp.getAdEventTracker().logScreenView(currentScreen)
         config = intent.getParcelableExtra(Constants.EXTRA_CONFIG)!!
         config.initDefaultValues(this@ImagePickerActivity)
 
@@ -180,7 +179,8 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
                     adError: LoadAdError,
                     logger: AdData.LogAdLoadFailure
                 ) {
-                    analyticsHelper.logAdLoadFailure(logger)
+                    VideoMakerApp.getAdEventTracker().logAdFailed(logger.adUnitId,"native",logger.adType,currentScreen,logger.errorCode,logger.errorMessage)
+
                 }
 
                 override fun onAdLoaded(
@@ -188,14 +188,15 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
                     responseInfo: ResponseInfo,
                     logger: AdData.LogAdLoaded
                 ) {
-                    val loadTime: Long = SystemClock.elapsedRealtime() - adRequestTime
-
-                    analyticsHelper.logAdLoaded(logger)
+                    VideoMakerApp.getAdEventTracker().logAdLoaded(logger.adUnitId,"native",logger.adType,currentScreen)
 
                 }
 
                 override fun onClick(adUnitId: String, ad: AdView, logger: AdData.LogAdClick) {
-                    analyticsHelper.logAdClick(logger)
+                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
+
+                    VideoMakerApp.getAdEventTracker().logAdClick(logger.adUnitId,"native",logger.adType,currentScreen)
+
                 }
 
                 override fun onImpression(
@@ -204,7 +205,10 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
                     logger: AdData.LogAdImpression,
                     logger2: AdData.LogBidderPerformance
                 ) {
-                    analyticsHelper.logAdImpression(logger)
+                    VideoMakerApp.getRoasManager().addAdImpression("native")
+                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression")
+                    VideoMakerApp.getAdEventTracker().logAdImpression(logger.adUnitId,"native",logger.revenue,logger.currency,logger.adType,currentScreen)
+
                 }
 
                 override fun onPaidEvent(
@@ -214,11 +218,12 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
                     logger: AdData.LogAdRevenue,
                     logger2: AdData.LogBiddingAuction
                 ) {
-                    analyticsHelper.logAdRevenue(logger)
+                    VideoMakerApp.getAdEventTracker().logOnPaidEvent(logger.adUnitId,"native",logger.revenue,logger.currency,logger.adType,currentScreen)
                 }
 
                 override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
-                    analyticsHelper.logAdRequested(logger)
+                    VideoMakerApp.getAdEventTracker().logAdRequested(logger.adUnitId,"native",logger.adType,currentScreen)
+
                 }
 
             })
@@ -372,7 +377,7 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
 //            Contants.MEDIA,
 //            Contants.KEY_MEDIA_CLICK_NEXT
 //        )
-        analyticsHelper.logButtonClick("Button Next", Contants.KEY_MEDIA_CLICK_NEXT, Contants.MEDIA)
+        VideoMakerApp.getAdEventTracker().logButtonClick(R.id.text_toolbar_done.toString(),Contants.KEY_MEDIA_CLICK_NEXT, Contants.MEDIA)
         val selectedImages = viewModel.selectedImages.value
         finishPickImages(selectedImages ?: arrayListOf())
         finish()

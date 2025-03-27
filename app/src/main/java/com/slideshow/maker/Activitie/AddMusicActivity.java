@@ -34,7 +34,8 @@ import com.library.ads.code.admanager.InterAdManager;
 import com.library.ads.code.admanager.NativeAdManager;
 import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData;
 import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData;
-import com.slideshow.maker.analyze.AnalyticsHelper;
+import com.slideshow.maker.VideoMakerApp;
+
 import com.slideshow.maker.remotev2.Config_ad;
 import com.triple.photo.video.maker.R;
 
@@ -55,7 +56,7 @@ public class AddMusicActivity extends AppCompatActivity {
     private LinearLayout itemIndia, itemPakistan, itemUnitedStates;
     private String selectedCountry = "general";
     ImageView btnBack;
-    AnalyticsHelper analyticsHelper;
+    private String currentScreen="AddMusicScreen";
     private final Map<String, Map<String, Integer>> countryMusicData = new HashMap<>();
     private TextView  txtSubTitleTrending, txtSubTitleLove, txtSubTitleBirthday, txtSubTitleNewYear, txtSubTitleChills, txtSubTitleCereMony,txtItemGeneral;
     private CardView btnTrending, btnLove, btnBirthday, btnNewYear, btnChills, btnCereMony;
@@ -69,8 +70,6 @@ public class AddMusicActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-        analyticsHelper=AnalyticsHelper.getInstance(this);
-        analyticsHelper.logScreenView("Add Music","Add Music Activity");
         txtSubTitleTrending = findViewById(R.id.tvSubTitleTrending);
         txtSubTitleLove = findViewById(R.id.tvSubTitleLove);
         txtSubTitleBirthday = findViewById(R.id.tvSubTitleBirthday);
@@ -140,37 +139,44 @@ public class AddMusicActivity extends AppCompatActivity {
                         new AdLoad_NativeCallback() {
                             @Override
                             public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-                                analyticsHelper.logAdRequested(logAdRequested);
+                                VideoMakerApp.getAdEventTracker().logAdRequested(logAdRequested.getAdUnitId(),"native",logAdRequested.getAdType(),currentScreen);
+
                             }
 
                             @Override
                             public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
-                                analyticsHelper.logAdImpression(logAdImpression);
+                                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
+                                VideoMakerApp.getAdEventTracker().logAdImpression(logAdImpression.getAdUnitId(),"native", logAdImpression.getRevenue(), logAdImpression.getCurrency(),logAdImpression.getAdType(),currentScreen);
+                                VideoMakerApp.getRoasManager().addAdImpression("native");
 
                             }
 
                             @Override
                             public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
 
-                                analyticsHelper.logAdRevenue(logAdRevenue);
+                                VideoMakerApp.getAdEventTracker().logOnPaidEvent(logAdRevenue.getAdUnitId(),"native",logAdRevenue.getRevenue(),logAdRevenue.getCurrency(),logAdRevenue.getAdType(),currentScreen);
 
                             }
 
                             @Override
                             public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-                                analyticsHelper.logAdLoaded(logAdLoaded);
+                                VideoMakerApp.getAdEventTracker().logAdLoaded(logAdLoaded.getAdUnitId(),"native",logAdLoaded.getAdType(),currentScreen);
+
 
                             }
 
                             @Override
                             public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-                                analyticsHelper.logAdLoadFailure(logAdLoadFailure);
+                                VideoMakerApp.getAdEventTracker().logAdFailed(logAdLoadFailure.getAdUnitId(),"native",logAdLoadFailure.getAdType(),currentScreen, logAdLoadFailure.getErrorCode(), logAdLoadFailure.getErrorMessage());
+
 
                             }
 
                             @Override
                             public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                                analyticsHelper.logAdClick(logAdClick);
+                                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
+                                VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"native",logAdClick.getAdType(),currentScreen);
+
                             }
 
 
@@ -189,13 +195,14 @@ public class AddMusicActivity extends AppCompatActivity {
             InterAdManager_preloadLiveData.INSTANCE.showPreloadedAd(AddMusicActivity.this, getString(R.string.AM_category_music_inter), new AdShow_InterstitialCallback() {
                 @Override
                 public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                    analyticsHelper.logAdClick(logAdClick);
+                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
+                    VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"interstitial",logAdClick.getAdType(),currentScreen);
+
                 }
 
                 @Override
                 public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
-                    analyticsHelper.logAdClosed(logAdClosed);
-                    Log.d("AdDebug", "Arunning onAdDismissed Runnable");
+
                     openDefaultMusicActivity(name);
 
 //                onAdDismissed.run();
@@ -203,7 +210,8 @@ public class AddMusicActivity extends AppCompatActivity {
 
                 @Override
                 public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
-                    analyticsHelper.logAdShowFailure(logAdShowFailure);
+                    VideoMakerApp.getAdEventTracker().logAdShowFailure(logAdShowFailure.getAdUnitId(),"interstitial",logAdShowFailure.getAdType(),currentScreen, logAdShowFailure.getErrorCode(), logAdShowFailure.getErrorMessage());
+
                     openDefaultMusicActivity(name);
                     Log.d("AdDebug", "Ad failed to show, running onAdDismissed Runnable");
 
@@ -211,8 +219,11 @@ public class AddMusicActivity extends AppCompatActivity {
 
                 @Override
                 public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-                    // analyticsHelper.logAdImpression(logAdImpression);
-                    Log.d("log", "onAdImpression");
+                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
+                    VideoMakerApp.getAdEventTracker().logAdImpression(logAdImpression.getAdUnitId(),"interstitial", logAdImpression.getRevenue(), logAdImpression.getCurrency(),logAdImpression.getAdType(),currentScreen);
+                    VideoMakerApp.getRoasManager().addAdImpression("interstitial");
+
+
                 }
 
                 @Override
@@ -233,20 +244,22 @@ public class AddMusicActivity extends AppCompatActivity {
         InterAdManager_preloadLiveData.INSTANCE.showPreloadedAd(this, getString(R.string.AM_category_music_inter), new AdShow_InterstitialCallback() {
             @Override
             public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                analyticsHelper.logAdClick(logAdClick);
+                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
+                VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"interstitial",logAdClick.getAdType(),currentScreen);
+
             }
 
             @Override
             public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
-                analyticsHelper.logAdClosed(logAdClosed);
-                Log.d("AdDebug", "Arunning onAdDismissed Runnable");
+
 
 //                onAdDismissed.run();
             }
 
             @Override
             public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
-                analyticsHelper.logAdShowFailure(logAdShowFailure);
+                VideoMakerApp.getAdEventTracker().logAdShowFailure(logAdShowFailure.getAdUnitId(),"interstitial",logAdShowFailure.getAdType(),currentScreen, logAdShowFailure.getErrorCode(), logAdShowFailure.getErrorMessage());
+
                 Log.d("AdDebug", "Ad failed to show, running onAdDismissed Runnable");
 
 //                onAdDismissed.run();
@@ -254,71 +267,18 @@ public class AddMusicActivity extends AppCompatActivity {
 
             @Override
             public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-                analyticsHelper.logAdImpression(logAdImpression);
+                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
+                VideoMakerApp.getAdEventTracker().logAdImpression(logAdImpression.getAdUnitId(),"interstitial", logAdImpression.getRevenue(), logAdImpression.getCurrency(),logAdImpression.getAdType(),currentScreen);
+                VideoMakerApp.getRoasManager().addAdImpression("interstitial");
+
+
             }
 
             @Override
             public void onAdShowed(@NonNull String s) {
 
             }
-        },true);
-//        new InterAdManager(this, adIds, new AdLoad_InterstitialCallback() {
-//            @Override
-//            public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-//                analyticsHelper.logAdRequested(logAdRequested);
-//            }
-//
-//            @Override
-//            public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-//            analyticsHelper.logAdRevenue(logAdRevenue);
-//            }
-//
-//            @Override
-//            public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-//                analyticsHelper.logAdLoaded(logAdLoaded);
-//
-//            }
-//
-//            @Override
-//            public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-//                analyticsHelper.logAdLoadFailure(logAdLoadFailure);
-//
-//                onAdDismissed.run();
-//            }
-//
-//
-//        }).showPreloadedAd(this, new AdShow_InterstitialCallback() {
-//            @Override
-//            public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-//
-//
-//            }
-//
-//            @Override
-//            public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
-//
-//
-//            }
-//
-//            @Override
-//            public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
-//
-//            }
-//
-//            @Override
-//            public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-//
-//            }
-//
-//            @Override
-//            public void onAdShowed(@NonNull String s) {
-//            }
-//
-
-
-
-//        },true);
-    }
+        },true);}
 
 
         private void loadMusicData() {
