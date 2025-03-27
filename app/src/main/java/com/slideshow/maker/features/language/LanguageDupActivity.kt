@@ -46,6 +46,10 @@ class LanguageDupActivity : BaseActivity<ActivityLanguageDupBinding, LanguageVie
         super.onResume()
     }
 
+    override fun onStop() {
+        super.onStop()
+    }
+
 
 
     private fun isNetworkAvailable(): Boolean {
