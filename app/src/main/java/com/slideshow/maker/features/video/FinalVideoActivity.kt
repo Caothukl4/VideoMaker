@@ -193,6 +193,8 @@ private var currentScreen="FinalVideoScreen"
                     logBiddingAuction: AdData.LogBidderPerformance,
                     logAdImpression: AdData.LogAdImpression
                 ) {
+                    VideoMakerApp.getRoasManager().addAdImpression("reward")
+                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression")
                     VideoMakerApp.getAdEventTracker().logAdImpression(logAdImpression.adUnitId,"reward",logAdImpression.revenue,logAdImpression.currency,logAdImpression.adType,currentScreen)
                 }
 

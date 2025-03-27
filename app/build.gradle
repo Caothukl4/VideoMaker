@@ -101,12 +101,13 @@ android {
 }
 dependencies {
     implementation(files("libs/ichime.ads.wrapper.library.v1.9.aar"))
+    implementation fileTree(include: ['AnyManagerSDK_v4.2.0.aar'], dir: 'libs')
+    implementation 'com.google.ads.mediation:applovin:13.1.0.0'
     implementation project(path: ':matisse')
     implementation 'com.arthenica:ffmpeg-kit-full:6.0-2'
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'com.google.android.material:material:1.11.0'
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
-
     implementation 'androidx.preference:preference-ktx:1.2.1'
     implementation 'androidx.activity:activity:1.9.2'
     implementation 'com.google.firebase:firebase-perf:21.0.3'
