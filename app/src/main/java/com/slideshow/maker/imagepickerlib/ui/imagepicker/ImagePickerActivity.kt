@@ -32,12 +32,16 @@ import com.google.android.gms.ads.AdValue
 import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.ResponseInfo
+import com.google.android.gms.ads.nativead.NativeAd
 import com.google.android.material.imageview.ShapeableImageView
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.library.ads.code.admanager.AdData
 import com.library.ads.code.admanager.AdLoad_BannerCallback
+import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.BannerAdManager
+import com.library.ads.code.admanager.NativeAdManager
+import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData
 import com.slideshow.maker.VideoMakerApp
 
 import com.slideshow.maker.dialog.PhotoDiscardDialogV2
@@ -57,6 +61,7 @@ import com.slideshow.maker.imagepickerlib.model.ImagePickerConfig
 import com.slideshow.maker.imagepickerlib.model.StatusBarContent
 import com.slideshow.maker.imagepickerlib.ui.camera.CameraModule
 import com.slideshow.maker.imagepickerlib.ui.camera.OnImageReadyListener
+import com.slideshow.maker.remotev2.Config_ad
 import com.slideshow.maker.utils.Contants
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ImagepickerActivityImagepickerBinding
@@ -167,66 +172,84 @@ VideoMakerApp.getAdEventTracker().logScreenView(currentScreen)
             }
         }
         adRequestTime = SystemClock.elapsedRealtime();
-        BannerAdManager().loadCollapsibleBanner(this,
-            binding.bannerCollapView, this,
-            getString(R.string.all_media_banner_collab),
-            object : AdLoad_BannerCallback {
+
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ALL_MEDIA_NATIVE).isOn) {
+            val adconfig: Config_ad =
+                FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ALL_MEDIA_NATIVE)
+
+            val nativeAdProperties =
+                NativeAdManager.NativeAdProperties(
+                    adconfig.ctaColor,
+                    adconfig.backGroundColor,
+                    adconfig.textContentColor,
+                    adconfig.textCTAColor
+                )
+            adRequestTime = SystemClock.elapsedRealtime();
+            if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ALL_MEDIA_NATIVE).isOn) {
+                NativeAdManager_preloadLiveData.showPreloadedAd(
+                    this,
+                    binding.bannerCollapView,
+                    adconfig.layoutTemplate,
+                    nativeAdProperties,
+                    getString(R.string.AM_all_media_native), object: AdLoad_NativeCallback {
+
+                        override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
+                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
+                            VideoMakerApp.getAdEventTracker().logAdClick(logImpression.adUnitId,"native",logImpression.adType,currentScreen)
+                        }
+
+                        override fun onAdFailedToLoad(
+                            adId: String,
+                            adError: LoadAdError,
+                            logAdLoadFailure: AdData.LogAdLoadFailure
+                        ) {
+                            VideoMakerApp.getAdEventTracker().logAdFailed(logAdLoadFailure.adUnitId,"native",logAdLoadFailure.adType,currentScreen,logAdLoadFailure.errorCode,logAdLoadFailure.errorMessage)
+
+                        }
+
+                        override fun onAdImpression(
+                            adId: String,
+                            logImpression: AdData.LogAdImpression
+                        ) {
+
+                            VideoMakerApp.getRoasManager().addAdImpression("native")
+                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression")
+                            VideoMakerApp.getAdEventTracker().logAdImpression(logImpression.adUnitId,"native",logImpression.revenue,logImpression.currency,logImpression.adType,currentScreen)
+
+                        }
+
+                        override fun onAdLoaded(
+                            adId: String,
+                            responseInfo: ResponseInfo,
+                            logSuccess: AdData.LogAdLoaded
+                        ) {
+
+                            VideoMakerApp.getAdEventTracker().logAdLoaded(logSuccess.adUnitId,"native",logSuccess.adType,currentScreen)
 
 
+                        }
 
-                override fun onAdFailedToLoad(
-                    adId: String,
-                    adError: LoadAdError,
-                    logger: AdData.LogAdLoadFailure
-                ) {
-                    VideoMakerApp.getAdEventTracker().logAdFailed(logger.adUnitId,"native",logger.adType,currentScreen,logger.errorCode,logger.errorMessage)
+                        override fun onPaidEvent(
+                            adValue: AdValue,
+                            adUnitId: String,
+                            ad: NativeAd,
+                            logPaid: AdData.LogAdRevenue,
+                            logBiddingAuction: AdData.LogBiddingAuction
+                        ) {
+                            VideoMakerApp.getAdEventTracker().logOnPaidEvent(logPaid.adUnitId,"native",logPaid.revenue,logPaid.currency,logPaid.adType,currentScreen)
+                        }
 
-                }
+                        override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
 
-                override fun onAdLoaded(
-                    adId: String,
-                    responseInfo: ResponseInfo,
-                    logger: AdData.LogAdLoaded
-                ) {
-                    VideoMakerApp.getAdEventTracker().logAdLoaded(logger.adUnitId,"native",logger.adType,currentScreen)
+                            VideoMakerApp.getAdEventTracker().logAdRequested(logger.adUnitId,"native",logger.adType,currentScreen)
 
-                }
+                        }
 
-                override fun onClick(adUnitId: String, ad: AdView, logger: AdData.LogAdClick) {
-                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
+                    }
+                )
+            }
+        }
 
-                    VideoMakerApp.getAdEventTracker().logAdClick(logger.adUnitId,"native",logger.adType,currentScreen)
-
-                }
-
-                override fun onImpression(
-                    adUnitId: String,
-                    ad: AdView,
-                    logger: AdData.LogAdImpression,
-                    logger2: AdData.LogBidderPerformance
-                ) {
-                    VideoMakerApp.getRoasManager().addAdImpression("native")
-                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression")
-                    VideoMakerApp.getAdEventTracker().logAdImpression(logger.adUnitId,"native",logger.revenue,logger.currency,logger.adType,currentScreen)
-
-                }
-
-                override fun onPaidEvent(
-                    adValue: AdValue,
-                    adUnitId: String,
-                    ad: AdView,
-                    logger: AdData.LogAdRevenue,
-                    logger2: AdData.LogBiddingAuction
-                ) {
-                    VideoMakerApp.getAdEventTracker().logOnPaidEvent(logger.adUnitId,"native",logger.revenue,logger.currency,logger.adType,currentScreen)
-                }
-
-                override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
-                    VideoMakerApp.getAdEventTracker().logAdRequested(logger.adUnitId,"native",logger.adType,currentScreen)
-
-                }
-
-            })
         setupViews()
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {

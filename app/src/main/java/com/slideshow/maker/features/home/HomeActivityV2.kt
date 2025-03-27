@@ -41,6 +41,7 @@ import com.slideshow.maker.Activitie.SelectedPhotoActivity
 import com.slideshow.maker.VideoMakerApp
 import com.slideshow.maker.ads.natip.NativeVideoCreationView
 import com.slideshow.maker.ads.popup.PopupManage
+
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.dialog.LoadingDialogAppV2
 import com.slideshow.maker.dialog.PhotoDiscardDialog
@@ -192,6 +193,82 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                 )
             }
         }
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_NATIVE2).isOn) {
+            val adconfig: Config_ad =
+                FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_NATIVE2)
+
+            val nativeAdProperties =
+                NativeAdManager.NativeAdProperties(
+                    adconfig.ctaColor,
+                    adconfig.backGroundColor,
+                    adconfig.textContentColor,
+                    adconfig.textCTAColor
+                )
+            adRequestTime = SystemClock.elapsedRealtime();
+            if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_NATIVE2).isOn) {
+                NativeAdManager_preloadLiveData.showPreloadedAd(
+                    this,
+                    binding.bannerCollapView,
+                    adconfig.layoutTemplate,
+                    nativeAdProperties,
+                    getString(R.string.AM_home_native2), object: AdLoad_NativeCallback {
+
+                        override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
+                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
+                            VideoMakerApp.getAdEventTracker().logAdClick(logImpression.adUnitId,"native",logImpression.adType,currentScreen)
+                        }
+
+                        override fun onAdFailedToLoad(
+                            adId: String,
+                            adError: LoadAdError,
+                            logAdLoadFailure: AdData.LogAdLoadFailure
+                        ) {
+                            VideoMakerApp.getAdEventTracker().logAdFailed(logAdLoadFailure.adUnitId,"native",logAdLoadFailure.adType,currentScreen,logAdLoadFailure.errorCode,logAdLoadFailure.errorMessage)
+
+                        }
+
+                        override fun onAdImpression(
+                            adId: String,
+                            logImpression: AdData.LogAdImpression
+                        ) {
+
+                            VideoMakerApp.getRoasManager().addAdImpression("native")
+                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression")
+                            VideoMakerApp.getAdEventTracker().logAdImpression(logImpression.adUnitId,"native",logImpression.revenue,logImpression.currency,logImpression.adType,currentScreen)
+
+                        }
+
+                        override fun onAdLoaded(
+                            adId: String,
+                            responseInfo: ResponseInfo,
+                            logSuccess: AdData.LogAdLoaded
+                        ) {
+
+                            VideoMakerApp.getAdEventTracker().logAdLoaded(logSuccess.adUnitId,"native",logSuccess.adType,currentScreen)
+
+
+                        }
+
+                        override fun onPaidEvent(
+                            adValue: AdValue,
+                            adUnitId: String,
+                            ad: NativeAd,
+                            logPaid: AdData.LogAdRevenue,
+                            logBiddingAuction: AdData.LogBiddingAuction
+                        ) {
+                            VideoMakerApp.getAdEventTracker().logOnPaidEvent(logPaid.adUnitId,"native",logPaid.revenue,logPaid.currency,logPaid.adType,currentScreen)
+                        }
+
+                        override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
+
+                            VideoMakerApp.getAdEventTracker().logAdRequested(logger.adUnitId,"native",logger.adType,currentScreen)
+
+                        }
+
+                    }
+                )
+            }
+        }
 
         var nativeads = mutableListOf<String>()
         if (find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
@@ -259,6 +336,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
 
 
             }
+
         )
 
         Log.d("AdsDebug", "Loading ads in HomeActivity")

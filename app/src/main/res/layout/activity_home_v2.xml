@@ -790,7 +790,12 @@
                         </LinearLayout>
 
                     </HorizontalScrollView>
-
+                    <FrameLayout
+                        android:id="@+id/bannerCollapView"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:visibility="visible"
+                        />
                     <RelativeLayout
                         android:id="@+id/trendingFrame_header"
                         android:layout_width="@dimen/_285sdp"

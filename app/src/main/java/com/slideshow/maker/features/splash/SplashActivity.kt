@@ -316,6 +316,12 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                 if (find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
                     nativeads.add(getString(R.string.AM_home_native_1))
                 }
+                if (find_remoteConfig_ad(AdConfig.HOME_NATIVE2).isOn) {
+                    nativeads.add(getString(R.string.AM_home_native2))
+                }
+                if (find_remoteConfig_ad(AdConfig.ALL_MEDIA_NATIVE).isOn) {
+                    nativeads.add(getString(R.string.AM_all_media_native))
+                }
                 if (find_remoteConfig_ad(AdConfig.POP_UP_DISCARD).isOn) {
                     nativeads.add(getString(R.string.pop_up_discard))
                 }
