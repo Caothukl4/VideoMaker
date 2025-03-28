@@ -87,6 +87,8 @@ public class LoadingDialogAppV2 extends Dialog {
 
                         @Override
                         public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+                            VideoMakerApp.getRoasManager().addAdRevenue("native",logAdRevenue.getRevenue());
+
                             VideoMakerApp.getAdEventTracker().logOnPaidEvent(logAdRevenue.getAdUnitId(),"native",logAdRevenue.getRevenue(),logAdRevenue.getCurrency(),logAdRevenue.getAdType(),currentScreen);
                         }
                         @Override
@@ -102,6 +104,7 @@ public class LoadingDialogAppV2 extends Dialog {
                         @Override
                         public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
                             VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
+                            VideoMakerApp.getRoasManager().addAdClick("native");
                             VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"native",logAdClick.getAdType(),currentScreen);
 
                         }

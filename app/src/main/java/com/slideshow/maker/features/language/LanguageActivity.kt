@@ -95,6 +95,7 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
 
                     override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
                         VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
+                        VideoMakerApp.getRoasManager().addAdClick("native")
                         VideoMakerApp.getAdEventTracker().logAdClick(logImpression.adUnitId,"native",logImpression.adType,currentScreen)
                     }
 
@@ -136,6 +137,8 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
                         logPaid: AdData.LogAdRevenue,
                         logBiddingAuction: AdData.LogBiddingAuction
                     ) {
+                        VideoMakerApp.getRoasManager().addAdRevenue("native",logPaid.revenue)
+
                         VideoMakerApp.getAdEventTracker().logOnPaidEvent(logPaid.adUnitId,"native",logPaid.revenue,logPaid.currency,logPaid.adType,currentScreen)
 
                     }

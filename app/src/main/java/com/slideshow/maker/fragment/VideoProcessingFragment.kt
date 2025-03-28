@@ -11,7 +11,6 @@ import com.google.android.gms.ads.ResponseInfo
 import com.google.android.gms.ads.nativead.NativeAd
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
-import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.findKeyConfig
 import com.library.ads.code.admanager.AdData
 import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.NativeAdManager
@@ -20,7 +19,6 @@ import com.slideshow.maker.VideoMakerApp
 import com.slideshow.maker.remotev2.Config_ad
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.FragmentVideoProcessingBinding
-import kotlin.math.log
 
 class VideoProcessingFragment : Fragment() {
     private var currentScreen="VideoProcessingScreen"
@@ -56,6 +54,8 @@ class VideoProcessingFragment : Fragment() {
                 getString(R.string.AM_Popup_Saving_Process_native), object : AdLoad_NativeCallback {
                     override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
                         VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
+                        VideoMakerApp.getRoasManager().addAdClick("native")
+
                         VideoMakerApp.getAdEventTracker().logAdClick(logImpression.adUnitId,"native",logImpression.adType,currentScreen)
 
                     }
@@ -93,6 +93,9 @@ class VideoProcessingFragment : Fragment() {
                         logPaid: AdData.LogAdRevenue,
                         logBiddingAuction: AdData.LogBiddingAuction
                     ) {
+                        VideoMakerApp.getRoasManager()
+                            .addAdRevenue("native", logPaid.revenue)
+
                         VideoMakerApp.getAdEventTracker().logOnPaidEvent(logPaid.adUnitId,"native",logPaid.revenue,logPaid.currency,logPaid.adType,currentScreen)
                     }
 

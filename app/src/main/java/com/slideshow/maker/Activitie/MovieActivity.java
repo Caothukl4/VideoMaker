@@ -255,7 +255,8 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
                 @Override
                 public void onClick(@NonNull String s, @NonNull AdView adView, @NonNull AdData.LogAdClick logAdClick) {
-                    VideoMakerApp.getRoasManager().addAdImpression("click");
+                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
+                    VideoMakerApp.getRoasManager().addAdClick("banner");
                     VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"banner",logAdClick.getAdType(),currentScreen);
 
 
@@ -272,6 +273,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 @Override
                 public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull AdView adView, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
                     VideoMakerApp.getAdEventTracker().logOnPaidEvent(logAdRevenue.getAdUnitId(),"banner",logAdRevenue.getRevenue(),logAdRevenue.getCurrency(),logAdRevenue.getAdType(),currentScreen);
+                    VideoMakerApp.getRoasManager().addAdRevenue("banner",logAdRevenue.getRevenue());
 
                 }
 
@@ -312,6 +314,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                     @Override
                     public void onPaidEvent(@NonNull AdValue adValue, @NonNull String adUnitId, @NonNull RewardedAd ad, @NonNull AdData.LogAdRevenue logPaid, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
                         VideoMakerApp.getAdEventTracker().logOnPaidEvent(logPaid.getAdUnitId(),"reward",logPaid.getRevenue(),logPaid.getCurrency(),logPaid.getAdType(),currentScreen);
+                        VideoMakerApp.getRoasManager().addAdRevenue("reward",logPaid.getRevenue());
 
                     }
 
@@ -380,7 +383,8 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                         @Override
                         public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
 
-                            VideoMakerApp.getRoasManager().addAdImpression("click");
+                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
+                            VideoMakerApp.getRoasManager().addAdClick("interstitial");
                             VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"interstitial",logAdClick.getAdType(),currentScreen);
                         }
 
@@ -444,6 +448,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
             @Override
             public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+                VideoMakerApp.getRoasManager().addAdRevenue("native",logAdRevenue.getRevenue());
 
                 VideoMakerApp.getAdEventTracker().logOnPaidEvent(logAdRevenue.getAdUnitId(),"native",logAdRevenue.getRevenue(),logAdRevenue.getCurrency(),logAdRevenue.getAdType(),currentScreen);
 
@@ -465,8 +470,8 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
             @Override
             public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-
-                VideoMakerApp.getRoasManager().addAdImpression("click");
+                VideoMakerApp.getRoasManager().addAdClick("native");
+                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
                 VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"native",logAdClick.getAdType(),currentScreen);
             }
 
@@ -730,7 +735,8 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 new AdShow_RewardCallback() {
                     @Override
                     public void onAdClicked(@NonNull String adId, @NonNull AdData.LogAdClick logClick) {
-
+                        VideoMakerApp.getRoasManager().addAdClick("reward");
+                        VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
                         VideoMakerApp.getAdEventTracker().logAdClick(logClick.getAdUnitId(),"reward",logClick.getAdType(),currentScreen);
                     }
 
@@ -860,6 +866,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                     @Override
                     public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
                         VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
+                        VideoMakerApp.getRoasManager().addAdClick("native");
                         VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"native",logAdClick.getAdType(),currentScreen);
 
                     }
@@ -1055,6 +1062,8 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                         @Override
                         public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
                             VideoMakerApp.getAdEventTracker().logOnPaidEvent(logAdRevenue.getAdUnitId(),"native",logAdRevenue.getRevenue(),logAdRevenue.getCurrency(),logAdRevenue.getAdType(),currentScreen);
+                            VideoMakerApp.getRoasManager().addAdRevenue("native",logAdRevenue.getRevenue());
+
                         }
 
                         @Override
@@ -1071,6 +1080,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
                         @Override
                         public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+                            VideoMakerApp.getRoasManager().addAdClick("native");
                             VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
                             VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"native",logAdClick.getAdType(),currentScreen);
 

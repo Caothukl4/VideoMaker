@@ -520,6 +520,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
                             @Override
                             public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
                                 VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
+                                VideoMakerApp.getRoasManager().addAdClick("interstitial");
                                 VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"interstitial",logAdClick.getAdType(),currentScreen);
                             }
 

@@ -17,9 +17,7 @@ import androidx.work.WorkManager
 import com.google.android.gms.ads.AdValue
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.ResponseInfo
-import com.google.android.gms.ads.interstitial.InterstitialAd
 import com.google.android.gms.ads.nativead.NativeAd
-import com.google.android.gms.ads.rewarded.RewardedAd
 import com.google.android.play.core.review.ReviewManagerFactory
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
@@ -30,18 +28,13 @@ import com.karumi.dexter.PermissionToken
 import com.karumi.dexter.listener.PermissionRequest
 import com.karumi.dexter.listener.multi.MultiplePermissionsListener
 import com.library.ads.code.admanager.AdData
-import com.library.ads.code.admanager.AdLoad_InterstitialCallback
 import com.library.ads.code.admanager.AdLoad_NativeCallback
-import com.library.ads.code.admanager.AdLoad_RewardCallback
 import com.library.ads.code.admanager.NativeAdManager
-import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData
 import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData
-import com.library.ads.code.admanager_v1_9.RewardNormalAdManager_preloadLiveData
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
 import com.slideshow.maker.VideoMakerApp
 import com.slideshow.maker.ads.natip.NativeVideoCreationView
 import com.slideshow.maker.ads.popup.PopupManage
-
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.dialog.LoadingDialogAppV2
 import com.slideshow.maker.dialog.PhotoDiscardDialog
@@ -50,7 +43,6 @@ import com.slideshow.maker.eventbus.EventBusData
 import com.slideshow.maker.eventbus.RxBus
 import com.slideshow.maker.ex.pushBundle
 import com.slideshow.maker.features.home.adapter.RecentProjectImageAdapter
-import com.slideshow.maker.features.intro.AdsIntroUtils
 import com.slideshow.maker.features.project.MyProjectActivity
 import com.slideshow.maker.features.reminder.ReminderWorker
 import com.slideshow.maker.features.setting.SettingActivity
@@ -139,6 +131,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
 
                         override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
                             VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
+                            VideoMakerApp.getRoasManager().addAdClick("native")
                             VideoMakerApp.getAdEventTracker().logAdClick(logImpression.adUnitId,"native",logImpression.adType,currentScreen)
                         }
 
@@ -180,7 +173,10 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                             logPaid: AdData.LogAdRevenue,
                             logBiddingAuction: AdData.LogBiddingAuction
                         ) {
-                          VideoMakerApp.getAdEventTracker().logOnPaidEvent(logPaid.adUnitId,"native",logPaid.revenue,logPaid.currency,logPaid.adType,currentScreen)
+                            VideoMakerApp.getRoasManager()
+                                .addAdRevenue("native", logPaid.revenue)
+
+                            VideoMakerApp.getAdEventTracker().logOnPaidEvent(logPaid.adUnitId,"native",logPaid.revenue,logPaid.currency,logPaid.adType,currentScreen)
                         }
 
                         override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
@@ -215,6 +211,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
 
                         override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
                             VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
+                            VideoMakerApp.getRoasManager().addAdClick("native")
                             VideoMakerApp.getAdEventTracker().logAdClick(logImpression.adUnitId,"native",logImpression.adType,currentScreen)
                         }
 
@@ -256,6 +253,8 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                             logPaid: AdData.LogAdRevenue,
                             logBiddingAuction: AdData.LogBiddingAuction
                         ) {
+                            VideoMakerApp.getRoasManager().addAdRevenue("native",logPaid.revenue)
+
                             VideoMakerApp.getAdEventTracker().logOnPaidEvent(logPaid.adUnitId,"native",logPaid.revenue,logPaid.currency,logPaid.adType,currentScreen)
                         }
 
@@ -288,6 +287,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                 override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
 
                     VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
+                    VideoMakerApp.getRoasManager().addAdClick("native")
                     VideoMakerApp.getAdEventTracker().logAdClick(logImpression.adUnitId,"native",logImpression.adType,currentScreen)
                 }
 

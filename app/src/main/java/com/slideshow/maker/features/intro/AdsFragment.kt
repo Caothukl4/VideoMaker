@@ -19,7 +19,6 @@ import com.slideshow.maker.base.viewmodel.NoneViewModel
 import com.slideshow.maker.remotev2.Config_ad
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.FragmentAdsBinding
-import kotlin.math.log
 
 class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
     private var position: Int = 0
@@ -56,6 +55,8 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                         object : AdLoad_NativeCallback {
 
                             override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
+                                VideoMakerApp.getUserSegmentationManager()
+                                    .trackAdInteraction("click")
                                 VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
                                 VideoMakerApp.getAdEventTracker().logAdClick(logImpression.adUnitId,"native",logImpression.adType,currentScreen)
                             }
@@ -97,6 +98,8 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 logPaid: AdData.LogAdRevenue,
                                 logBiddingAuction: AdData.LogBiddingAuction
                             ) {
+                                VideoMakerApp.getRoasManager().addAdRevenue("native",logPaid.revenue)
+
                                 VideoMakerApp.getAdEventTracker().logOnPaidEvent(logPaid.adUnitId,"native",logPaid.revenue,logPaid.currency,logPaid.adType,currentScreen)
 
 
@@ -144,6 +147,8 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                         object : AdLoad_NativeCallback {
                             override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
                                 VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
+                                VideoMakerApp.getRoasManager().addAdClick("native")
+
                                 VideoMakerApp.getAdEventTracker().logAdClick(logImpression.adUnitId,"native",logImpression.adType,currentScreen)
                             }
 
@@ -185,6 +190,8 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 logPaid: AdData.LogAdRevenue,
                                 logBiddingAuction: AdData.LogBiddingAuction
                             ) {
+                                VideoMakerApp.getRoasManager().addAdRevenue("native",logPaid.revenue)
+
                                 VideoMakerApp.getAdEventTracker().logOnPaidEvent(logPaid.adUnitId,"native",logPaid.revenue,logPaid.currency,logPaid.adType,currentScreen)
 
 
@@ -236,6 +243,8 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
 
                             override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
                                 VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
+                                VideoMakerApp.getRoasManager().addAdClick("native")
+
                                 VideoMakerApp.getAdEventTracker().logAdClick(logImpression.adUnitId,"native",logImpression.adType,currentScreen)
                             }
 
@@ -278,6 +287,8 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 logPaid: AdData.LogAdRevenue,
                                 logBiddingAuction: AdData.LogBiddingAuction
                             ) {
+                                VideoMakerApp.getRoasManager().addAdRevenue("native",logPaid.revenue)
+
                                 VideoMakerApp.getAdEventTracker().logOnPaidEvent(logPaid.adUnitId,"native",logPaid.revenue,logPaid.currency,logPaid.adType,currentScreen)
 
 
@@ -325,6 +336,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
 
                             override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
                                 VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
+                                VideoMakerApp.getRoasManager().addAdClick("native")
                                 VideoMakerApp.getAdEventTracker().logAdClick(logImpression.adUnitId,"native",logImpression.adType,currentScreen)
                             }
 
@@ -365,6 +377,8 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 logPaid: AdData.LogAdRevenue,
                                 logBiddingAuction: AdData.LogBiddingAuction
                             ) {
+                                VideoMakerApp.getRoasManager().addAdRevenue("native",logPaid.revenue)
+
                                 VideoMakerApp.getAdEventTracker().logOnPaidEvent(logPaid.adUnitId,"native",logPaid.revenue,logPaid.currency,logPaid.adType,currentScreen)
 
 
@@ -430,6 +444,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
 
                             override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
                                 VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
+                                VideoMakerApp.getRoasManager().addAdClick("native")
                                 VideoMakerApp.getAdEventTracker().logAdClick(logImpression.adUnitId,"native",logImpression.adType,currentScreen)
                             }
 
@@ -469,6 +484,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 logPaid: AdData.LogAdRevenue,
                                 logBiddingAuction: AdData.LogBiddingAuction
                             ) {
+                                VideoMakerApp.getRoasManager().addAdRevenue("native",logPaid.revenue)
 
                                 VideoMakerApp.getAdEventTracker().logOnPaidEvent(logPaid.adUnitId,"native",logPaid.revenue,logPaid.currency,logPaid.adType,currentScreen)
 
@@ -517,6 +533,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
 
                             override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
                                 VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
+                                VideoMakerApp.getRoasManager().addAdClick("native")
                                 VideoMakerApp.getAdEventTracker().logAdClick(logImpression.adUnitId,"native",logImpression.adType,currentScreen)
                             }
 
@@ -556,6 +573,8 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 logPaid: AdData.LogAdRevenue,
                                 logBiddingAuction: AdData.LogBiddingAuction
                             ) {
+                                VideoMakerApp.getRoasManager().addAdRevenue("native",logPaid.revenue)
+
                                 VideoMakerApp.getAdEventTracker().logOnPaidEvent(logPaid.adUnitId,"native",logPaid.revenue,logPaid.currency,logPaid.adType,currentScreen)
 
                             }
@@ -600,6 +619,7 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
 
                             override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
                                 VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
+                                VideoMakerApp.getRoasManager().addAdClick("native")
                                 VideoMakerApp.getAdEventTracker().logAdClick(logImpression.adUnitId,"native",logImpression.adType,currentScreen)
                             }
 
@@ -640,6 +660,8 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
                                 logPaid: AdData.LogAdRevenue,
                                 logBiddingAuction: AdData.LogBiddingAuction
                             ) {
+                                VideoMakerApp.getRoasManager().addAdRevenue("native",logPaid.revenue)
+
                                 VideoMakerApp.getAdEventTracker().logOnPaidEvent(logPaid.adUnitId,"native",logPaid.revenue,logPaid.currency,logPaid.adType,currentScreen)
 
                             }

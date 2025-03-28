@@ -153,6 +153,7 @@ public class AddMusicActivity extends AppCompatActivity {
 
                             @Override
                             public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+                                VideoMakerApp.getRoasManager().addAdRevenue("native",logAdRevenue.getRevenue());
 
                                 VideoMakerApp.getAdEventTracker().logOnPaidEvent(logAdRevenue.getAdUnitId(),"native",logAdRevenue.getRevenue(),logAdRevenue.getCurrency(),logAdRevenue.getAdType(),currentScreen);
 
@@ -174,6 +175,7 @@ public class AddMusicActivity extends AppCompatActivity {
 
                             @Override
                             public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+                                VideoMakerApp.getRoasManager().addAdClick("native");
                                 VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
                                 VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"native",logAdClick.getAdType(),currentScreen);
 
@@ -196,6 +198,7 @@ public class AddMusicActivity extends AppCompatActivity {
                 @Override
                 public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
                     VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
+                    VideoMakerApp.getRoasManager().addAdClick("interstitial");
                     VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"interstitial",logAdClick.getAdType(),currentScreen);
 
                 }
@@ -245,6 +248,7 @@ public class AddMusicActivity extends AppCompatActivity {
             @Override
             public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
                 VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
+                VideoMakerApp.getRoasManager().addAdClick("interstitial");
                 VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"interstitial",logAdClick.getAdType(),currentScreen);
 
             }

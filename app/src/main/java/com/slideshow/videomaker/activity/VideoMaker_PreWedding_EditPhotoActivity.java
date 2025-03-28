@@ -926,6 +926,8 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
                 @Override
                 public void onClick(@NonNull String s, @NonNull AdView adView, @NonNull AdData.LogAdClick logAdClick) {
                     VideoMakerApp.getRoasManager().addAdImpression("click");
+                    VideoMakerApp.getRoasManager().addAdClick("banner");
+
                     VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"banner",logAdClick.getAdType(),currentScreen);
 
 
@@ -941,6 +943,8 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
 
                 @Override
                 public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull AdView adView, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+                    VideoMakerApp.getRoasManager().addAdRevenue("banner",logAdRevenue.getRevenue());
+
                     VideoMakerApp.getAdEventTracker().logOnPaidEvent(logAdRevenue.getAdUnitId(),"banner",logAdRevenue.getRevenue(),logAdRevenue.getCurrency(),logAdRevenue.getAdType(),currentScreen);
 
                 }

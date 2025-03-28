@@ -9,7 +9,6 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
-import android.provider.MediaStore.Video
 import android.provider.Settings
 import android.util.Log
 import android.widget.Toast
@@ -38,7 +37,6 @@ import com.library.ads.code.admanager.BannerAdManager
 import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData
 import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData
 import com.library.ads.code.admanager_v1_9.RewardNormalAdManager_preloadLiveData
-import com.library.ads.code.admanager_v1_9.analyticsManager.AdEventTracker
 import com.slideshow.maker.AudienceNetworkInitializeHelper
 import com.slideshow.maker.VideoMakerApp
 import com.slideshow.maker.ads.AdMobManage
@@ -214,7 +212,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                                 logger: AdData.LogAdRevenue,
                                 logger2: AdData.LogBiddingAuction
                             ) {
-
                                 VideoMakerApp.getRoasManager().addAdRevenue("banner",logger.revenue)
                                 VideoMakerApp.getAdEventTracker().logOnPaidEvent(logger.adUnitId,"banner",logger.revenue,logger.currency,logger.adType,currentScreen)
 
@@ -410,6 +407,9 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                     nativeads,
                     object : AdLoad_NativeCallback {
                         override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
+                            VideoMakerApp.getRoasManager().addAdClick("native")
+                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
+
                             VideoMakerApp.getAdEventTracker().logAdClick(logImpression.adUnitId,"native",logImpression.adType,currentScreen)
 
                         }
