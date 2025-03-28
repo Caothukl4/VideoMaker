@@ -33,7 +33,7 @@ import org.json.JSONObject;
 import java.util.Locale;
 
 
-public class VideoMakerApp extends MultiDexApplication {
+public class  VideoMakerApp extends MultiDexApplication {
 
     private volatile static VideoMakerApp instance = null;
     private static ROASReportingManager roasManager;

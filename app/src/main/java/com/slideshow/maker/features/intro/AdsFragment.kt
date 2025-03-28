@@ -3,6 +3,7 @@ package com.slideshow.maker.features.intro
 import android.annotation.SuppressLint
 import android.os.SystemClock
 import android.view.View
+import androidx.lifecycle.LifecycleOwner
 import com.google.android.gms.ads.AdValue
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.ResponseInfo
@@ -408,6 +409,10 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
         isInitAds = true
     }
 
+    override fun onPause(owner: LifecycleOwner) {
+        super.onPause(owner)
+        VideoMakerApp.getRoasManager().sendSessionReport()
+    }
     private fun setAdsListener(position: Int) {
         binding.bannerAds.removeAllViews()
 
