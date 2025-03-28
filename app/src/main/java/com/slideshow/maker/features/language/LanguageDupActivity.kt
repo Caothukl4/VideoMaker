@@ -161,8 +161,11 @@ private var currentScreen="LangDupScreen"
     }
 
 
+    override fun onPause() {
+        super.onPause()
+        VideoMakerApp.getRoasManager().sendSessionReport();
 
-
+    }
     override fun initListener() {
         binding.btnChecked.setOnClickListener {
             LanguageUtils.saveLanguageModel(this, Lang::class.java.simpleName, viewModel.lang)

@@ -371,6 +371,10 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
 
     }
 
+    override fun onPause() {
+        super.onPause()
+        VideoMakerApp.getRoasManager().sendSessionReport();
+    }
     fun showLoadingPopUp(){
         val loadingDialogApp2 =
             LoadingDialogAppV2(this,this::createNewProject)

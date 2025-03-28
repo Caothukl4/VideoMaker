@@ -288,6 +288,8 @@ class DetailSampleVideoActivity :
     override fun onPause() {
         super.onPause()
         pauseMedia()
+        VideoMakerApp.getRoasManager().sendSessionReport();
+
     }
 
     private fun pauseMedia() {

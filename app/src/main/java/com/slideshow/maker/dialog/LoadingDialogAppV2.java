@@ -117,6 +117,7 @@ public class LoadingDialogAppV2 extends Dialog {
             onComplete.run();
         });
     }
+
     public void runProgress(Runnable onComplete) {
         ProgressBar progressBar = findViewById(R.id.loading_progress);
         Handler handler = new Handler(Looper.getMainLooper());

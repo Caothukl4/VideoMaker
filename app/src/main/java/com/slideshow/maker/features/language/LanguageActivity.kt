@@ -177,6 +177,11 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
         }
     }
 
+    override fun onPause() {
+        super.onPause()
+        VideoMakerApp.getRoasManager().sendSessionReport();
+
+    }
 
     @SuppressLint("RestrictedApi")
     private fun showCustomSnackbar() {

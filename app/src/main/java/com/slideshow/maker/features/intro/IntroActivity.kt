@@ -289,7 +289,11 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
     }
 
 
+    override fun onPause() {
+        super.onPause()
+        VideoMakerApp.getRoasManager().sendSessionReport();
 
+    }
     override fun onDestroy() {
         super.onDestroy()
 //        if (FbRemoteConfig.remoteConfig.isInterHome) {

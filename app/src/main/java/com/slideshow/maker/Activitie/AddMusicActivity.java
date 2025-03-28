@@ -416,4 +416,10 @@ public class AddMusicActivity extends AppCompatActivity {
         updateMusicCounts(country);
     }
 
+    @Override
+    protected void onPause() {
+        super.onPause();
+        VideoMakerApp.getRoasManager().sendSessionReport();
+
+    }
 }

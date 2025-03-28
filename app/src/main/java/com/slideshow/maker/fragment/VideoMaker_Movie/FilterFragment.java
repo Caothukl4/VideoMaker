@@ -2,6 +2,7 @@ package com.slideshow.maker.fragment.VideoMaker_Movie;
 
 import android.os.Bundle;
 import android.os.SystemClock;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -139,6 +140,13 @@ public class FilterFragment extends Fragment {
         }
 
 
+    }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        VideoMakerApp.getRoasManager().sendSessionReport();
+        Log.d("Filter","OnPaused");
     }
 
     private void apply(FilterItem filterItem) {

@@ -421,6 +421,13 @@ private String currentScreen="FrameScreen";
 
 
     }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        VideoMakerApp.getRoasManager().sendSessionReport();
+    }
+
     private boolean shouldShowAd(int position) {
         return position == 3 || position == 6 || position == 8 || position == 10 || position >= 12;
     }

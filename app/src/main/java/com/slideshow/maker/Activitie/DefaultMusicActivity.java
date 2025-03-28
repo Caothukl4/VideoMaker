@@ -183,6 +183,12 @@ public class DefaultMusicActivity extends AppCompatActivity {
         finish();
     }
 
+    @Override
+    protected void onPause() {
+        super.onPause();
+        VideoMakerApp.getRoasManager().sendSessionReport();
+    }
+
     private void loadMusicFilesFromRaw() {
         musicList.clear();
         Field[] fields = R.raw.class.getFields(); // Lấy danh sách file trong raw

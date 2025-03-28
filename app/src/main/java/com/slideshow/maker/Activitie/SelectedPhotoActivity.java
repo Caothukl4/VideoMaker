@@ -340,6 +340,12 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
         }
     }
 
+    @Override
+    protected void onPause() {
+        super.onPause();
+        VideoMakerApp.getRoasManager().sendSessionReport();
+    }
+
     private void prewedding_createMovie() {
         runOnUiThread(new Runnable() {
             @SuppressLint("NotifyDataSetChanged")

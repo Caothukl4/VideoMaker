@@ -322,6 +322,11 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
         recentProjectAdapter.notifyDataSetChanged()
     }
 
+    override fun onPause() {
+        super.onPause()
+        VideoMakerApp.getRoasManager().sendSessionReport();
+
+    }
 
     private fun gotoListPhoto() {
         ImagePickerHelper.pick(

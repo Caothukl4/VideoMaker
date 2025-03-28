@@ -412,7 +412,11 @@ VideoMakerApp.getAdEventTracker().logScreenView(currentScreen)
 
     }
 
+    override fun onPause() {
+        super.onPause()
+        VideoMakerApp.getRoasManager().sendSessionReport();
 
+    }
     private fun handleSelectAllImages() {
         val fragment = getCurrentFragment()
         if (fragment != null && fragment is ImageFragment) {

@@ -1706,6 +1706,8 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
     public void onPause() {
         super.onPause();
+        VideoMakerApp.getRoasManager().sendSessionReport();
+
     }
 
 

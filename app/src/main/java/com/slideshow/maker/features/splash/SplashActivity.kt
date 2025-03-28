@@ -500,11 +500,14 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
     override fun onResume() {
         super.onResume()
         isAlive = true
+
+
     }
 
     override fun onPause() {
         super.onPause()
         isAlive = false
+        VideoMakerApp.getRoasManager().sendSessionReport();
     }
 
     override fun onDestroy() {

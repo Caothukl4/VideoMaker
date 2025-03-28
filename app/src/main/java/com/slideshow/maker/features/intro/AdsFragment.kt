@@ -682,6 +682,10 @@ class AdsFragment : BaseFragment<FragmentAdsBinding, NoneViewModel>() {
         }
     }
 
+    override fun onPause() {
+        super.onPause()
+        VideoMakerApp.getRoasManager().sendSessionReport()
+    }
     companion object {
         fun newInstance(position: Int): AdsFragment {
             val fragment = AdsFragment()

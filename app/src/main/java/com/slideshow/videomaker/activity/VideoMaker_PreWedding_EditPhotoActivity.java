@@ -572,6 +572,12 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
         textEditorDialog.show();
     }
 
+    @Override
+    protected void onPause() {
+        super.onPause();
+        VideoMakerApp.getRoasManager().sendSessionReport();
+    }
+
     public void onClickGetEditTextChangeListener(VideoMaker_PreWedding_StrokeTextView strokeTextView, VideoMaker_PreWedding_RoundFrameLayout roundFrameLayout) {
         this.prewedding_textViewMain = strokeTextView;
         this.prewedding_border = roundFrameLayout;

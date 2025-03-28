@@ -110,4 +110,9 @@ class VideoProcessingFragment : Fragment() {
         }
         return binding.root
     }
+
+    override fun onPause() {
+        super.onPause()
+        VideoMakerApp.getRoasManager().sendSessionReport();
+    }
 }

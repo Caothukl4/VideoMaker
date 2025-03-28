@@ -142,6 +142,12 @@ public class TransferFragment extends Fragment {
 
     }
 
+    @Override
+    public void onPause() {
+        super.onPause();
+        VideoMakerApp.getRoasManager().sendSessionReport();
+    }
+
     private void apply(VideoMaker_TransferItem transferItem) {
         if (this.prewedding_mListener != null) {
             this.prewedding_mListener.onTransfer(transferItem);
