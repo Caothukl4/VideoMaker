@@ -171,7 +171,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                                 adError: LoadAdError,
                                 logger: AdData.LogAdLoadFailure
                             ) {
-                                VideoMakerApp.getAdEventTracker().logAdFailed(logger.adUnitId, "Banner", logger.adType, currentScreen,logger.errorCode,logger.errorMessage )
+                                VideoMakerApp.getAdEventTracker().logAdFailed(logger.adUnitId, "banner", logger.adType, currentScreen,logger.errorCode,logger.errorMessage )
                             }
 
                             override fun onAdLoaded(
@@ -179,7 +179,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                                 responseInfo: ResponseInfo,
                                 logger: AdData.LogAdLoaded
                             ) {
-                                VideoMakerApp.getAdEventTracker().logAdLoaded(logger.adUnitId,"Banner",logger.adType,currentScreen)
+                                VideoMakerApp.getAdEventTracker().logAdLoaded(logger.adUnitId,"banner",logger.adType,currentScreen)
 
                             }
 
@@ -188,7 +188,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                                 ad: AdView,
                                 logger: AdData.LogAdClick
                             ) {
-                                VideoMakerApp.getAdEventTracker().logAdClick(logger.adUnitId,"Banner",logger.adType,currentScreen)
+                                VideoMakerApp.getAdEventTracker().logAdClick(logger.adUnitId,"banner",logger.adType,currentScreen)
                                 VideoMakerApp.getRoasManager().addAdClick("banner")
                                 VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
 
@@ -200,7 +200,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                                 logger: AdData.LogAdImpression,
                                 logger2: AdData.LogBidderPerformance
                             ) {
-                                VideoMakerApp.getAdEventTracker().logAdImpression(logger.adUnitId,"Banner",logger.revenue,logger.currency,logger.adType,currentScreen)
+                                VideoMakerApp.getAdEventTracker().logAdImpression(logger.adUnitId,"banner",logger.revenue,logger.currency,logger.adType,currentScreen)
                                 VideoMakerApp.getRoasManager().addAdImpression("banner")
                                 VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression")
                             }
