@@ -950,19 +950,21 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         gLMovieRecorder.prewedding_startRecord(new GLMovieRecorder.OnRecordListener() {
             public void onRecordFinish(boolean z) {
                 if (currentFrameId == -1) {
+                    Log.d("MovieActivity","OnFinishRecord");
                     finishRecordVideo(gLMovieRecorder2, initVideoFile, nameVideo, z);
                     return;
                 }
                 VideoUtil.addOverlayImage(MovieActivity.this, initVideoFile, currentFrameId, prewedding_mGLTextureView.getWidth(), prewedding_mGLTextureView.getHeight(), new VideoUtil.VideoProcessorListener() {
                     @Override
                     public void onVideoProcessed(File outputVideo) {
+                        Log.d("MovieActivity","OnFinishRecord OnVideoProcessed");
                         ThreadUtils.runOnMainThread(() -> finishRecordVideo(gLMovieRecorder2, outputVideo, nameVideo, z));
-
 
                     }
 
                     @Override
                     public void onVideoProcessingFailed() {
+                        Log.d("MovieActivity","OnFinishRecord onVideoProcessingFailed");
                         ThreadUtils.runOnMainThread(() -> finishRecordVideo(gLMovieRecorder2, initVideoFile, nameVideo, false));
                     }
                 });
@@ -1127,7 +1129,6 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             findViewById(R.id.btn_go_to_home).setOnClickListener(view -> {
 //                VideoModel videoModel=new VideoModel(nameVideo, System.currentTimeMillis(), file.getPath(), prewedding_tvControlTotalTime.getText().toString(), thumbnailPath, ratioVideo);
                 VideoStoreManager.saveVideo(videoModel);
-
                 WorkingManager.goToBackHome();
             });
 
@@ -1312,14 +1313,14 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         }
     }
 
-    private void gotoResuiltActivity() {
-        Intent intent = new Intent(MovieActivity.this, MovieResuilt_Activity.class);
-        Bundle bundle = new Bundle();
-        bundle.putStringArrayList("PHOTO", stringArrayList);
-        intent.putExtras(bundle);
-        startActivity(intent);
-        //finish();
-    }
+//    private void gotoResuiltActivity() {
+//        Intent intent = new Intent(MovieActivity.this, MovieResuilt_Activity.class);
+//        Bundle bundle = new Bundle();
+//        bundle.putStringArrayList("PHOTO", stringArrayList);
+//        intent.putExtras(bundle);
+//        startActivity(intent);
+//        //finish();
+//    }
 
     public void onClick(View view) {
         int id = view.getId();

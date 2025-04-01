@@ -90,7 +90,7 @@ public class GLMovieRecorder {
                             e.printStackTrace();
                         }
                         if (listener != null) {
-                            final boolean finalSuccess = success;
+                             boolean finalSuccess = success;
                             new Handler(Looper.getMainLooper()).post(new Runnable() {
                                 @Override
                                 public void run() {
