@@ -17,7 +17,7 @@ import com.library.ads.code.admanager.AdData
 import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.NativeAdManager
 import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData
-import com.slideshow.maker.analyze.AnalyticsHelper
+import com.slideshow.maker.VideoMakerApp
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.features.setting.SettingActivity
 import com.slideshow.maker.model.Lang
@@ -30,7 +30,7 @@ import com.triple.photo.video.maker.databinding.ActivityLanguageBinding
 class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewModel>() {
     private val languageAdapter by lazy { LanguageAdapter() }
     private var reloadAds = false
-    private lateinit var analyticsHelper: AnalyticsHelper
+    private var currentScreen = "LanguageScreen"
     private var adRequestTime: Long = 0
     override fun initView() {
         intent?.extras?.let {
@@ -53,8 +53,7 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
 
     override fun initData() {
         RecyclerUtils.setLinearLayoutManager(this, binding.rcvLang, languageAdapter)
-        analyticsHelper= AnalyticsHelper.getInstance(this)
-        analyticsHelper.logScreenView("Language","LanguageActivity")
+        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen)
 
         languageAdapter.setOnClickItemRecyclerView { lang, pos ->
             if (binding.back.visibility == View.VISIBLE) {
@@ -94,12 +93,10 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
                 nativeAdProperties,
                 getString(R.string.key_ads_native_language), object : AdLoad_NativeCallback {
 
-
-
-
-
                     override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
-    analyticsHelper.logAdClick(logImpression)
+                        VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
+                        VideoMakerApp.getRoasManager().addAdClick("native")
+                        VideoMakerApp.getAdEventTracker().logAdClick(logImpression.adUnitId,"native",logImpression.adType,currentScreen)
                     }
 
                     override fun onAdFailedToLoad(
@@ -107,14 +104,18 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
                         adError: LoadAdError,
                         logAdLoadFailure: AdData.LogAdLoadFailure
                     ) {
-                        analyticsHelper.logAdLoadFailure(logAdLoadFailure)
+                        VideoMakerApp.getAdEventTracker().logAdFailed(logAdLoadFailure.adUnitId,"native",logAdLoadFailure.adType,currentScreen,logAdLoadFailure.errorCode,logAdLoadFailure.errorMessage)
+
                     }
 
                     override fun onAdImpression(
                         adId: String,
                         logImpression: AdData.LogAdImpression
                     ) {
-                        analyticsHelper.logAdImpression(logImpression)
+                        VideoMakerApp.getRoasManager().addAdImpression("native")
+                        VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression")
+                        VideoMakerApp.getAdEventTracker().logAdImpression(logImpression.adUnitId,"native",logImpression.revenue,logImpression.currency,logImpression.adType,currentScreen)
+
 
                     }
 
@@ -122,9 +123,10 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
                         adId: String,
                         responseInfo: ResponseInfo,
                         logSuccess: AdData.LogAdLoaded
-                    ) { val loadTime: Long = SystemClock.elapsedRealtime() - adRequestTime
-                    analyticsHelper.logAdLoaded(logSuccess)
-//                        analyticsHelper.logAdLoaded(adId,"Native",loadTime,true)
+                    ) {
+
+                        VideoMakerApp.getAdEventTracker().logAdLoaded(logSuccess.adUnitId,"native",logSuccess.adType,currentScreen)
+
 
                     }
 
@@ -135,11 +137,16 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
                         logPaid: AdData.LogAdRevenue,
                         logBiddingAuction: AdData.LogBiddingAuction
                     ) {
-                        analyticsHelper.logAdRevenue(logPaid)
+                        VideoMakerApp.getRoasManager().addAdRevenue("native",logPaid.revenue)
+
+                        VideoMakerApp.getAdEventTracker().logOnPaidEvent(logPaid.adUnitId,"native",logPaid.revenue,logPaid.currency,logPaid.adType,currentScreen)
+
                     }
 
                     override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
-                    analyticsHelper.logAdRequested(logger)
+
+                        VideoMakerApp.getAdEventTracker().logAdRequested(logger.adUnitId,"native",logger.adType,currentScreen)
+
                     }
                 }
             )
@@ -170,6 +177,11 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
         }
     }
 
+    override fun onPause() {
+        super.onPause()
+        VideoMakerApp.getRoasManager().sendSessionReport();
+
+    }
 
     @SuppressLint("RestrictedApi")
     private fun showCustomSnackbar() {

@@ -17,9 +17,7 @@ import androidx.work.WorkManager
 import com.google.android.gms.ads.AdValue
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.ResponseInfo
-import com.google.android.gms.ads.interstitial.InterstitialAd
 import com.google.android.gms.ads.nativead.NativeAd
-import com.google.android.gms.ads.rewarded.RewardedAd
 import com.google.android.play.core.review.ReviewManagerFactory
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
@@ -30,18 +28,13 @@ import com.karumi.dexter.PermissionToken
 import com.karumi.dexter.listener.PermissionRequest
 import com.karumi.dexter.listener.multi.MultiplePermissionsListener
 import com.library.ads.code.admanager.AdData
-import com.library.ads.code.admanager.AdLoad_InterstitialCallback
 import com.library.ads.code.admanager.AdLoad_NativeCallback
-import com.library.ads.code.admanager.AdLoad_RewardCallback
 import com.library.ads.code.admanager.NativeAdManager
-import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData
 import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData
-import com.library.ads.code.admanager_v1_9.RewardNormalAdManager_preloadLiveData
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
+import com.slideshow.maker.VideoMakerApp
 import com.slideshow.maker.ads.natip.NativeVideoCreationView
 import com.slideshow.maker.ads.popup.PopupManage
-import com.slideshow.maker.analyze.AnalyticsHelper
-import com.slideshow.maker.analyze.FirebaseLogAnalyze
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.dialog.LoadingDialogAppV2
 import com.slideshow.maker.dialog.PhotoDiscardDialog
@@ -50,7 +43,6 @@ import com.slideshow.maker.eventbus.EventBusData
 import com.slideshow.maker.eventbus.RxBus
 import com.slideshow.maker.ex.pushBundle
 import com.slideshow.maker.features.home.adapter.RecentProjectImageAdapter
-import com.slideshow.maker.features.intro.AdsIntroUtils
 import com.slideshow.maker.features.project.MyProjectActivity
 import com.slideshow.maker.features.reminder.ReminderWorker
 import com.slideshow.maker.features.setting.SettingActivity
@@ -74,7 +66,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
     private var ratingDialogAppearingTime = 1
     private var locate = ""
     private lateinit var nativeCreateSuccess: NativeVideoCreationView
-    private lateinit var analyticsHelper: AnalyticsHelper
+    private var currentScreen="HomeScreen"
     private val recentProjectImageAdapter: RecentProjectImageAdapter by lazy {
         RecentProjectImageAdapter(
             this,
@@ -115,8 +107,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState);
-        analyticsHelper = AnalyticsHelper.getInstance(this)
-        analyticsHelper.logScreenView("Home Screen","Home Activity")
+        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen)
         if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
             val adconfig: Config_ad =
                 FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_NATIVE)
@@ -139,7 +130,9 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                     getString(R.string.AM_home_native_1), object: AdLoad_NativeCallback {
 
                         override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
-                        analyticsHelper.logAdClick(logImpression)
+                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
+                            VideoMakerApp.getRoasManager().addAdClick("native")
+                            VideoMakerApp.getAdEventTracker().logAdClick(logImpression.adUnitId,"native",logImpression.adType,currentScreen)
                         }
 
                         override fun onAdFailedToLoad(
@@ -147,14 +140,18 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                             adError: LoadAdError,
                             logAdLoadFailure: AdData.LogAdLoadFailure
                         ) {
-                            analyticsHelper.logAdLoadFailure(logAdLoadFailure)
+                            VideoMakerApp.getAdEventTracker().logAdFailed(logAdLoadFailure.adUnitId,"native",logAdLoadFailure.adType,currentScreen,logAdLoadFailure.errorCode,logAdLoadFailure.errorMessage)
+
                         }
 
                         override fun onAdImpression(
                             adId: String,
                             logImpression: AdData.LogAdImpression
                         ) {
-                            analyticsHelper.logAdImpression(logImpression)
+
+                            VideoMakerApp.getRoasManager().addAdImpression("native")
+                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression")
+                           VideoMakerApp.getAdEventTracker().logAdImpression(logImpression.adUnitId,"native",logImpression.revenue,logImpression.currency,logImpression.adType,currentScreen)
 
                         }
 
@@ -163,9 +160,9 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                             responseInfo: ResponseInfo,
                             logSuccess: AdData.LogAdLoaded
                         ) {
-                            val loadTime: Long = SystemClock.elapsedRealtime() - adRequestTime
 
-                            analyticsHelper.logAdLoaded(logSuccess)
+                            VideoMakerApp.getAdEventTracker().logAdLoaded(logSuccess.adUnitId,"native",logSuccess.adType,currentScreen)
+
 
                         }
 
@@ -176,11 +173,95 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                             logPaid: AdData.LogAdRevenue,
                             logBiddingAuction: AdData.LogBiddingAuction
                         ) {
-                            analyticsHelper.logAdRevenue(logPaid)
+                            VideoMakerApp.getRoasManager()
+                                .addAdRevenue("native", logPaid.revenue)
+
+                            VideoMakerApp.getAdEventTracker().logOnPaidEvent(logPaid.adUnitId,"native",logPaid.revenue,logPaid.currency,logPaid.adType,currentScreen)
                         }
 
                         override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
-                            analyticsHelper.logAdRequested(logger)
+
+                            VideoMakerApp.getAdEventTracker().logAdRequested(logger.adUnitId,"native",logger.adType,currentScreen)
+
+                        }
+
+                    }
+                )
+            }
+        }
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_NATIVE2).isOn) {
+            val adconfig: Config_ad =
+                FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_NATIVE2)
+
+            val nativeAdProperties =
+                NativeAdManager.NativeAdProperties(
+                    adconfig.ctaColor,
+                    adconfig.backGroundColor,
+                    adconfig.textContentColor,
+                    adconfig.textCTAColor
+                )
+            adRequestTime = SystemClock.elapsedRealtime();
+            if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_NATIVE2).isOn) {
+                NativeAdManager_preloadLiveData.showPreloadedAd(
+                    this,
+                    binding.bannerCollapView,
+                    adconfig.layoutTemplate,
+                    nativeAdProperties,
+                    getString(R.string.AM_home_native2), object: AdLoad_NativeCallback {
+
+                        override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
+                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
+                            VideoMakerApp.getRoasManager().addAdClick("native")
+                            VideoMakerApp.getAdEventTracker().logAdClick(logImpression.adUnitId,"native",logImpression.adType,currentScreen)
+                        }
+
+                        override fun onAdFailedToLoad(
+                            adId: String,
+                            adError: LoadAdError,
+                            logAdLoadFailure: AdData.LogAdLoadFailure
+                        ) {
+                            VideoMakerApp.getAdEventTracker().logAdFailed(logAdLoadFailure.adUnitId,"native",logAdLoadFailure.adType,currentScreen,logAdLoadFailure.errorCode,logAdLoadFailure.errorMessage)
+
+                        }
+
+                        override fun onAdImpression(
+                            adId: String,
+                            logImpression: AdData.LogAdImpression
+                        ) {
+
+                            VideoMakerApp.getRoasManager().addAdImpression("native")
+                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression")
+                            VideoMakerApp.getAdEventTracker().logAdImpression(logImpression.adUnitId,"native",logImpression.revenue,logImpression.currency,logImpression.adType,currentScreen)
+
+                        }
+
+                        override fun onAdLoaded(
+                            adId: String,
+                            responseInfo: ResponseInfo,
+                            logSuccess: AdData.LogAdLoaded
+                        ) {
+
+                            VideoMakerApp.getAdEventTracker().logAdLoaded(logSuccess.adUnitId,"native",logSuccess.adType,currentScreen)
+
+
+                        }
+
+                        override fun onPaidEvent(
+                            adValue: AdValue,
+                            adUnitId: String,
+                            ad: NativeAd,
+                            logPaid: AdData.LogAdRevenue,
+                            logBiddingAuction: AdData.LogBiddingAuction
+                        ) {
+                            VideoMakerApp.getRoasManager().addAdRevenue("native",logPaid.revenue)
+
+                            VideoMakerApp.getAdEventTracker().logOnPaidEvent(logPaid.adUnitId,"native",logPaid.revenue,logPaid.currency,logPaid.adType,currentScreen)
+                        }
+
+                        override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
+
+                            VideoMakerApp.getAdEventTracker().logAdRequested(logger.adUnitId,"native",logger.adType,currentScreen)
+
                         }
 
                     }
@@ -204,7 +285,10 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             nativeads,
             object : AdLoad_NativeCallback {
                 override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
-                    analyticsHelper.logAdClick(logImpression)
+
+                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
+                    VideoMakerApp.getRoasManager().addAdClick("native")
+                    VideoMakerApp.getAdEventTracker().logAdClick(logImpression.adUnitId,"native",logImpression.adType,currentScreen)
                 }
 
                 override fun onAdFailedToLoad(
@@ -212,14 +296,17 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                     adError: LoadAdError,
                     logAdLoadFailure: AdData.LogAdLoadFailure
                 ) {
-                    analyticsHelper.logAdLoadFailure(logAdLoadFailure)
+                    VideoMakerApp.getAdEventTracker().logAdFailed(logAdLoadFailure.adUnitId,"native",logAdLoadFailure.adType,currentScreen,logAdLoadFailure.errorCode,logAdLoadFailure.errorMessage)
                 }
 
                 override fun onAdImpression(
                     adId: String,
                     logImpression: AdData.LogAdImpression
                 ) {
-                    analyticsHelper.logAdImpression(logImpression)
+                    VideoMakerApp.getRoasManager().addAdImpression("native")
+                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression")
+                    VideoMakerApp.getAdEventTracker().logAdImpression(logImpression.adUnitId,"native",logImpression.revenue,logImpression.currency,logImpression.adType,currentScreen)
+
                 }
 
                 override fun onAdLoaded(
@@ -227,8 +314,8 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                     responseInfo: ResponseInfo,
                     logSuccess: AdData.LogAdLoaded
                 ) {
-                    analyticsHelper.logAdLoaded(logSuccess)
-                    Log.d("SplashActivity", "NativeID:" + adId)
+                    VideoMakerApp.getAdEventTracker().logAdLoaded(logSuccess.adUnitId,"native",logSuccess.adType,currentScreen)
+
                 }
 
                 override fun onPaidEvent(
@@ -238,15 +325,18 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                     logPaid: AdData.LogAdRevenue,
                     logBiddingAuction: AdData.LogBiddingAuction
                 ) {
-                    analyticsHelper.logAdRevenue(logPaid)
+                    VideoMakerApp.getAdEventTracker().logOnPaidEvent(logPaid.adUnitId,"native",logPaid.revenue,logPaid.currency,logPaid.adType,currentScreen)
                 }
 
                 override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
-                    analyticsHelper.logAdRequested(logger)
+
+                    VideoMakerApp.getAdEventTracker().logAdRequested(logger.adUnitId,"native",logger.adType,currentScreen)
+
                 }
 
 
             }
+
         )
 
         Log.d("AdsDebug", "Loading ads in HomeActivity")
@@ -281,6 +371,10 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
 
     }
 
+    override fun onPause() {
+        super.onPause()
+        VideoMakerApp.getRoasManager().sendSessionReport();
+    }
     fun showLoadingPopUp(){
         val loadingDialogApp2 =
             LoadingDialogAppV2(this,this::createNewProject)
@@ -296,77 +390,63 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
         // id bntHome them vao trong home.xml cho imagebutton
         binding.btnHome.setOnClickListener {
 //            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_CREATE)
-            analyticsHelper.logButtonClick("Button Home",Contants.KEY_HOME_CLICK_CREATE,Contants.HOME)
+            VideoMakerApp.getAdEventTracker().logButtonClick(R.id.btn_home.toString(),Contants.KEY_HOME_CLICK_CREATE,Contants.HOME)
             showLoadingPopUp()
 
         }
         binding.myProject.setOnClickListener {
-//            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_CREATE)
-            analyticsHelper.logButtonClick("Button Project",Contants.KEY_HOME_CLICK_CREATE,Contants.HOME)
+
+            VideoMakerApp.getAdEventTracker().logButtonClick(R.id.myProject.toString(),Contants.KEY_HOME_CLICK_CREATE,Contants.HOME)
 
             showLoadingPopUp()
         }
         binding.filterVideo?.setOnClickListener {
-//            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_VIDEO)
-            analyticsHelper.logButtonClick("Button Click Video",Contants.KEY_HOME_CLICK_VIDEO,Contants.HOME)
+            VideoMakerApp.getAdEventTracker().logButtonClick(R.id.filterVideo.toString(),Contants.KEY_HOME_CLICK_VIDEO,Contants.HOME)
+
+//
 
             showLoadingPopUp()
         }
         binding.btnCreateProject.setOnClickListener {
-//            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_STUDIO)
-            analyticsHelper.logButtonClick("Button Studio",Contants.KEY_HOME_CLICK_STUDIO,Contants.HOME)
+            VideoMakerApp.getAdEventTracker().logButtonClick(R.id.btnCreateProject.toString(),Contants.KEY_HOME_CLICK_STUDIO,Contants.HOME)
 
             openActivity(MyProjectActivity::class.java)
         }
         binding.filterVideoV2?.setOnClickListener {
-//            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_FILTER)
-            analyticsHelper.logButtonClick("Button Filter",Contants.KEY_HOME_CLICK_VIDEO,Contants.HOME)
+            VideoMakerApp.getAdEventTracker().logButtonClick(R.id.filter_Video_v2.toString(),Contants.KEY_HOME_CLICK_VIDEO,Contants.HOME)
+
 
             showLoadingPopUp()
         }
         binding.formatVd.setOnClickListener {
-//            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_FORMAT)
-            analyticsHelper.logButtonClick("Button Format",Contants.KEY_HOME_CLICK_FORMAT,Contants.HOME)
-
+            VideoMakerApp.getAdEventTracker().logButtonClick(R.id.formatVd.toString(),Contants.KEY_HOME_CLICK_FORMAT,Contants.HOME)
             showLoadingPopUp()
 
         }
         binding.musicEd?.setOnClickListener {
-//            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_MUSIC)
-            analyticsHelper.logButtonClick("Button Music",Contants.KEY_HOME_CLICK_MUSIC,Contants.HOME)
-
+            VideoMakerApp.getAdEventTracker().logButtonClick(R.id.musicEd.toString(),Contants.KEY_HOME_CLICK_MUSIC,Contants.HOME)
             showLoadingPopUp()
         }
         binding.musicEd1?.setOnClickListener {
-//            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_ADJUST)
-            analyticsHelper.logButtonClick("Button Adjust",Contants.KEY_HOME_CLICK_ADJUST,Contants.HOME)
-
+            VideoMakerApp.getAdEventTracker().logButtonClick(R.id.music_Ed_1.toString(),Contants.KEY_HOME_CLICK_ADJUST,Contants.HOME)
             showLoadingPopUp()
         }
         binding.duration1?.setOnClickListener {
-//            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_DURATION)
-            analyticsHelper.logButtonClick("Button Duration",Contants.KEY_HOME_CLICK_DURATION,Contants.HOME)
-
+            VideoMakerApp.getAdEventTracker().logButtonClick(R.id.duration_1.toString(),Contants.KEY_HOME_CLICK_DURATION,Contants.HOME)
             showLoadingPopUp()
         }
 
         binding.trendingMain?.setOnClickListener {
+            VideoMakerApp.getAdEventTracker().logButtonClick(R.id.trending_main.toString(),Contants.KEY_HOME_CLICK_FILTER_TREND,Contants.HOME)
             showLoadingPopUp()
-//            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_FILTER_TREND)
-            analyticsHelper.logButtonClick("Button Filter Trend",Contants.KEY_HOME_CLICK_FILTER_TREND,Contants.HOME)
-
         }
         binding.trendingFrameMain?.setOnClickListener {
-//            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_FRAME_TREND)
-            analyticsHelper.logButtonClick("Button Setting",Contants.KEY_HOME_CLICK_FRAME_TREND,Contants.HOME)
-
+            VideoMakerApp.getAdEventTracker().logButtonClick(R.id.trendingFrame_main.toString(),Contants.KEY_HOME_CLICK_FRAME_TREND,Contants.HOME)
             showLoadingPopUp()
         }
         binding.ivSetting.setOnClickListener {
             openActivity(SettingActivity::class.java)
-//            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_SETTING)
-            analyticsHelper.logButtonClick("Button Setting",Contants.KEY_HOME_CLICK_SETTING,Contants.HOME)
-
+            VideoMakerApp.getAdEventTracker().logButtonClick(R.id.ivSetting.toString(),Contants.KEY_HOME_CLICK_SETTING,Contants.HOME)
         }
 
 

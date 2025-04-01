@@ -28,7 +28,8 @@ import com.library.ads.code.admanager.AdLoad_InterstitialCallback;
 import com.library.ads.code.admanager.AdShow_InterstitialCallback;
 import com.library.ads.code.admanager.InterAdManager;
 import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData;
-import com.slideshow.maker.analyze.AnalyticsHelper;
+import com.slideshow.maker.VideoMakerApp;
+
 import com.slideshow.video.PhotoMovieFactory;
 import com.triple.photo.video.maker.R;
 import com.slideshow.maker.adaper.TransferAdapter;
@@ -39,7 +40,7 @@ public class TransferFragment extends Fragment {
     TransferFragmentListener prewedding_mListener;
     RecyclerView prewedding_recyclerTransfer;
     private final Set<String> viewedAdPositions = new HashSet<>();
-    AnalyticsHelper analyticsHelper;
+    private String currentScreen="TransferScreen";
     private long  adRequestTime = 0;
 
     public interface TransferFragmentListener {
@@ -53,7 +54,7 @@ public class TransferFragment extends Fragment {
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         View inflate = layoutInflater.inflate(R.layout.fragment_movie_transfer, viewGroup, false);
         this.prewedding_recyclerTransfer = (RecyclerView) inflate.findViewById(R.id.recyclerTransfer);
-        analyticsHelper=AnalyticsHelper.getInstance(getActivity());
+        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen);
 
         prewedding_setRecyclerTransfer();
         return inflate;
@@ -101,25 +102,31 @@ public class TransferFragment extends Fragment {
                 getActivity(), getString(R.string.AM_transition_selected_inter), new AdShow_InterstitialCallback() {
                     @Override
                     public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                        analyticsHelper.logAdClick(logAdClick);
+                        VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
+                        VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"interstitial",logAdClick.getAdType(),currentScreen);
+
                     }
 
                     @Override
                     public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
-                        analyticsHelper.logAdClosed(logAdClosed);
+
                         viewedAdPositions.add(name);
                         onAdDismissed.run();
                     }
 
                     @Override
                     public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
-                        analyticsHelper.logAdShowFailure(logAdShowFailure);
+                        VideoMakerApp.getAdEventTracker().logAdShowFailure(logAdShowFailure.getAdUnitId(),"interstitial",logAdShowFailure.getAdType(),currentScreen, logAdShowFailure.getErrorCode(), logAdShowFailure.getErrorMessage());
                         onAdDismissed.run();
+
                     }
 
                     @Override
                     public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-                        analyticsHelper.logAdImpression(logAdImpression);
+                        VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
+                        VideoMakerApp.getAdEventTracker().logAdImpression(logAdImpression.getAdUnitId(),"interstitial", logAdImpression.getRevenue(), logAdImpression.getCurrency(),logAdImpression.getAdType(),currentScreen);
+                        VideoMakerApp.getRoasManager().addAdImpression("interstitial");
+
                     }
 
                     @Override
@@ -133,6 +140,12 @@ public class TransferFragment extends Fragment {
             onAdDismissed.run();
         }
 
+    }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        VideoMakerApp.getRoasManager().sendSessionReport();
     }
 
     private void apply(VideoMaker_TransferItem transferItem) {

@@ -32,14 +32,18 @@ import com.google.android.gms.ads.AdValue
 import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.ResponseInfo
+import com.google.android.gms.ads.nativead.NativeAd
 import com.google.android.material.imageview.ShapeableImageView
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.library.ads.code.admanager.AdData
 import com.library.ads.code.admanager.AdLoad_BannerCallback
+import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.BannerAdManager
-import com.slideshow.maker.analyze.AnalyticsHelper
-import com.slideshow.maker.analyze.FirebaseLogAnalyze
+import com.library.ads.code.admanager.NativeAdManager
+import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData
+import com.slideshow.maker.VideoMakerApp
+
 import com.slideshow.maker.dialog.PhotoDiscardDialogV2
 import com.slideshow.maker.imagepickerlib.helper.Constants
 import com.slideshow.maker.imagepickerlib.helper.DeviceHelper
@@ -57,6 +61,7 @@ import com.slideshow.maker.imagepickerlib.model.ImagePickerConfig
 import com.slideshow.maker.imagepickerlib.model.StatusBarContent
 import com.slideshow.maker.imagepickerlib.ui.camera.CameraModule
 import com.slideshow.maker.imagepickerlib.ui.camera.OnImageReadyListener
+import com.slideshow.maker.remotev2.Config_ad
 import com.slideshow.maker.utils.Contants
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ImagepickerActivityImagepickerBinding
@@ -67,8 +72,8 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
 
     private lateinit var binding: ImagepickerActivityImagepickerBinding
     private lateinit var config: ImagePickerConfig
-    private lateinit var analyticsHelper: AnalyticsHelper
     private lateinit var viewModel: ImagePickerViewModel
+    private var currentScreen="PickImageScreen"
     private val cameraModule = CameraModule()
     private var adRequestTime: Long = 0
     private var adDisplayStartTime: Long = 0
@@ -79,7 +84,7 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
 //            Contants.MEDIA,
 //            Contants.KEY_MEDIA_CLICK_BACK
 //        )
-        analyticsHelper.logButtonClick("Button Back", Contants.KEY_MEDIA_CLICK_BACK, Contants.MEDIA)
+        VideoMakerApp.getAdEventTracker().logButtonClick(R.id.back.toString(),Contants.KEY_MEDIA_CLICK_BACK, Contants.MEDIA)
         val photoDiscardDialog =
             PhotoDiscardDialogV2(this)
         photoDiscardDialog.window?.setBackgroundDrawable(ColorDrawable(0))
@@ -123,8 +128,7 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
             finish()
             return
         }
-        analyticsHelper = AnalyticsHelper.getInstance(this)
-        analyticsHelper.logScreenView("Pick Image", "ImagePickerActivity")
+VideoMakerApp.getAdEventTracker().logScreenView(currentScreen)
         config = intent.getParcelableExtra(Constants.EXTRA_CONFIG)!!
         config.initDefaultValues(this@ImagePickerActivity)
 
@@ -168,60 +172,88 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
             }
         }
         adRequestTime = SystemClock.elapsedRealtime();
-        BannerAdManager().loadCollapsibleBanner(this,
-            binding.bannerCollapView, this,
-            getString(R.string.all_media_banner_collab),
-            object : AdLoad_BannerCallback {
+
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ALL_MEDIA_NATIVE).isOn) {
+            val adconfig: Config_ad =
+                FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ALL_MEDIA_NATIVE)
+
+            val nativeAdProperties =
+                NativeAdManager.NativeAdProperties(
+                    adconfig.ctaColor,
+                    adconfig.backGroundColor,
+                    adconfig.textContentColor,
+                    adconfig.textCTAColor
+                )
+            adRequestTime = SystemClock.elapsedRealtime();
+            if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.ALL_MEDIA_NATIVE).isOn) {
+                NativeAdManager_preloadLiveData.showPreloadedAd(
+                    this,
+                    binding.bannerCollapView,
+                    adconfig.layoutTemplate,
+                    nativeAdProperties,
+                    getString(R.string.AM_all_media_native), object: AdLoad_NativeCallback {
+
+                        override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
+                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
+                            VideoMakerApp.getRoasManager().addAdClick("native")
+
+                            VideoMakerApp.getAdEventTracker().logAdClick(logImpression.adUnitId,"native",logImpression.adType,currentScreen)
+                        }
+
+                        override fun onAdFailedToLoad(
+                            adId: String,
+                            adError: LoadAdError,
+                            logAdLoadFailure: AdData.LogAdLoadFailure
+                        ) {
+                            VideoMakerApp.getAdEventTracker().logAdFailed(logAdLoadFailure.adUnitId,"native",logAdLoadFailure.adType,currentScreen,logAdLoadFailure.errorCode,logAdLoadFailure.errorMessage)
+
+                        }
+
+                        override fun onAdImpression(
+                            adId: String,
+                            logImpression: AdData.LogAdImpression
+                        ) {
+
+                            VideoMakerApp.getRoasManager().addAdImpression("native")
+                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression")
+                            VideoMakerApp.getAdEventTracker().logAdImpression(logImpression.adUnitId,"native",logImpression.revenue,logImpression.currency,logImpression.adType,currentScreen)
+
+                        }
+
+                        override fun onAdLoaded(
+                            adId: String,
+                            responseInfo: ResponseInfo,
+                            logSuccess: AdData.LogAdLoaded
+                        ) {
+
+                            VideoMakerApp.getAdEventTracker().logAdLoaded(logSuccess.adUnitId,"native",logSuccess.adType,currentScreen)
 
 
+                        }
 
-                override fun onAdFailedToLoad(
-                    adId: String,
-                    adError: LoadAdError,
-                    logger: AdData.LogAdLoadFailure
-                ) {
-                    analyticsHelper.logAdLoadFailure(logger)
-                }
+                        override fun onPaidEvent(
+                            adValue: AdValue,
+                            adUnitId: String,
+                            ad: NativeAd,
+                            logPaid: AdData.LogAdRevenue,
+                            logBiddingAuction: AdData.LogBiddingAuction
+                        ) {
+                            VideoMakerApp.getRoasManager().addAdRevenue("native",logPaid.revenue)
 
-                override fun onAdLoaded(
-                    adId: String,
-                    responseInfo: ResponseInfo,
-                    logger: AdData.LogAdLoaded
-                ) {
-                    val loadTime: Long = SystemClock.elapsedRealtime() - adRequestTime
+                            VideoMakerApp.getAdEventTracker().logOnPaidEvent(logPaid.adUnitId,"native",logPaid.revenue,logPaid.currency,logPaid.adType,currentScreen)
+                        }
 
-                    analyticsHelper.logAdLoaded(logger)
+                        override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
 
-                }
+                            VideoMakerApp.getAdEventTracker().logAdRequested(logger.adUnitId,"native",logger.adType,currentScreen)
 
-                override fun onClick(adUnitId: String, ad: AdView, logger: AdData.LogAdClick) {
-                    analyticsHelper.logAdClick(logger)
-                }
+                        }
 
-                override fun onImpression(
-                    adUnitId: String,
-                    ad: AdView,
-                    logger: AdData.LogAdImpression,
-                    logger2: AdData.LogBidderPerformance
-                ) {
-                    analyticsHelper.logAdImpression(logger)
-                }
+                    }
+                )
+            }
+        }
 
-                override fun onPaidEvent(
-                    adValue: AdValue,
-                    adUnitId: String,
-                    ad: AdView,
-                    logger: AdData.LogAdRevenue,
-                    logger2: AdData.LogBiddingAuction
-                ) {
-                    analyticsHelper.logAdRevenue(logger)
-                }
-
-                override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
-                    analyticsHelper.logAdRequested(logger)
-                }
-
-            })
         setupViews()
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
@@ -372,7 +404,7 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
 //            Contants.MEDIA,
 //            Contants.KEY_MEDIA_CLICK_NEXT
 //        )
-        analyticsHelper.logButtonClick("Button Next", Contants.KEY_MEDIA_CLICK_NEXT, Contants.MEDIA)
+        VideoMakerApp.getAdEventTracker().logButtonClick(R.id.text_toolbar_done.toString(),Contants.KEY_MEDIA_CLICK_NEXT, Contants.MEDIA)
         val selectedImages = viewModel.selectedImages.value
         finishPickImages(selectedImages ?: arrayListOf())
         finish()
@@ -380,7 +412,11 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
 
     }
 
+    override fun onPause() {
+        super.onPause()
+        VideoMakerApp.getRoasManager().sendSessionReport();
 
+    }
     private fun handleSelectAllImages() {
         val fragment = getCurrentFragment()
         if (fragment != null && fragment is ImageFragment) {

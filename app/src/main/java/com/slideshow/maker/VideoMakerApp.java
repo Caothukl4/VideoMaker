@@ -15,8 +15,12 @@ import androidx.multidex.MultiDexApplication;
 import com.facebook.FacebookSdk;
 import com.facebook.appevents.AppEventsLogger;
 import com.google.firebase.FirebaseApp;
+import com.google.firebase.analytics.FirebaseAnalytics;
 import com.inmobi.sdk.InMobiSdk;
 import com.inmobi.sdk.SdkInitializationListener;
+import com.library.ads.code.admanager_v1_9.analyticsManager.AdEventTracker;
+import com.library.ads.code.admanager_v1_9.analyticsManager.ROASReportingManager;
+import com.library.ads.code.admanager_v1_9.analyticsManager.UserSegmentationManager;
 import com.slideshow.maker.features.intro.IntroActivity;
 import com.slideshow.maker.storage.data.StorageLocal;
 import com.facebook.LoggingBehavior;
@@ -29,9 +33,13 @@ import org.json.JSONObject;
 import java.util.Locale;
 
 
-public class VideoMakerApp extends MultiDexApplication {
+public class  VideoMakerApp extends MultiDexApplication {
 
     private volatile static VideoMakerApp instance = null;
+    private static ROASReportingManager roasManager;
+    private static UserSegmentationManager userSegmentationManager;
+    private static AdEventTracker adEventTracker;
+
 
     public static VideoMakerApp getInstance() {
         return instance;
@@ -48,47 +56,21 @@ public class VideoMakerApp extends MultiDexApplication {
         super.onConfigurationChanged(newConfig);
         LanguageUtils.getInstance().setLocale(this);
     }
+    public static ROASReportingManager getRoasManager() {
+        return roasManager;
+    }
+
+    public static UserSegmentationManager getUserSegmentationManager() {
+        return userSegmentationManager;
+    }
+
+    public static AdEventTracker getAdEventTracker(){
+        return adEventTracker;
+    }
 
     public void onCreate() {
         super.onCreate();
         instance = this;
-//
-//        // Khởi tạo Facebook SDK
-//        FacebookSdk.sdkInitialize(this);
-//        AppEventsLogger.activateApp(this);
-//        FirebaseApp.initializeApp(this);
-//        AppEventsLogger.activateApp(this);
-//        // Khởi tạo InMobi SDK
-//        // Khởi tạo InMobi SDK
-//        JSONObject config = new JSONObject();
-//        InMobiSdk.init(this, getString(R.string.inmobi_account_id),config, new SdkInitializationListener() {
-//            @Override
-//            public void onInitializationComplete(@Nullable Error error) {
-//                if (error == null) {
-//                    // SDK đã khởi tạo thành công
-//                    System.out.println("InMobi SDK initialized successfully.");
-//                } else {
-//                    // Có lỗi khi khởi tạo SDK
-//                    System.err.println("InMobi SDK initialization failed: " + error.getMessage());
-//                }
-//            }
-//        });
-////        AppMetricaConfig config = AppMetricaConfig.newConfigBuilder(getString(R.string.id_appmetriaca)).build();
-////        AppMetrica.activate(this, config);
-////        AppMetrica.enableActivityAutoTracking(this);
-//        if (!TikTokBusinessSdk.isInitialized()) {
-////            String correctToken = this.getResources().getString(R.string.correct_tiktok_business_app_access_token);
-//
-//            TikTokBusinessSdk.TTConfig ttConfig =
-//                    new TikTokBusinessSdk.TTConfig(this)
-//                            .disableLaunchLogging()
-//                            .setAppId(getPackageName())
-//                            .setTTAppId(getString(R.string.tiktok_app_id))
-//                            // you may switch between setting a wrong token or not setting token at call
-////                            .setAccessToken(correctToken)
-//                            .setLogLevel(TikTokBusinessSdk.LogLevel.DEBUG);
-//            TikTokBusinessSdk.initializeSdk(ttConfig);
-//        }
         FacebookSdk.sdkInitialize(getApplicationContext());
         FacebookSdk.setAutoInitEnabled(true);
         FacebookSdk.fullyInitialize();
@@ -96,6 +78,13 @@ public class VideoMakerApp extends MultiDexApplication {
         FacebookSdk.setAutoLogAppEventsEnabled(true);
         FacebookSdk.setIsDebugEnabled(true);
         FacebookSdk.addLoggingBehavior(LoggingBehavior.APP_EVENTS);
+
+        //inir analytic manager
+        FirebaseAnalytics firebaseAnalytics = FirebaseAnalytics.getInstance(this);
+        roasManager = new ROASReportingManager(this);
+        userSegmentationManager = new UserSegmentationManager(this);
+        adEventTracker = new AdEventTracker(firebaseAnalytics);
+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             String processName = getProcessName();
             String packageName = this.getPackageName();
@@ -113,19 +102,6 @@ public class VideoMakerApp extends MultiDexApplication {
             StorageLocal.put("countryLocate", country);
         }
 
-
-        //        RxAppStateMonitor.monitor(this).subscribe(appState -> {
-//            switch (appState) {
-//                case FOREGROUND -> {
-//                    AppOpenController.getInstance().showAppForegrounded();
-//                    System.out.println("AppStateMonitor" + "FOREGROUND");
-//                }
-//                case BACKGROUND -> {
-//                    AppOpenController.getInstance().loadAutoOpenApp();
-//                    System.out.println("AppStateMonitor" + "BACKGROUND");
-//                }
-//            }
-//        });
         /**
          *  AppStateMonitor appStateMonitor = AppStateMonitor.create(this);
          *         appStateMonitor.addListener(new AppStateListener() {

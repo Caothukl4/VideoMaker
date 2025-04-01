@@ -16,25 +16,14 @@ import android.widget.Toast
 import androidx.core.content.FileProvider
 import androidx.lifecycle.ViewModelProvider
 import com.google.android.gms.ads.AdError
-import com.google.android.gms.ads.AdValue
-import com.google.android.gms.ads.LoadAdError
-import com.google.android.gms.ads.ResponseInfo
 import com.google.android.gms.ads.rewarded.RewardItem
-import com.google.android.gms.ads.rewarded.RewardedAd
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.library.ads.code.admanager.AdData
-import com.library.ads.code.admanager.AdData.LogAdLoadFailure
-import com.library.ads.code.admanager.AdData.LogAdLoaded
-import com.library.ads.code.admanager.AdData.LogAdRequested
-import com.library.ads.code.admanager.AdData.LogAdRevenue
-import com.library.ads.code.admanager.AdData.LogBiddingAuction
-import com.library.ads.code.admanager.AdLoad_RewardCallback
 import com.library.ads.code.admanager.AdShow_RewardCallback
 import com.library.ads.code.admanager_v1_9.RewardNormalAdManager_preloadLiveData
-import com.library.ads.code.admanager_v1_9.RewardNormalAdManager_preloadLiveData.preloadAd
+import com.slideshow.maker.VideoMakerApp
 import com.slideshow.maker.ads.reward.RewardManage
-import com.slideshow.maker.analyze.AnalyticsHelper
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.base.WorkingManager
 import com.slideshow.maker.dialog.LoadingDialogApp
@@ -57,15 +46,14 @@ import java.util.concurrent.TimeUnit
 class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectViewModel>() {
     private var videoUri: Uri? = null
     private var video: VideoModel? = null
-    private lateinit var analyticsHelper: AnalyticsHelper;
+private var currentScreen="FinalVideoScreen"
     private lateinit var projectViewModel: MyProjectViewModel
     override fun initData() {
 
     }
 
     override fun initListener() {
-        analyticsHelper = AnalyticsHelper.getInstance(this)
-        analyticsHelper.logScreenView("Final Video", "FinalVideoActivity")
+        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen)
         binding.back.setOnClickListener {
             val photoDiscardDialog =
                 PhotoDiscardDialogV2(this)
@@ -168,11 +156,13 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
             getString(R.string.save_video_reward_final),
             object : AdShow_RewardCallback {
                 override fun onAdClicked(adId: String, logClick: AdData.LogAdClick) {
-                    analyticsHelper.logAdClick(logClick)
+                    VideoMakerApp.getRoasManager().addAdClick("reward")
+                    VideoMakerApp.getAdEventTracker().logAdClick(logClick.adUnitId,"reward",logClick.adType,currentScreen)
+                 VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
                 }
 
                 override fun onAdDismissed(adId: String, logDissmiss: AdData.LogAdClosed) {
-                    analyticsHelper.logAdClosed(logDissmiss)
+
                     initToLoad()
                 }
 
@@ -182,7 +172,7 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
                     logFailedToShow: AdData.LogAdShowFailure
 
                 ) {
-                    analyticsHelper.logAdShowFailure(logFailedToShow)
+                    VideoMakerApp.getAdEventTracker().logAdShowFailure(logFailedToShow.adUnitId,"reward",logFailedToShow.adType,currentScreen,logFailedToShow.errorCode,logFailedToShow.errorMessage)
                      Log.d("RewardActivity", "onAdFailedToShow")
                     initToLoad()
                 }
@@ -192,7 +182,9 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
                     logBiddingAuction: AdData.LogBidderPerformance,
                     logAdImpression: AdData.LogAdImpression
                 ) {
-                    analyticsHelper.logAdImpression(logAdImpression)
+                    VideoMakerApp.getRoasManager().addAdImpression("reward")
+                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression")
+                    VideoMakerApp.getAdEventTracker().logAdImpression(logAdImpression.adUnitId,"reward",logAdImpression.revenue,logAdImpression.currency,logAdImpression.adType,currentScreen)
                 }
 
                 override fun onAdShowed(adId: String) {
@@ -203,7 +195,7 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
                     rewardItem: RewardItem,
                     logUserEarned: AdData.LogRewardEarned
                 ) {
-                    analyticsHelper.logRewardEarned(logUserEarned)
+                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("conversion")
                 }
             },
             true
@@ -349,6 +341,8 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
     override fun onPause() {
         super.onPause()
         pauseMedia()
+        VideoMakerApp.getRoasManager().sendSessionReport();
+
     }
 
     private fun pauseMedia() {

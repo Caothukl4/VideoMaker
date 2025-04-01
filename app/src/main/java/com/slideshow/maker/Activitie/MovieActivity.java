@@ -66,10 +66,10 @@ import com.library.ads.code.admanager.RewardAdManager;
 import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData;
 import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData;
 import com.library.ads.code.admanager_v1_9.RewardNormalAdManager_preloadLiveData;
+import com.slideshow.maker.VideoMakerApp;
 import com.slideshow.maker.VideoMaker_UriUtil;
 import com.slideshow.maker.adaper.ViewPagerAdapter;
 import com.slideshow.maker.ads.natip.NativeVideoCreationView;
-import com.slideshow.maker.analyze.AnalyticsHelper;
 import com.slideshow.maker.base.WorkingManager;
 import com.slideshow.maker.dialog.LoadingDialogApp;
 import com.slideshow.maker.dialog.PhotoDiscardDialog;
@@ -140,6 +140,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     private ArrayList<String> stringArrayList;
     List<String> rewaAds = new ArrayList<>();
     public static final String TAG = MovieActivity.class.getSimpleName();
+    private String currentScreen="MovieScreen";
     private final Runnable alphaRunnable = new Runnable() {
         public void run() {
             MovieActivity.this.prewedding_controlContainer.animate().alpha(0.0f).setListener(new Animator.AnimatorListener() {
@@ -200,7 +201,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     private NativeVideoCreationView nativeCreateSuccess;
     List<String> adUnitIdsPre = new ArrayList<>();
     private long adRequestTime = 0;
-    private AnalyticsHelper analyticsHelper;
+
 
     public void onMovieEnd() {
     }
@@ -215,8 +216,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        analyticsHelper = AnalyticsHelper.getInstance(this);
-        analyticsHelper.logScreenView("Movie", "Movie Activity");
+        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen);
         binding = ActivityMovieBinding.inflate(LayoutInflater.from(this));
         setContentView(binding.getRoot());
         hideNavigationBar();
@@ -249,37 +249,45 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             new BannerAdManager().loadBannerAds(this, this, binding.bannerAds, getString(R.string.video_edit_banner), new AdLoad_BannerCallback() {
                 @Override
                 public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-                    analyticsHelper.logAdRequested(logAdRequested);
+                    VideoMakerApp.getAdEventTracker().logAdRequested(logAdRequested.getAdUnitId(),"banner",logAdRequested.getAdType(),currentScreen);
+
                 }
 
                 @Override
                 public void onClick(@NonNull String s, @NonNull AdView adView, @NonNull AdData.LogAdClick logAdClick) {
-                    analyticsHelper.logAdClick(logAdClick);
+                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
+                    VideoMakerApp.getRoasManager().addAdClick("banner");
+                    VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"banner",logAdClick.getAdType(),currentScreen);
+
 
                 }
 
                 @Override
                 public void onImpression(@NonNull String s, @NonNull AdView adView, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-                    analyticsHelper.logAdImpression(logAdImpression);
+                    VideoMakerApp.getRoasManager().addAdImpression("banner");
+                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
+                    VideoMakerApp.getAdEventTracker().logAdImpression(logAdImpression.getAdUnitId(),"banner",logAdImpression.getRevenue(),logAdImpression.getCurrency(),logAdImpression.getAdType(),currentScreen);
+
                 }
 
                 @Override
                 public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull AdView adView, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                    analyticsHelper.logAdRevenue(logAdRevenue);
+                    VideoMakerApp.getAdEventTracker().logOnPaidEvent(logAdRevenue.getAdUnitId(),"banner",logAdRevenue.getRevenue(),logAdRevenue.getCurrency(),logAdRevenue.getAdType(),currentScreen);
+                    VideoMakerApp.getRoasManager().addAdRevenue("banner",logAdRevenue.getRevenue());
+
                 }
 
                 @Override
                 public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-                    long loadTime = SystemClock.elapsedRealtime() - adRequestTime;
-                    analyticsHelper.logAdLoaded(logAdLoaded);
+                    VideoMakerApp.getAdEventTracker().logAdLoaded(logAdLoaded.getAdUnitId(),"banner",logAdLoaded.getAdType(),currentScreen);
 
-//                    analyticsHelper.logAdLoaded(s,"Banner",loadTime,true);
 
                 }
 
                 @Override
                 public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-                    analyticsHelper.logAdLoadFailure(logAdLoadFailure);
+                    VideoMakerApp.getAdEventTracker().logAdFailed(logAdLoadFailure.getAdUnitId(),"banner",logAdLoadFailure.getAdType(),currentScreen,logAdLoadFailure.getErrorCode(),logAdLoadFailure.getErrorMessage());
+
 
                 }
 
@@ -292,24 +300,28 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 new AdLoad_RewardCallback() {
                     @Override
                     public void onAdFailedToLoad(@NonNull String adId, @NonNull LoadAdError adError, @NonNull AdData.LogAdLoadFailure logAdClosed) {
-                        analyticsHelper.logAdLoadFailure(logAdClosed);
-                        Log.d("Spa", "Reward failed");
+                        VideoMakerApp.getAdEventTracker().logAdFailed(logAdClosed.getAdUnitId(),"reward",logAdClosed.getAdType(),currentScreen,logAdClosed.getErrorCode(),logAdClosed.getErrorMessage());
+
                     }
 
                     @Override
                     public void onAdLoaded(@NonNull String adId, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logSuccess) {
-                        analyticsHelper.logAdLoaded(logSuccess);
+                        VideoMakerApp.getAdEventTracker().logAdLoaded(logSuccess.getAdUnitId(),"reward",logSuccess.getAdType(),currentScreen);
+
                         Log.d("SplashActivity", "RewardId:" + adId);
                     }
 
                     @Override
                     public void onPaidEvent(@NonNull AdValue adValue, @NonNull String adUnitId, @NonNull RewardedAd ad, @NonNull AdData.LogAdRevenue logPaid, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                        analyticsHelper.logAdRevenue(logPaid);
+                        VideoMakerApp.getAdEventTracker().logOnPaidEvent(logPaid.getAdUnitId(),"reward",logPaid.getRevenue(),logPaid.getCurrency(),logPaid.getAdType(),currentScreen);
+                        VideoMakerApp.getRoasManager().addAdRevenue("reward",logPaid.getRevenue());
+
                     }
 
                     @Override
                     public void onRequest(@NonNull String adUnitId, @NonNull AdData.LogAdRequested logger) {
-                        analyticsHelper.logAdRequested(logger);
+                        VideoMakerApp.getAdEventTracker().logAdRequested(logger.getAdUnitId(),"reward",logger.getAdType(),currentScreen);
+
                     }
                 }
         );
@@ -370,22 +382,27 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                     new AdShow_InterstitialCallback() {
                         @Override
                         public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                            analyticsHelper.logAdClick(logAdClick);
+
+                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
+                            VideoMakerApp.getRoasManager().addAdClick("interstitial");
+                            VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"interstitial",logAdClick.getAdType(),currentScreen);
                         }
 
                         @Override
                         public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
-                            analyticsHelper.logAdClosed(logAdClosed);
                         }
 
                         @Override
                         public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
-                            analyticsHelper.logAdShowFailure(logAdShowFailure);
+                            VideoMakerApp.getAdEventTracker().logAdShowFailure(logAdShowFailure.getAdUnitId(),"interstitial",logAdShowFailure.getAdType(),currentScreen,logAdShowFailure.getErrorCode(),logAdShowFailure.getErrorMessage());
                         }
 
                         @Override
                         public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-                            analyticsHelper.logAdImpression(logAdImpression);
+                            VideoMakerApp.getRoasManager().addAdImpression("interstitial");
+                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
+                            VideoMakerApp.getAdEventTracker().logAdImpression(logAdImpression.getAdUnitId(),"interstitial",logAdImpression.getRevenue(),logAdImpression.getCurrency(),logAdImpression.getAdType(),currentScreen);
+
                         }
 
                         @Override
@@ -393,56 +410,6 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
                         }
                     }, true);
-//            new InterAdManager(this, interSelect, new AdLoad_InterstitialCallback() {
-//                @Override
-//                public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-//                    analyticsHelper.logAdRequested(logAdRequested);
-//                }
-//
-//                @Override
-//                public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-//                    analyticsHelper.logAdRevenue(logAdRevenue);
-//                }
-//
-//                @Override
-//                public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-//                    analyticsHelper.logAdLoaded(logAdLoaded);
-//                }
-//
-//                @Override
-//                public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-//                    analyticsHelper.logAdLoadFailure(logAdLoadFailure);
-//                }
-//
-//
-//            }).showPreloadedAd(this, new AdShow_InterstitialCallback() {
-//                @Override
-//                public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-//                    analyticsHelper.logAdImpression(logAdImpression);
-//                }
-//
-//                @Override
-//                public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
-//                    analyticsHelper.logAdShowFailure(logAdShowFailure);
-//                }
-//
-//                @Override
-//                public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
-//                    analyticsHelper.logAdClosed(logAdClosed);
-//                }
-//
-//                @Override
-//                public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-//                    analyticsHelper.logAdClick(logAdClick);
-//                }
-//
-//                @Override
-//                public void onAdShowed(@NonNull String s) {
-//
-//                }
-//
-//
-//            },false);
         }
         Data data = new Data.Builder()
                 .putString("reminder_type", "edit_video")
@@ -468,36 +435,44 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         NativeAdManager_preloadLiveData.INSTANCE.preloadAd(this, adUnitIdsPre, new AdLoad_NativeCallback() {
             @Override
             public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-                analyticsHelper.logAdRequested(logAdRequested);
+                VideoMakerApp.getAdEventTracker().logAdRequested(logAdRequested.getAdUnitId(),"native",logAdRequested.getAdType(),currentScreen);
             }
 
             @Override
             public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
-                analyticsHelper.logAdImpression(logAdImpression);
+                VideoMakerApp.getRoasManager().addAdImpression("native");
+                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
+                VideoMakerApp.getAdEventTracker().logAdImpression(logAdImpression.getAdUnitId(),"native",logAdImpression.getRevenue(),logAdImpression.getCurrency(),logAdImpression.getAdType(),currentScreen);
 
             }
 
             @Override
             public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                analyticsHelper.logAdRevenue(logAdRevenue);
+                VideoMakerApp.getRoasManager().addAdRevenue("native",logAdRevenue.getRevenue());
+
+                VideoMakerApp.getAdEventTracker().logOnPaidEvent(logAdRevenue.getAdUnitId(),"native",logAdRevenue.getRevenue(),logAdRevenue.getCurrency(),logAdRevenue.getAdType(),currentScreen);
 
             }
 
             @Override
             public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-                analyticsHelper.logAdLoaded(logAdLoaded);
+
+                VideoMakerApp.getAdEventTracker().logAdLoaded(logAdLoaded.getAdUnitId(),"native",logAdLoaded.getAdType(),currentScreen);
 
             }
 
             @Override
             public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-                analyticsHelper.logAdLoadFailure(logAdLoadFailure);
+
+                VideoMakerApp.getAdEventTracker().logAdFailed(logAdLoadFailure.getAdUnitId(),"native",logAdLoadFailure.getAdType(),currentScreen,logAdLoadFailure.getErrorCode(),logAdLoadFailure.getErrorMessage());
 
             }
 
             @Override
             public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                analyticsHelper.logAdClick(logAdClick);
+                VideoMakerApp.getRoasManager().addAdClick("native");
+                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
+                VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"native",logAdClick.getAdType(),currentScreen);
             }
 
 
@@ -760,19 +735,21 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 new AdShow_RewardCallback() {
                     @Override
                     public void onAdClicked(@NonNull String adId, @NonNull AdData.LogAdClick logClick) {
-                        analyticsHelper.logAdClick(logClick);
+                        VideoMakerApp.getRoasManager().addAdClick("reward");
+                        VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
+                        VideoMakerApp.getAdEventTracker().logAdClick(logClick.getAdUnitId(),"reward",logClick.getAdType(),currentScreen);
                     }
 
                     @Override
                     public void onAdDismissed(@NonNull String adId, @NonNull AdData.LogAdClosed logAdClosed) {
-                        analyticsHelper.logAdClosed(logAdClosed);
+
                         saveCreateVideo(name);
                     }
 
                     @Override
                     public void onAdFailedToShow(@NonNull String adId, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
                         Log.d("MovieActivity","onAdFailedToShow");
-                        analyticsHelper.logAdShowFailure(logAdShowFailure);
+                        VideoMakerApp.getAdEventTracker().logAdShowFailure(logAdShowFailure.getAdUnitId(),"reward",logAdShowFailure.getAdType(),currentScreen,logAdShowFailure.getErrorCode(),logAdShowFailure.getErrorMessage());
                         findViewById(R.id.btnBack).setEnabled(true);
                         setTabsEnabled(true);
                         binding.bannerAds.setVisibility(View.GONE);
@@ -781,17 +758,19 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
                     @Override
                     public void onAdImpression(@NonNull String adId, @NonNull AdData.LogBidderPerformance logBiddingAuction, @NonNull AdData.LogAdImpression logAdImpression) {
-                        analyticsHelper.logAdImpression(logAdImpression);
+                        VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
+                        VideoMakerApp.getRoasManager().addAdImpression("reward");
+                        VideoMakerApp.getAdEventTracker().logAdImpression(logAdImpression.getAdUnitId(),"reward",logAdImpression.getRevenue(),logAdImpression.getCurrency(),logAdImpression.getAdType(),currentScreen);
                     }
 
                     @Override
                     public void onAdShowed(@NonNull String adId) {
-                        Log.d("Final", "Movie");
                     }
 
                     @Override
                     public void onUserEarnedReward(@NonNull RewardItem rewardItem, @NonNull AdData.LogRewardEarned logUserEarned) {
-                        analyticsHelper.logRewardEarned(logUserEarned);
+
+                        VideoMakerApp.getUserSegmentationManager().trackAdInteraction("conversion");
                     }
                 },
                 true
@@ -808,8 +787,8 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             });
             //point1
             binding.createNameVideo.saveVideoWithName.setOnClickListener(v -> {
-//                FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.SAVE_VIDEO,Contants.KEY_VIDEO_NAME_CLICK_SAVE_VIDEO);
-                analyticsHelper.logButtonClick("Button Save Video", Contants.KEY_VIDEO_NAME_CLICK_SAVE_VIDEO, Contants.SAVE_VIDEO);
+                VideoMakerApp.getAdEventTracker().logButtonClick(String.valueOf(R.id.saveVideoWithName), Contants.KEY_VIDEO_NAME_CLICK_SAVE_VIDEO, Contants.SAVE_VIDEO);
+
                 textViewApp.setVisibility(View.GONE);
                 String nameVideo = Objects.requireNonNull(edName.getText()).toString();
                 if (EmptyUtils.isNotEmpty(nameVideo)) {
@@ -825,15 +804,13 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 } else {
                     edName.requestFocus();
                     textViewApp.setVisibility(View.VISIBLE);
-//                    Toast.makeText(getApplicationContext(), getString(R.string.move_activity), Toast.LENGTH_SHORT).show();
                     // Kích hoạt lại các tab nếu không có tên video
                     setTabsEnabled(true);
                 }
             });
 
             binding.createNameVideo.cancelDialogSaveVideoBtn.setOnClickListener(v -> {
-//                FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.SAVE_VIDEO,Contants.KEY_VIDEO_NAME_CLICK_DISCARD);
-                analyticsHelper.logButtonClick("Button Cancel", Contants.KEY_VIDEO_NAME_CLICK_DISCARD, Contants.SAVE_VIDEO);
+                VideoMakerApp.getAdEventTracker().logButtonClick(String.valueOf(R.id.cancelDialogSaveVideoBtn), Contants.KEY_VIDEO_NAME_CLICK_DISCARD, Contants.SAVE_VIDEO);
                 createdNameVideoLayoutpa.setVisibility(View.GONE);
                 binding.createNameVideo.edName.setText("");
                 findViewById(R.id.btnBack).setEnabled(true);
@@ -855,34 +832,43 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getApplicationContext(), binding.createNameVideo.bannerAds, config_ad.getLayoutTemplate(), config, getString(R.string.AM_Popup_Save_native), new AdLoad_NativeCallback() {
                     @Override
                     public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-                        analyticsHelper.logAdRequested(logAdRequested);
+
+                        VideoMakerApp.getAdEventTracker().logAdRequested(logAdRequested.getAdUnitId(),"native",logAdRequested.getAdType(),currentScreen);
                     }
 
                     @Override
                     public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
-                        analyticsHelper.logAdImpression(logAdImpression);
+                        VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
+                        VideoMakerApp.getRoasManager().addAdImpression("native");
+                        VideoMakerApp.getAdEventTracker().logAdImpression(logAdImpression.getAdUnitId(),"native",logAdImpression.getRevenue(),logAdImpression.getCurrency(),logAdImpression.getAdType(),currentScreen);
+
                     }
 
                     @Override
                     public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                        analyticsHelper.logAdRevenue(logAdRevenue);
-
+                        VideoMakerApp.getRoasManager().addAdRevenue("native",logAdRevenue.getRevenue());
+                        VideoMakerApp.getAdEventTracker().logOnPaidEvent(logAdRevenue.getAdUnitId(),"native",logAdRevenue.getRevenue(),logAdRevenue.getCurrency(),logAdRevenue.getAdType(),currentScreen);
                     }
 
                     @Override
                     public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-                        analyticsHelper.logAdLoaded(logAdLoaded);
+
+                        VideoMakerApp.getAdEventTracker().logAdLoaded(logAdLoaded.getAdUnitId(),"native",logAdLoaded.getAdType(),currentScreen);
                     }
 
                     @Override
                     public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-                        analyticsHelper.logAdLoadFailure(logAdLoadFailure);
+                        VideoMakerApp.getAdEventTracker().logAdFailed(logAdLoadFailure.getAdUnitId(),"native",logAdLoadFailure.getAdType(),currentScreen,logAdLoadFailure.getErrorCode(),logAdLoadFailure.getErrorMessage());
+
 
                     }
 
                     @Override
                     public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                        analyticsHelper.logAdClick(logAdClick);
+                        VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
+                        VideoMakerApp.getRoasManager().addAdClick("native");
+                        VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"native",logAdClick.getAdType(),currentScreen);
+
                     }
 
 
@@ -964,19 +950,21 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         gLMovieRecorder.prewedding_startRecord(new GLMovieRecorder.OnRecordListener() {
             public void onRecordFinish(boolean z) {
                 if (currentFrameId == -1) {
+                    Log.d("MovieActivity","OnFinishRecord");
                     finishRecordVideo(gLMovieRecorder2, initVideoFile, nameVideo, z);
                     return;
                 }
                 VideoUtil.addOverlayImage(MovieActivity.this, initVideoFile, currentFrameId, prewedding_mGLTextureView.getWidth(), prewedding_mGLTextureView.getHeight(), new VideoUtil.VideoProcessorListener() {
                     @Override
                     public void onVideoProcessed(File outputVideo) {
+                        Log.d("MovieActivity","OnFinishRecord OnVideoProcessed");
                         ThreadUtils.runOnMainThread(() -> finishRecordVideo(gLMovieRecorder2, outputVideo, nameVideo, z));
-
 
                     }
 
                     @Override
                     public void onVideoProcessingFailed() {
+                        Log.d("MovieActivity","OnFinishRecord onVideoProcessingFailed");
                         ThreadUtils.runOnMainThread(() -> finishRecordVideo(gLMovieRecorder2, initVideoFile, nameVideo, false));
                     }
                 });
@@ -1062,32 +1050,42 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                     config_ad.getLayoutTemplate(), config, AdsId, new AdLoad_NativeCallback() {
                         @Override
                         public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-                            analyticsHelper.logAdRequested(logAdRequested);
+
+                            VideoMakerApp.getAdEventTracker().logAdRequested(logAdRequested.getAdUnitId(),"native",logAdRequested.getAdType(),currentScreen);
                         }
 
                         @Override
                         public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
-                            analyticsHelper.logAdImpression(logAdImpression);
+                            VideoMakerApp.getRoasManager().addAdImpression("native");
+                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
+                            VideoMakerApp.getAdEventTracker().logAdImpression(logAdImpression.getAdUnitId(),"native",logAdImpression.getRevenue(),logAdImpression.getCurrency(),logAdImpression.getAdType(),currentScreen);
                         }
 
                         @Override
                         public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                            analyticsHelper.logAdRevenue(logAdRevenue);
+                            VideoMakerApp.getAdEventTracker().logOnPaidEvent(logAdRevenue.getAdUnitId(),"native",logAdRevenue.getRevenue(),logAdRevenue.getCurrency(),logAdRevenue.getAdType(),currentScreen);
+                            VideoMakerApp.getRoasManager().addAdRevenue("native",logAdRevenue.getRevenue());
+
                         }
 
                         @Override
                         public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-                            analyticsHelper.logAdLoaded(logAdLoaded);
+
+                            VideoMakerApp.getAdEventTracker().logAdLoaded(logAdLoaded.getAdUnitId(),"native",logAdLoaded.getAdType(),currentScreen);
                         }
 
                         @Override
                         public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-                            analyticsHelper.logAdLoadFailure(logAdLoadFailure);
+
+                            VideoMakerApp.getAdEventTracker().logAdFailed(logAdLoadFailure.getAdUnitId(),"native",logAdLoadFailure.getAdType(),currentScreen,logAdLoadFailure.getErrorCode(),logAdLoadFailure.getErrorMessage());
                         }
 
                         @Override
                         public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                            analyticsHelper.logAdClick(logAdClick);
+                            VideoMakerApp.getRoasManager().addAdClick("native");
+                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
+                            VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"native",logAdClick.getAdType(),currentScreen);
+
                         }
 
 
@@ -1131,7 +1129,6 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             findViewById(R.id.btn_go_to_home).setOnClickListener(view -> {
 //                VideoModel videoModel=new VideoModel(nameVideo, System.currentTimeMillis(), file.getPath(), prewedding_tvControlTotalTime.getText().toString(), thumbnailPath, ratioVideo);
                 VideoStoreManager.saveVideo(videoModel);
-
                 WorkingManager.goToBackHome();
             });
 
@@ -1316,27 +1313,25 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         }
     }
 
-    private void gotoResuiltActivity() {
-        Intent intent = new Intent(MovieActivity.this, MovieResuilt_Activity.class);
-        Bundle bundle = new Bundle();
-        bundle.putStringArrayList("PHOTO", stringArrayList);
-        intent.putExtras(bundle);
-        startActivity(intent);
-        //finish();
-    }
+//    private void gotoResuiltActivity() {
+//        Intent intent = new Intent(MovieActivity.this, MovieResuilt_Activity.class);
+//        Bundle bundle = new Bundle();
+//        bundle.putStringArrayList("PHOTO", stringArrayList);
+//        intent.putExtras(bundle);
+//        startActivity(intent);
+//        //finish();
+//    }
 
     public void onClick(View view) {
         int id = view.getId();
         if (id == R.id.btnBack) {
-//            FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.VIDEO_PREVIEW,Contants.KEY_VIDEO_PREVIEW_BACK);
-            analyticsHelper.logButtonClick("Button Back", Contants.KEY_VIDEO_PREVIEW_BACK, Contants.VIDEO_PREVIEW);
+//
+            VideoMakerApp.getAdEventTracker().logButtonClick(String.valueOf(R.id.btnBack), Contants.KEY_VIDEO_PREVIEW_BACK, Contants.VIDEO_PREVIEW);
             onBackPressed();
         } else if (id == R.id.btnFinish) {
 //            openActivity(MovieResuilt_Activity.class);
 //            gotoResuiltActivity();
-//            FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.VIDEO_PREVIEW,Contants.KEY_VIDEO_PREVIEW_SAVE);
-            analyticsHelper.logButtonClick("Button Finish", Contants.KEY_VIDEO_PREVIEW_SAVE, Contants.VIDEO_PREVIEW);
-
+            VideoMakerApp.getAdEventTracker().logButtonClick(String.valueOf(R.id.btnFinish), Contants.KEY_VIDEO_PREVIEW_SAVE, Contants.VIDEO_PREVIEW);
             PhotoMoviePlayer photoMoviePlayer = this.prewedding_mPhotoMoviePlayer;
             if (photoMoviePlayer != null) {
                 photoMoviePlayer.prewedding_pause();
@@ -1712,6 +1707,8 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
     public void onPause() {
         super.onPause();
+        VideoMakerApp.getRoasManager().sendSessionReport();
+
     }
 
 

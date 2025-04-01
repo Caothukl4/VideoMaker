@@ -107,6 +107,9 @@
     <string name="pop_up_loading" translatable="false">ca-app-pub-9407055650066012/1159925039</string>
     <string name="pop_up_hooray" translatable="false">ca-app-pub-9407055650066012/6137189041</string>
     <string name="save_video_reward_final" translatable="false">ca-app-pub-9407055650066012/6121089209</string>
+    <string name="AM_home_native2" translatable="false">ca-app-pub-9407055650066012/5708282350</string>
+    <string name="AM_all_media_native" translatable="false">ca-app-pub-9407055650066012/7829681689</string>
+
 </resources>
 
 

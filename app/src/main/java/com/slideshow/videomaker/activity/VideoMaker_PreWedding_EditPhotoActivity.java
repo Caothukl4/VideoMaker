@@ -50,8 +50,8 @@ import com.library.ads.code.admanager.AdLoad_BannerCallback;
 import com.library.ads.code.admanager.BannerAdManager;
 import com.slideshow.maker.Activitie.BaseSplitActivity;
 import com.slideshow.maker.Activitie.SelectedPhotoActivity;
-import com.slideshow.maker.analyze.AnalyticsHelper;
-import com.slideshow.maker.analyze.FirebaseLogAnalyze;
+import com.slideshow.maker.VideoMakerApp;
+
 import com.slideshow.maker.dialog.PhotoDiscardDialogV2;
 import com.slideshow.maker.helper.ColorFilterGenerator;
 import com.slideshow.maker.model.FrameItem;
@@ -128,7 +128,7 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
     private VideoMaker_PreWedding_PhotoEditorView prewedding_imgPhotoEditor;
     Intent prewedding_intent = null;
     ArrayList<String> prewedding_listPhoto = new ArrayList<>();
-
+    private String currentScreen="EditPhotoScreen";
     public VideoMaker_PreWedding_PhotoEditor prewedding_mPhotoEditor;
     private Bitmap mainBitmap;
 
@@ -162,7 +162,7 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
     private ViewPager prewedding_viewPagerImageTools;
     private int prewedding_widthDevice;
     private int prewedding_widthStroke = 1;
-    private AnalyticsHelper analyticsHelper;
+
     private long adRequestTime=0;
     public VideoMaker_PreWedding_StrokeTextView getPrewedding_textViewMain() {
         return prewedding_textViewMain;
@@ -198,8 +198,7 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
         VideoMaker_PreWedding_EditPhotoActivity.super.onCreate(bundle);
         getWindow().setFlags(1024, 1024);
         setContentView(binding.getRoot());
-        analyticsHelper=AnalyticsHelper.getInstance(this  );
-        analyticsHelper.logScreenView("Edit Photo","VideoMaker_PreWedding_EditPhotoActivity");
+        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen);
         Log.d("XXXXXX", "Time1 " + (SystemClock.currentThreadTimeMillis() - currentThreadTimeMillis));
         long currentThreadTimeMillis2 = SystemClock.currentThreadTimeMillis();
         prewedding_addControls();
@@ -442,7 +441,8 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
                     }
                 case R.id.btnBackPhoto:
                     try {
-                        analyticsHelper.logButtonClick("Button Back",Contants.KEY_EDIT_IMAGE_BACK, Contants.EDIT_IMAGE);
+
+                        VideoMakerApp.getAdEventTracker().logButtonClick(String.valueOf(R.id.btnBackPhoto ),Contants.KEY_EDIT_IMAGE_BACK, Contants.EDIT_IMAGE);
 //                        FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.EDIT_IMAGE,Contants.KEY_EDIT_IMAGE_BACK);
                         PhotoDiscardDialogV2 photoDiscardDialog = new PhotoDiscardDialogV2(VideoMaker_PreWedding_EditPhotoActivity.this);
                         Objects.requireNonNull(photoDiscardDialog.getWindow()).setBackgroundDrawable(new ColorDrawable(0));
@@ -457,7 +457,8 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
                     switch (id) {
                         case R.id.btnFinishPhoto:
 //                            FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.EDIT_IMAGE,Contants.KEY_EDIT_IMAGE_DONE);
-                            analyticsHelper.logButtonClick("Button Finish",Contants.KEY_EDIT_IMAGE_DONE,Contants.EDIT_IMAGE);
+                            VideoMakerApp.getAdEventTracker().logButtonClick(String.valueOf(R.id.btnFinishPhoto ),Contants.KEY_EDIT_IMAGE_DONE, Contants.EDIT_IMAGE);
+
                             prewedding_savePhoto();
                             return;
                         case R.id.btnRedo:
@@ -569,6 +570,12 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
         });
         textEditorDialog.setTextListener(this);
         textEditorDialog.show();
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        VideoMakerApp.getRoasManager().sendSessionReport();
     }
 
     public void onClickGetEditTextChangeListener(VideoMaker_PreWedding_StrokeTextView strokeTextView, VideoMaker_PreWedding_RoundFrameLayout roundFrameLayout) {
@@ -918,36 +925,46 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
             new BannerAdManager().loadBannerAds(this, this, binding.bannerAds, getString(R.string.image_edit_banner), new AdLoad_BannerCallback() {
                 @Override
                 public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-                    analyticsHelper.logAdRequested(logAdRequested);
+                    VideoMakerApp.getAdEventTracker().logAdRequested(logAdRequested.getAdUnitId(),"banner",logAdRequested.getAdType(),currentScreen);
+
                 }
 
                 @Override
                 public void onClick(@NonNull String s, @NonNull AdView adView, @NonNull AdData.LogAdClick logAdClick) {
-                    analyticsHelper.logAdClick(logAdClick);
+                    VideoMakerApp.getRoasManager().addAdImpression("click");
+                    VideoMakerApp.getRoasManager().addAdClick("banner");
+
+                    VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"banner",logAdClick.getAdType(),currentScreen);
+
+
                 }
 
                 @Override
                 public void onImpression(@NonNull String s, @NonNull AdView adView, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-                    analyticsHelper.logAdImpression(logAdImpression);
+                    VideoMakerApp.getRoasManager().addAdImpression("banner");
+                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
+                    VideoMakerApp.getAdEventTracker().logAdImpression(logAdImpression.getAdUnitId(),"banner",logAdImpression.getRevenue(),logAdImpression.getCurrency(),logAdImpression.getAdType(),currentScreen);
 
                 }
 
                 @Override
                 public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull AdView adView, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                    analyticsHelper.logAdRevenue(logAdRevenue);
+                    VideoMakerApp.getRoasManager().addAdRevenue("banner",logAdRevenue.getRevenue());
+
+                    VideoMakerApp.getAdEventTracker().logOnPaidEvent(logAdRevenue.getAdUnitId(),"banner",logAdRevenue.getRevenue(),logAdRevenue.getCurrency(),logAdRevenue.getAdType(),currentScreen);
+
                 }
 
                 @Override
                 public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-                    long loadTime = SystemClock.elapsedRealtime() - adRequestTime;
-                    analyticsHelper.logAdLoaded(logAdLoaded);
+                    VideoMakerApp.getAdEventTracker().logAdLoaded(logAdLoaded.getAdUnitId(),"banner",logAdLoaded.getAdType(),currentScreen);
 
 //                    analyticsHelper.logAdLoaded(s,"Banner",loadTime,true);
                 }
 
                 @Override
                 public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-                    analyticsHelper.logAdLoadFailure(logAdLoadFailure);
+                    VideoMakerApp.getAdEventTracker().logAdFailed(logAdLoadFailure.getAdUnitId(),"banner",logAdLoadFailure.getAdType(),currentScreen,logAdLoadFailure.getErrorCode(),logAdLoadFailure.getErrorMessage());
 
                 }
             });

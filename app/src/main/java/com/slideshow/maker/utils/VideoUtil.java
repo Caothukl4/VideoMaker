@@ -6,6 +6,7 @@ import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
+import android.widget.Toast;
 
 import com.arthenica.ffmpegkit.FFmpegKit;
 import com.arthenica.ffmpegkit.FFmpegKitConfig;
@@ -26,6 +27,8 @@ public class VideoUtil {
 
         if(inputImagePath == null) {
             listener.onVideoProcessingFailed();
+//            Log.e("VideoProcessor", "Video processing failed Image Path null");
+            Toast.makeText(context,"Video processing failed Image Path null",Toast.LENGTH_SHORT);
             return;
         }
         // Resize the image to a suitable size before passing it to FFmpeg
@@ -36,6 +39,7 @@ public class VideoUtil {
             resizeImage(context, inputImagePath, intWidth, intHeight); // Resize to 640x360 or any other desired size
         } catch (IOException e) {
             Log.e("VideoProcessor", "Error resizing image: " + e.getMessage());
+            Toast.makeText(context,"Video processing ErrorResizingImage",Toast.LENGTH_SHORT);
             listener.onVideoProcessingFailed();
             return;
         }
@@ -43,10 +47,6 @@ public class VideoUtil {
         String command = "-loglevel error -i " + inputVideoPath + " -i " + inputImagePath +
                 " -filter_complex \"[0:v][1:v]overlay=(W-w)/2:(H-h)/2\" " +
                 "-c:a copy -c:v mpeg4 -qscale:v 2 " + outputVideoPath;
-
-
-
-
         FFmpegKit.executeAsync(command, session -> {
             if (ReturnCode.isSuccess(session.getReturnCode())) {
                 Log.d("VideoProcessor", "Video processing succeeded!");
@@ -55,6 +55,7 @@ public class VideoUtil {
                 });
             } else {
                 Log.e("VideoProcessor", "Video processing failed: " + session.getFailStackTrace());
+                Toast.makeText(context,"Video processing VideoProcessingFailed",Toast.LENGTH_SHORT);
                 new Handler(Looper.getMainLooper()).post(listener::onVideoProcessingFailed);
             }
         });

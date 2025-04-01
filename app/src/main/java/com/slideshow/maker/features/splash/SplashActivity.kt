@@ -1,11 +1,5 @@
 package com.slideshow.maker.features.splash
 
-//import com.inmobi.sdk.InMobiSdk
-//import com.inmobi.sdk.SdkInitializationListener
-//import com.vungle.ads.InitializationListener
-//import com.vungle.ads.VungleAds
-//import com.vungle.ads.VungleError
-
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Context
@@ -25,17 +19,14 @@ import com.google.android.gms.ads.AdValue
 import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.ResponseInfo
-import com.google.android.gms.ads.appopen.AppOpenAd
 import com.google.android.gms.ads.interstitial.InterstitialAd
 import com.google.android.gms.ads.nativead.NativeAd
 import com.google.android.gms.ads.rewarded.RewardedAd
-import com.google.android.gms.ads.rewardedinterstitial.RewardedInterstitialAd
 import com.google.firebase.ktx.Firebase
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
 import com.google.firebase.remoteconfig.ktx.remoteConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
-import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.findKeyConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.find_remoteConfig_ad
 import com.library.ads.code.admanager.AdData
 import com.library.ads.code.admanager.AdLoad_BannerCallback
@@ -51,7 +42,6 @@ import com.slideshow.maker.VideoMakerApp
 import com.slideshow.maker.ads.AdMobManage
 import com.slideshow.maker.ads.AdsConsentManager
 import com.slideshow.maker.ads.AppOpenController
-import com.slideshow.maker.analyze.AnalyticsHelper
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.base.viewmodel.NoneViewModel
 import com.slideshow.maker.features.home.HomeActivityV2
@@ -69,13 +59,13 @@ import com.triple.photo.video.maker.databinding.ActivitySplashBinding
 class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
     private var isAlive = true
     val NOTIFICATION_PERMISSION_CODE: Int = 1001
-    private lateinit var analyticsHelper: AnalyticsHelper
     private var adRequestTime: Long = 0
+    private var currentScreen= "SplashScreen"
     private val remoteConfig = Firebase.remoteConfig
     override fun initData() {
-        analyticsHelper = AnalyticsHelper.getInstance(this)
-        analyticsHelper.logScreenView("SplashScreen", "Splash Activity")
-        analyticsHelper.setUserProperties(getAndroidID(applicationContext), "Normal")
+
+        VideoMakerApp.getAdEventTracker().logScreenView("SplashScreen")
+
         Handler(Looper.getMainLooper()).postDelayed({
             AdsConsentManager.getInstance()
                 .init(this@SplashActivity, object : AdsConsentManager.OnReloadAds {
@@ -91,6 +81,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
 
     }
 
+    @SuppressLint("HardwareIds")
     fun getAndroidID(context: Context): String {
         return Settings.Secure.getString(context.contentResolver, Settings.Secure.ANDROID_ID)
     }
@@ -130,6 +121,11 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                 Log.d("Spash", "Notification permission denied!")
             }
         }
+    }
+
+    override fun onStop() {
+        super.onStop()
+        VideoMakerApp.getRoasManager().sendSessionReport()
     }
 
     @SuppressLint("Range")
@@ -175,7 +171,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                                 adError: LoadAdError,
                                 logger: AdData.LogAdLoadFailure
                             ) {
-                                analyticsHelper.logAdLoadFailure(logger)
+                                VideoMakerApp.getAdEventTracker().logAdFailed(logger.adUnitId, "banner", logger.adType, currentScreen,logger.errorCode,logger.errorMessage )
                             }
 
                             override fun onAdLoaded(
@@ -183,8 +179,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                                 responseInfo: ResponseInfo,
                                 logger: AdData.LogAdLoaded
                             ) {
-                                analyticsHelper.logAdLoaded(logger)
-//                                analyticsHelper.logAdLoaded(adId, "Banner", loadTime, true)
+                                VideoMakerApp.getAdEventTracker().logAdLoaded(logger.adUnitId,"banner",logger.adType,currentScreen)
 
                             }
 
@@ -193,7 +188,10 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                                 ad: AdView,
                                 logger: AdData.LogAdClick
                             ) {
-                                analyticsHelper.logAdClick(logger)
+                                VideoMakerApp.getAdEventTracker().logAdClick(logger.adUnitId,"banner",logger.adType,currentScreen)
+                                VideoMakerApp.getRoasManager().addAdClick("banner")
+                                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
+
                             }
 
                             override fun onImpression(
@@ -202,7 +200,9 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                                 logger: AdData.LogAdImpression,
                                 logger2: AdData.LogBidderPerformance
                             ) {
-                                analyticsHelper.logAdImpression(logger)
+                                VideoMakerApp.getAdEventTracker().logAdImpression(logger.adUnitId,"banner",logger.revenue,logger.currency,logger.adType,currentScreen)
+                                VideoMakerApp.getRoasManager().addAdImpression("banner")
+                                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression")
                             }
 
                             override fun onPaidEvent(
@@ -212,14 +212,17 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                                 logger: AdData.LogAdRevenue,
                                 logger2: AdData.LogBiddingAuction
                             ) {
-                                analyticsHelper.logAdRevenue(logger)
+                                VideoMakerApp.getRoasManager().addAdRevenue("banner",logger.revenue)
+                                VideoMakerApp.getAdEventTracker().logOnPaidEvent(logger.adUnitId,"banner",logger.revenue,logger.currency,logger.adType,currentScreen)
+
                             }
 
                             override fun onRequest(
                                 adUnitId: String,
                                 logger: AdData.LogAdRequested
                             ) {
-                                analyticsHelper.logAdRequested(logger)
+
+                                VideoMakerApp.getAdEventTracker().logAdRequested(logger.adUnitId,"banner",logger.adType,currentScreen)
                             }
 
                         })
@@ -310,6 +313,12 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                 if (find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
                     nativeads.add(getString(R.string.AM_home_native_1))
                 }
+                if (find_remoteConfig_ad(AdConfig.HOME_NATIVE2).isOn) {
+                    nativeads.add(getString(R.string.AM_home_native2))
+                }
+                if (find_remoteConfig_ad(AdConfig.ALL_MEDIA_NATIVE).isOn) {
+                    nativeads.add(getString(R.string.AM_all_media_native))
+                }
                 if (find_remoteConfig_ad(AdConfig.POP_UP_DISCARD).isOn) {
                     nativeads.add(getString(R.string.pop_up_discard))
                 }
@@ -328,8 +337,9 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                             adError: LoadAdError,
                             logAdClosed: AdData.LogAdLoadFailure
                         ) {
-                            analyticsHelper.logAdLoadFailure(logAdClosed)
-                            Log.d("Spa", "Reward failed")
+                            VideoMakerApp.getAdEventTracker().logAdFailed(logAdClosed.adUnitId,"reward",logAdClosed.adType,currentScreen,logAdClosed.errorCode,logAdClosed.errorMessage)
+
+
                         }
 
                         override fun onAdLoaded(
@@ -337,8 +347,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                             responseInfo: ResponseInfo,
                             logSuccess: AdData.LogAdLoaded
                         ) {
-                            analyticsHelper.logAdLoaded(logSuccess)
-                            Log.d("SplashActivity", "RewardId:" + adId)
+                            VideoMakerApp.getAdEventTracker().logAdLoaded(logSuccess.adUnitId,"reward",logSuccess.adType,currentScreen)
                         }
 
                         override fun onPaidEvent(
@@ -348,11 +357,12 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                             logPaid: AdData.LogAdRevenue,
                             logBiddingAuction: AdData.LogBiddingAuction
                         ) {
-                            analyticsHelper.logAdRevenue(logPaid)
+                            VideoMakerApp.getRoasManager().addAdRevenue("reward",logPaid.revenue)
+                            VideoMakerApp.getAdEventTracker().logOnPaidEvent(logPaid.adUnitId,"reward",logPaid.revenue,logPaid.currency,logPaid.adType,currentScreen)
                         }
 
                         override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
-                            analyticsHelper.logAdRequested(logger)
+                            VideoMakerApp.getAdEventTracker().logAdRequested(logger.adUnitId,"reward",logger.adType,currentScreen)
                         }
 
                     }
@@ -366,7 +376,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                             adError: LoadAdError,
                             logFalse: AdData.LogAdLoadFailure
                         ) {
-                            analyticsHelper.logAdLoadFailure(logFalse)
+                            VideoMakerApp.getAdEventTracker().logAdFailed(logFalse.adUnitId,"interstitial",logFalse.adType,currentScreen,logFalse.errorCode,logFalse.errorMessage)
                         }
 
                         override fun onAdLoaded(
@@ -374,9 +384,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                             responseInfo: ResponseInfo,
                             logSuccess: AdData.LogAdLoaded
                         ) {
-                            analyticsHelper.logAdLoaded(logSuccess)
-                            Log.d("SplashActivity", "Inter:" + id)
-
+                            VideoMakerApp.getAdEventTracker().logAdLoaded(logSuccess.adUnitId,"interstitial",logSuccess.adType,currentScreen)
                         }
 
                         override fun onPaidEvent(
@@ -386,19 +394,24 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                             logPaid: AdData.LogAdRevenue,
                             logBiddingAuction: AdData.LogBiddingAuction
                         ) {
-                            analyticsHelper.logAdRevenue(logPaid)
+                            VideoMakerApp.getRoasManager().addAdRevenue("interstitial",logPaid.revenue)
+                            VideoMakerApp.getAdEventTracker().logOnPaidEvent(logPaid.adUnitId,"interstitial",logPaid.revenue,logPaid.currency,logPaid.adType,currentScreen)
                         }
 
                         override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
-                            analyticsHelper.logAdRequested(logger)
-                        }
+                            VideoMakerApp.getAdEventTracker().logAdRequested(logger.adUnitId,"interstitial",logger.adType,currentScreen)
+                                }
                     })
                 NativeAdManager_preloadLiveData.preloadAd(
                     this,
                     nativeads,
                     object : AdLoad_NativeCallback {
                         override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
-                            analyticsHelper.logAdClick(logImpression)
+                            VideoMakerApp.getRoasManager().addAdClick("native")
+                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
+
+                            VideoMakerApp.getAdEventTracker().logAdClick(logImpression.adUnitId,"native",logImpression.adType,currentScreen)
+
                         }
 
                         override fun onAdFailedToLoad(
@@ -406,14 +419,18 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                             adError: LoadAdError,
                             logAdLoadFailure: AdData.LogAdLoadFailure
                         ) {
-                            analyticsHelper.logAdLoadFailure(logAdLoadFailure)
+                            VideoMakerApp.getAdEventTracker().logAdFailed(logAdLoadFailure.adUnitId,"native",logAdLoadFailure.adType,currentScreen,logAdLoadFailure.errorCode,logAdLoadFailure.errorMessage)
+
                         }
 
                         override fun onAdImpression(
                             adId: String,
                             logImpression: AdData.LogAdImpression
                         ) {
-                            analyticsHelper.logAdImpression(logImpression)
+                            VideoMakerApp.getRoasManager().addAdImpression("native")
+                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression")
+                            VideoMakerApp.getAdEventTracker().logAdImpression(logImpression.adUnitId,"native",logImpression.revenue,logImpression.currency,logImpression.adType,currentScreen)
+
                         }
 
                         override fun onAdLoaded(
@@ -421,8 +438,8 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                             responseInfo: ResponseInfo,
                             logSuccess: AdData.LogAdLoaded
                         ) {
-                            analyticsHelper.logAdLoaded(logSuccess)
-                            Log.d("SplashActivity", "NativeID:" + adId)
+
+                            VideoMakerApp.getAdEventTracker().logAdLoaded(logSuccess.adUnitId,"native",logSuccess.adType,currentScreen)
                         }
 
                         override fun onPaidEvent(
@@ -432,14 +449,14 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                             logPaid: AdData.LogAdRevenue,
                             logBiddingAuction: AdData.LogBiddingAuction
                         ) {
-                            analyticsHelper.logAdRevenue(logPaid)
+                            VideoMakerApp.getRoasManager().addAdRevenue("native",logPaid.revenue)
+                            VideoMakerApp.getAdEventTracker().logOnPaidEvent(logPaid.adUnitId,"native",logPaid.revenue,logPaid.currency,logPaid.adType,currentScreen)
+
                         }
 
                         override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
-                            analyticsHelper.logAdRequested(logger)
+                            VideoMakerApp.getAdEventTracker().logAdRequested(logger.adUnitId,"native",logger.adType,currentScreen)
                         }
-
-
                     }
                 )
 
@@ -483,11 +500,14 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
     override fun onResume() {
         super.onResume()
         isAlive = true
+
+
     }
 
     override fun onPause() {
         super.onPause()
         isAlive = false
+        VideoMakerApp.getRoasManager().sendSessionReport();
     }
 
     override fun onDestroy() {
@@ -496,6 +516,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
     }
 
     object AppConfig {
-        var countdownTime: Long = 0L // Giá trị mặc định
+        var countdownTime: Long = 0L
     }
 }

@@ -28,8 +28,8 @@ import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.NativeAdManager
 import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
+import com.slideshow.maker.VideoMakerApp
 import com.slideshow.maker.ads.popup.PopupManage
-import com.slideshow.maker.analyze.AnalyticsHelper
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.dialog.PhotoDiscardDialogV2
 import com.slideshow.maker.dialog.SettingDialog
@@ -58,7 +58,7 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
     private lateinit var videoAdapter: VideoAdapter
     private var adRequestTime: Long = 0
     private var adDisplayStartTime: Long = 0
-    private lateinit var analyticsHelper: AnalyticsHelper
+    private var currentScreen="MyProjectScreen"
 
     /*override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -117,8 +117,7 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
 
     override fun initData() {
         initAdapter()
-        analyticsHelper = AnalyticsHelper.getInstance(this)
-        analyticsHelper.logScreenView("My Studio", "MyProjectActivity")
+        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen)
     }
 
     private fun initAdapter() {
@@ -179,7 +178,11 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
 
 
                         override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
-                            analyticsHelper.logAdClick(logImpression)
+                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
+                            VideoMakerApp.getRoasManager().addAdClick("native")
+
+                            VideoMakerApp.getAdEventTracker().logAdClick(logImpression.adUnitId,"native",logImpression.adType,currentScreen)
+
                         }
 
                         override fun onAdFailedToLoad(
@@ -187,14 +190,18 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
                             adError: LoadAdError,
                             logAdLoadFailure: AdData.LogAdLoadFailure
                         ) {
-                            analyticsHelper.logAdLoadFailure(logAdLoadFailure)
+                            VideoMakerApp.getAdEventTracker().logAdFailed(logAdLoadFailure.adUnitId,"native",logAdLoadFailure.adType,currentScreen,logAdLoadFailure.errorCode,logAdLoadFailure.errorMessage)
+
                         }
 
                         override fun onAdImpression(
                             adId: String,
                             logImpression: AdData.LogAdImpression
                         ) {
-                            analyticsHelper.logAdImpression(logImpression)
+                            VideoMakerApp.getRoasManager().addAdImpression("native")
+                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression")
+                            VideoMakerApp.getAdEventTracker().logAdImpression(logImpression.adUnitId,"native",logImpression.revenue,logImpression.currency,logImpression.adType,currentScreen)
+
 
                         }
 
@@ -203,9 +210,8 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
                             responseInfo: ResponseInfo,
                             logSuccess: AdData.LogAdLoaded
                         ) {
-                            analyticsHelper.logAdLoaded(logSuccess)
+                            VideoMakerApp.getAdEventTracker().logAdLoaded(logSuccess.adUnitId,"native",logSuccess.adType,currentScreen)
 
-//                            analyticsHelper.logAdLoaded(adId,"Native",loadTime,true)
                         }
 
                         override fun onPaidEvent(
@@ -215,12 +221,13 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
                             logPaid: AdData.LogAdRevenue,
                             logBiddingAuction: AdData.LogBiddingAuction
                         ) {
-                            analyticsHelper.logAdRevenue(logPaid)
+                            VideoMakerApp.getRoasManager().addAdRevenue("native",logPaid.revenue)
 
+                            VideoMakerApp.getAdEventTracker().logOnPaidEvent(logPaid.adUnitId,"native",logPaid.revenue,logPaid.currency,logPaid.adType,currentScreen)
                         }
 
                         override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
-                            analyticsHelper.logAdRequested(logger)
+                            VideoMakerApp.getAdEventTracker().logAdRequested(logger.adUnitId,"native",logger.adType,currentScreen)
                         }
                     }
                 )
@@ -315,6 +322,11 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
         recentProjectAdapter.notifyDataSetChanged()
     }
 
+    override fun onPause() {
+        super.onPause()
+        VideoMakerApp.getRoasManager().sendSessionReport();
+
+    }
 
     private fun gotoListPhoto() {
         ImagePickerHelper.pick(

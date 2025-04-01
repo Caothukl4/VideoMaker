@@ -32,10 +32,10 @@ import com.library.ads.code.admanager.AdLoad_InterstitialCallback;
 import com.library.ads.code.admanager.AdShow_InterstitialCallback;
 import com.library.ads.code.admanager.InterAdManager;
 import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData;
+import com.slideshow.maker.VideoMakerApp;
 import com.slideshow.maker.adaper.PhotoAdapter;
 import com.slideshow.maker.ads.natip.NativeVideoCreationView;
-import com.slideshow.maker.analyze.AnalyticsHelper;
-import com.slideshow.maker.analyze.FirebaseLogAnalyze;
+
 import com.slideshow.maker.base.BaseActivity;
 import com.slideshow.maker.base.viewmodel.NoneViewModel;
 import com.slideshow.maker.dialog.LoadingDialogAppV2;
@@ -114,8 +114,9 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
 
     public ArrayList<VideoMaker_Photo> prewedding_listPhoto = new ArrayList<>();
     private VideoMaker_RoundRectView prewedding_llHolderRecyclerView;
-    private AnalyticsHelper analyticsHelper;
+
     public String prewedding_pathSelected;
+    private String currentScreen="SelectedPhotoScreen";
     private VideoMaker_Photo prewedding_photo1;
 
     public PhotoAdapter prewedding_photoAdapter;
@@ -135,7 +136,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
         super.onCreate(bundle);
         setContentView(getBinding().getRoot());
         clickEdit = 0;
-        analyticsHelper = AnalyticsHelper.getInstance(this);
+        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen);
         Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
             public void uncaughtException(Thread thread, Throwable th) {
                 Log.e("EXCEPTION_IN_THREAD", thread.getName() + " : " + th.getMessage());
@@ -339,6 +340,12 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
         }
     }
 
+    @Override
+    protected void onPause() {
+        super.onPause();
+        VideoMakerApp.getRoasManager().sendSessionReport();
+    }
+
     private void prewedding_createMovie() {
         runOnUiThread(new Runnable() {
             @SuppressLint("NotifyDataSetChanged")
@@ -518,12 +525,14 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
                         this, getString(R.string.edit_image_inter), new AdShow_InterstitialCallback() {
                             @Override
                             public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                                analyticsHelper.logAdClick(logAdClick);
+                                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
+                                VideoMakerApp.getRoasManager().addAdClick("interstitial");
+                                VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"interstitial",logAdClick.getAdType(),currentScreen);
                             }
 
                             @Override
                             public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
-                                analyticsHelper.logAdClosed(logAdClosed);
+
 
                                 ArrayList<String> arrayList = new ArrayList<String>();
                                 for (int i = 0; i < SelectedPhotoActivity.this.prewedding_listPhoto.size(); i++) {
@@ -542,7 +551,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
 
                             @Override
                             public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
-                                analyticsHelper.logAdShowFailure(logAdShowFailure);
+                                VideoMakerApp.getAdEventTracker().logAdShowFailure(logAdShowFailure.getAdUnitId(),"interstitial",logAdShowFailure.getAdType(),currentScreen,logAdShowFailure.getErrorCode(),logAdShowFailure.getErrorMessage());
                                 ArrayList<String> arrayList = new ArrayList<String>();
                                 for (int i = 0; i < SelectedPhotoActivity.this.prewedding_listPhoto.size(); i++) {
                                     arrayList.add(SelectedPhotoActivity.this.prewedding_listPhoto.get(i).paths);
@@ -560,7 +569,10 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
 
                             @Override
                             public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-                                analyticsHelper.logAdImpression(logAdImpression);
+                                VideoMakerApp.getRoasManager().addAdImpression("impression");
+                                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
+                                VideoMakerApp.getAdEventTracker().logAdImpression(logAdImpression.getAdUnitId(),"interstitial",logAdImpression.getRevenue(),logAdImpression.getCurrency(),logAdImpression.getAdType(),currentScreen);
+
 
                             }
 

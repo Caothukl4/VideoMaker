@@ -17,8 +17,8 @@ import com.google.firebase.remoteconfig.get
 import com.google.firebase.remoteconfig.ktx.remoteConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
-import com.slideshow.maker.analyze.AnalyticsHelper
-import com.slideshow.maker.analyze.FirebaseLogAnalyze
+import com.slideshow.maker.VideoMakerApp
+
 
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.base.viewmodel.NoneViewModel
@@ -39,8 +39,8 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
 
     private var normalWidth: Float = 0f
     private var checkedWidth: Float = 0f
-    private lateinit var analyticsHelper: AnalyticsHelper
     private var introAdapter: IntroAdapter = IntroAdapter()
+    private var currentScreen="IntroScreen"
     private var countdownTime: Long = 0L
     override fun initView() {
 //        binding.next.isEnabled = false
@@ -57,8 +57,7 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
 
         initIntroAdapter()
         initAdapterAds()
-        analyticsHelper=AnalyticsHelper.getInstance(this)
-        analyticsHelper.logScreenView("Onboarding","IntroActivity")
+        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen)
         countdownTime=SplashActivity.AppConfig.countdownTime
         updateUI(0)
     }
@@ -219,10 +218,11 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
             val nextPosition = binding.viewPager.currentItem + 1
             if (nextPosition <= getLastPosition()) {
                 binding.viewPager.setCurrentItem(nextPosition, true)
-                analyticsHelper.logButtonClick("Button Next",Contants.KEY_ONBOARDING_CLICK_NEXT,Contants.ONBOARDING)
+                VideoMakerApp.getAdEventTracker().logButtonClick(R.id.next.toString(),Contants.KEY_ONBOARDING_CLICK_NEXT,Contants.ONBOARDING)
                 updateUI(nextPosition)
             } else {
-                analyticsHelper.logButtonClick("Button Next",Contants.KEY_ONBOARDING_CLICK_STARTED,Contants.ONBOARDING)
+                VideoMakerApp.getAdEventTracker().logButtonClick(R.id.next.toString(),Contants.KEY_ONBOARDING_CLICK_STARTED,Contants.ONBOARDING)
+
                 gotoMain()
             }
         }
@@ -289,7 +289,11 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
     }
 
 
+    override fun onPause() {
+        super.onPause()
+        VideoMakerApp.getRoasManager().sendSessionReport();
 
+    }
     override fun onDestroy() {
         super.onDestroy()
 //        if (FbRemoteConfig.remoteConfig.isInterHome) {
