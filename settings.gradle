@@ -36,3 +36,4 @@ rootProject.name = "Photo Video Maker With Music"
 include ':app'
 include ':matisse'
 //include ':imagepicker'
+include ':mp4compose'

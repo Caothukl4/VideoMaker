@@ -299,5 +299,27 @@
     <string name="record">Record</string>
     <string name="general">General</string>
 
+    <string name="shortcut_my_project_short" translatable="false">My project</string>
+    <string name="shortcut_my_project_long">Open My Projects</string>
+    <string name="create_video" translatable="false">Create Video</string>
+
+    <string name="shortcut_uninstall_short" translatable="false">Uninstall</string>
+    <string name="shortcut_uninstall_long">Uninstall the app</string>
+    <string name="vec_edit_add_music">Add Music</string>
+    <string name="vec_common_undo">Undo\n</string>
+    <string name="vec_how_to_use_effect">Long press to apply effect</string>
+    <string name="vec_common_apply">Apply\n</string>
+    <string name="vec_common_video">Video\n</string>
+    <string name="vec_typeface_bold">Bold</string>
+    <string name="vec_typeface_italic">Italic</string>
+    <string name="vec_typeface_medium">Medium</string>
+    <string name="vec_common_reset">Reset\n</string>
+    <string name="vec_edit_submenu_trim">Trim</string>
+    <string name="vec_edit_submenu_volume">Volume</string>
+    <string name="vec_edit_submenu_flip_h">Flip H</string>
+    <string name="vec_edit_submenu_flip_v">Flip V</string>
+    <string name="vec_edit_submenu_rotate">Rotate</string>
+    <string name="vec_edit_submenu_scale">Scale</string>
+
 
 </resources>

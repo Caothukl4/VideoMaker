@@ -17,125 +17,203 @@
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:orientation="horizontal">
-            <androidx.cardview.widget.CardView
-                android:id="@+id/btn916"
-                android:layout_width="74.0dip"
-                android:layout_height="74.0dip"
-                android:layout_marginLeft="4.0dip"
-                android:layout_marginTop="8.0dip"
-                android:layout_marginRight="4.0dip"
-                android:layout_marginBottom="8.0dip"
-                android:background="?selectableItemBackgroundBorderless"
-                android:clickable="true"
-                android:focusable="true"
-                app:cardBackgroundColor="@color/white"
-                app:cardCornerRadius="0dp"
-                app:cardElevation="0dp"
-                app:cardUseCompatPadding="false">
 
-                <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/border_2"
-                    style="@style/match_match"
-                    android:layout_gravity="center"
-                    android:src="@drawable/bg_vb_ic_916" />
+            <!-- 9:16 Ratio -->
+            <FrameLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp">
 
-            </androidx.cardview.widget.CardView>
-            <androidx.cardview.widget.CardView
-                android:id="@+id/btn_square"
-                android:layout_width="74.0dip"
-                android:layout_height="74.0dip"
-                android:layout_marginLeft="4.0dip"
-                android:layout_marginTop="8.0dip"
-                android:layout_marginRight="4.0dip"
-                android:layout_marginBottom="8.0dip"
-                android:background="?selectableItemBackgroundBorderless"
-                android:clickable="true"
-                android:focusable="true"
-                app:cardBackgroundColor="@color/white"
-                app:cardCornerRadius="0dp"
-                app:cardElevation="0dp"
-                app:cardUseCompatPadding="false">
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/btn_square"
+                    android:layout_width="74.0dip"
+                    android:layout_height="74.0dip"
+                    android:background="?selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="@color/white"
+                    app:cardCornerRadius="0dp"
+                    app:cardElevation="0dp"
+                    app:cardUseCompatPadding="false">
 
-                <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/border_1"
-                    style="@style/match_match"
-                    android:layout_gravity="center"
-                    android:src="@drawable/vb_ic_square_1_1" />
-
-            </androidx.cardview.widget.CardView>
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/border_1"
+                        style="@style/match_match"
+                        android:layout_gravity="center"
+                        android:src="@drawable/vb_ic_square_1_1" />
+                </androidx.cardview.widget.CardView>
 
 
+                <TextView
+                    android:id="@+id/ad_label_square"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|end"
+                    android:layout_margin="2dp"
+                    android:padding="2dp"
+                    android:text="AD"
+                    android:textSize="10sp"
+                    android:textColor="@android:color/white"
+                    android:background="@drawable/bg_ad_label"
+                    android:visibility="gone" />
+            </FrameLayout>
 
-            <androidx.cardview.widget.CardView
-                android:id="@+id/btn169"
-                android:layout_width="74.0dip"
-                android:layout_height="74.0dip"
-                android:layout_marginLeft="4.0dip"
-                android:layout_marginTop="8.0dip"
-                android:layout_marginRight="4.0dip"
-                android:layout_marginBottom="8.0dip"
-                android:background="?selectableItemBackgroundBorderless"
-                android:clickable="true"
-                android:focusable="true"
-                app:cardBackgroundColor="@color/white"
-                app:cardCornerRadius="0dp"
-                app:cardElevation="0dp"
-                app:cardUseCompatPadding="false">
+            <!-- Square Ratio -->
+            <FrameLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp">
 
-                <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/border_3"
-                    style="@style/match_match"
-                    android:layout_gravity="center"
-                    android:src="@drawable/bg_vb_ic_169" />
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/btn916"
+                    android:layout_width="74.0dip"
+                    android:layout_height="74.0dip"
+                    android:background="?selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="@color/white"
+                    app:cardCornerRadius="0dp"
+                    app:cardElevation="0dp"
+                    app:cardUseCompatPadding="false">
 
-            </androidx.cardview.widget.CardView>
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/border_2"
+                        style="@style/match_match"
+                        android:layout_gravity="center"
+                        android:src="@drawable/bg_vb_ic_916" />
+                </androidx.cardview.widget.CardView>
 
-            <androidx.cardview.widget.CardView
-                android:id="@+id/btn34"
-                android:layout_width="74.0dip"
-                android:layout_height="74.0dip"
-                android:layout_marginLeft="4.0dip"
-                android:layout_marginTop="8.0dip"
-                android:layout_marginRight="4.0dip"
-                android:layout_marginBottom="8.0dip"
-                android:background="?selectableItemBackgroundBorderless"
-                android:clickable="true"
-                android:focusable="true"
-                app:cardBackgroundColor="@color/white"
-                app:cardCornerRadius="0dp"
-                app:cardElevation="0dp"
-                app:cardUseCompatPadding="false">
+                <TextView
+                    android:id="@+id/ad_label_916"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|end"
+                    android:layout_margin="2dp"
+                    android:padding="2dp"
+                    android:text="AD"
+                    android:textSize="10sp"
+                    android:textColor="@android:color/white"
+                    android:background="@drawable/bg_ad_label"
+                    android:visibility="gone" />
+            </FrameLayout>
 
-                <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/border_4"
-                    style="@style/match_match"
-                    android:layout_gravity="center"
-                    android:src="@drawable/bg_vb_ic_34" />
+            <!-- 16:9 Ratio -->
+            <FrameLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp">
 
-            </androidx.cardview.widget.CardView>
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/btn169"
+                    android:layout_width="74.0dip"
+                    android:layout_height="74.0dip"
+                    android:background="?selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="@color/white"
+                    app:cardCornerRadius="0dp"
+                    app:cardElevation="0dp"
+                    app:cardUseCompatPadding="false">
 
-            <androidx.cardview.widget.CardView
-                android:id="@+id/btn43"
-                android:layout_width="74.0dip"
-                android:layout_height="74.0dip"
-                android:layout_marginLeft="4.0dip"
-                android:layout_marginTop="8.0dip"
-                android:layout_marginRight="4.0dip"
-                android:layout_marginBottom="8.0dip"
-                android:background="?selectableItemBackgroundBorderless"
-                android:clickable="true"
-                android:focusable="true"
-                app:cardBackgroundColor="@color/white"
-                app:cardCornerRadius="0dp"
-                app:cardElevation="0dp"
-                app:cardUseCompatPadding="false">
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/border_3"
+                        style="@style/match_match"
+                        android:layout_gravity="center"
+                        android:src="@drawable/bg_vb_ic_169" />
+                </androidx.cardview.widget.CardView>
 
-                <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/border_5"
-                    style="@style/match_match"
-                    android:layout_gravity="center"
-                    android:src="@drawable/bg_vb_ic_43" />
-            </androidx.cardview.widget.CardView>
+                <TextView
+                    android:id="@+id/ad_label_169"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|end"
+                    android:layout_margin="2dp"
+                    android:padding="2dp"
+                    android:text="AD"
+                    android:textSize="10sp"
+                    android:textColor="@android:color/white"
+                    android:background="@drawable/bg_ad_label"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <!-- 3:4 Ratio -->
+            <FrameLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp">
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/btn34"
+                    android:layout_width="74.0dip"
+                    android:layout_height="74.0dip"
+                    android:background="?selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="@color/white"
+                    app:cardCornerRadius="0dp"
+                    app:cardElevation="0dp"
+                    app:cardUseCompatPadding="false">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/border_4"
+                        style="@style/match_match"
+                        android:layout_gravity="center"
+                        android:src="@drawable/bg_vb_ic_34" />
+                </androidx.cardview.widget.CardView>
+
+                <TextView
+                    android:id="@+id/ad_label_34"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|end"
+                    android:layout_margin="2dp"
+                    android:padding="2dp"
+                    android:text="AD"
+                    android:textSize="10sp"
+                    android:textColor="@android:color/white"
+                    android:background="@drawable/bg_ad_label"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <!-- 4:3 Ratio -->
+            <FrameLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp">
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/btn43"
+                    android:layout_width="74.0dip"
+                    android:layout_height="74.0dip"
+                    android:background="?selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="@color/white"
+                    app:cardCornerRadius="0dp"
+                    app:cardElevation="0dp"
+                    app:cardUseCompatPadding="false">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/border_5"
+                        style="@style/match_match"
+                        android:layout_gravity="center"
+                        android:src="@drawable/bg_vb_ic_43" />
+                </androidx.cardview.widget.CardView>
+
+                <TextView
+                    android:id="@+id/ad_label_43"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|end"
+                    android:layout_margin="2dp"
+                    android:padding="2dp"
+                    android:text="AD"
+                    android:textSize="10sp"
+                    android:textColor="@android:color/white"
+                    android:background="@drawable/bg_ad_label"
+                    android:visibility="gone" />
+            </FrameLayout>
+
         </LinearLayout>
     </HorizontalScrollView>
 </LinearLayout>

@@ -44,7 +44,7 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
     private var countdownTime: Long = 0L
     override fun initView() {
 //        binding.next.isEnabled = false
-          binding.tvSkip.isEnabled = false
+        binding.tvSkip.isEnabled = false
         window.decorView.systemUiVisibility = (
                 View.SYSTEM_UI_FLAG_LAYOUT_STABLE
                         or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
@@ -83,8 +83,8 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
     }
 
     private fun updateUIAds(position: Int) {
-            binding.next.isEnabled = true
-            binding.tvSkip.isEnabled = true
+        binding.next.isEnabled = true
+        binding.tvSkip.isEnabled = true
         if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_1).isOn  && position == 0) {
             View.VISIBLE
         }
@@ -107,13 +107,13 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
         val contentArray = resources.getStringArray(R.array.content_intro)
         val list = mutableListOf<SliderItem>()
 
-            System.out.println("XXXXXXXX_1" + AdsIntroUtils.instance?.nativeAdsPool?.pop())
-            list.add(SliderItem(R.drawable.cici))
-            list.add(SliderItem(R.drawable.onb2))
+        System.out.println("XXXXXXXX_1" + AdsIntroUtils.instance?.nativeAdsPool?.pop())
+        list.add(SliderItem(R.drawable.cici))
+        list.add(SliderItem(R.drawable.onb2))
 //            list.add(SliderItem(0, AdsIntroUtils.instance?.nativeAdsPool?.pop()))
-            list.add(SliderItem(R.drawable.onb3))
-            list.add(SliderItem(R.drawable.onb4))
-            reloadNativeAd()
+        list.add(SliderItem(R.drawable.onb3))
+        list.add(SliderItem(R.drawable.onb4))
+        reloadNativeAd()
 
         introAdapter.setList(list)
         binding.viewPager.adapter = introAdapter
@@ -179,18 +179,24 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
                 binding.contentIntro.setTextColor(Color.WHITE)
                 binding.contentIntro.setTextSize(12F)
                 binding.contentIntro.setTypeface(null, Typeface.NORMAL)
+                binding.tvSkip.visibility=View.VISIBLE
+                binding.tvSkip.isEnabled = true
             }
             2 -> {
 //                binding.tvMain.setBackgroundResource(R.drawable.img_bg_ob3)
                 binding.contentIntro.setTextColor(Color.WHITE)
                 binding.contentIntro.setTextSize(12F)
                 binding.contentIntro.setTypeface(null, Typeface.NORMAL)
+                binding.tvSkip.visibility=View.VISIBLE
+                binding.tvSkip.isEnabled = true
             }
             3 -> {
 //                binding.tvMain.setBackgroundResource(R.drawable.img_bg_ob4)
                 binding.contentIntro.setTextColor(Color.WHITE)
                 binding.contentIntro.setTextSize(12F)
                 binding.contentIntro.setTypeface(null, Typeface.NORMAL)
+                binding.tvSkip.visibility=View.VISIBLE
+                binding.tvSkip.isEnabled = true
             }
         }
 
@@ -228,14 +234,15 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
         }
 
         binding.tvSkip.setOnClickListener {
-           gotoMain()
+            gotoMain()
         }
     }
     private fun startCountdown() {
         if (countdownTime > 0) {
-            binding.next.isEnabled = false
+//            binding.next.isEnabled = false
             object : CountDownTimer(countdownTime * 1000, 1000) {
                 override fun onTick(millisUntilFinished: Long) {
+                    binding.next.isEnabled = false
                     binding.next.setTextColor(ContextCompat.getColor(applicationContext, R.color.text_inactive))
                     binding.next.background=getDrawable(R.drawable.background_btn_intro)
                     binding.next.text = getString(R.string.label_next) + " (${millisUntilFinished / 1000})"
@@ -268,9 +275,9 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
 //                HomeActivity::class.java, true
 //            )
 //        }else{
-            openActivity(
-                HomeActivityV2::class.java, true
-            )
+        openActivity(
+            HomeActivityV2::class.java, true
+        )
 //        }
     }
 

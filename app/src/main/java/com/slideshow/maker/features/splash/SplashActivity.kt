@@ -156,6 +156,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
             AppOpenController.getInstance().SetAdsListener { gotoMain() }
             AppOpenController.getInstance().fetchAdWithId(
                 "ca-app-pub-9407055650066012/4412421719",
+//                ca-app-pub-9407055650066012/4412421719
             )
             this@SplashActivity.runOnUiThread {
                 AppOpenController.getInstance().init(VideoMakerApp.getInstance())

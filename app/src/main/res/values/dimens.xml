@@ -115,4 +115,9 @@
     <dimen name="imagepicker_margin_large">16dp</dimen>
     <dimen name="imagepicker_grid_spacing">1dp</dimen>
 
+    <!--VEC-->
+    <dimen name="vec_default_seekbar_height">15dp</dimen>
+    <dimen name="vec_default_seekbar_radius">7dp</dimen>
+    <dimen name="vec_default_timeline_height">78dp</dimen>
+
 </resources>

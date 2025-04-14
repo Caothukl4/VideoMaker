@@ -58,6 +58,7 @@ class ImagePickerConfig(
     var selectedImages: ArrayList<Image> = arrayListOf(),
     var customColor: CustomColor? = null,
     var customMessage: CustomMessage? = null,
+    var isMultipleMode: Boolean = true,
     var customDrawable: CustomDrawable? = null
 ) : Parcelable {
 

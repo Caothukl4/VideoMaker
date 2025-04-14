@@ -1,23 +1,47 @@
 package com.slideshow.maker.fragment.VideoMaker_Movie;
 
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 
+//import com.ads.control.ads.InterAdCallback;
+//import com.ads.control.ads.InterAdManager_preloadLiveData;
+import com.google.android.gms.ads.AdError;
+import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
+import com.library.ads.code.admanager.AdData;
+import com.library.ads.code.admanager.AdShow_InterstitialCallback;
+import com.slideshow.maker.VideoMakerApp;
+//import com.slideshow.maker.model.AdData;
 import com.triple.photo.video.maker.R;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
+
 public class RatioFragment extends Fragment implements View.OnClickListener {
+    private String currentScreen="Ratio Screen";
+    private long  adRequestTime = 0;
+
     private ImageView prewedding_border1;
     private ImageView prewedding_border2;
     private ImageView prewedding_border3;
     private ImageView prewedding_border4;
     private ImageView prewedding_border5;
+
     private RatioFragmentListener prewedding_listener;
+
+    // Danh sách tỷ lệ cần hiển thị quảng cáo
+    private final Set<Integer> ratioShowAd = new HashSet<>(Arrays.asList(169, 43));
+    private final Set<Integer> viewedAdRatios = new HashSet<>();
 
     public interface RatioFragmentListener {
         void onRatio(int i);
@@ -27,62 +51,204 @@ public class RatioFragment extends Fragment implements View.OnClickListener {
         this.prewedding_listener = ratioFragmentListener;
     }
 
+    @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         View inflate = layoutInflater.inflate(R.layout.fragment_movie_ratio, viewGroup, false);
+
         inflate.findViewById(R.id.btn_square).setOnClickListener(this);
+        inflate.findViewById(R.id.btn916).setOnClickListener(this);
+        inflate.findViewById(R.id.btn169).setOnClickListener(this);
         inflate.findViewById(R.id.btn34).setOnClickListener(this);
         inflate.findViewById(R.id.btn43).setOnClickListener(this);
-        inflate.findViewById(R.id.btn169).setOnClickListener(this);
-        inflate.findViewById(R.id.btn916).setOnClickListener(this);
-        this.prewedding_border1 = inflate.findViewById(R.id.border_1);
-        this.prewedding_border2 = inflate.findViewById(R.id.border_2);
-        this.prewedding_border3 = inflate.findViewById(R.id.border_3);
-        this.prewedding_border4 = inflate.findViewById(R.id.border_4);
-        this.prewedding_border5 = inflate.findViewById(R.id.border_5);
-        prewedding_setBorder(1);
+
+        prewedding_border1 = inflate.findViewById(R.id.border_1);
+        prewedding_border2 = inflate.findViewById(R.id.border_2);
+        prewedding_border3 = inflate.findViewById(R.id.border_3);
+        prewedding_border4 = inflate.findViewById(R.id.border_4);
+        prewedding_border5 = inflate.findViewById(R.id.border_5);
+
+        prewedding_setBorder(0); // Mặc định chọn square
+
+        // Hiển thị nhãn "AD" cho các tỷ lệ cần quảng cáo
+        if (inflate.findViewById(R.id.ad_label_169) != null) {
+            inflate.findViewById(R.id.ad_label_169).setVisibility(View.VISIBLE);
+        }
+        if (inflate.findViewById(R.id.ad_label_43) != null) {
+            inflate.findViewById(R.id.ad_label_43).setVisibility(View.VISIBLE);
+        }
+
+
         return inflate;
+
     }
 
+    @Override
     public void onClick(View view) {
-        if (this.prewedding_listener != null) {
-            int id = view.getId();
-            if (id != R.id.btn_square) {
-                switch (id) {
-                    case R.id.btn169:
-                        this.prewedding_listener.onRatio(169);
-                        prewedding_setBorder(2);
-                        return;
-                    case R.id.btn34:
-                        this.prewedding_listener.onRatio(34);
-                        prewedding_setBorder(3);
-                        return;
-                    case R.id.btn43:
-                        this.prewedding_listener.onRatio(43);
-                        prewedding_setBorder(4);
-                        return;
-                    case R.id.btn916:
-                        this.prewedding_listener.onRatio(916);
-                        prewedding_setBorder(1);
-                        return;
-                    default:
-                }
-            } else {
-                this.prewedding_listener.onRatio(11);
-                prewedding_setBorder(0);
-            }
+        int ratio = 0;
+        int borderIndex;
+
+        switch (view.getId()) {
+            case R.id.btn_square:
+                ratio = 11;
+                borderIndex = 0;
+                break;
+            case R.id.btn916:
+                ratio = 916;
+                borderIndex = 1;
+                break;
+            case R.id.btn169:
+                ratio = 169;
+                borderIndex = 2;
+                break;
+            case R.id.btn34:
+                ratio = 34;
+                borderIndex = 3;
+                break;
+            case R.id.btn43:
+                ratio = 43;
+                borderIndex = 4;
+                break;
+            default:
+                return;
+        }
+
+        if (shouldShowAd(ratio) && !viewedAdRatios.contains(ratio)) {
+            view.setEnabled(false);
+            int finalRatio = ratio;
+            int finalBorderIndex = borderIndex;
+
+            showInterstitialAd(ratio, () -> {
+                view.setEnabled(true); // Bật lại click sau khi quảng cáo xong
+                applyRatio(finalRatio, finalBorderIndex);
+            });
+        } else {
+            applyRatio(ratio, borderIndex);
+        }
+
+    }
+
+    private boolean shouldShowAd(int ratio) {
+        return ratioShowAd.contains(ratio);
+    }
+
+    private void applyRatio(int ratio, int borderIndex) {
+        prewedding_setBorder(borderIndex);
+        if (prewedding_listener != null) {
+            prewedding_listener.onRatio(ratio);
         } else {
             Toast.makeText(getActivity(), getString(R.string.try_again), Toast.LENGTH_SHORT).show();
         }
     }
 
-    private void prewedding_setBorder(int i) {
-        ImageView[] frameLayoutArr = {this.prewedding_border1, this.prewedding_border2, this.prewedding_border3, this.prewedding_border4, this.prewedding_border5};
-        for (int i2 = 0; i2 < 5; i2++) {
-            if (i2 == i) {
-                frameLayoutArr[i2].setSelected(true);
-            } else {
-                frameLayoutArr[i2].setSelected(false);
-            }
+    private void showInterstitialAd(int type, Runnable onAdDismissed) {
+        if (viewedAdRatios.contains(type)) {
+            onAdDismissed.run();
+            return;
+        }
+
+        ArrayList<String> adIds = new ArrayList<>();
+        adIds.add(getString(R.string.AM_frame_selected_inter));
+        adRequestTime = SystemClock.elapsedRealtime();
+
+        if(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.FILTER_SELECTED_INTER).isOn()) {
+            com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData.INSTANCE.showPreloadedAd(
+                    getActivity(),
+                    getString(R.string.AM_frame_selected_inter),
+                    new AdShow_InterstitialCallback() {
+                        @Override
+                        public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
+                            VideoMakerApp.getRoasManager().addAdClick("interstitial");
+                            VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"interstitial",logAdClick.getAdType(),currentScreen);
+                        }
+
+                        @Override
+                        public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
+                            viewedAdRatios.add(type);
+                            hideAdLabel(type); // Ẩn nhãn AD tương ứng
+                            onAdDismissed.run();
+                        }
+
+                        @Override
+                        public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
+                            VideoMakerApp.getAdEventTracker().logAdShowFailure(
+                                    logAdShowFailure.getAdUnitId(),
+                                    "interstitial",
+                                    logAdShowFailure.getAdType(),
+                                    currentScreen,
+                                    logAdShowFailure.getErrorCode(),
+                                    logAdShowFailure.getErrorMessage()
+                            );
+                            viewedAdRatios.add(type);
+                            hideAdLabel(type); // Ẩn nhãn AD ngay cả khi quảng cáo không hiển thị được
+                            onAdDismissed.run();
+                        }
+
+                        @Override
+                        public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
+                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
+                            VideoMakerApp.getAdEventTracker().logAdImpression(
+                                    logAdImpression.getAdUnitId(),
+                                    "interstitial",
+                                    logAdImpression.getRevenue(),
+                                    logAdImpression.getCurrency(),
+                                    logAdImpression.getAdType(),
+                                    currentScreen
+                            );
+                            VideoMakerApp.getRoasManager().addAdImpression("interstitial");
+                        }
+
+                        @Override
+                        public void onAdShowed(@NonNull String s) {
+                            // Ad is now showing
+                        }
+                    },
+                    true
+            );
+        } else {
+            viewedAdRatios.add(type);
+            hideAdLabel(type); // Ẩn nhãn AD nếu quảng cáo bị tắt
+            onAdDismissed.run();
+        }
+    }
+
+    // Thêm phương thức mới để ẩn nhãn AD tương ứng
+    private void hideAdLabel(int ratioType) {
+        View adLabel = null;
+
+        switch (ratioType) {
+            case 11:
+                adLabel = getView().findViewById(R.id.ad_label_square);
+                break;
+            case 34:
+                adLabel = getView().findViewById(R.id.ad_label_34);
+                break;
+            case 916:
+                adLabel = getView().findViewById(R.id.ad_label_916);
+                break;
+            case 169:
+                adLabel = getView().findViewById(R.id.ad_label_169);
+                break;
+            case 43:
+                adLabel = getView().findViewById(R.id.ad_label_43);
+                break;
+        }
+
+        if (adLabel != null) {
+            adLabel.setVisibility(View.GONE);
+        }
+    }
+
+    private void prewedding_setBorder(int selectedIndex) {
+        ImageView[] borderViews = {
+                prewedding_border1,
+                prewedding_border2,
+                prewedding_border3,
+                prewedding_border4,
+                prewedding_border5
+        };
+        for (int i = 0; i < borderViews.length; i++) {
+            borderViews[i].setSelected(i == selectedIndex);
         }
     }
 }

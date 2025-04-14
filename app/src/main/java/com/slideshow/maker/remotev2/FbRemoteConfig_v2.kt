@@ -81,8 +81,8 @@ object FbRemoteConfig_v2 {
     private const val AD_CONFIG = "config_ads"
     private const val COUNTRY_LIST = "country_allow_home_ver_1"
     private const val isOnboardingEnable = "isOnboardingEnable"
-    var configData: Config_data_ad? = null
-    var CountryCode: Array<String>? = null
+    private var configData: Config_data_ad? = null
+    private var CountryCode: Array<String>? = null
 
     fun requestRemoteConfig(listener: RemoteConfigListener) {
         val remoteConfig = FirebaseRemoteConfig.getInstance()
@@ -119,6 +119,7 @@ object FbRemoteConfig_v2 {
                 listener.onLoadedRemote()
             }
     }
+    @JvmStatic
     fun find_remoteConfig_ad(nameConfig: AdConfig): Config_ad {
         return configData?.listConfig?.find { it.nameConfig == nameConfig.configName }
             ?: Config_ad(
@@ -141,6 +142,7 @@ object FbRemoteConfig_v2 {
             val configRemote = StorageLocal.get<Array<String>>("CountryCode")
             return configRemote ?: emptyArray()
         }
+    @JvmStatic
     fun findKeyConfig(adId: String):Boolean {
         val keyIsOn = configData?.listConfig?.stream()
             ?.flatMap { config ->
@@ -152,5 +154,10 @@ object FbRemoteConfig_v2 {
             ?.orElse(false)?: false; // Trả về false nếu không tìm thấy
 
         return true;
+    }
+
+    @JvmStatic
+    fun getAdConfigData(): Config_data_ad? {
+        return configData
     }
 }

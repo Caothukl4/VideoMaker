@@ -27,17 +27,19 @@
         <com.slideshow.maker.features.widget.TextViewApp
             android:id="@+id/tvSkip"
             style="@style/wrap_wrap"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
             android:layout_alignParentEnd="true"
-            android:layout_marginTop="@dimen/_7sdp"
-            android:layout_marginEnd="@dimen/_7sdp"
-            android:background="@drawable/bg_border_skip"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/btn_skip"
             android:gravity="center"
-            android:visibility="gone"
-            android:paddingHorizontal="@dimen/_10sdp"
-            android:paddingVertical="@dimen/_4sdp"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp"
             android:text="@string/label_skip"
-            android:textColor="#D9D9D9"
-            android:textSize="@dimen/_10sdp" />
+            android:textColor="#F8F8F8"
+            android:textSize="12sp"
+            android:visibility="gone" />
 
         <LinearLayout
             android:id="@+id/bottomHeader"

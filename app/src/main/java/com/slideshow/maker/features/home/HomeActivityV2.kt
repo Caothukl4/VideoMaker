@@ -32,6 +32,7 @@ import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.NativeAdManager
 import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
+import com.slideshow.maker.Activitie.VideoEditActivity
 import com.slideshow.maker.VideoMakerApp
 import com.slideshow.maker.ads.natip.NativeVideoCreationView
 import com.slideshow.maker.ads.popup.PopupManage
@@ -48,7 +49,9 @@ import com.slideshow.maker.features.reminder.ReminderWorker
 import com.slideshow.maker.features.setting.SettingActivity
 import com.slideshow.maker.features.video.FinalVideoActivity
 import com.slideshow.maker.helper.ImagePickerHelper
+import com.slideshow.maker.helper.VideoPickerHelper
 import com.slideshow.maker.imagepickerlib.ui.imagepicker.registerImagePicker
+import com.slideshow.maker.imagepickerlib.ui.videopicker.registerVideoPicker
 import com.slideshow.maker.listener.RatingDialogListener
 import com.slideshow.maker.model.AppFeatureModel
 import com.slideshow.maker.model.VideoModel
@@ -88,9 +91,17 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
         }
     }
 
+    private val launcherVd = registerVideoPicker { videoList ->
+        if (videoList.isNotEmpty()) {
+            VideoPickerHelper.handleReceiveVideo(
+                VideoEditActivity::class.java,
+                videoList,
+                this@HomeActivityV2
+            )
+        }
+    }
+
     private val permission = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) arrayOf(
-        "android.permission.READ_MEDIA_IMAGES",
-        "android.permission.READ_MEDIA_VIDEO",
         "android.permission.READ_MEDIA_AUDIO"
     ) else arrayOf(
         "android.permission.READ_EXTERNAL_STORAGE", "android.permission.WRITE_EXTERNAL_STORAGE"
@@ -385,6 +396,16 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             // Chuyển sang màn hình khác hoặc thực hiện hành động tiếp theo
         }, 3000)
     }
+    fun showLoadingPopUpVd(){
+        val loadingDialogApp2 =
+            LoadingDialogAppV2(this,this::createNewProject)
+        loadingDialogApp2.show()
+        Handler(Looper.getMainLooper()).postDelayed({
+            loadingDialogApp2.dismiss()
+            createNewProjectVd()
+            // Chuyển sang màn hình khác hoặc thực hiện hành động tiếp theo
+        }, 3000)
+    }
     override fun initListener() {
 
         // id bntHome them vao trong home.xml cho imagebutton
@@ -402,8 +423,6 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
         }
         binding.filterVideo?.setOnClickListener {
             VideoMakerApp.getAdEventTracker().logButtonClick(R.id.filterVideo.toString(),Contants.KEY_HOME_CLICK_VIDEO,Contants.HOME)
-
-//
 
             showLoadingPopUp()
         }
@@ -449,6 +468,25 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             VideoMakerApp.getAdEventTracker().logButtonClick(R.id.ivSetting.toString(),Contants.KEY_HOME_CLICK_SETTING,Contants.HOME)
         }
 
+        binding.trimVd.setOnClickListener {
+            VideoMakerApp.getAdEventTracker().logButtonClick(R.id.trimVd.toString(),Contants.KEY_HOME_CLICK_TRIM,Contants.HOME)
+            showLoadingPopUpVd()
+        }
+
+        binding.compressVd.setOnClickListener {
+            VideoMakerApp.getAdEventTracker().logButtonClick(R.id.compressVd.toString(),Contants.KEY_HOME_CLICK_COMPRESS,Contants.HOME)
+            showLoadingPopUpVd()
+        }
+
+        binding.VideotoMp3.setOnClickListener {
+            VideoMakerApp.getAdEventTracker().logButtonClick(R.id.VideotoMp3.toString(),Contants.KEY_HOME_CLICK_MP3,Contants.HOME)
+            showLoadingPopUpVd()
+        }
+        binding.CropVd.setOnClickListener {
+            VideoMakerApp.getAdEventTracker().logButtonClick(R.id.CropVd.toString(),Contants.KEY_HOME_CLICK_CROP,Contants.HOME)
+            showLoadingPopUpVd()
+        }
+
 
 
         RxBus.getDefault().subscribe(this, object : RxBus.Callback<EventBusData>() {
@@ -485,6 +523,13 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
         )
     }
 
+    private fun gotoVideo() {
+        VideoPickerHelper.pick(
+            this@HomeActivityV2,
+            launcherVd
+        )
+    }
+
     private fun createNewProject() {
         Dexter.withContext(this).withPermissions(*permission)
             .withListener(object : MultiplePermissionsListener {
@@ -492,6 +537,28 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                     if (multiplePermissionsReport.areAllPermissionsGranted()) {
                         PopupManage.getInstance().countInterHomeClick += 1
                         gotoListPhoto()
+                    }
+                    if (multiplePermissionsReport.isAnyPermissionPermanentlyDenied) {
+                        SettingDialog.prewedding_showSettingDialog(this@HomeActivityV2)
+                    }
+                }
+
+                override fun onPermissionRationaleShouldBeShown(
+                    list: List<PermissionRequest>, permissionToken: PermissionToken
+                ) {
+                    permissionToken.continuePermissionRequest()
+                }
+            }).withErrorListener {
+            }.onSameThread().check()
+    }
+
+    private fun createNewProjectVd() {
+        Dexter.withContext(this).withPermissions(*permission)
+            .withListener(object : MultiplePermissionsListener {
+                override fun onPermissionsChecked(multiplePermissionsReport: MultiplePermissionsReport) {
+                    if (multiplePermissionsReport.areAllPermissionsGranted()) {
+                        PopupManage.getInstance().countInterHomeClick += 1
+                        gotoVideo()
                     }
                     if (multiplePermissionsReport.isAnyPermissionPermanentlyDenied) {
                         SettingDialog.prewedding_showSettingDialog(this@HomeActivityV2)

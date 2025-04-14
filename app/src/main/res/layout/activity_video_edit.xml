@@ -1,0 +1,1693 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:id="@+id/whole_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/white"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:id="@+id/banner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:weightSum="1">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="0.36"
+                android:background="@color/vec_textColor2">
+
+                <com.demo.quickvideoeditor.effecteditor.example.marketinvideomakerfresh.views.playerview.GPUPlayerView
+                    android:id="@+id/videoPreview"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center"
+                    android:scaleType="fitCenter" />
+
+
+
+                <RelativeLayout
+                    android:id="@+id/new_main_sticker_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center"/>
+
+                <LinearLayout
+                    android:layout_width="387dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="20dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginRight="20dp"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/back_main"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+
+                        android:src="@drawable/ic_back_orange" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1" />
+
+                    <com.slideshow.maker.features.widget.TextViewApp
+                        android:id="@+id/btnFinish"
+                        style="@style/text_wrap_content"
+                        android:background="@drawable/bg_round_button_app"
+                        android:gravity="center"
+                        android:paddingHorizontal="@dimen/_20sdp"
+                        android:paddingVertical="@dimen/_7sdp"
+                        android:text="@string/str_saving_video"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/_10sdp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/text_view_duration_edit"
+                    style="@style/VECBaseText.Duration"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center|bottom"
+                    android:layout_margin="23dp"
+                    android:gravity="center"/>
+
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="0.64"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="15dp"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="2dp">
+
+                    <TextView
+                        style="@style/VECBaseText"
+                        android:id="@+id/startTime"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_weight="1"
+                        android:gravity="start"
+                        android:text="-:-"
+                        android:textSize="10sp"/>
+
+                    <TextView
+                        style="@style/VECBaseText"
+                        android:id="@+id/currentTime"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="-:-"
+                        android:textSize="10sp"/>
+
+                    <TextView
+                        style="@style/VECBaseText"
+                        android:id="@+id/endTime"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_weight="1"
+                        android:gravity="end"
+                        android:text="-:-"
+                        android:textSize="10sp"/>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="10dp"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/play_prev_main"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/vec_ic_play_forward_edit"/>
+
+                    <ImageView
+                        android:id="@+id/play_pause_main"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_marginHorizontal="12dp"
+                        android:src="@drawable/vec_ic_play_edit"/>
+
+                    <ImageView
+                        android:id="@+id/play_next_main"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/vec_ic_play_fast_edit"/>
+
+                </LinearLayout>
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="164dp"
+                    android:background="@color/vec_borderColor2">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical">
+
+                        <FrameLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1"
+                            android:clickable="true">
+
+                            <com.demo.quickvideoeditor.effecteditor.example.marketinvideomakerfresh.views.DefaultTimeline.Default_TimelineView
+                                android:id="@+id/default_timeline"
+                                style="@style/VECBaseTimeline"
+                                android:layout_width="match_parent"
+                                android:visibility="visible"/>
+
+                            <com.demo.quickvideoeditor.effecteditor.example.marketinvideomakerfresh.views.EffectTimeline.Effect_TimelineView
+                                android:id="@+id/effect_timeline"
+                                style="@style/VECBaseTimeline"
+                                android:layout_width="match_parent"/>
+
+                            <com.demo.quickvideoeditor.effecteditor.example.marketinvideomakerfresh.views.StickerTimeline.Sticker_TimelineView
+                                android:id="@+id/sticker_timeline"
+                                style="@style/VECBaseTimeline"
+                                android:layout_width="match_parent"/>
+
+                            <com.demo.quickvideoeditor.effecteditor.example.marketinvideomakerfresh.views.TrimTimeline.Trim_TimelineView
+                                android:id="@+id/trim_timeline"
+                                style="@style/VECBaseTimeline"
+                                android:layout_width="match_parent"/>
+
+                        </FrameLayout>
+
+                        <FrameLayout
+                            android:id="@+id/music_bg"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="4dp">
+
+                            <com.demo.quickvideoeditor.effecteditor.example.marketinvideomakerfresh.views.MusicTimeline.Music_TimelineView
+                                android:id="@+id/music_timeline"
+                                style="@style/VECBaseTimeline"
+                                android:layout_width="match_parent"
+                                android:layout_height="35dp"/>
+
+                            <androidx.cardview.widget.CardView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="4dp"
+                                app:cardBackgroundColor="@color/vec_accentColor"
+                                app:cardCornerRadius="7dp"
+                                app:cardElevation="0dp"
+                                app:cardMaxElevation="0dp">
+
+                                <LinearLayout
+                                    android:id="@+id/music_button_view"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="35dp"
+                                    android:layout_gravity="center"
+                                    android:gravity="center"
+                                    android:orientation="horizontal">
+
+                                    <ImageView
+                                        android:layout_width="24dp"
+                                        android:layout_height="24dp"
+                                        android:layout_marginEnd="6dp"
+                                        android:src="@drawable/vec_ic_add_music_edit" />
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/vec_edit_add_music"
+                                        android:textColor="@color/vec_textColor"
+                                        android:textSize="15sp"/>
+
+                                </LinearLayout>
+
+                            </androidx.cardview.widget.CardView>
+
+                        </FrameLayout>
+
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="3dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:background="@color/vec_textColor"/>
+
+                </FrameLayout>
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1">
+                    <!--            android:background="@android:color/holo_blue_dark">-->
+
+                    <FrameLayout
+                        android:id="@+id/glitch_cons"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:clickable="true"
+                        android:visibility="gone">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <androidx.appcompat.widget.AppCompatTextView
+                                    android:id="@+id/effect_undo"
+                                    style="@style/VECBaseText"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:padding="15dp"
+                                    android:text="@string/vec_common_undo"
+                                    android:textSize="12sp"/>
+
+                            </LinearLayout>
+
+                            <FrameLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="bottom"
+                                    android:orientation="vertical">
+
+                                    <androidx.recyclerview.widget.RecyclerView
+                                        android:id="@+id/effect_rv"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:clipToPadding="false"
+                                        android:orientation="horizontal"
+                                        android:padding="6dp"/>
+
+                                    <TextView
+                                        android:id="@+id/long_press"
+                                        style="@style/VECBaseText"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_margin="6dp"
+                                        android:gravity="center"
+                                        android:text="@string/vec_how_to_use_effect"
+                                        android:textSize="12sp"/>
+
+                                </LinearLayout>
+
+                            </FrameLayout>
+
+                        </LinearLayout>
+
+                    </FrameLayout>
+
+                    <ScrollView
+                        android:id="@+id/adjustment_options"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:visibility="gone">
+
+                        <FrameLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="bottom|center_horizontal"
+                                android:orientation="vertical">
+
+                                <LinearLayout
+                                    android:id="@+id/adjustmentSeekLayout"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical"
+                                    android:visibility="invisible">
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:orientation="vertical">
+
+                                        <androidx.appcompat.widget.AppCompatImageView
+                                            android:id="@+id/adjustmentSeekIconInvisible"
+                                            android:layout_width="24dp"
+                                            android:layout_height="24dp"
+                                            android:layout_gravity="center"
+                                            android:visibility="invisible"
+                                            android:src="@drawable/vec_ic_adjustment_edit"/>
+
+                                        <androidx.appcompat.widget.AppCompatImageView
+                                            android:id="@+id/adjustmentSeekIcon"
+                                            android:layout_width="24dp"
+                                            android:layout_height="24dp"
+                                            android:layout_gravity="center"
+                                            android:src="@drawable/vec_ic_adjustment_edit"/>
+
+                                    </LinearLayout>
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:orientation="horizontal">
+
+                                        <LinearLayout
+                                            android:id="@+id/adjustmentSeekContainer"
+                                            android:layout_width="0dp"
+                                            android:layout_height="wrap_content"
+                                            android:layout_weight="1"
+                                            android:orientation="vertical"
+                                            android:visibility="invisible">
+
+                                            <androidx.appcompat.widget.AppCompatTextView
+                                                android:id="@+id/adjustmentSeekTitle"
+                                                style="@style/VECBaseText"
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:layout_gravity="center"
+                                                android:text="@string/vec_common_apply"
+                                                android:textSize="8sp"
+                                                android:visibility="gone"/>
+
+                                            <com.google.android.material.slider.Slider
+                                                android:id="@+id/adjustmentSeek"
+                                                style="@style/VECSlider"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content"
+                                                android:value="0"
+                                                android:valueTo="1"
+                                                android:valueFrom="0"
+                                                android:stepSize="0.1"
+                                                app:labelBehavior="floating"/>
+
+                                        </LinearLayout>
+
+                                        <LinearLayout
+                                            android:id="@+id/adjustmentSeekContainer2"
+                                            android:layout_width="0dp"
+                                            android:layout_height="wrap_content"
+                                            android:layout_weight="1"
+                                            android:orientation="vertical"
+                                            android:visibility="gone">
+
+                                            <androidx.appcompat.widget.AppCompatTextView
+                                                android:id="@+id/adjustmentSeekTitle2"
+                                                style="@style/VECBaseText"
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:layout_gravity="center"
+                                                android:text="@string/vec_common_apply"
+                                                android:textSize="8sp"
+                                                android:visibility="gone"/>
+
+                                            <com.google.android.material.slider.Slider
+                                                android:id="@+id/adjustmentSeek2"
+                                                style="@style/VECSlider"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content"
+                                                android:value="0"
+                                                android:valueTo="1"
+                                                android:valueFrom="0"
+                                                android:stepSize="0.1"
+                                                app:labelBehavior="floating"/>
+
+                                        </LinearLayout>
+
+                                    </LinearLayout>
+
+                                </LinearLayout>
+
+                                <androidx.recyclerview.widget.RecyclerView
+                                    android:id="@+id/adjustment_recyclerview"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:layout_marginVertical="13dp"
+                                    android:clipToPadding="false"
+                                    android:paddingEnd="3dp"
+                                    android:paddingStart="21dp"/>
+
+                            </LinearLayout>
+
+                        </FrameLayout>
+
+                    </ScrollView>
+
+                    <FrameLayout
+                        android:id="@+id/filter_options"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <!--                <FrameLayout-->
+                        <!--                    android:id="@+id/relativeLayout2"-->
+                        <!--                    android:layout_width="match_parent"-->
+                        <!--                    android:layout_height="0dp"-->
+                        <!--                    android:layout_weight="1"-->
+                        <!--                    android:orientation="horizontal">-->
+
+                        <!--                    <androidx.appcompat.widget.AppCompatTextView-->
+                        <!--                        android:id="@+id/filter_option_done"-->
+                        <!--                        style="@style/VECBaseText"-->
+                        <!--                        android:layout_width="wrap_content"-->
+                        <!--                        android:layout_height="wrap_content"-->
+                        <!--                        android:layout_gravity="end"-->
+                        <!--                        android:layout_marginEnd="19dp"-->
+                        <!--                        android:layout_marginTop="14dp"-->
+                        <!--                        android:text="@string/vec_common_apply"-->
+                        <!--                        android:textSize="12sp"/>-->
+
+                        <!--                </FrameLayout>-->
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/filter_recyclerview"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="bottom"
+                            android:layout_marginVertical="13dp"
+                            android:clipToPadding="false"
+                            android:paddingEnd="3dp"
+                            android:paddingStart="21dp"/>
+
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/ratio_options"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:clickable="true"
+                        android:visibility="gone">
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/ratio_recyclerview"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:clipToPadding="false"
+                            android:padding="6dp"/>
+
+                    </FrameLayout>
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/music_options"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:clickable="true"
+                        android:visibility="gone">
+
+                        <RelativeLayout
+                            android:id="@+id/music_done_layout"
+                            android:layout_width="match_parent"
+                            android:layout_height="50dp"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:layout_centerVertical="true"
+                                android:layout_marginStart="10dp"
+                                android:fontFamily="@font/sf_pro_display_reg"
+                                android:gravity="center"
+                                android:text="Music"
+                                android:textAlignment="center"
+                                android:textColor="@color/white"
+                                android:textSize="18sp" />
+
+                            <ImageView
+                                android:id="@+id/add_new_music"
+                                android:layout_width="50dp"
+                                android:layout_height="match_parent"
+                                android:layout_toLeftOf="@+id/music_volume"
+                                android:background="?attr/selectableItemBackgroundBorderless"
+                                android:padding="15dp"
+                                android:src="@drawable/ic_add_music_button" />
+
+                            <ImageView
+                                android:id="@+id/music_volume"
+                                android:layout_width="50dp"
+                                android:layout_height="match_parent"
+                                android:layout_toLeftOf="@+id/music_delete"
+                                android:background="?attr/selectableItemBackgroundBorderless"
+                                android:src="@drawable/ic_volume_main_screen_for_all" />
+
+                            <ImageView
+                                android:id="@+id/music_delete"
+                                android:layout_width="50dp"
+                                android:layout_height="match_parent"
+                                android:layout_toLeftOf="@+id/music_option_done"
+                                android:background="?attr/selectableItemBackgroundBorderless"
+                                android:padding="15dp"
+                                android:src="@drawable/ic_music_delete_button" />
+
+                            <ImageView
+                                android:id="@+id/music_option_done"
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                android:layout_alignParentEnd="true"
+                                android:layout_centerInParent="true"
+                                android:layout_marginEnd="10dp"
+                                android:background="@drawable/ic_filter_done_button"
+                                android:padding="10dp" />
+                        </RelativeLayout>
+
+                        <!--                <RelativeLayout-->
+                        <!--                    android:id="@+id/relativeLayout3"-->
+                        <!--                    android:layout_width="match_parent"-->
+                        <!--                    android:layout_height="100dp"-->
+                        <!--                    android:gravity="center"-->
+                        <!--                    app:layout_constraintBottom_toTopOf="@+id/duration_layout"-->
+                        <!--                    app:layout_constraintEnd_toEndOf="parent"-->
+                        <!--                    app:layout_constraintStart_toStartOf="parent"-->
+                        <!--                    app:layout_constraintTop_toBottomOf="@+id/music_done_layout">-->
+
+                        <!--                    -->
+                        <!--                </RelativeLayout>-->
+
+                        <LinearLayout
+                            android:id="@+id/duration_layout"
+                            android:layout_width="match_parent"
+                            android:layout_height="30dp"
+                            android:gravity="center"
+                            android:orientation="horizontal"
+                            android:weightSum="3"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent">
+
+                            <View
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="1"
+                                android:gravity="center" />
+
+                            <TextView
+                                android:id="@+id/music_currentTime_tv"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/sf_pro_display_reg"
+                                android:gravity="center"
+                                android:text="00:00"
+                                android:textColor="#a5a5b3" />
+
+                            <TextView
+                                android:id="@+id/music_duration_tv"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/sf_pro_display_reg"
+                                android:gravity="right|center_vertical|center_horizontal|center"
+                                android:paddingRight="10dp"
+                                android:text="00:00"
+                                android:textColor="#a5a5b3" />
+                        </LinearLayout>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <!--            <androidx.constraintlayout.widget.ConstraintLayout-->
+                    <!--                android:id="@+id/trim_options"-->
+                    <!--                android:layout_width="match_parent"-->
+                    <!--                android:layout_height="match_parent"-->
+                    <!--                android:clickable="true"-->
+                    <!--                android:visibility="gone">-->
+
+                    <!--                <RelativeLayout-->
+                    <!--                    android:id="@+id/trim_done_layout"-->
+                    <!--                    android:layout_width="match_parent"-->
+                    <!--                    android:layout_height="50dp"-->
+                    <!--                    app:layout_constraintEnd_toEndOf="parent"-->
+                    <!--                    app:layout_constraintStart_toStartOf="parent"-->
+                    <!--                    app:layout_constraintTop_toTopOf="parent">-->
+
+                    <!--                    <TextView-->
+                    <!--                        android:layout_width="wrap_content"-->
+                    <!--                        android:layout_height="match_parent"-->
+                    <!--                        android:layout_centerInParent="true"-->
+                    <!--                        android:fontFamily="@font/sf_pro_display_reg"-->
+                    <!--                        android:gravity="center"-->
+                    <!--                        android:text="Trim"-->
+                    <!--                        android:textAlignment="center"-->
+                    <!--                        android:textColor="@color/white"-->
+                    <!--                        android:textSize="18sp" />-->
+
+                    <!--                    <ImageView-->
+                    <!--                        android:id="@+id/trim_option_done"-->
+                    <!--                        android:layout_width="25dp"-->
+                    <!--                        android:layout_height="25dp"-->
+                    <!--                        android:layout_alignParentEnd="true"-->
+                    <!--                        android:layout_centerInParent="true"-->
+                    <!--                        android:layout_marginEnd="10dp"-->
+                    <!--                        android:background="@drawable/ic_filter_done_button"-->
+                    <!--                        android:padding="10dp" />-->
+                    <!--                </RelativeLayout>-->
+
+                    <!--                <RelativeLayout-->
+                    <!--                    android:layout_width="match_parent"-->
+                    <!--                    android:layout_height="130dp"-->
+                    <!--                    app:layout_constraintBottom_toBottomOf="parent"-->
+                    <!--                    app:layout_constraintEnd_toEndOf="parent"-->
+                    <!--                    app:layout_constraintStart_toStartOf="parent"-->
+                    <!--                    app:layout_constraintTop_toBottomOf="@+id/trim_done_layout">-->
+
+                    <!--                    <TextView-->
+                    <!--                        android:id="@+id/trimmed_start_duration"-->
+                    <!--                        android:layout_width="wrap_content"-->
+                    <!--                        android:layout_height="wrap_content"-->
+                    <!--                        android:layout_above="@+id/trim_timeline"-->
+                    <!--                        android:layout_alignParentTop="true"-->
+                    <!--                        android:layout_marginStart="15dp"-->
+                    <!--                        android:gravity="center"-->
+                    <!--                        android:text="00:00:00"-->
+                    <!--                        android:textColor="@color/white" />-->
+
+                    <!--                    <TextView-->
+                    <!--                        android:id="@+id/trimmed_duration"-->
+                    <!--                        android:layout_width="wrap_content"-->
+                    <!--                        android:layout_height="wrap_content"-->
+                    <!--                        android:layout_above="@+id/trim_timeline"-->
+                    <!--                        android:layout_alignParentTop="true"-->
+                    <!--                        android:layout_toStartOf="@+id/trim_end_duration"-->
+                    <!--                        android:layout_toEndOf="@+id/trimmed_start_duration"-->
+                    <!--                        android:gravity="center"-->
+                    <!--                        android:text="00:00:00"-->
+                    <!--                        android:textColor="@color/white" />-->
+
+                    <!--                    <TextView-->
+                    <!--                        android:id="@+id/trim_end_duration"-->
+                    <!--                        android:layout_width="wrap_content"-->
+                    <!--                        android:layout_height="wrap_content"-->
+                    <!--                        android:layout_above="@+id/trim_timeline"-->
+                    <!--                        android:layout_alignParentTop="true"-->
+                    <!--                        android:layout_alignParentEnd="true"-->
+                    <!--                        android:layout_marginEnd="15dp"-->
+                    <!--                        android:gravity="center"-->
+                    <!--                        android:text="00:00:00"-->
+                    <!--                        android:textColor="@color/white" />-->
+                    <!--                    -->
+                    <!--                </RelativeLayout>-->
+                    <!--            </androidx.constraintlayout.widget.ConstraintLayout>-->
+
+                    <androidx.core.widget.NestedScrollView
+                        android:id="@+id/video_volume_options"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:visibility="gone">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginVertical="15dp"
+                            android:orientation="vertical">
+
+                            <com.google.android.flexbox.FlexboxLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginHorizontal="15dp"
+                                app:flexDirection="row"
+                                app:justifyContent="space_between">
+
+                                <androidx.appcompat.widget.AppCompatTextView
+                                    style="@style/VECBaseText"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="_"
+                                    android:textSize="18sp"
+                                    android:textStyle="bold"/>
+
+                                <androidx.appcompat.widget.AppCompatTextView
+                                    style="@style/VECBaseText"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/vec_common_video"
+                                    android:textSize="15sp"/>
+
+                                <androidx.appcompat.widget.AppCompatTextView
+                                    style="@style/VECBaseText"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="+"
+                                    android:textSize="18sp"
+                                    android:textStyle="bold"/>
+
+                            </com.google.android.flexbox.FlexboxLayout>
+
+                            <com.google.android.material.slider.Slider
+                                android:id="@+id/videoVolumeSeek"
+                                style="@style/VECSlider"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:value="100"
+                                android:valueTo="100"
+                                android:valueFrom="0"
+                                android:stepSize="1"
+                                app:labelBehavior="floating"/>
+
+                        </LinearLayout>
+
+                    </androidx.core.widget.NestedScrollView>
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/music_volume_options"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:visibility="gone">
+
+                        <RelativeLayout
+                            android:id="@+id/music_volume_done_layout"
+                            android:layout_width="match_parent"
+                            android:layout_height="50dp"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:layout_centerInParent="true"
+                                android:fontFamily="@font/sf_pro_display_reg"
+                                android:gravity="center"
+                                android:text="Music Volume"
+                                android:textAlignment="center"
+                                android:textColor="@color/white"
+                                android:textSize="18sp" />
+
+                            <ImageView
+                                android:id="@+id/music_volume_option_done"
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                android:layout_alignParentEnd="true"
+                                android:layout_centerInParent="true"
+                                android:layout_marginEnd="10dp"
+                                android:background="@drawable/ic_filter_done_button"
+                                android:padding="10dp" />
+                        </RelativeLayout>
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="130dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/music_volume_done_layout">
+
+                            <ImageView
+                                android:id="@+id/imageViewMusic"
+                                android:layout_width="35dp"
+                                android:layout_height="35dp"
+                                android:layout_marginLeft="10dp"
+                                android:src="@drawable/ic_volume_main_screen_for_all"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <SeekBar
+                                android:id="@+id/musicVolumeSeek"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:max="100"
+                                android:maxHeight="3dp"
+                                android:progress="100"
+                                android:progressBackgroundTint="#181729"
+                                android:progressTint="@color/colorAccent"
+                                android:thumb="@drawable/thumb"
+                                android:thumbTint="@color/white"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toStartOf="@+id/musicVolumeTextview"
+                                app:layout_constraintStart_toEndOf="@+id/imageViewMusic"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <TextView
+                                android:id="@+id/musicVolumeTextview"
+                                android:layout_width="35dp"
+                                android:layout_height="35dp"
+                                android:layout_marginRight="10dp"
+                                android:fontFamily="@font/ubuntu_medium"
+                                android:gravity="center"
+                                android:text="100%"
+                                android:textColor="@color/white"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/sticker_options"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:clickable="true"
+                        android:visibility="gone">
+
+                        <LinearLayout
+                            android:id="@+id/stickeLists"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:clickable="true"
+                            android:orientation="vertical">
+
+                            <androidx.recyclerview.widget.RecyclerView
+                                android:id="@+id/category_sticker_rv"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:clipToPadding="false"/>
+
+                            <androidx.recyclerview.widget.RecyclerView
+                                android:id="@+id/stciker_list_rv"
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1"/>
+
+                        </LinearLayout>
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <FrameLayout
+                        android:id="@+id/text_font_options"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:clickable="true"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:orientation="vertical">
+
+                            <FrameLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="18dp">
+
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:orientation="horizontal">
+
+                                    <androidx.appcompat.widget.AppCompatButton
+                                        android:id="@+id/button_typeface_bold"
+                                        style="@style/VECBaseButton.Typeface"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/vec_typeface_bold"/>
+
+                                    <androidx.appcompat.widget.AppCompatButton
+                                        android:id="@+id/button_typeface_medium"
+                                        style="@style/VECBaseButton.Typeface"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/vec_typeface_medium"/>
+
+                                    <androidx.appcompat.widget.AppCompatButton
+                                        android:id="@+id/button_typeface_italic"
+                                        style="@style/VECBaseButton.Typeface"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/vec_typeface_italic"/>
+
+                                </LinearLayout>
+
+                                <ImageView
+                                    android:id="@+id/text_color_option"
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:layout_gravity="end"
+                                    android:src="@drawable/vec_ic_color_palette"/>
+
+                            </FrameLayout>
+
+                            <androidx.recyclerview.widget.RecyclerView
+                                android:id="@+id/font_style_rv"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:clipToPadding="false"
+                                android:padding="6dp"/>
+
+                        </LinearLayout>
+
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/speed_options"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:visibility="gone">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:orientation="vertical">
+
+
+                        </LinearLayout>
+
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:id="@+id/progress_view"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:clickable="true"
+                        android:orientation="vertical"
+                        android:weightSum="10"
+                        android:visibility="gone">
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="4"
+                            android:background="@color/black">
+
+                            <TextView
+                                android:id="@+id/progress_txt"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="15dp"
+                                android:fontFamily="@font/sf_pro_display_reg"
+                                android:text="Exporting Video... (1/2)"
+                                android:textColor="@color/white"
+                                app:layout_constraintBottom_toTopOf="@+id/progress_seekbar"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent" />
+
+                            <SeekBar
+                                android:id="@+id/progress_seekbar"
+                                android:layout_width="match_parent"
+                                android:layout_height="10dp"
+                                android:layout_margin="15dp"
+                                android:clickable="false"
+                                android:progress="50"
+                                android:progressBackgroundTint="#181729"
+                                android:progressDrawable="@drawable/seekbar_progress_fill"
+                                android:progressTint="@color/colorAccent"
+                                android:splitTrack="false"
+                                android:thumbTint="#00000000"
+                                app:layout_constraintBottom_toTopOf="@+id/progress_percent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent" />
+
+                            <TextView
+                                android:id="@+id/progress_percent"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="50dp"
+                                android:fontFamily="@font/ubuntu_medium"
+                                android:text="0%"
+                                android:textColor="@color/white"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent" />
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    </LinearLayout>
+
+                </FrameLayout>
+
+                <com.google.android.flexbox.FlexboxLayout
+                    android:id="@+id/layout_edit_submenu_edit"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="6dp"
+                    android:visibility="gone"
+                    app:flexDirection="row"
+                    app:justifyContent="center">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_reset_submenu_edit"
+                        style="@style/VECBaseButton.Icon.BottomSubMenu"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/vec_common_reset"
+                        app:icon="@drawable/vec_ic_reset_submenu_edit"/>
+
+                    <!--                <com.google.android.material.button.MaterialButton-->
+                    <!--                    android:id="@+id/btn_cut_submenu_edit"-->
+                    <!--                    style="@style/VECBaseButton.Icon.BottomSubMenu"-->
+                    <!--                    android:layout_width="wrap_content"-->
+                    <!--                    android:layout_height="wrap_content"-->
+                    <!--                    android:text="@string/vec_edit_submenu_cut"-->
+                    <!--                    app:icon="@drawable/vec_ic_cut_submenu_edit"/>-->
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_trim_submenu_edit"
+                        style="@style/VECBaseButton.Icon.BottomSubMenu"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/vec_edit_submenu_trim"
+                        app:icon="@drawable/vec_ic_trim_submenu_edit"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_volume_submenu_edit"
+                        style="@style/VECBaseButton.Icon.BottomSubMenu"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/vec_edit_submenu_volume"
+                        app:icon="@drawable/vec_ic_volume_submenu_edit"/>
+
+                    <!--                <com.google.android.material.button.MaterialButton-->
+                    <!--                    android:id="@+id/btn_transition_submenu_edit"-->
+                    <!--                    style="@style/VECBaseButton.Icon.BottomSubMenu"-->
+                    <!--                    android:layout_width="wrap_content"-->
+                    <!--                    android:layout_height="wrap_content"-->
+                    <!--                    android:text="@string/vec_edit_submenu_transition"-->
+                    <!--                    app:icon="@drawable/vec_ic_transition_submenu_edit"/>-->
+
+                </com.google.android.flexbox.FlexboxLayout>
+
+                <com.google.android.flexbox.FlexboxLayout
+                    android:id="@+id/layout_transform_submenu_edit"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="6dp"
+                    android:visibility="gone"
+                    app:flexDirection="row"
+                    app:justifyContent="center">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_flip_h_submenu_transform"
+                        style="@style/VECBaseButton.Icon.BottomSubMenu"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/vec_edit_submenu_flip_h"
+                        app:icon="@drawable/vec_ic_flip_h_submenu_edit"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_flip_v_submenu_transform"
+                        style="@style/VECBaseButton.Icon.BottomSubMenu"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/vec_edit_submenu_flip_v"
+                        app:icon="@drawable/vec_ic_flip_v_submenu_edit"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_rotate_submenu_transform"
+                        style="@style/VECBaseButton.Icon.BottomSubMenu"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/vec_edit_submenu_rotate"
+                        app:icon="@drawable/vec_ic_rotate_submenu_edit"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_scale_submenu_transform"
+                        style="@style/VECBaseButton.Icon.BottomSubMenu"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/vec_edit_submenu_scale"
+                        app:icon="@drawable/vec_ic_scale_submenu_transform"/>
+
+                </com.google.android.flexbox.FlexboxLayout>
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minHeight="58dp"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/edit_bg"
+                            style="@style/VECBaseButton.Icon.BottomMenu"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/vec_edit_menu_edit"
+                            app:icon="@drawable/vec_ic_edit_edit"/>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/adjustment_bg"
+                            style="@style/VECBaseButton.Icon.BottomMenu"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/vec_edit_menu_adjustment"
+                            app:icon="@drawable/vec_ic_adjustment_edit"/>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/filter_bg"
+                            style="@style/VECBaseButton.Icon.BottomMenu"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/vec_edit_menu_filters"
+                            app:icon="@drawable/vec_ic_filter_edit"/>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/text_bg"
+                            style="@style/VECBaseButton.Icon.BottomMenu"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/vec_edit_menu_font"
+                            app:icon="@drawable/vec_ic_font_edit"/>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/effect_bg"
+                            style="@style/VECBaseButton.Icon.BottomMenu"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/vec_edit_menu_effect"
+                            app:icon="@drawable/vec_ic_effect_edit"/>
+
+                        <!--                    <com.google.android.material.button.MaterialButton-->
+                        <!--                        android:id="@+id/speed_bg"-->
+                        <!--                        style="@style/VECBaseButton.Icon.BottomMenu"-->
+                        <!--                        android:layout_width="wrap_content"-->
+                        <!--                        android:layout_height="wrap_content"-->
+                        <!--                        android:text="@string/vec_edit_menu_speed"-->
+                        <!--                        app:icon="@drawable/vec_ic_speed_edit"/>-->
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/transform_bg"
+                            style="@style/VECBaseButton.Icon.BottomMenu"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/vec_edit_menu_transform"
+                            app:icon="@drawable/vec_ic_transform_edit"/>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/sticker_bg"
+                            style="@style/VECBaseButton.Icon.BottomMenu"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/vec_edit_menu_sticker"
+                            app:icon="@drawable/vec_ic_sticker_edit"/>
+
+                        <!--                <LinearLayout-->
+                        <!--                    android:id="@+id/vfx_bg"-->
+                        <!--                    android:layout_width="55dp"-->
+                        <!--                    android:layout_height="match_parent"-->
+                        <!--                    android:layout_gravity="center"-->
+                        <!--                    android:layout_marginLeft="5dp"-->
+                        <!--                    android:layout_marginRight="5dp"-->
+                        <!--                    android:gravity="center"-->
+                        <!--                    android:orientation="vertical">-->
+
+                        <!--                    <ImageView-->
+                        <!--                        android:id="@+id/btn_vfx"-->
+                        <!--                        android:layout_width="35dp"-->
+                        <!--                        android:layout_height="35dp"-->
+                        <!--                        android:background="@drawable/ratio_bg_round"-->
+                        <!--                        android:cropToPadding="false"-->
+                        <!--                        android:src="@drawable/ic_effect_btn" />-->
+
+                        <!--                    <TextView-->
+                        <!--                        android:layout_width="wrap_content"-->
+                        <!--                        android:layout_height="wrap_content"-->
+                        <!--                        android:text="Effect"-->
+                        <!--                        android:textColor="@color/option_menu__text_color" />-->
+                        <!--                </LinearLayout>-->
+
+                        <!--                <LinearLayout-->
+                        <!--                    android:id="@+id/filter_bg"-->
+                        <!--                    android:layout_width="55dp"-->
+                        <!--                    android:layout_height="match_parent"-->
+                        <!--                    android:layout_gravity="center"-->
+                        <!--                    android:layout_marginLeft="5dp"-->
+                        <!--                    android:layout_marginRight="5dp"-->
+                        <!--                    android:gravity="center"-->
+                        <!--                    android:orientation="vertical">-->
+
+                        <!--                    <ImageView-->
+                        <!--                        android:id="@+id/btn_filter"-->
+                        <!--                        android:layout_width="35dp"-->
+                        <!--                        android:layout_height="35dp"-->
+                        <!--                        android:background="@drawable/ratio_bg_round"-->
+                        <!--                        android:cropToPadding="false"-->
+                        <!--                        android:src="@drawable/ic_filter_button" />-->
+
+                        <!--                    <TextView-->
+                        <!--                        android:layout_width="wrap_content"-->
+                        <!--                        android:layout_height="wrap_content"-->
+                        <!--                        android:text="Filter"-->
+                        <!--                        android:textColor="@color/option_menu__text_color" />-->
+                        <!--                </LinearLayout>-->
+
+                        <!--                <LinearLayout-->
+                        <!--                    android:id="@+id/ratio_bg"-->
+                        <!--                    android:layout_width="55dp"-->
+                        <!--                    android:layout_height="match_parent"-->
+                        <!--                    android:layout_gravity="center"-->
+                        <!--                    android:layout_marginLeft="5dp"-->
+                        <!--                    android:layout_marginRight="5dp"-->
+                        <!--                    android:gravity="center"-->
+                        <!--                    android:orientation="vertical">-->
+
+                        <!--                    <ImageView-->
+                        <!--                        android:id="@+id/btn_ratio"-->
+                        <!--                        android:layout_width="35dp"-->
+                        <!--                        android:layout_height="35dp"-->
+                        <!--                        android:background="@drawable/ratio_bg_round"-->
+                        <!--                        android:cropToPadding="false"-->
+                        <!--                        android:src="@drawable/ic_ratio_button" />-->
+
+                        <!--                    <TextView-->
+                        <!--                        android:layout_width="wrap_content"-->
+                        <!--                        android:layout_height="wrap_content"-->
+                        <!--                        android:text="Ratio"-->
+                        <!--                        android:textColor="@color/option_menu__text_color" />-->
+                        <!--                </LinearLayout>-->
+
+                        <!--                <LinearLayout-->
+                        <!--                    android:id="@+id/sticker_bg"-->
+                        <!--                    android:layout_width="55dp"-->
+                        <!--                    android:layout_height="match_parent"-->
+                        <!--                    android:layout_gravity="center"-->
+                        <!--                    android:layout_marginLeft="5dp"-->
+                        <!--                    android:layout_marginRight="5dp"-->
+                        <!--                    android:gravity="center"-->
+                        <!--                    android:orientation="vertical">-->
+
+                        <!--                    <ImageView-->
+                        <!--                        android:id="@+id/btn_sticker"-->
+                        <!--                        android:layout_width="35dp"-->
+                        <!--                        android:layout_height="35dp"-->
+                        <!--                        android:background="@drawable/ratio_bg_round"-->
+                        <!--                        android:cropToPadding="false"-->
+                        <!--                        android:src="@drawable/ic_sticker_btn" />-->
+
+                        <!--                    <TextView-->
+                        <!--                        android:layout_width="wrap_content"-->
+                        <!--                        android:layout_height="wrap_content"-->
+                        <!--                        android:text="Sticker"-->
+                        <!--                        android:textColor="@color/option_menu__text_color" />-->
+                        <!--                </LinearLayout>-->
+
+                        <!--                <LinearLayout-->
+                        <!--                    android:id="@+id/text_bg"-->
+                        <!--                    android:layout_width="55dp"-->
+                        <!--                    android:layout_height="match_parent"-->
+                        <!--                    android:layout_gravity="center"-->
+                        <!--                    android:layout_marginLeft="5dp"-->
+                        <!--                    android:layout_marginRight="5dp"-->
+                        <!--                    android:gravity="center"-->
+                        <!--                    android:orientation="vertical">-->
+
+                        <!--                    <ImageView-->
+                        <!--                        android:id="@+id/btn_text"-->
+                        <!--                        android:layout_width="35dp"-->
+                        <!--                        android:layout_height="35dp"-->
+                        <!--                        android:background="@drawable/ratio_bg_round"-->
+                        <!--                        android:src="@drawable/ic_text_btn" />-->
+
+                        <!--                    <TextView-->
+                        <!--                        android:layout_width="wrap_content"-->
+                        <!--                        android:layout_height="wrap_content"-->
+                        <!--                        android:text="Text"-->
+                        <!--                        android:textColor="@color/option_menu__text_color" />-->
+                        <!--                </LinearLayout>-->
+
+                        <!--                <LinearLayout-->
+                        <!--                    android:id="@+id/video_volume_bg"-->
+                        <!--                    android:layout_width="55dp"-->
+                        <!--                    android:layout_height="match_parent"-->
+                        <!--                    android:layout_gravity="center"-->
+                        <!--                    android:layout_marginLeft="5dp"-->
+                        <!--                    android:layout_marginRight="5dp"-->
+                        <!--                    android:gravity="center"-->
+                        <!--                    android:orientation="vertical">-->
+
+                        <!--                    <ImageView-->
+                        <!--                        android:id="@+id/btn_video_volume"-->
+                        <!--                        android:layout_width="35dp"-->
+                        <!--                        android:layout_height="35dp"-->
+                        <!--                        android:background="@drawable/ratio_bg_round"-->
+                        <!--                        android:src="@drawable/ic_volume_btn" />-->
+
+                        <!--                    <TextView-->
+                        <!--                        android:layout_width="wrap_content"-->
+                        <!--                        android:layout_height="wrap_content"-->
+                        <!--                        android:text="Volume"-->
+                        <!--                        android:textColor="@color/option_menu__text_color" />-->
+                        <!--                </LinearLayout>-->
+
+                        <!--                <LinearLayout-->
+                        <!--                    android:id="@+id/trim_bg"-->
+                        <!--                    android:layout_width="55dp"-->
+                        <!--                    android:layout_height="match_parent"-->
+                        <!--                    android:layout_gravity="center"-->
+                        <!--                    android:layout_marginLeft="5dp"-->
+                        <!--                    android:layout_marginRight="5dp"-->
+                        <!--                    android:gravity="center"-->
+                        <!--                    android:orientation="vertical">-->
+
+                        <!--                    <ImageView-->
+                        <!--                        android:id="@+id/btn_trim"-->
+                        <!--                        android:layout_width="35dp"-->
+                        <!--                        android:layout_height="35dp"-->
+                        <!--                        android:background="@drawable/ratio_bg_round"-->
+                        <!--                        android:src="@drawable/ic_trim_btn" />-->
+
+                        <!--                    <TextView-->
+                        <!--                        android:layout_width="wrap_content"-->
+                        <!--                        android:layout_height="wrap_content"-->
+                        <!--                        android:text="Trim"-->
+                        <!--                        android:textColor="@color/option_menu__text_color" />-->
+                        <!--                </LinearLayout>-->
+                    </LinearLayout>
+
+                </HorizontalScrollView>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/export_mode_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="9dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="?android:attr/actionBarSize"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/button_back_export"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_margin="9dp"
+                android:src="@drawable/vec_ic_back_export"/>
+
+            <TextView
+                style="@style/VECBaseText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_margin="7dp"
+                android:gravity="start"
+                android:text="@string/vec_common_export"
+                android:textSize="18sp"/>
+
+        </LinearLayout>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="247dp"
+                    android:layout_margin="9dp"
+                    app:cardBackgroundColor="@color/vec_textColor2"
+                    app:cardCornerRadius="7dp">
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent">
+
+                        <!--                        <androidx.appcompat.widget.AppCompatImageView-->
+                        <!--                            android:id="@+id/image_view_frame_export"-->
+                        <!--                            android:layout_width="match_parent"-->
+                        <!--                            android:layout_height="match_parent"/>-->
+
+                        <com.demo.quickvideoeditor.effecteditor.example.marketinvideomakerfresh.views.playerview.GPUPlayerView
+                            android:id="@+id/videoPreview2"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_gravity="center"/>
+
+                        <RelativeLayout
+                            android:id="@+id/new_main_sticker_view2"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_gravity="center"/>
+
+                        <TextView
+                            android:id="@+id/text_view_duration_export"
+                            style="@style/VECBaseText.Duration"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center|bottom"
+                            android:layout_margin="23dp"
+                            android:gravity="center"/>
+
+                    </FrameLayout>
+
+                </androidx.cardview.widget.CardView>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="10dp"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/play_prev_main2"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/vec_ic_play_forward_edit"/>
+
+                    <ImageView
+                        android:id="@+id/play_pause_main2"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_marginHorizontal="12dp"
+                        android:src="@drawable/vec_ic_play_edit"/>
+
+                    <ImageView
+                        android:id="@+id/play_next_main2"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/vec_ic_play_fast_edit"/>
+
+                </LinearLayout>
+
+                <androidx.appcompat.widget.AppCompatEditText
+                    android:id="@+id/text_view_file_name_export"
+                    style="@style/VECBaseEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:layout_marginHorizontal="9dp"
+                    android:layout_marginTop="9dp"
+                    android:paddingStart="19dp"
+                    android:background="@drawable/vec_bg_rounded_edit_text"
+                    android:hint="@string/vec_hint_title"
+                    android:minHeight="48dp"/>
+
+                <TextView
+                    style="@style/VECBaseText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="9dp"
+                    android:text="@string/vec_edit_menu_speed"
+                    android:textSize="18sp"/>
+
+                <!--                <com.google.android.flexbox.FlexboxLayout-->
+                <!--                    android:layout_width="match_parent"-->
+                <!--                    android:layout_height="wrap_content"-->
+                <!--                    app:flexDirection="row"-->
+                <!--                    app:justifyContent="space_between">-->
+
+                <!--                    <androidx.appcompat.widget.AppCompatTextView-->
+                <!--                        android:id="@+id/text_view_speed_undo_edit"-->
+                <!--                        style="@style/VECBaseText"-->
+                <!--                        android:layout_width="wrap_content"-->
+                <!--                        android:layout_height="wrap_content"-->
+                <!--                        android:padding="15dp"-->
+                <!--                        android:text="@string/vec_common_undo"-->
+                <!--                        android:textSize="12sp"/>-->
+
+                <!--                    <androidx.appcompat.widget.AppCompatTextView-->
+                <!--                        android:id="@+id/text_view_speed_apply_edit"-->
+                <!--                        style="@style/VECBaseText"-->
+                <!--                        android:layout_width="wrap_content"-->
+                <!--                        android:layout_height="wrap_content"-->
+                <!--                        android:padding="15dp"-->
+                <!--                        android:text="@string/vec_common_apply"-->
+                <!--                        android:textSize="12sp"/>-->
+
+                <!--                </com.google.android.flexbox.FlexboxLayout>-->
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginVertical="15dp"
+                        android:orientation="vertical">
+
+                        <com.google.android.flexbox.FlexboxLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="15dp"
+                            app:flexDirection="row"
+                            app:justifyContent="space_between">
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                style="@style/VECBaseText"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="_"
+                                android:textSize="18sp"
+                                android:textStyle="bold"/>
+
+                            <androidx.appcompat.widget.AppCompatImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:src="@drawable/vec_ic_speed_edit"/>
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                style="@style/VECBaseText"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="+"
+                                android:textSize="18sp"
+                                android:textStyle="bold"/>
+
+                        </com.google.android.flexbox.FlexboxLayout>
+
+                        <com.google.android.material.slider.Slider
+                            android:id="@+id/speedSeek"
+                            style="@style/VECSlider"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:value="0"
+                            android:valueTo="5"
+                            android:valueFrom="-5"
+                            android:stepSize="1"
+                            app:labelBehavior="floating"/>
+
+                    </LinearLayout>
+
+                </FrameLayout>
+
+                <TextView
+                    style="@style/VECBaseText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="9dp"
+                    android:text="@string/vec_common_resolution"
+                    android:textSize="18sp"/>
+
+                <com.google.android.material.slider.Slider
+                    android:id="@+id/qualitySeek"
+                    style="@style/VECSlider.Quality"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="9dp"
+                    android:value="1"
+                    android:valueTo="4"
+                    android:valueFrom="1"
+                    android:stepSize="1"
+                    app:labelBehavior="floating"/>
+
+                <com.google.android.flexbox.FlexboxLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="32dp"
+                    android:layout_marginEnd="0dp"
+                    android:layout_marginStart="9dp"
+                    android:layout_marginTop="4dp"
+                    app:flexDirection="row"
+                    app:justifyContent="space_between">
+
+                    <TextView
+                        style="@style/VECBaseText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="360p"
+                        android:textSize="12sp"/>
+
+                    <TextView
+                        style="@style/VECBaseText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="480p"
+                        android:textSize="12sp"/>
+
+                    <TextView
+                        style="@style/VECBaseText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="720p"
+                        android:textSize="12sp"/>
+
+                    <TextView
+                        style="@style/VECBaseText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="1080p"
+                        android:textSize="12sp"/>
+
+
+                </com.google.android.flexbox.FlexboxLayout>
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/button_export_video_export"
+                    style="@style/VECBaseButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="15dp"
+                    android:layout_marginHorizontal="9dp"
+                    android:layout_marginTop="21dp"
+                    android:background="@drawable/vec_bg_button_export"
+                    android:minHeight="48dp"
+                    android:text="@string/vec_common_export"
+                    android:textColor="@color/vec_textColorOnPrimary"
+                    android:textSize="18sp"
+                    android:textStyle="bold"/>
+
+            </LinearLayout>
+
+        </ScrollView>
+
+    </LinearLayout>
+
+</FrameLayout>

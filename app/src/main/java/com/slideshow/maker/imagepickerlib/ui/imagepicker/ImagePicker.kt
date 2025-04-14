@@ -9,6 +9,8 @@ package com.slideshow.maker.imagepickerlib.ui.imagepicker
 
 import android.content.Context
 import android.content.Intent
+import android.os.Build
+import android.provider.MediaStore
 import androidx.activity.ComponentActivity
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
@@ -42,10 +44,30 @@ class ImagePickerLauncher(
 private fun createImagePickerIntent(context: Context, config: ImagePickerConfig): Intent {
     val intent: Intent
     if (config.isCameraMode) {
+        // Nếu ở chế độ camera, sử dụng camera trực tiếp
         intent = Intent(context, CameraActivity::class.java)
         intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
     } else {
-        intent = Intent(context, ImagePickerActivity::class.java)
+        // Nếu là Android 13 trở lên, sử dụng Photo Picker
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            // Sử dụng Photo Picker cho Android 13+ (API >= 33)
+            intent = Intent(MediaStore.ACTION_PICK_IMAGES)
+            // Giới hạn chỉ cho chọn ảnh, không chọn video
+            intent.type = "image/*"
+            if (config.isMultipleMode) {
+                intent.putExtra(MediaStore.EXTRA_PICK_IMAGES_MAX, 30) // Set maximum number of images
+            } else {
+                intent.putExtra(MediaStore.EXTRA_PICK_IMAGES_MAX, 1) // Only one image
+            }
+            return intent
+        } else {
+            // Trường hợp trước Android 13, vẫn dùng gallery mặc định
+            intent = Intent(Intent.ACTION_PICK)
+            intent.type = "image/*" // Chỉ cho phép chọn ảnh
+            if (config.isMultipleMode) {
+                intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true) // Cho phép chọn nhiều ảnh
+            }
+        }
     }
     intent.putExtra(Constants.EXTRA_CONFIG, config)
     return intent
@@ -53,8 +75,36 @@ private fun createImagePickerIntent(context: Context, config: ImagePickerConfig)
 
 @Suppress("DEPRECATION")
 fun getImages(data: Intent?): ArrayList<Image> {
-    return if (data != null) data.getParcelableArrayListExtra(Constants.EXTRA_IMAGES)!!
-    else arrayListOf()
+    val images = ArrayList<Image>()
+
+    if (data != null) {
+        // Xử lý khi người dùng chọn nhiều ảnh (clipData)
+        val clipData = data.clipData
+        if (clipData != null) {
+            for (i in 0 until clipData.itemCount) {
+                val uri = clipData.getItemAt(i).uri
+                images.add(Image(
+                    uri = uri,
+                    name = "",
+                    bucketId = 0,
+                    bucketName = "",
+                    addedDate = 0
+                ))
+            }
+        }
+        // Xử lý khi người dùng chỉ chọn một ảnh (data)
+        else if (data.data != null) {
+            val uri = data.data!!
+            images.add(Image(
+                uri = uri,
+                name = "",
+                bucketId = 0,
+                bucketName = "",
+                addedDate = 0
+            ))
+        }
+    }
+    return images
 }
 
 @JvmOverloads

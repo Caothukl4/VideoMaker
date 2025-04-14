@@ -359,7 +359,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         };
 
         for (int i = 0; i < iArr.length; i++) {
-            this.prewedding_path = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS).getAbsolutePath() + "/StoryMaker";
+            this.prewedding_path = this.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS).getAbsolutePath() + "/StoryMaker";
             File file = new File(this.prewedding_path);
             if (file.mkdirs() || file.isDirectory()) {
                 String str = getResources().getResourceEntryName(iArr[i]) + ".m4r";

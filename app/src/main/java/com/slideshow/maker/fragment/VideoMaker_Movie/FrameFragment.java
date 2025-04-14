@@ -36,7 +36,9 @@ import com.slideshow.maker.model.FrameItem;
 import com.triple.photo.video.maker.R;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 public class FrameFragment extends Fragment {
@@ -59,7 +61,7 @@ public class FrameFragment extends Fragment {
     public interface FrameFragmentListener {
         void onFrame(FrameItem frameItem, int position);
     }
-private String currentScreen="FrameScreen";
+    private String currentScreen="FrameScreen";
     public void setFrameFragmentListener(FrameFragmentListener frameFragmentListener) {
         this.prewedding_mframeFragmentListener = frameFragmentListener;
     }
@@ -93,22 +95,22 @@ private String currentScreen="FrameScreen";
         return inflate;
     }
 
-        private void prewedding_setRecyclerFrame(ArrayList<FrameItem> data) {
-            this.prewedding_recyclerFrame.setHasFixedSize(true);
-            this.prewedding_recyclerFrame.setLayoutManager(new LinearLayoutManager(getActivity(), RecyclerView.HORIZONTAL, false));
+    private void prewedding_setRecyclerFrame(ArrayList<FrameItem> data) {
+        this.prewedding_recyclerFrame.setHasFixedSize(true);
+        this.prewedding_recyclerFrame.setLayoutManager(new LinearLayoutManager(getActivity(), RecyclerView.HORIZONTAL, false));
 
-            FrameAdapter frameAdapter = new FrameAdapter(data, getActivity(), new FrameAdapter.FrameAdapterListener() {
-                public void onFrameSelected(FrameItem frameItem, int position) {
-                    if (shouldShowAd(position)) {
-                        showInterstitialAd(position,() -> apply(frameItem, position));
-                    } else {
-                        apply(frameItem,position);
-                    }
+        FrameAdapter frameAdapter = new FrameAdapter(data, getActivity(), new FrameAdapter.FrameAdapterListener() {
+            public void onFrameSelected(FrameItem frameItem, int position) {
+                if (shouldShowAd(position)) {
+                    showInterstitialAd(position,() -> apply(frameItem, position));
+                } else {
+                    apply(frameItem,position);
                 }
-            });
-            this.prewedding_adapter = frameAdapter;
-            this.prewedding_recyclerFrame.setAdapter(frameAdapter);
-        }
+            }
+        });
+        this.prewedding_adapter = frameAdapter;
+        this.prewedding_recyclerFrame.setAdapter(frameAdapter);
+    }
 
     private void handleButtonClick(int buttonIndex) {
         // Đặt lại màu sắc mặc định cho tất cả các nút
@@ -195,6 +197,10 @@ private String currentScreen="FrameScreen";
         dataSet1.add(new FrameItem(R.drawable.frdaily36));
         dataSet1.add(new FrameItem(R.drawable.frdaily37));
         dataSet1.add(new FrameItem(R.drawable.frdaily38));
+        if (dataSet1.size() > 1) {
+            List<FrameItem> subList = dataSet1.subList(1, dataSet1.size());
+            Collections.reverse(subList);
+        }
 
 
 
@@ -259,6 +265,10 @@ private String currentScreen="FrameScreen";
         dataSet2.add(new FrameItem(R.drawable.frbirthday58));
         dataSet2.add(new FrameItem(R.drawable.frbirthday59));
         dataSet2.add(new FrameItem(R.drawable.frbirthday60));
+        if (dataSet2.size() > 1) {
+            List<FrameItem> subList = dataSet2.subList(1, dataSet2.size());
+            Collections.reverse(subList);
+        }
 
 
 
@@ -304,6 +314,11 @@ private String currentScreen="FrameScreen";
         dataSet3.add(new FrameItem(R.drawable.frlove39));
         dataSet3.add(new FrameItem(R.drawable.frlove40));
 
+        if (dataSet3.size() > 1) {
+            List<FrameItem> subList = dataSet3.subList(1, dataSet3.size());
+            Collections.reverse(subList);
+        }
+
 
         dataSet4 = new ArrayList<>();
         dataSet4.add(new FrameItem(R.drawable.ic_clear_24));
@@ -347,6 +362,12 @@ private String currentScreen="FrameScreen";
         dataSet4.add(new FrameItem(R.drawable.frhallo39));
         dataSet4.add(new FrameItem(R.drawable.frhallo40));
         dataSet4.add(new FrameItem(R.drawable.frhallo41));
+
+        if (dataSet4.size() > 1) {
+            List<FrameItem> subList = dataSet4.subList(1, dataSet4.size());
+            Collections.reverse(subList);
+        }
+
 
 
         dataSet5 = new ArrayList<>();
@@ -394,6 +415,10 @@ private String currentScreen="FrameScreen";
         dataSet5.add(new FrameItem(R.drawable.frchrist42));
         dataSet5.add(new FrameItem(R.drawable.frchrist43));
         dataSet5.add(new FrameItem(R.drawable.frchrist44));
+        if (dataSet5.size() > 1) {
+            List<FrameItem> subList = dataSet5.subList(1, dataSet5.size());
+            Collections.reverse(subList);
+        }
 
 
         dataSet6 = new ArrayList<>();
@@ -418,6 +443,10 @@ private String currentScreen="FrameScreen";
         dataSet6.add(new FrameItem(R.drawable.frnewy18));
         dataSet6.add(new FrameItem(R.drawable.frnewy19));
         dataSet6.add(new FrameItem(R.drawable.frnewy20));
+        if (dataSet6.size() > 1) {
+            List<FrameItem> subList = dataSet6.subList(1, dataSet6.size());
+            Collections.reverse(subList);
+        }
 
 
     }

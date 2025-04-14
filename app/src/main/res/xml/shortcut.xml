@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <shortcut
+        android:shortcutId="shortcut_create"
+        android:enabled="true"
+        android:icon="@drawable/createvideo"
+        android:shortcutShortLabel="@string/create_video">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.fotoapps.videoeditor.videomaker.slideshow.shortvideo"
+            android:targetClass="com.slideshow.maker.features.home.HomeActivityV2" />
+
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="shortcut_my_project"
+        android:enabled="true"
+        android:icon="@drawable/studio"
+        android:shortcutShortLabel="@string/shortcut_my_project_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.fotoapps.videoeditor.videomaker.slideshow.shortvideo"
+            android:targetClass="com.slideshow.maker.features.project.MyProjectActivity" />
+
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="shortcut_uninstall"
+        android:enabled="true"
+        android:icon="@drawable/uninstall"
+        android:shortcutShortLabel="@string/shortcut_uninstall_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.fotoapps.videoeditor.videomaker.slideshow.shortvideo"
+            android:targetClass="com.slideshow.maker.Activitie.UninstallActivity" />
+
+    </shortcut>
+</shortcuts>
+

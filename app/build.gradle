@@ -104,6 +104,7 @@ dependencies {
     implementation fileTree(include: ['AnyManagerSDK_v4.2.0.aar'], dir: 'libs')
     implementation 'com.google.ads.mediation:applovin:13.1.0.0'
     implementation project(path: ':matisse')
+    implementation project(path: ':mp4compose')
     implementation 'com.arthenica:ffmpeg-kit-full:6.0-2'
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'com.google.android.material:material:1.11.0'
@@ -195,6 +196,7 @@ dependencies {
 
     implementation "com.unity3d.ads:unity-ads:4.13.1"
     implementation"com.google.ads.mediation:unity:4.13.1.0"
+    implementation 'com.google.android.flexbox:flexbox:3.0.0'
 
 
     // New lib picker

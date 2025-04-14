@@ -483,56 +483,96 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
     }
 
     public void askForPermissions() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            File outputMediaFile = prewedding_getOutputMediaFile();
+        // Save to app's internal storage instead of external storage
+        File internalFile = new File(getFilesDir(), "edited_photo_" + System.currentTimeMillis() + ".jpg");
 
-            try {
-                outputMediaFile.createNewFile();
-                VideoMaker_PreWedding_SaveSettings build = new VideoMaker_PreWedding_SaveSettings.Builder().setClearViewsEnabled(true).setTransparencyEnabled(true).build();
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU ? ActivityCompat.checkSelfPermission(this, "android.permission.READ_MEDIA_IMAGES") == 0 && ActivityCompat.checkSelfPermission(this, "android.permission.READ_MEDIA_VIDEO") == 0 && ActivityCompat.checkSelfPermission(this, "android.permission.READ_MEDIA_AUDIO") == 0 : ActivityCompat.checkSelfPermission(this, "android.permission.WRITE_EXTERNAL_STORAGE") == 0) {
+        try {
+            internalFile.createNewFile();
+            VideoMaker_PreWedding_SaveSettings build = new VideoMaker_PreWedding_SaveSettings.Builder()
+                    .setClearViewsEnabled(true)
+                    .setTransparencyEnabled(true)
+                    .build();
 
-                    this.prewedding_mPhotoEditor.saveAsFile(outputMediaFile.getAbsolutePath(), build, new VideoMaker_PreWedding_PhotoEditor.OnSaveListener() {
-                        public void onFailure(Exception exc) {
-                        }
-
-                        public void onSuccess(String str) {
-                            VideoMaker_PreWedding_EditPhotoActivity.this.prewedding_listPhoto.set(VideoMaker_PreWedding_EditPhotoActivity.this.prewedding_position, str);
-                            VideoMaker_PreWedding_EditPhotoActivity.this.prewedding_intent.putStringArrayListExtra("AFTER", VideoMaker_PreWedding_EditPhotoActivity.this.prewedding_listPhoto);
-                            VideoMaker_PreWedding_EditPhotoActivity editPhotoActivity = VideoMaker_PreWedding_EditPhotoActivity.this;
-                            editPhotoActivity.setResult(115, editPhotoActivity.prewedding_intent);
-                            VideoMaker_PreWedding_EditPhotoActivity.this.finish();
-                        }
-                    });
-
+            this.prewedding_mPhotoEditor.saveAsFile(internalFile.getAbsolutePath(), build, new VideoMaker_PreWedding_PhotoEditor.OnSaveListener() {
+                public void onFailure(Exception exc) {
+                    // Handle failure
                 }
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-        } else {
-            File outputMediaFile = prewedding_getOutputMediaFile();
 
-            try {
-                outputMediaFile.createNewFile();
-                VideoMaker_PreWedding_SaveSettings build = new VideoMaker_PreWedding_SaveSettings.Builder().setClearViewsEnabled(true).setTransparencyEnabled(true).build();
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU ? ActivityCompat.checkSelfPermission(this, "android.permission.READ_MEDIA_IMAGES") == 0 && ActivityCompat.checkSelfPermission(this, "android.permission.READ_MEDIA_VIDEO") == 0 && ActivityCompat.checkSelfPermission(this, "android.permission.READ_MEDIA_AUDIO") == 0 : ActivityCompat.checkSelfPermission(this, "android.permission.WRITE_EXTERNAL_STORAGE") == 0) {
-                    this.prewedding_mPhotoEditor.saveAsFile(outputMediaFile.getAbsolutePath(), build, new VideoMaker_PreWedding_PhotoEditor.OnSaveListener() {
-                        public void onFailure(Exception exc) {
-                        }
+                public void onSuccess(String str) {
+                    // Update the list with the new file path
+                    VideoMaker_PreWedding_EditPhotoActivity.this.prewedding_listPhoto.set(
+                            VideoMaker_PreWedding_EditPhotoActivity.this.prewedding_position,
+                            internalFile.getAbsolutePath());
 
-                        public void onSuccess(String str) {
-                            VideoMaker_PreWedding_EditPhotoActivity.this.prewedding_listPhoto.set(VideoMaker_PreWedding_EditPhotoActivity.this.prewedding_position, str);
-                            VideoMaker_PreWedding_EditPhotoActivity.this.prewedding_intent.putStringArrayListExtra("AFTER", VideoMaker_PreWedding_EditPhotoActivity.this.prewedding_listPhoto);
-                            VideoMaker_PreWedding_EditPhotoActivity editPhotoActivity = VideoMaker_PreWedding_EditPhotoActivity.this;
-                            editPhotoActivity.setResult(115, editPhotoActivity.prewedding_intent);
-                            VideoMaker_PreWedding_EditPhotoActivity.this.finish();
-                        }
-                    });
+                    // Set the result and add the updated list to the intent
+                    VideoMaker_PreWedding_EditPhotoActivity.this.prewedding_intent.putStringArrayListExtra(
+                            "AFTER",
+                            VideoMaker_PreWedding_EditPhotoActivity.this.prewedding_listPhoto);
+
+                    VideoMaker_PreWedding_EditPhotoActivity editPhotoActivity = VideoMaker_PreWedding_EditPhotoActivity.this;
+                    editPhotoActivity.setResult(115, editPhotoActivity.prewedding_intent);
+                    VideoMaker_PreWedding_EditPhotoActivity.this.finish();
                 }
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
+            });
+        } catch (IOException e) {
+            e.printStackTrace();
         }
     }
+
+// You can remove the askForPermissions() method since we're not using it anymore
+// Also, you can remove the prewedding_getOutputMediaFile() method if it was only used for external storage
+
+//    public void askForPermissions() {
+//        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+//            File outputMediaFile = prewedding_getOutputMediaFile();
+//
+//            try {
+//                outputMediaFile.createNewFile();
+//                VideoMaker_PreWedding_SaveSettings build = new VideoMaker_PreWedding_SaveSettings.Builder().setClearViewsEnabled(true).setTransparencyEnabled(true).build();
+//                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU ? ActivityCompat.checkSelfPermission(this, "android.permission.READ_MEDIA_IMAGES") == 0 && ActivityCompat.checkSelfPermission(this, "android.permission.READ_MEDIA_VIDEO") == 0 && ActivityCompat.checkSelfPermission(this, "android.permission.READ_MEDIA_AUDIO") == 0 : ActivityCompat.checkSelfPermission(this, "android.permission.WRITE_EXTERNAL_STORAGE") == 0) {
+//
+//                    this.prewedding_mPhotoEditor.saveAsFile(outputMediaFile.getAbsolutePath(), build, new VideoMaker_PreWedding_PhotoEditor.OnSaveListener() {
+//                        public void onFailure(Exception exc) {
+//                        }
+//
+//                        public void onSuccess(String str) {
+//                            VideoMaker_PreWedding_EditPhotoActivity.this.prewedding_listPhoto.set(VideoMaker_PreWedding_EditPhotoActivity.this.prewedding_position, str);
+//                            VideoMaker_PreWedding_EditPhotoActivity.this.prewedding_intent.putStringArrayListExtra("AFTER", VideoMaker_PreWedding_EditPhotoActivity.this.prewedding_listPhoto);
+//                            VideoMaker_PreWedding_EditPhotoActivity editPhotoActivity = VideoMaker_PreWedding_EditPhotoActivity.this;
+//                            editPhotoActivity.setResult(115, editPhotoActivity.prewedding_intent);
+//                            VideoMaker_PreWedding_EditPhotoActivity.this.finish();
+//                        }
+//                    });
+//
+//                }
+//            } catch (IOException e) {
+//                e.printStackTrace();
+//            }
+//        } else {
+//            File outputMediaFile = prewedding_getOutputMediaFile();
+//
+//            try {
+//                outputMediaFile.createNewFile();
+//                VideoMaker_PreWedding_SaveSettings build = new VideoMaker_PreWedding_SaveSettings.Builder().setClearViewsEnabled(true).setTransparencyEnabled(true).build();
+//                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU ? ActivityCompat.checkSelfPermission(this, "android.permission.READ_MEDIA_IMAGES") == 0 && ActivityCompat.checkSelfPermission(this, "android.permission.READ_MEDIA_VIDEO") == 0 && ActivityCompat.checkSelfPermission(this, "android.permission.READ_MEDIA_AUDIO") == 0 : ActivityCompat.checkSelfPermission(this, "android.permission.WRITE_EXTERNAL_STORAGE") == 0) {
+//                    this.prewedding_mPhotoEditor.saveAsFile(outputMediaFile.getAbsolutePath(), build, new VideoMaker_PreWedding_PhotoEditor.OnSaveListener() {
+//                        public void onFailure(Exception exc) {
+//                        }
+//
+//                        public void onSuccess(String str) {
+//                            VideoMaker_PreWedding_EditPhotoActivity.this.prewedding_listPhoto.set(VideoMaker_PreWedding_EditPhotoActivity.this.prewedding_position, str);
+//                            VideoMaker_PreWedding_EditPhotoActivity.this.prewedding_intent.putStringArrayListExtra("AFTER", VideoMaker_PreWedding_EditPhotoActivity.this.prewedding_listPhoto);
+//                            VideoMaker_PreWedding_EditPhotoActivity editPhotoActivity = VideoMaker_PreWedding_EditPhotoActivity.this;
+//                            editPhotoActivity.setResult(115, editPhotoActivity.prewedding_intent);
+//                            VideoMaker_PreWedding_EditPhotoActivity.this.finish();
+//                        }
+//                    });
+//                }
+//            } catch (IOException e) {
+//                e.printStackTrace();
+//            }
+//        }
+//    }
 
     private void prewedding_savePhoto() {
 
