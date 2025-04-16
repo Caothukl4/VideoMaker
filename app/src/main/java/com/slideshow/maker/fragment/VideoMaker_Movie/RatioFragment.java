@@ -2,6 +2,7 @@ package com.slideshow.maker.fragment.VideoMaker_Movie;
 
 import android.os.Bundle;
 import android.os.SystemClock;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -14,10 +15,13 @@ import androidx.fragment.app.Fragment;
 //import com.ads.control.ads.InterAdCallback;
 //import com.ads.control.ads.InterAdManager_preloadLiveData;
 import com.google.android.gms.ads.AdError;
+import com.google.android.gms.ads.rewarded.RewardItem;
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
 import com.library.ads.code.admanager.AdData;
 import com.library.ads.code.admanager.AdShow_InterstitialCallback;
+import com.library.ads.code.admanager.AdShow_RewardCallback;
+import com.library.ads.code.admanager_v1_9.RewardNormalAdManager_preloadLiveData;
 import com.slideshow.maker.VideoMakerApp;
 //import com.slideshow.maker.model.AdData;
 import com.triple.photo.video.maker.R;
@@ -40,7 +44,7 @@ public class RatioFragment extends Fragment implements View.OnClickListener {
     private RatioFragmentListener prewedding_listener;
 
     // Danh sách tỷ lệ cần hiển thị quảng cáo
-    private final Set<Integer> ratioShowAd = new HashSet<>(Arrays.asList(169, 43));
+    private final Set<Integer> ratioShowAd = new HashSet<>(Arrays.asList(916, 43));
     private final Set<Integer> viewedAdRatios = new HashSet<>();
 
     public interface RatioFragmentListener {
@@ -70,8 +74,8 @@ public class RatioFragment extends Fragment implements View.OnClickListener {
         prewedding_setBorder(0); // Mặc định chọn square
 
         // Hiển thị nhãn "AD" cho các tỷ lệ cần quảng cáo
-        if (inflate.findViewById(R.id.ad_label_169) != null) {
-            inflate.findViewById(R.id.ad_label_169).setVisibility(View.VISIBLE);
+        if (inflate.findViewById(R.id.ad_label_916) != null) {
+            inflate.findViewById(R.id.ad_label_916).setVisibility(View.VISIBLE);
         }
         if (inflate.findViewById(R.id.ad_label_43) != null) {
             inflate.findViewById(R.id.ad_label_43).setVisibility(View.VISIBLE);
@@ -117,18 +121,19 @@ public class RatioFragment extends Fragment implements View.OnClickListener {
             int finalRatio = ratio;
             int finalBorderIndex = borderIndex;
 
-            showInterstitialAd(ratio, () -> {
+            showRewaAds(ratio, () -> {
                 view.setEnabled(true); // Bật lại click sau khi quảng cáo xong
                 applyRatio(finalRatio, finalBorderIndex);
             });
         } else {
             applyRatio(ratio, borderIndex);
         }
-
     }
 
     private boolean shouldShowAd(int ratio) {
-        return ratioShowAd.contains(ratio);
+        boolean shouldShow = ratioShowAd.contains(ratio);
+        Log.d("RatioFragment", "Ratio: " + ratio + ", Should show ad: " + shouldShow);
+        return shouldShow;
     }
 
     private void applyRatio(int ratio, int borderIndex) {
@@ -140,74 +145,68 @@ public class RatioFragment extends Fragment implements View.OnClickListener {
         }
     }
 
-    private void showInterstitialAd(int type, Runnable onAdDismissed) {
+    private void showRewaAds(int type, Runnable onAdDismissed) {
         if (viewedAdRatios.contains(type)) {
             onAdDismissed.run();
             return;
         }
 
-        ArrayList<String> adIds = new ArrayList<>();
-        adIds.add(getString(R.string.AM_frame_selected_inter));
+//        ArrayList<String> list = new ArrayList<>();
+//        list.add(getString(R.string.save_video_reward)); // Sử dụng lại ID quảng cáo hoặc thay thế bằng ID reward riêng
         adRequestTime = SystemClock.elapsedRealtime();
+        boolean isAdEnabled = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.FILTER_SELECTED_INTER).isOn();
+        Log.d("RatioFragment", "Remote config ad enabled: " + isAdEnabled);
 
         if(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.FILTER_SELECTED_INTER).isOn()) {
-            com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData.INSTANCE.showPreloadedAd(
+            RewardNormalAdManager_preloadLiveData.INSTANCE.showPreloadedAd(
                     getActivity(),
-                    getString(R.string.AM_frame_selected_inter),
-                    new AdShow_InterstitialCallback() {
+                    getString(R.string.AM_ratio_reward), // Sử dụng ID reward thích hợp
+                    new AdShow_RewardCallback() {
                         @Override
-                        public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+                        public void onAdClicked(@NonNull String adId, @NonNull AdData.LogAdClick logClick) {
+                            VideoMakerApp.getRoasManager().addAdClick("reward");
                             VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
-                            VideoMakerApp.getRoasManager().addAdClick("interstitial");
-                            VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"interstitial",logAdClick.getAdType(),currentScreen);
+                            VideoMakerApp.getAdEventTracker().logAdClick(logClick.getAdUnitId(),"reward",logClick.getAdType(),currentScreen);
                         }
 
                         @Override
-                        public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
+                        public void onAdDismissed(@NonNull String adId, @NonNull AdData.LogAdClosed logAdClosed) {
                             viewedAdRatios.add(type);
-                            hideAdLabel(type); // Ẩn nhãn AD tương ứng
+                            hideAdLabel(type);
                             onAdDismissed.run();
                         }
 
                         @Override
-                        public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
-                            VideoMakerApp.getAdEventTracker().logAdShowFailure(
-                                    logAdShowFailure.getAdUnitId(),
-                                    "interstitial",
-                                    logAdShowFailure.getAdType(),
-                                    currentScreen,
-                                    logAdShowFailure.getErrorCode(),
-                                    logAdShowFailure.getErrorMessage()
-                            );
+                        public void onAdFailedToShow(@NonNull String adId, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
+                            Log.d("RatioFragment","onAdFailedToShow");
+                            VideoMakerApp.getAdEventTracker().logAdShowFailure(logAdShowFailure.getAdUnitId(),"reward",logAdShowFailure.getAdType(),currentScreen,logAdShowFailure.getErrorCode(),logAdShowFailure.getErrorMessage());
                             viewedAdRatios.add(type);
-                            hideAdLabel(type); // Ẩn nhãn AD ngay cả khi quảng cáo không hiển thị được
+                            hideAdLabel(type);
                             onAdDismissed.run();
                         }
 
                         @Override
-                        public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
+                        public void onAdImpression(@NonNull String adId, @NonNull AdData.LogBidderPerformance logBiddingAuction, @NonNull AdData.LogAdImpression logAdImpression) {
                             VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
-                            VideoMakerApp.getAdEventTracker().logAdImpression(
-                                    logAdImpression.getAdUnitId(),
-                                    "interstitial",
-                                    logAdImpression.getRevenue(),
-                                    logAdImpression.getCurrency(),
-                                    logAdImpression.getAdType(),
-                                    currentScreen
-                            );
-                            VideoMakerApp.getRoasManager().addAdImpression("interstitial");
+                            VideoMakerApp.getRoasManager().addAdImpression("reward");
+                            VideoMakerApp.getAdEventTracker().logAdImpression(logAdImpression.getAdUnitId(),"reward",logAdImpression.getRevenue(),logAdImpression.getCurrency(),logAdImpression.getAdType(),currentScreen);
                         }
 
                         @Override
-                        public void onAdShowed(@NonNull String s) {
+                        public void onAdShowed(@NonNull String adId) {
                             // Ad is now showing
+                        }
+
+                        @Override
+                        public void onUserEarnedReward(@NonNull RewardItem rewardItem, @NonNull AdData.LogRewardEarned logUserEarned) {
+                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("conversion");
                         }
                     },
                     true
             );
         } else {
             viewedAdRatios.add(type);
-            hideAdLabel(type); // Ẩn nhãn AD nếu quảng cáo bị tắt
+            hideAdLabel(type);
             onAdDismissed.run();
         }
     }

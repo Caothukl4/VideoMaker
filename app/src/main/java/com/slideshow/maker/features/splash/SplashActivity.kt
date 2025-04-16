@@ -293,6 +293,12 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                 if (find_remoteConfig_ad(AdConfig.CATEGORY_MUSIC_INTER).isOn) {
                     interAds.add(getString(R.string.AM_category_music_inter))
                 }
+                if (find_remoteConfig_ad(AdConfig.INTER_UNINSTALL).isOn) {
+                    interAds.add(getString(R.string.AM_uninstall_inter))
+                }
+                if (find_remoteConfig_ad(AdConfig.INTER_CREATE).isOn) {
+                    interAds.add(getString(R.string.AM_create_inter))
+                }
                 if (find_remoteConfig_ad(AdConfig.SAVE_VIDEO_REWARD).isOn) {
                     rewaAds.add(getString(R.string.save_video_reward))
                 }
@@ -311,6 +317,9 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                 if (find_remoteConfig_ad(AdConfig.SAVE_VIDEO_REWARD_FINAL).isOn) {
                     rewaAds.add(getString(R.string.save_video_reward_final))
                 }
+                if (find_remoteConfig_ad(AdConfig.RATIO_SELECTED_REWARD).isOn) {
+                    rewaAds.add(getString(R.string.AM_ratio_reward))
+                }
                 if (find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
                     nativeads.add(getString(R.string.AM_home_native_1))
                 }
@@ -325,6 +334,9 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                 }
                 if (find_remoteConfig_ad(AdConfig.POP_UP_LOADING).isOn) {
                     nativeads.add(getString(R.string.pop_up_loading))
+                }
+                if (find_remoteConfig_ad(AdConfig.NATIVE_UNINSTALL).isOn) {
+                    nativeads.add(getString(R.string.AM_uninstall_native))
                 }
 
                 RewardNormalAdManager_preloadLiveData.preloadAd(

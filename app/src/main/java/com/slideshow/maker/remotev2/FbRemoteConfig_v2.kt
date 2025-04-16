@@ -50,7 +50,11 @@ enum class AdConfig(val configName: String) {
     POP_UP_DISCARD("Popup_discard"),
     POP_UP_HOORAY("Popup_hooray"),
     SAVE_VIDEO_REWARD_FINAL("save_video_reward_final"),
-    SAVE_NATIVE("Popup_Save_native");
+    SAVE_NATIVE("Popup_Save_native"),
+    INTER_UNINSTALL("uninstall_inter"),
+    NATIVE_UNINSTALL("uninstall_native"),
+    INTER_CREATE("create_inter"),
+    RATIO_SELECTED_REWARD("ratio_selected_reward");
 
 
     // Constructor to get the configName

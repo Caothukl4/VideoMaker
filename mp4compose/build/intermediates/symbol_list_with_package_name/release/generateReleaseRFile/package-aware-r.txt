@@ -1,1 +1,2 @@
 com.daasuu.mp4compose
+string app_name

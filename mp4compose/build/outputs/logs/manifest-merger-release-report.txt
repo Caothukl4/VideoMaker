@@ -1,16 +1,17 @@
 -- Merging decision tree log ---
 manifest
-ADDED from D:\Photomaker\ICM004.Ichime.VideoPhotoMaker.V3\mp4compose\build\intermediates\tmp\ProcessLibraryManifest\release\tempAndroidManifest8693192201237544215.xml:2:13-83
-INJECTED from D:\Photomaker\ICM004.Ichime.VideoPhotoMaker.V3\mp4compose\build\intermediates\tmp\ProcessLibraryManifest\release\tempAndroidManifest8693192201237544215.xml:2:13-83
+ADDED from D:\Photomaker\ICM004.Ichime.VideoPhotoMaker.V3\mp4compose\src\main\AndroidManifest.xml:1:1-2:39
+INJECTED from D:\Photomaker\ICM004.Ichime.VideoPhotoMaker.V3\mp4compose\src\main\AndroidManifest.xml:1:1-2:39
 	package
-		INJECTED from D:\Photomaker\ICM004.Ichime.VideoPhotoMaker.V3\mp4compose\build\intermediates\tmp\ProcessLibraryManifest\release\tempAndroidManifest8693192201237544215.xml
+		ADDED from D:\Photomaker\ICM004.Ichime.VideoPhotoMaker.V3\mp4compose\src\main\AndroidManifest.xml:2:5-36
+		INJECTED from D:\Photomaker\ICM004.Ichime.VideoPhotoMaker.V3\mp4compose\src\main\AndroidManifest.xml
 	xmlns:android
-		ADDED from D:\Photomaker\ICM004.Ichime.VideoPhotoMaker.V3\mp4compose\build\intermediates\tmp\ProcessLibraryManifest\release\tempAndroidManifest8693192201237544215.xml:2:23-81
+		ADDED from D:\Photomaker\ICM004.Ichime.VideoPhotoMaker.V3\mp4compose\src\main\AndroidManifest.xml:1:11-69
 uses-sdk
-INJECTED from D:\Photomaker\ICM004.Ichime.VideoPhotoMaker.V3\mp4compose\build\intermediates\tmp\ProcessLibraryManifest\release\tempAndroidManifest8693192201237544215.xml reason: use-sdk injection requested
-INJECTED from D:\Photomaker\ICM004.Ichime.VideoPhotoMaker.V3\mp4compose\build\intermediates\tmp\ProcessLibraryManifest\release\tempAndroidManifest8693192201237544215.xml
-INJECTED from D:\Photomaker\ICM004.Ichime.VideoPhotoMaker.V3\mp4compose\build\intermediates\tmp\ProcessLibraryManifest\release\tempAndroidManifest8693192201237544215.xml
+INJECTED from D:\Photomaker\ICM004.Ichime.VideoPhotoMaker.V3\mp4compose\src\main\AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from D:\Photomaker\ICM004.Ichime.VideoPhotoMaker.V3\mp4compose\src\main\AndroidManifest.xml
+INJECTED from D:\Photomaker\ICM004.Ichime.VideoPhotoMaker.V3\mp4compose\src\main\AndroidManifest.xml
 	android:targetSdkVersion
-		INJECTED from D:\Photomaker\ICM004.Ichime.VideoPhotoMaker.V3\mp4compose\build\intermediates\tmp\ProcessLibraryManifest\release\tempAndroidManifest8693192201237544215.xml
+		INJECTED from D:\Photomaker\ICM004.Ichime.VideoPhotoMaker.V3\mp4compose\src\main\AndroidManifest.xml
 	android:minSdkVersion
-		INJECTED from D:\Photomaker\ICM004.Ichime.VideoPhotoMaker.V3\mp4compose\build\intermediates\tmp\ProcessLibraryManifest\release\tempAndroidManifest8693192201237544215.xml
+		INJECTED from D:\Photomaker\ICM004.Ichime.VideoPhotoMaker.V3\mp4compose\src\main\AndroidManifest.xml

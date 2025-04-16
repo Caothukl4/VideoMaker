@@ -71,5 +71,12 @@ public class ImagePickerHelper {
         launcher.launch(config);
 
     }
+    static public void picker(@NonNull ComponentActivity activity, ImagePickerLauncher launcher, int remainingCount) {
+        ImagePickerConfig config = new ImagePickerConfig();
+        config.setFolderMode(false);
+        config.setShowCamera(false);
+        config.setLimitSize(remainingCount); // Giới hạn số lượng ảnh có thể chọn thêm
+        launcher.launch(config);
+}
 
 }

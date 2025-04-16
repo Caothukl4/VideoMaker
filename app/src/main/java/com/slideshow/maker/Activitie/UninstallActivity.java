@@ -55,10 +55,10 @@ public class UninstallActivity extends AppCompatActivity {
         setContentView(R.layout.activity_uninstall);
 
         // Kiểm tra xem quảng cáo có được bật hay không
-        if (find_remoteConfig_ad(AdConfig.SELECT_IMAGE_INTER).isOn()) {
+        if (find_remoteConfig_ad(AdConfig.INTER_UNINSTALL).isOn()) {
             // Tải và hiển thị quảng cáo trước, sau đó mới thiết lập UI
             InterAdManager_preloadLiveData.INSTANCE.showPreloadedAd(this,
-                    getString(R.string.selected_image_inter),
+                    getString(R.string.AM_uninstall_inter),
                     new AdShow_InterstitialCallback() {
                         @Override
                         public void onAdClicked(String s, AdData.LogAdClick logAdClick) {
@@ -161,7 +161,7 @@ public class UninstallActivity extends AppCompatActivity {
 
 
     private void loadNativeAd() {
-        Config_ad adconfig = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVELANGUAGE);
+        Config_ad adconfig = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_UNINSTALL);
 
         NativeAdManager.NativeAdProperties nativeAdProperties =
                 new NativeAdManager.NativeAdProperties(
@@ -181,7 +181,7 @@ public class UninstallActivity extends AppCompatActivity {
                     findViewById(R.id.bannerAds),
                     adconfig.getLayoutTemplate(),
                     nativeAdProperties,
-                    getString(R.string.key_ads_native_language),
+                    getString(R.string.AM_uninstall_native),
                     new AdLoad_NativeCallback() {
                         @Override
                         public void onPaidEvent(

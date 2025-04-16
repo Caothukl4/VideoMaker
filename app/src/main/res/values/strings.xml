@@ -255,6 +255,9 @@
     <string name="icon_edit_4" translatable="false">Emoji</string>
     <string name="icon_edit_5" translatable="false">Tune</string>
 
+    <string name="max_photos_limit_reached">Đã đạt giới hạn tối đa 30 ảnh!</string>
+    <string name="only_selected_first_n_images">Giới hạn chỉ chọn %1$d ảnh, đã bỏ qua các ảnh khác.</string>
+
 
     <string name="text_tune_1" translatable="false">Saturation</string>
     <string name="text_tune_2" translatable="false">Hue</string>

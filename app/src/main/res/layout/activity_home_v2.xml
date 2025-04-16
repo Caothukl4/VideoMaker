@@ -603,145 +603,145 @@
                                 android:textStyle="bold" />
                         </RelativeLayout>
                     </LinearLayout>
-                    <LinearLayout
-                        android:id="@+id/btn_chucnang2"
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/_70sdp"
-                        android:layout_marginTop="@dimen/_10sdp"
-                        android:background="@drawable/clolor_btn_long"
-                        android:gravity="center"
-                        android:weightSum="4"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent">
-                        <!-- Format -->
-                        <RelativeLayout
-                            android:id="@+id/trimVd"
-                            android:layout_width="0dp"
-                            android:layout_height="match_parent"
-                            android:layout_weight="1">
+<!--                    <LinearLayout-->
+<!--                        android:id="@+id/btn_chucnang2"-->
+<!--                        android:layout_width="match_parent"-->
+<!--                        android:layout_height="@dimen/_70sdp"-->
+<!--                        android:layout_marginTop="@dimen/_10sdp"-->
+<!--                        android:background="@drawable/clolor_btn_long"-->
+<!--                        android:gravity="center"-->
+<!--                        android:weightSum="4"-->
+<!--                        app:layout_constraintEnd_toEndOf="parent"-->
+<!--                        app:layout_constraintStart_toStartOf="parent">-->
+<!--                        &lt;!&ndash; Format &ndash;&gt;-->
+<!--                        <RelativeLayout-->
+<!--                            android:id="@+id/trimVd"-->
+<!--                            android:layout_width="0dp"-->
+<!--                            android:layout_height="match_parent"-->
+<!--                            android:layout_weight="1">-->
 
-                            <ImageButton
-                                android:layout_width="@dimen/_32sdp"
-                                android:layout_height="@dimen/_32sdp"
-                                android:layout_above="@+id/trimTxt"
-                                android:layout_centerHorizontal="true"
-                                android:background="@drawable/trim"
-                                android:clickable="false"
-                                android:focusable="false" />
+<!--                            <ImageButton-->
+<!--                                android:layout_width="@dimen/_32sdp"-->
+<!--                                android:layout_height="@dimen/_32sdp"-->
+<!--                                android:layout_above="@+id/trimTxt"-->
+<!--                                android:layout_centerHorizontal="true"-->
+<!--                                android:background="@drawable/trim"-->
+<!--                                android:clickable="false"-->
+<!--                                android:focusable="false" />-->
 
-                            <TextView
-                                android:id="@+id/trimTxt"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_alignParentBottom="true"
-                                android:layout_centerInParent="true"
-                                android:layout_marginBottom="@dimen/_20sdp"
-                                android:text="Trim"
-                                android:textAlignment="center"
-                                android:textColor="@color/white"
-                                android:textSize="@dimen/_7sdp"
-                                android:textStyle="bold"
-                                android:translationX="-3dp" />
-                        </RelativeLayout>
+<!--                            <TextView-->
+<!--                                android:id="@+id/trimTxt"-->
+<!--                                android:layout_width="wrap_content"-->
+<!--                                android:layout_height="wrap_content"-->
+<!--                                android:layout_alignParentBottom="true"-->
+<!--                                android:layout_centerInParent="true"-->
+<!--                                android:layout_marginBottom="@dimen/_20sdp"-->
+<!--                                android:text="Trim"-->
+<!--                                android:textAlignment="center"-->
+<!--                                android:textColor="@color/white"-->
+<!--                                android:textSize="@dimen/_7sdp"-->
+<!--                                android:textStyle="bold"-->
+<!--                                android:translationX="-3dp" />-->
+<!--                        </RelativeLayout>-->
 
-                        <!-- Music -->
-                        <RelativeLayout
-                            android:id="@+id/compressVd"
-                            android:layout_width="0dp"
-                            android:layout_height="match_parent"
-                            android:layout_weight="1">
+<!--                        &lt;!&ndash; Music &ndash;&gt;-->
+<!--                        <RelativeLayout-->
+<!--                            android:id="@+id/compressVd"-->
+<!--                            android:layout_width="0dp"-->
+<!--                            android:layout_height="match_parent"-->
+<!--                            android:layout_weight="1">-->
 
-                            <ImageButton
-                                android:layout_width="@dimen/_32sdp"
-                                android:layout_height="@dimen/_32sdp"
-                                android:layout_above="@+id/compressTxt"
-                                android:layout_centerHorizontal="true"
-                                android:background="@drawable/compress"
-                                android:clickable="false"
-                                android:focusable="false" />
+<!--                            <ImageButton-->
+<!--                                android:layout_width="@dimen/_32sdp"-->
+<!--                                android:layout_height="@dimen/_32sdp"-->
+<!--                                android:layout_above="@+id/compressTxt"-->
+<!--                                android:layout_centerHorizontal="true"-->
+<!--                                android:background="@drawable/compress"-->
+<!--                                android:clickable="false"-->
+<!--                                android:focusable="false" />-->
 
-                            <TextView
-                                android:id="@+id/compressTxt"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_alignParentBottom="true"
-                                android:layout_centerInParent="true"
-                                android:layout_marginBottom="@dimen/_20sdp"
-                                android:text="Compress"
-                                android:textAlignment="center"
-                                android:textColor="@color/white"
-                                android:textSize="@dimen/_7sdp"
-                                android:textStyle="bold"
-                                android:translationX="@dimen/_2sdp" />
-                        </RelativeLayout>
+<!--                            <TextView-->
+<!--                                android:id="@+id/compressTxt"-->
+<!--                                android:layout_width="wrap_content"-->
+<!--                                android:layout_height="wrap_content"-->
+<!--                                android:layout_alignParentBottom="true"-->
+<!--                                android:layout_centerInParent="true"-->
+<!--                                android:layout_marginBottom="@dimen/_20sdp"-->
+<!--                                android:text="Compress"-->
+<!--                                android:textAlignment="center"-->
+<!--                                android:textColor="@color/white"-->
+<!--                                android:textSize="@dimen/_7sdp"-->
+<!--                                android:textStyle="bold"-->
+<!--                                android:translationX="@dimen/_2sdp" />-->
+<!--                        </RelativeLayout>-->
 
-                        <!-- Adjust -->
-                        <RelativeLayout
-                            android:id="@+id/VideotoMp3"
-                            android:layout_width="0dp"
-                            android:layout_height="match_parent"
-                            android:layout_weight="1"
-                            android:paddingHorizontal="@dimen/_5sdp">
+<!--                        &lt;!&ndash; Adjust &ndash;&gt;-->
+<!--                        <RelativeLayout-->
+<!--                            android:id="@+id/VideotoMp3"-->
+<!--                            android:layout_width="0dp"-->
+<!--                            android:layout_height="match_parent"-->
+<!--                            android:layout_weight="1"-->
+<!--                            android:paddingHorizontal="@dimen/_5sdp">-->
 
-                            <ImageButton
-                                android:layout_width="@dimen/_26sdp"
-                                android:layout_height="@dimen/_26sdp"
-                                android:layout_above="@+id/Mp3Txt"
-                                android:layout_centerHorizontal="true"
-                                android:layout_marginBottom="@dimen/_4sdp"
-                                android:background="@drawable/mp3"
-                                android:backgroundTint="@color/white"
-                                android:clickable="false"
-                                android:focusable="false"
-                                android:scaleType="centerInside" />
+<!--                            <ImageButton-->
+<!--                                android:layout_width="@dimen/_26sdp"-->
+<!--                                android:layout_height="@dimen/_26sdp"-->
+<!--                                android:layout_above="@+id/Mp3Txt"-->
+<!--                                android:layout_centerHorizontal="true"-->
+<!--                                android:layout_marginBottom="@dimen/_4sdp"-->
+<!--                                android:background="@drawable/mp3"-->
+<!--                                android:backgroundTint="@color/white"-->
+<!--                                android:clickable="false"-->
+<!--                                android:focusable="false"-->
+<!--                                android:scaleType="centerInside" />-->
 
-                            <TextView
-                                android:id="@+id/Mp3Txt"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_alignParentBottom="true"
-                                android:layout_centerInParent="true"
-                                android:layout_marginBottom="@dimen/_20sdp"
-                                android:text="Video to Mp3"
-                                android:textAlignment="center"
-                                android:textColor="@color/white"
-                                android:textSize="@dimen/_7sdp"
-                                android:textStyle="bold" />
-                        </RelativeLayout>
+<!--                            <TextView-->
+<!--                                android:id="@+id/Mp3Txt"-->
+<!--                                android:layout_width="wrap_content"-->
+<!--                                android:layout_height="wrap_content"-->
+<!--                                android:layout_alignParentBottom="true"-->
+<!--                                android:layout_centerInParent="true"-->
+<!--                                android:layout_marginBottom="@dimen/_20sdp"-->
+<!--                                android:text="Video to Mp3"-->
+<!--                                android:textAlignment="center"-->
+<!--                                android:textColor="@color/white"-->
+<!--                                android:textSize="@dimen/_7sdp"-->
+<!--                                android:textStyle="bold" />-->
+<!--                        </RelativeLayout>-->
 
-                        <!-- Duration -->
-                        <RelativeLayout
-                            android:id="@+id/CropVd"
-                            android:layout_width="0dp"
-                            android:layout_height="match_parent"
-                            android:layout_weight="1"
-                            android:paddingHorizontal="@dimen/_5sdp">
+<!--                        &lt;!&ndash; Duration &ndash;&gt;-->
+<!--                        <RelativeLayout-->
+<!--                            android:id="@+id/CropVd"-->
+<!--                            android:layout_width="0dp"-->
+<!--                            android:layout_height="match_parent"-->
+<!--                            android:layout_weight="1"-->
+<!--                            android:paddingHorizontal="@dimen/_5sdp">-->
 
-                            <ImageButton
-                                android:layout_width="@dimen/_27sdp"
-                                android:layout_height="@dimen/_26sdp"
-                                android:layout_above="@+id/cropTxt"
-                                android:layout_centerHorizontal="true"
-                                android:layout_margin="@dimen/_4sdp"
-                                android:background="@drawable/crop"
-                                android:backgroundTint="@color/white"
-                                android:clickable="false"
-                                android:focusable="false" />
+<!--                            <ImageButton-->
+<!--                                android:layout_width="@dimen/_27sdp"-->
+<!--                                android:layout_height="@dimen/_26sdp"-->
+<!--                                android:layout_above="@+id/cropTxt"-->
+<!--                                android:layout_centerHorizontal="true"-->
+<!--                                android:layout_margin="@dimen/_4sdp"-->
+<!--                                android:background="@drawable/crop"-->
+<!--                                android:backgroundTint="@color/white"-->
+<!--                                android:clickable="false"-->
+<!--                                android:focusable="false" />-->
 
-                            <TextView
-                                android:id="@+id/cropTxt"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_alignParentBottom="true"
-                                android:layout_centerInParent="true"
-                                android:layout_marginBottom="@dimen/_20sdp"
-                                android:text="Crop"
-                                android:textAlignment="center"
-                                android:textColor="@color/white"
-                                android:textSize="@dimen/_7sdp"
-                                android:textStyle="bold" />
-                        </RelativeLayout>
-                    </LinearLayout>
+<!--                            <TextView-->
+<!--                                android:id="@+id/cropTxt"-->
+<!--                                android:layout_width="wrap_content"-->
+<!--                                android:layout_height="wrap_content"-->
+<!--                                android:layout_alignParentBottom="true"-->
+<!--                                android:layout_centerInParent="true"-->
+<!--                                android:layout_marginBottom="@dimen/_20sdp"-->
+<!--                                android:text="Crop"-->
+<!--                                android:textAlignment="center"-->
+<!--                                android:textColor="@color/white"-->
+<!--                                android:textSize="@dimen/_7sdp"-->
+<!--                                android:textStyle="bold" />-->
+<!--                        </RelativeLayout>-->
+<!--                    </LinearLayout>-->
 
                 </LinearLayout>
                 <!-- AppCompatImageView nằm ở góc trên bên phải và đè lên viewPg1 -->

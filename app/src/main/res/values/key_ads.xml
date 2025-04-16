@@ -109,6 +109,10 @@
     <string name="save_video_reward_final" translatable="false">ca-app-pub-9407055650066012/6121089209</string>
     <string name="AM_home_native2" translatable="false">ca-app-pub-9407055650066012/5708282350</string>
     <string name="AM_all_media_native" translatable="false">ca-app-pub-9407055650066012/7829681689</string>
+    <string name="AM_ratio_reward" translatable="false">ca-app-pub-9407055650066012/2219461468</string>
+    <string name="AM_create_inter" translatable="false">ca-app-pub-9407055650066012/8593298128</string>
+    <string name="AM_uninstall_inter" translatable="false">ca-app-pub-9407055650066012/7280216451</string>
+    <string name="AM_uninstall_native" translatable="false">ca-app-pub-9407055650066012/6255270781</string>
 
 </resources>
 

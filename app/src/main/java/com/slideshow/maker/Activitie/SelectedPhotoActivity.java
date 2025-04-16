@@ -63,6 +63,7 @@ import com.zhihu.matisse.Matisse;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 import kotlin.Unit;
@@ -159,6 +160,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
             //
         });
 
+
     }
 
     private void show_popUp_before_OnScreen() {
@@ -172,6 +174,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
     }
 
     private void prewedding_addRecyclerView() {
+
         this.prewedding_recyclerPhoto = findViewById(R.id.recyclerPhoto);
         RecyclerViewDragDropManager recyclerViewDragDropManager = new RecyclerViewDragDropManager();
         this.prewedding_dragMgr = recyclerViewDragDropManager;
@@ -189,39 +192,25 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
                 RequestOptions requestOptions = new RequestOptions();
                 ((requestOptions.centerCrop()).placeholder((int) R.drawable.vb_picker_ic_photo_black_48dp)).error((int) R.drawable.vb_picker_ic_broken_image_black_48dp);
                 Glide.with(SelectedPhotoActivity.this).load(SelectedPhotoActivity.this.prewedding_photoselected.paths).apply((BaseRequestOptions<?>) requestOptions).thumbnail(0.1f).into(SelectedPhotoActivity.this.prewedding_imgPhoto);
-
-
-//                //AdsManager.INSTANCE.loadInterstitialAdPickImg();
-//                if(AdsManager.INSTANCE.getLoadInterstitialAdPickImg() != null ){
-//                    AdMobManage.getInstance().showAdsPopup(AdsManager.INSTANCE.getLoadInterstitialAdPickImg(), () -> {
-//                        AdsManager.INSTANCE.setLoadInterstitialAdPickImg(null);
-//                        SelectedPhotoActivity.this.prewedding_positionSelected = i;
-//                        SelectedPhotoActivity selectedPhotoActivity = SelectedPhotoActivity.this;
-//                        selectedPhotoActivity.prewedding_photoselected = (VideoMaker_Photo) selectedPhotoActivity.prewedding_listPhoto.get(i);
-//                        SelectedPhotoActivity selectedPhotoActivity2 = SelectedPhotoActivity.this;
-//                        selectedPhotoActivity2.prewedding_pathSelected = selectedPhotoActivity2.prewedding_photoselected.paths;
-//                        RequestOptions requestOptions = new RequestOptions();
-//                        ((requestOptions.centerCrop()).placeholder((int) R.drawable.vb_picker_ic_photo_black_48dp)).error((int) R.drawable.vb_picker_ic_broken_image_black_48dp);
-//                        Glide.with(SelectedPhotoActivity.this).load(SelectedPhotoActivity.this.prewedding_photoselected.paths).apply((BaseRequestOptions<?>) requestOptions).thumbnail(0.1f).into(SelectedPhotoActivity.this.prewedding_imgPhoto);
-//                    });}
-//                else{
-//                    SelectedPhotoActivity.this.prewedding_positionSelected = i;
-//                    SelectedPhotoActivity selectedPhotoActivity = SelectedPhotoActivity.this;
-//                    selectedPhotoActivity.prewedding_photoselected = (VideoMaker_Photo) selectedPhotoActivity.prewedding_listPhoto.get(i);
-//                    SelectedPhotoActivity selectedPhotoActivity2 = SelectedPhotoActivity.this;
-//                    selectedPhotoActivity2.prewedding_pathSelected = selectedPhotoActivity2.prewedding_photoselected.paths;
-//                    RequestOptions requestOptions = new RequestOptions();
-//                    ((requestOptions.centerCrop()).placeholder((int) R.drawable.vb_picker_ic_photo_black_48dp)).error((int) R.drawable.vb_picker_ic_broken_image_black_48dp);
-//                    Glide.with(SelectedPhotoActivity.this).load(SelectedPhotoActivity.this.prewedding_photoselected.paths).apply((BaseRequestOptions<?>) requestOptions).thumbnail(0.1f).into(SelectedPhotoActivity.this.prewedding_imgPhoto);
-//
-//                }
-
             }
 
             public void onItemDeleteClick(View view, int i) {
+                // Xóa ảnh khỏi danh sách
                 SelectedPhotoActivity.this.prewedding_listPhoto.remove(i);
                 SelectedPhotoActivity.this.prewedding_photoAdapter.notifyDataSetChanged();
+
+                // Kiểm tra số lượng ảnh còn lại
+                if (SelectedPhotoActivity.this.prewedding_listPhoto.size() < 30) {
+                    // Nếu số lượng ảnh còn lại ít hơn 30, kích hoạt lại nút "Thêm ảnh"
+                    SelectedPhotoActivity.this.prewedding_btnAddMore.setEnabled(true);
+                }
+
+                // Nếu ảnh còn đủ 30 ảnh, vô hiệu hóa nút "Thêm ảnh"
+                if (SelectedPhotoActivity.this.prewedding_listPhoto.size() >= 30) {
+                    SelectedPhotoActivity.this.prewedding_btnAddMore.setEnabled(false);
+                }
             }
+
         });
         this.prewedding_photoAdapter = photoAdapter2;
         photoAdapter2.setHasStableIds(true);
@@ -262,6 +251,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
                 Glide.with((FragmentActivity) this).load(this.prewedding_uriSelected).apply((BaseRequestOptions<?>) requestOptions).thumbnail(0.1f).into(this.prewedding_imgPhoto);
                 this.prewedding_photoAdapter.notifyDataSetChanged();
             }
+            updateAddButtonState();
         }
         if (i == 113 && i2 == 115) {
             this.prewedding_photos = intent.getStringArrayListExtra("AFTER");
@@ -275,6 +265,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
                     this.prewedding_listPhoto.add(new VideoMaker_Photo((long) i4, this.prewedding_selectedPhotos.get(i4)));
                 }
             }
+            updateAddButtonState();
             this.prewedding_photo1 = this.prewedding_listPhoto.get(0);
             this.prewedding_uriSelected = Uri.fromFile(new File(this.prewedding_photo1.paths));
             RequestOptions requestOptions2 = new RequestOptions();
@@ -283,28 +274,49 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
         }
     }
 
-    private void handleOnActivityResult(ArrayList<Image> imageList) {
-        this.prewedding_selectedPhotos.clear();
-//        ArrayList<String> arrayList = (ArrayList) Matisse.obtainPathResult(intent);
-        ArrayList<String> arrayList = new ArrayList<>(ImagePickerHelper.asListOfString(this, imageList));
-        this.prewedding_selectedPhotos = arrayList;
-        if (arrayList != null && !arrayList.isEmpty()) {
-//            if (intent != null) {
-            this.prewedding_llHolderRecyclerView.setVisibility(View.VISIBLE);
-            this.prewedding_btnAddMore.setVisibility(View.VISIBLE);
-            this.prewedding_btnEditPhoto.setVisibility(View.VISIBLE);
-//            }
-            for (int i3 = 0; i3 < this.prewedding_selectedPhotos.size(); i3++) {
-                this.prewedding_listPhoto.add(new VideoMaker_Photo((long) i3, this.prewedding_selectedPhotos.get(i3)));
-            }
+private void handleOnActivityResult(ArrayList<Image> imageList) {
+    this.prewedding_selectedPhotos.clear();
+    ArrayList<String> arrayList = new ArrayList<>(ImagePickerHelper.asListOfString(this, imageList));
+    this.prewedding_selectedPhotos = arrayList;
+
+    if (arrayList != null && !arrayList.isEmpty()) {
+        int currentCount = this.prewedding_listPhoto.size();
+        int remainingSpace = 30 - currentCount;
+
+        // Nếu người dùng chọn nhiều ảnh hơn số lượng còn lại được phép
+        if (arrayList.size() > remainingSpace && remainingSpace > 0) {
+            Toast.makeText(this, getString(R.string.only_selected_first_n_images, remainingSpace), Toast.LENGTH_SHORT).show();
+            // Chỉ lấy số lượng ảnh được phép
+            List<String> limitedList = arrayList.subList(0, Math.min(arrayList.size(), remainingSpace));
+            arrayList = new ArrayList<>(limitedList);
+            this.prewedding_selectedPhotos = arrayList;
+        }
+
+        this.prewedding_llHolderRecyclerView.setVisibility(View.VISIBLE);
+        this.prewedding_btnAddMore.setVisibility(View.VISIBLE);
+        this.prewedding_btnEditPhoto.setVisibility(View.VISIBLE);
+
+        for (int i3 = 0; i3 < arrayList.size(); i3++) {
+            this.prewedding_listPhoto.add(new VideoMaker_Photo((long) (currentCount + i3), arrayList.get(i3)));
+        }
+
+        // Nếu đã đạt đủ 30 ảnh, vô hiệu hóa nút thêm
+        if (this.prewedding_listPhoto.size() >= 30) {
+            this.prewedding_btnAddMore.setEnabled(false);
+            Toast.makeText(this, getString(R.string.max_photos_limit_reached), Toast.LENGTH_SHORT).show();
+        }
+
+        if (currentCount == 0 && !this.prewedding_listPhoto.isEmpty()) {
             this.prewedding_photo1 = this.prewedding_listPhoto.get(0);
             this.prewedding_uriSelected = Uri.fromFile(new File(this.prewedding_photo1.paths));
             RequestOptions requestOptions = new RequestOptions();
             ((RequestOptions) ((RequestOptions) requestOptions.centerCrop()).placeholder((int) R.drawable.vb_picker_ic_photo_black_48dp)).error((int) R.drawable.vb_picker_ic_broken_image_black_48dp);
             Glide.with((FragmentActivity) this).load(this.prewedding_uriSelected).apply((BaseRequestOptions<?>) requestOptions).thumbnail(0.1f).into(this.prewedding_imgPhoto);
-            this.prewedding_photoAdapter.notifyDataSetChanged();
         }
+
+        this.prewedding_photoAdapter.notifyDataSetChanged();
     }
+}
 
     private void initDataPhotos() {
         this.prewedding_selectedPhotos.clear();
@@ -334,11 +346,21 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
                 return;
 
             case R.id.photo_add_float:
-                prewedding_addPhoto();
+                updateAddButtonState();
+                prewedding_addPhoto(); // Mở trình chọn ảnh nếu chưa đạt giới hạ
                 return;
             default:
         }
     }
+
+    private void updateAddButtonState() {
+        if (prewedding_listPhoto.size() >= 30) {
+            prewedding_btnAddMore.setEnabled(false);
+        } else {
+            prewedding_btnAddMore.setEnabled(true);
+        }
+    }
+
 
     @Override
     protected void onPause() {
@@ -372,76 +394,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
 
                     // Chỉ cập nhật adapter nếu đủ ảnh
                     prewedding_photoAdapter.notifyDataSetChanged();
-//
-//                    PopupManage.getInstance().countInterSelectPhotoClick = PopupManage.getInstance().countInterSelectPhotoClick + 1;
-//
-//                    if(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SELECT_IMAGE_INTER).isOn()){
-//                        ArrayList<String> adIds = new ArrayList<>();
-//                        adIds.add(getString(R.string.selected_image_inter));
-//                        new InterAdManager(SelectedPhotoActivity.this,adIds,new AdLoad_InterstitialCallback(){
-//
-//                            @Override
-//                            public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd) {
-//
-//                            }
-//
-//                            @Override
-//                            public void onAdLoaded() {
-//
-//                            }
-//
-//                            @Override
-//                            public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
-//
-//                            }
-//                        }).showAd(SelectedPhotoActivity.this, new AdShow_InterstitialCallback() {
-//                            @Override
-//                            public void onAdShowed() {
-//
-//                            }
-//
-//                            @Override
-//                            public void onAdImpression() {
-//
-//                            }
-//
-//                            @Override
-//                            public void onAdFailedToShow(@NonNull AdError adError) {
-//                                gotoMovieActivity();
-//
-//                            }
-//
-//                            @Override
-//                            public void onAdDismissed() {
-//                                gotoMovieActivity();
-//
-//                            }
-//
-//                            @Override
-//                            public void onAdClicked() {
-//
-//                            }
-//                        });
-//
-//                    }else{
                     gotoMovieActivity();
-//                    }
-
-
-//                    if (PopupManage.getInstance().checkShowSelectPhotoClick()) {
-//                        AdMobManage.getInstance().showAdsPopup(AdsManager.INSTANCE.getInterstitialAdSelectPhoto(), () -> {
-////                            gotoResultActivity();
-//                        });
-//                    } else {
-//                        gotoMovieActivity();
-////                        gotoResultActivity();
-//
-//                    }
-//
-//                    if (loadingDialogApp != null && loadingDialogApp.isVisible()) {
-//                        loadingDialogApp.dismiss(); // Đảm bảo rằng dialog được đóng
-//                    }
-
                 }, 10L);
             }
 
@@ -469,13 +422,22 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
 
 
     private void prewedding_addPhoto() {
-        ImagePickerHelper.pick(
-                SelectedPhotoActivity.this,
-                launcher
-        );
-//        finish();
-    }
+        int currentPhotoCount = prewedding_listPhoto.size();
+        int remainingAllowed = 30 - currentPhotoCount;
 
+        if (remainingAllowed <= 0) {
+            // Đã đạt giới hạn 30 ảnh
+            Toast.makeText(this, getString(R.string.max_photos_limit_reached), Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        // Truyền số lượng ảnh còn lại được phép chọn
+        ImagePickerHelper.picker(
+                SelectedPhotoActivity.this,
+                launcher,
+                remainingAllowed  // Giới hạn số ảnh có thể chọn thêm
+        );
+    }
     public void onPostResume() {
         super.onPostResume();
     }
