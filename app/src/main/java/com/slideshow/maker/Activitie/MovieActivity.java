@@ -1,5 +1,6 @@
 package com.slideshow.maker.Activitie;
 
+//import android.animation.Animator;
 import android.animation.Animator;
 import android.annotation.SuppressLint;
 import android.app.ProgressDialog;
@@ -201,6 +202,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     private NativeVideoCreationView nativeCreateSuccess;
     List<String> adUnitIdsPre = new ArrayList<>();
     private long adRequestTime = 0;
+    private int selectedRatio ;
 
 
     public void onMovieEnd() {
@@ -214,33 +216,101 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
     private ActivityMovieBinding binding;
 
-    public void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen);
-        binding = ActivityMovieBinding.inflate(LayoutInflater.from(this));
-        setContentView(binding.getRoot());
-        hideNavigationBar();
-        showStatusBar();
-        adUnitIdsPre.add(getString(R.string.AM_Popup_Save_native));
-        adUnitIdsPre.add(getString(R.string.AM_Popup_Not_Save_native));
-        rewaAds.add(getString(R.string.save_video_reward));
+//    public void onCreate(Bundle bundle) {
+//        Intent intent = getIntent();
+//        if (intent.getExtras() != null) {
+//            selectedRatio = intent.getExtras().getInt("SELECTED_RATIO", 11); // Mặc định là 11 nếu không có
+//        }
+//        super.onCreate(bundle);
+//        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen);
+//        binding = ActivityMovieBinding.inflate(LayoutInflater.from(this));
+//        setContentView(binding.getRoot());
+//        hideNavigationBar();
+//        showStatusBar();
+//        adUnitIdsPre.add(getString(R.string.AM_Popup_Save_native));
+//        adUnitIdsPre.add(getString(R.string.AM_Popup_Not_Save_native));
+//        rewaAds.add(getString(R.string.save_video_reward));
+//
+//        preloadNativeAds();
+//        ProgressDialog progressDialog2 = new ProgressDialog(this);
+//        this.prewedding_progressDialog = progressDialog2;
+//        progressDialog2.setMessage("Loading...");
+//        this.prewedding_progressDialog.setCanceledOnTouchOutside(false);
+//        initView();
+//        this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 9.0f, 12.0f);
+//        this.prewedding_btnPlayPause.prewedding_setPlayPauseListener(new PlayPauseView.PlayPauseListener() {
+//            public void play() {
+//                MovieActivity.this.onResumeVideo();
+//            }
+//
+//            public void pause() {
+//                MovieActivity.this.onPauseVideo();
+//            }
+//        });
+public void onCreate(Bundle bundle) {
+    Intent intent = getIntent();
 
-        preloadNativeAds();
-        ProgressDialog progressDialog2 = new ProgressDialog(this);
-        this.prewedding_progressDialog = progressDialog2;
-        progressDialog2.setMessage("Loading...");
-        this.prewedding_progressDialog.setCanceledOnTouchOutside(false);
-        initView();
+    // Kiểm tra intent và intent.getExtras() không null
+    if (intent != null && intent.getExtras() != null) {
+        selectedRatio = intent.getExtras().getInt("SELECTED_RATIO", 11); // Mặc định là 11 nếu không có
+    } else {
+        selectedRatio = 11; // Mặc định khi intent hoặc extras không có
+    }
+
+    super.onCreate(bundle);
+    VideoMakerApp.getAdEventTracker().logScreenView(currentScreen);
+
+    // Gán layout cho Activity
+    binding = ActivityMovieBinding.inflate(LayoutInflater.from(this));
+    setContentView(binding.getRoot());
+
+    hideNavigationBar();
+    showStatusBar();
+
+    // Thêm ID quảng cáo
+    adUnitIdsPre.add(getString(R.string.AM_Popup_Save_native));
+    adUnitIdsPre.add(getString(R.string.AM_Popup_Not_Save_native));
+    rewaAds.add(getString(R.string.save_video_reward));
+
+    // Tiền tải quảng cáo
+    preloadNativeAds();
+
+    // Tiến trình loading
+    ProgressDialog progressDialog2 = new ProgressDialog(this);
+    this.prewedding_progressDialog = progressDialog2;
+    progressDialog2.setMessage("Loading...");
+    this.prewedding_progressDialog.setCanceledOnTouchOutside(false);
+
+    // Khởi tạo giao diện người dùng
+    initView();
+
+    // Kiểm tra giá trị của selectedRatio và thay đổi tỷ lệ
+    if (selectedRatio == 11) {
+        this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 1.0f, 1.0f);
+    } else if (selectedRatio == 34) {
+        this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 3.0f, 4.0f);
+    } else if (selectedRatio == 169) {
+        this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 16.0f, 9.0f);  // Ví dụ mặc định
+    } else if (selectedRatio == 916) {
         this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 9.0f, 12.0f);
-        this.prewedding_btnPlayPause.prewedding_setPlayPauseListener(new PlayPauseView.PlayPauseListener() {
-            public void play() {
-                MovieActivity.this.onResumeVideo();
-            }
+    }
+    else if (selectedRatio == 43) {
+        this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 4.0f, 3.0f);
+    }else {
+        this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 1.0f, 1.0f);
+    }
 
-            public void pause() {
-                MovieActivity.this.onPauseVideo();
-            }
-        });
+    // Lắng nghe sự kiện play/pause của video
+    this.prewedding_btnPlayPause.prewedding_setPlayPauseListener(new PlayPauseView.PlayPauseListener() {
+        public void play() {
+            MovieActivity.this.onResumeVideo();
+        }
+
+        public void pause() {
+            MovieActivity.this.onPauseVideo();
+        }
+    });
+
 
         if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.VIDEO_EDIT_BANNER).isOn()) {
 
@@ -416,6 +486,8 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 .build();
 
         initReminder(data);
+//        int selectedRatio = getIntent().getIntExtra("SELECTED_RATIO", 11);
+//        onRatio(selectedRatio);
     }
 
 
@@ -597,6 +669,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     private void setupViewPager(ViewPager viewPager) {
         ViewPagerAdapter viewPagerAdapter = new ViewPagerAdapter(getSupportFragmentManager());
 
+        // Các fragment khác như cũ
         FrameFragment frameFragment = new FrameFragment();
         viewPagerAdapter.addFrag(frameFragment, getString(R.string.str_frame));
         frameFragment.setFrameFragmentListener(this);
@@ -617,7 +690,11 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         viewPagerAdapter.addFrag(durationFragment, getString(R.string.str_duration));
         durationFragment.prewedding_setDurationFragmentListener(this);
 
+        // Gửi giá trị ratio cho RatioFragment
         RatioFragment ratioFragment = new RatioFragment();
+        Bundle args = new Bundle();
+        args.putInt("SELECTED_RATIO", selectedRatio);
+        ratioFragment.setArguments(args);
         viewPagerAdapter.addFrag(ratioFragment, getString(R.string.str_ratio));
         ratioFragment.RatioFragmentListener(this);
 
@@ -1758,7 +1835,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         }
     }
 
-    private int ratioVideo = 11;
+    private int ratioVideo;
 
     //index4
     public void onRatio(int i) {

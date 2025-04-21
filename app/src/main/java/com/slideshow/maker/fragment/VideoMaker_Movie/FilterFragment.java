@@ -91,8 +91,8 @@ public class FilterFragment extends Fragment {
             onAdDismissed.run();
             return;
         }
-        ArrayList<String> adIds = new ArrayList<>();
-        adIds.add(getString(R.string.AM_frame_selected_inter));
+//        ArrayList<String> adIds = new ArrayList<>();
+//        adIds.add(getString(R.string.AM_frame_selected_inter));
         adRequestTime = SystemClock.elapsedRealtime();
 //        analyticsHelper.logAdRequested(getContext().getString(R.string.AM_frame_selected_inter), "inter");
         //interads3
@@ -111,12 +111,14 @@ public class FilterFragment extends Fragment {
                 public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
                     viewedAdPositions.add(type);
                     onAdDismissed.run();
+                    Log.d("onAdFailedToShow","true");
                 }
 
                 @Override
                 public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
                     VideoMakerApp.getAdEventTracker().logAdShowFailure(logAdShowFailure.getAdUnitId(),"interstitial",logAdShowFailure.getAdType(),currentScreen, logAdShowFailure.getErrorCode(), logAdShowFailure.getErrorMessage());
                     onAdDismissed.run();
+                    Log.d("onAdFailedToShow","false");
                 }
 
                 @Override

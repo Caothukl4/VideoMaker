@@ -575,11 +575,7 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
 //    }
 
     private void prewedding_savePhoto() {
-
         askForPermissions();
-
-
-
     }
 
 

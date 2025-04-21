@@ -44,7 +44,7 @@ public class RatioFragment extends Fragment implements View.OnClickListener {
     private RatioFragmentListener prewedding_listener;
 
     // Danh sách tỷ lệ cần hiển thị quảng cáo
-    private final Set<Integer> ratioShowAd = new HashSet<>(Arrays.asList(916, 43));
+    private final Set<Integer> ratioShowAd = new HashSet<>(Arrays.asList(169,916, 43));
     private final Set<Integer> viewedAdRatios = new HashSet<>();
 
     public interface RatioFragmentListener {
@@ -71,7 +71,43 @@ public class RatioFragment extends Fragment implements View.OnClickListener {
         prewedding_border4 = inflate.findViewById(R.id.border_4);
         prewedding_border5 = inflate.findViewById(R.id.border_5);
 
-        prewedding_setBorder(0); // Mặc định chọn square
+        // Lấy ratio từ arguments (nếu có)
+        int initialRatio = 11; // Mặc định là square (11)
+        int borderIndex = 0;   // Mặc định border là square
+
+        if (getArguments() != null && getArguments().containsKey("SELECTED_RATIO")) {
+            initialRatio = getArguments().getInt("SELECTED_RATIO", 11);
+
+            // Xác định border index từ ratio
+            switch (initialRatio) {
+                case 11:
+                    borderIndex = 0; // Square
+                    break;
+                case 916:
+                    borderIndex = 1; // 9:16
+                    break;
+                case 169:
+                    borderIndex = 2; // 16:9
+                    break;
+                case 34:
+                    borderIndex = 3; // 3:4
+                    break;
+                case 43:
+                    borderIndex = 4; // 4:3
+                    break;
+            }
+
+            // Áp dụng ratio ngay từ đầu (không cần quảng cáo)
+            prewedding_setBorder(borderIndex);
+
+            // Thông báo cho listener về ratio đã chọn sẵn
+            if (prewedding_listener != null) {
+                prewedding_listener.onRatio(initialRatio);
+            }
+        } else {
+            // Nếu không có ratio được truyền qua, sử dụng mặc định
+            prewedding_setBorder(0); // Mặc định chọn square
+        }
 
         // Hiển thị nhãn "AD" cho các tỷ lệ cần quảng cáo
         if (inflate.findViewById(R.id.ad_label_916) != null) {
@@ -80,11 +116,14 @@ public class RatioFragment extends Fragment implements View.OnClickListener {
         if (inflate.findViewById(R.id.ad_label_43) != null) {
             inflate.findViewById(R.id.ad_label_43).setVisibility(View.VISIBLE);
         }
-
+        if (inflate.findViewById(R.id.ad_label_169) != null) {
+            inflate.findViewById(R.id.ad_label_169).setVisibility(View.VISIBLE);
+        }
 
         return inflate;
-
     }
+
+
 
     @Override
     public void onClick(View view) {
@@ -141,7 +180,8 @@ public class RatioFragment extends Fragment implements View.OnClickListener {
         if (prewedding_listener != null) {
             prewedding_listener.onRatio(ratio);
         } else {
-            Toast.makeText(getActivity(), getString(R.string.try_again), Toast.LENGTH_SHORT).show();
+//            Toast.makeText(getActivity(), getString(R.string.try_again), Toast.LENGTH_SHORT).show();
+            Log.e("RatioFragment", "prewedding_listener is null. Can't apply ratio.");
         }
     }
 
@@ -250,4 +290,6 @@ public class RatioFragment extends Fragment implements View.OnClickListener {
             borderViews[i].setSelected(i == selectedIndex);
         }
     }
+
+
 }

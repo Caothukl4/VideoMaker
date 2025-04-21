@@ -166,37 +166,52 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
         binding.titleIntro.text = titleArray[position]
         binding.contentIntro.text = contentArray[position]
 
+        // Kiểm tra lần đầu mở ứng dụng
+        val isFirstLaunch = StorageLocal.get<Boolean>("isFirstLaunch", true)
+
         // Cập nhật background và text style
         when (position) {
             0 -> {
-//                binding.tvMain.setBackgroundResource(R.drawable.img_bg_ob1)
                 binding.contentIntro.setTextColor(Color.parseColor("#F5EAA9"))
                 binding.contentIntro.setTextSize(15F)
                 binding.contentIntro.setTypeface(null, Typeface.BOLD)
             }
             1 -> {
-//                binding.tvMain.setBackgroundResource(R.drawable.img_bg_ob2)
                 binding.contentIntro.setTextColor(Color.WHITE)
                 binding.contentIntro.setTextSize(12F)
                 binding.contentIntro.setTypeface(null, Typeface.NORMAL)
-                binding.tvSkip.visibility=View.VISIBLE
-                binding.tvSkip.isEnabled = true
+                // Ẩn hoặc hiện nút Skip tùy vào lần mở app
+                if (isFirstLaunch) {
+                    binding.tvSkip.visibility = View.INVISIBLE // Ẩn Skip trong lần đầu tiên
+                    binding.tvSkip.isEnabled = false
+                } else {
+                    binding.tvSkip.visibility = View.VISIBLE // Hiện Skip cho các lần sau
+                    binding.tvSkip.isEnabled = true
+                }
             }
             2 -> {
-//                binding.tvMain.setBackgroundResource(R.drawable.img_bg_ob3)
                 binding.contentIntro.setTextColor(Color.WHITE)
                 binding.contentIntro.setTextSize(12F)
                 binding.contentIntro.setTypeface(null, Typeface.NORMAL)
-                binding.tvSkip.visibility=View.VISIBLE
-                binding.tvSkip.isEnabled = true
+                if (isFirstLaunch) {
+                    binding.tvSkip.visibility = View.INVISIBLE
+                    binding.tvSkip.isEnabled = false
+                } else {
+                    binding.tvSkip.visibility = View.VISIBLE
+                    binding.tvSkip.isEnabled = true
+                }
             }
             3 -> {
-//                binding.tvMain.setBackgroundResource(R.drawable.img_bg_ob4)
                 binding.contentIntro.setTextColor(Color.WHITE)
                 binding.contentIntro.setTextSize(12F)
                 binding.contentIntro.setTypeface(null, Typeface.NORMAL)
-                binding.tvSkip.visibility=View.VISIBLE
-                binding.tvSkip.isEnabled = true
+                if (isFirstLaunch) {
+                    binding.tvSkip.visibility = View.INVISIBLE
+                    binding.tvSkip.isEnabled = false
+                } else {
+                    binding.tvSkip.visibility = View.VISIBLE
+                    binding.tvSkip.isEnabled = true
+                }
             }
         }
 
@@ -208,7 +223,63 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
         // Cập nhật trạng thái quảng cáo nếu có
         updateUIAds(position)
         startCountdown()
+
+        // Đánh dấu lần đầu mở app là đã hoàn thành
+        if (isFirstLaunch && position == 3) {
+            StorageLocal.put("isFirstLaunch", false) // Đánh dấu không phải lần đầu nữa
+        }
     }
+
+    //    private fun updateUI(position: Int) {
+//        val titleArray = resources.getStringArray(R.array.title_intro)
+//        val contentArray = resources.getStringArray(R.array.content_intro)
+//
+//        binding.titleIntro.text = titleArray[position]
+//        binding.contentIntro.text = contentArray[position]
+//
+//        // Cập nhật background và text style
+//        when (position) {
+//            0 -> {
+////                binding.tvMain.setBackgroundResource(R.drawable.img_bg_ob1)
+//                binding.contentIntro.setTextColor(Color.parseColor("#F5EAA9"))
+//                binding.contentIntro.setTextSize(15F)
+//                binding.contentIntro.setTypeface(null, Typeface.BOLD)
+//            }
+//            1 -> {
+////                binding.tvMain.setBackgroundResource(R.drawable.img_bg_ob2)
+//                binding.contentIntro.setTextColor(Color.WHITE)
+//                binding.contentIntro.setTextSize(12F)
+//                binding.contentIntro.setTypeface(null, Typeface.NORMAL)
+//                binding.tvSkip.visibility=View.VISIBLE
+//                binding.tvSkip.isEnabled = true
+//            }
+//            2 -> {
+////                binding.tvMain.setBackgroundResource(R.drawable.img_bg_ob3)
+//                binding.contentIntro.setTextColor(Color.WHITE)
+//                binding.contentIntro.setTextSize(12F)
+//                binding.contentIntro.setTypeface(null, Typeface.NORMAL)
+//                binding.tvSkip.visibility=View.VISIBLE
+//                binding.tvSkip.isEnabled = true
+//            }
+//            3 -> {
+////                binding.tvMain.setBackgroundResource(R.drawable.img_bg_ob4)
+//                binding.contentIntro.setTextColor(Color.WHITE)
+//                binding.contentIntro.setTextSize(12F)
+//                binding.contentIntro.setTypeface(null, Typeface.NORMAL)
+//                binding.tvSkip.visibility=View.VISIBLE
+//                binding.tvSkip.isEnabled = true
+//            }
+//        }
+//
+//        // Cập nhật text của nút "Next"
+//        binding.next.text =
+//            if (position == getLastPosition()) getString(R.string.label_get_started)
+//            else getString(R.string.label_next)
+//
+//        // Cập nhật trạng thái quảng cáo nếu có
+//        updateUIAds(position)
+//        startCountdown()
+//    }
     private fun getLastPosition(): Int {
         return introAdapter.dataList.size - 1;
     }

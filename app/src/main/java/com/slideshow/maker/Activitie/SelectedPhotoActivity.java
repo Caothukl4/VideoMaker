@@ -25,6 +25,7 @@ import com.google.android.gms.ads.AdValue;
 import com.google.android.gms.ads.LoadAdError;
 import com.google.android.gms.ads.ResponseInfo;
 import com.google.android.gms.ads.interstitial.InterstitialAd;
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
 import com.library.ads.code.admanager.AdData;
@@ -41,6 +42,8 @@ import com.slideshow.maker.base.viewmodel.NoneViewModel;
 import com.slideshow.maker.dialog.LoadingDialogAppV2;
 import com.slideshow.maker.dialog.PhotoDiscardDialogV2;
 import com.slideshow.maker.features.photo.ListPhotoActivity;
+import com.slideshow.maker.fragment.VideoMaker_Movie.RatioBottomSheetDialogFragment;
+import com.slideshow.maker.fragment.VideoMaker_Movie.RatioFragment;
 import com.slideshow.maker.helper.ImagePickerHelper;
 import com.slideshow.maker.helper.JvmContextProvider;
 import com.slideshow.maker.helper.JvmImagePickerCallback;
@@ -156,11 +159,22 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
 
         findViewById(R.id.btnNext).setOnClickListener(v -> {
 //            FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.SELECT_IMAGE,Contants.KEY_SELECT_IMAGE_NEXT);
-            show_popUp_before_OnScreen();
+            showRatioFragment();
             //
         });
 
 
+    }
+
+    private void showRatioFragment() {
+        RatioBottomSheetDialogFragment dialog = new RatioBottomSheetDialogFragment();
+        dialog.setOnRatioSelectedListener(ratio -> {
+            Intent intent = getIntent();
+            intent.putExtra("SELECTED_RATIO", ratio);
+            setIntent(intent);
+            show_popUp_before_OnScreen();
+        });
+        dialog.show(getSupportFragmentManager(), "RatioDialog");
     }
 
     private void show_popUp_before_OnScreen() {
@@ -399,16 +413,21 @@ private void handleOnActivityResult(ArrayList<Image> imageList) {
             }
 
         });
-
     }
 
     private void gotoMovieActivity() {
         Intent intent = new Intent(SelectedPhotoActivity.this, MovieActivity.class);
         Bundle bundle = new Bundle();
+
+        // Truyền danh sách ảnh
         bundle.putStringArrayList("PHOTO", prewedding_sendPhotos);
+
+        // Lấy SELECTED_RATIO từ intent hiện tại
+        int selectedRatio = getIntent().getIntExtra("SELECTED_RATIO", 11);
+        bundle.putInt("SELECTED_RATIO", selectedRatio);
+
         intent.putExtras(bundle);
         startActivity(intent);
-        //finish();
     }
 
     private void gotoResultActivity() {
