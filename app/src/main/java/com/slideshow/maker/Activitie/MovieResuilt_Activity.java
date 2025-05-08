@@ -914,6 +914,11 @@ public class MovieResuilt_Activity extends BaseSplitActivity implements View.OnC
         setMusic(this.prewedding_mMusicUri);
     }
 
+    @Override
+    public void onMusicFragmentInteraction() {
+
+    }
+
 
     private void getMusicData(int i) {
         Log.d("PackageName", getPackageName());

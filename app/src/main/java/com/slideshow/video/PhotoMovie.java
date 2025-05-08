@@ -69,6 +69,8 @@ public class PhotoMovie<T> {
         }
     }
 
+
+
     public prewedding_SegmentPicker getSegmentPicker() {
         return prewedding_mSegmentPicker;
     }

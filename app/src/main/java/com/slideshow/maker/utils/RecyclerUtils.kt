@@ -6,7 +6,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 
 object RecyclerUtils {
-
+    @JvmStatic
     fun setLinearLayoutManager(
         context: Context, rlv: RecyclerView, adapter: RecyclerView.Adapter<*>
     ) {

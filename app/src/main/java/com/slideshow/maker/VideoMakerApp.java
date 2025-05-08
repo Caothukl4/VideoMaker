@@ -16,6 +16,7 @@ import com.facebook.FacebookSdk;
 import com.facebook.appevents.AppEventsLogger;
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.analytics.FirebaseAnalytics;
+import com.google.firebase.crashlytics.FirebaseCrashlytics;
 import com.inmobi.sdk.InMobiSdk;
 import com.inmobi.sdk.SdkInitializationListener;
 import com.library.ads.code.admanager_v1_9.analyticsManager.AdEventTracker;
@@ -26,11 +27,13 @@ import com.slideshow.maker.storage.data.StorageLocal;
 import com.facebook.LoggingBehavior;
 import com.slideshow.maker.utils.LanguageUtils;
 import com.tiktok.TikTokBusinessSdk;
+import com.triple.photo.video.maker.BuildConfig;
 import com.triple.photo.video.maker.R;
 
 import org.json.JSONObject;
 
 import java.util.Locale;
+
 
 
 public class  VideoMakerApp extends MultiDexApplication {
@@ -84,6 +87,8 @@ public class  VideoMakerApp extends MultiDexApplication {
         roasManager = new ROASReportingManager(this);
         userSegmentationManager = new UserSegmentationManager(this);
         adEventTracker = new AdEventTracker(firebaseAnalytics);
+        FirebaseAnalytics.getInstance(this).setAnalyticsCollectionEnabled(!BuildConfig.DEBUG);
+        FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(!BuildConfig.DEBUG);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             String processName = getProcessName();
@@ -117,6 +122,7 @@ public class  VideoMakerApp extends MultiDexApplication {
          *         });
          *         appStateMonitor.start();
          */
+
     }
 
 }

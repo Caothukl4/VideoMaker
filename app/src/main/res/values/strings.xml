@@ -180,7 +180,9 @@
     <string name="facebook_error" translatable="false">Sent event facebook error</string>
 
     <string name="create_your_own_story" translatable="false">Your Own Story</string>
-    <string name="studio" translatable="false">Studio</string>
+    <string name="studio" translatable="false">My Studio</string>
+    <string name="template" translatable="false">Template</string>
+
 
 
     <string name="music_edit" translatable="false">Music Edit</string>
@@ -200,6 +202,7 @@
     <string name="fr_image_4" translatable="false">Halloween</string>
     <string name="fr_image_5" translatable="false">Christmas</string>
     <string name="fr_image_6" translatable="false">New year</string>
+    <string name="fr_image_7" translatable="false">Happy Birthday</string>
 
 
     <string name="edit_photo" translatable="false">Done</string>
@@ -286,6 +289,7 @@
     <string name="text_8" translatable="false">Black</string>
     <string name="text_user_enter_name_wSaving" translatable="false">*Please enter video name </string>
     <string name="text_create_for_studio" translatable="false">Create stunning videos in just a few taps</string>
+    <string name="text_create_for_template" translatable="false">You don’t have any projects right now</string>
     <string name="text_explore_video_line1" translatable="false">Ready to make the most of today? </string>
     <string name="text_explore_video_line2" translatable="false">Join us and create unforgettable moments!</string>
     <string name="text_explore_now" translatable="false">Explore now</string>

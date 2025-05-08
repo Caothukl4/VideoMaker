@@ -39,6 +39,7 @@ import com.library.ads.code.admanager.AdShow_InterstitialCallback
 import com.library.ads.code.admanager.NativeAdManager
 import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData.showPreloadedAd
 import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData
+import com.slideshow.maker.Activitie.SelectTemplateActivity
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
 import com.slideshow.maker.VideoMakerApp
 import com.slideshow.maker.ads.natip.NativeVideoCreationView
@@ -431,8 +432,8 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
 
             showLoadingPopUp()
         }
-        binding.btnCreateProject.setOnClickListener {
-            VideoMakerApp.getAdEventTracker().logButtonClick(R.id.btnCreateProject.toString(),Contants.KEY_HOME_CLICK_STUDIO,Contants.HOME)
+        binding.mystudio.setOnClickListener {
+            VideoMakerApp.getAdEventTracker().logButtonClick(R.id.mystudio.toString(),Contants.KEY_HOME_CLICK_STUDIO,Contants.HOME)
 
             openActivity(MyProjectActivity::class.java)
         }
@@ -471,6 +472,10 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
         binding.ivSetting.setOnClickListener {
             openActivity(SettingActivity::class.java)
             VideoMakerApp.getAdEventTracker().logButtonClick(R.id.ivSetting.toString(),Contants.KEY_HOME_CLICK_SETTING,Contants.HOME)
+        }
+        binding.btnTemp.setOnClickListener {
+            VideoMakerApp.getAdEventTracker().logButtonClick(R.id.btnTemp.toString(),Contants.KEY_HOME_CLICK_TEMPLATE,Contants.HOME)
+            openActivity(SelectTemplateActivity::class.java)
         }
 
 //        binding.trimVd.setOnClickListener {

@@ -24,7 +24,7 @@ public class Contants {
     public static final String KEY_HOME_CLICK_COMPRESS = "home_click_compress";
     public static final String KEY_HOME_CLICK_MP3 = "home_click_mp3";
     public static final String KEY_HOME_CLICK_CROP = "home_click_crop";
-
+    public static final String KEY_HOME_CLICK_TEMPLATE = "home_click_template";
     // Media
     public static final String MEDIA = "Media";
     public static final String KEY_MEDIA_CLICK_NEXT = "media_click_next";

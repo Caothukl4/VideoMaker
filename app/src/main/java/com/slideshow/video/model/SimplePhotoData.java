@@ -31,6 +31,10 @@ public class SimplePhotoData extends PhotoData {
         this.prewedding_mContext = context.getApplicationContext();
     }
 
+    public SimplePhotoData(String path) {
+        super();
+    }
+
     public void prepareData(int i, final OnDataLoadListener onDataLoadListener) {
         this.prewedding_mTargetState = i;
         int i2 = this.prewedding_mState;

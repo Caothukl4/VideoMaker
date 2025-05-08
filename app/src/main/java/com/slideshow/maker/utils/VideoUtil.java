@@ -2,6 +2,7 @@ package com.slideshow.maker.utils;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.net.Uri;
 import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
@@ -15,6 +16,7 @@ import com.arthenica.ffmpegkit.ReturnCode;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 
 public class VideoUtil {
     public static void addOverlayImage(Context context, File inputVideo, int resourceId,float width,float height, VideoProcessorListener listener) {

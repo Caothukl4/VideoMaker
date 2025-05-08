@@ -12,6 +12,7 @@ import android.os.Bundle;
 
 import androidx.activity.ComponentActivity;
 import androidx.annotation.NonNull;
+import androidx.fragment.app.FragmentActivity;
 
 import com.slideshow.maker.features.photo.ListPhotoActivity;
 import com.slideshow.maker.imagepickerlib.model.Image;
@@ -63,13 +64,27 @@ public class ImagePickerHelper {
         }
     }
 
-    static public void pick(@NonNull ComponentActivity activity, ImagePickerLauncher launcher) {
+    static public ImagePickerConfig pick(@NonNull ComponentActivity activity, ImagePickerLauncher launcher) {
         ImagePickerConfig config = new ImagePickerConfig();
         config.setFolderMode(false);
         config.setShowCamera(false);
         config.setLimitSize(30);
         launcher.launch(config);
 
+        return config;
+    }
+    static public ImagePickerConfig pickTp(@NonNull ComponentActivity activity, ImagePickerLauncher launcher, int musicDurationInSec) {
+        int imageDisplayTimeInSec = 2000;
+        ImagePickerConfig config = new ImagePickerConfig();
+        config.setFolderMode(false);
+        config.setShowCamera(false);
+        config.setMultipleMode(true);
+        config.setMusicDurationInSeconds(musicDurationInSec);
+        config.setImageDisplayTimeInSeconds(imageDisplayTimeInSec);
+
+
+        launcher.launcher(config);
+        return config;
     }
     static public void picker(@NonNull ComponentActivity activity, ImagePickerLauncher launcher, int remainingCount) {
         ImagePickerConfig config = new ImagePickerConfig();

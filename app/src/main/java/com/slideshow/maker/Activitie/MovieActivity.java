@@ -118,6 +118,7 @@ import com.triple.photo.video.maker.databinding.ActivityMovieBinding;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -996,7 +997,7 @@ public void onCreate(Bundle bundle) {
 
         // Initialize new video recorder
         gLMovieRecorder = new GLMovieRecorder(this);
-        initVideoFile = initVideoFile(nameVideo);
+            initVideoFile = initVideoFile(nameVideo);
 
         // Configure video recorder with width, height, bitrate, and frame rate
         gLMovieRecorder.configOutput(this.prewedding_mGLTextureView.getWidth(), this.prewedding_mGLTextureView.getHeight(),
@@ -1477,30 +1478,90 @@ public void onCreate(Bundle bundle) {
         setMusicFromAssets(prewedding_musicPath);
     }
 
-    private void setMusicFromAssets(String assetPath) {
-        String fileName = assetPath.substring(assetPath.lastIndexOf("/") + 1) + ".m4r";
+//    private void setMusicFromAssets(String assetPath) {
+//        String fileName = assetPath.substring(assetPath.lastIndexOf("/") + 1) + ".m4r";
+//
+//        // Tạo đường dẫn mới trong thư mục Download/StoryMaker
+//        String newFilePath = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
+//                .getAbsolutePath() + "/StoryMaker/" + fileName;
+//
+//        // Gán lại đường dẫn mới cho prewedding_musicPath
+//        prewedding_musicPath = newFilePath;
+//        String packageName = getPackageName();
+//        prewedding_mMusicUri = Uri.parse(assetPath);
+//
+//
+//        if (prewedding_musicPath != null) {
+//            // Gọi createVideo để cập nhật video với nhạc mới
+//            createVideo(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType);
+//        } else {
+//            Log.e("MusicError", "Không thể sao chép file nhạc từ assets");
+//        }
+//    }
+private void setMusicFromAssets(String assetPath) {
+    String fileName = assetPath.substring(assetPath.lastIndexOf("/") + 1) + ".mp3";
+    String newFilePath = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
+            .getAbsolutePath() + "/StoryMaker/" + fileName;
+    prewedding_musicPath = newFilePath;
+    prewedding_mMusicUri = Uri.parse(assetPath);
 
-        // Tạo đường dẫn mới trong thư mục Download/StoryMaker
-        String newFilePath = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
-                .getAbsolutePath() + "/StoryMaker/" + fileName;
+    // Copy file từ raw ra newFilePath
+    try {
+        // Xác định resource ID từ assetPath
+        Uri uri = Uri.parse(assetPath);
+        int resId = getResources().getIdentifier(
+                uri.getLastPathSegment(), "raw", getPackageName()
+        );
 
-        // Gán lại đường dẫn mới cho prewedding_musicPath
-        prewedding_musicPath = newFilePath;
-        String packageName = getPackageName();
-        prewedding_mMusicUri = Uri.parse(assetPath);
+        if (resId == 0) {
+            Log.e("MusicError", "Không tìm thấy resource: " + assetPath);
+            return;
+        }
 
+        InputStream in = getResources().openRawResource(resId);
+        File outFile = new File(newFilePath);
+
+        // Đảm bảo thư mục tồn tại
+        outFile.getParentFile().mkdirs();
+
+        OutputStream out = new FileOutputStream(outFile);
+
+        byte[] buffer = new byte[1024];
+        int read;
+        while ((read = in.read(buffer)) != -1) {
+            out.write(buffer, 0, read);
+        }
+        in.close();
+        out.flush();
+        out.close();
+
+        Log.d("MusicCopy", "Copy thành công ra: " + newFilePath);
 
         if (prewedding_musicPath != null) {
-            // Gọi createVideo để cập nhật video với nhạc mới
             createVideo(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType);
         } else {
-            Log.e("MusicError", "Không thể sao chép file nhạc từ assets");
+            Log.e("MusicError", "Không thể sao chép file nhạc từ raw");
         }
+    } catch (IOException e) {
+        e.printStackTrace();
+        Log.e("MusicError", "Lỗi khi sao chép file nhạc từ raw: " + e.getMessage());
     }
+}
 
     public void onTypeMusic(int i) {
         getMusicData(i);
         setMusic(this.prewedding_mMusicUri);
+    }
+
+    public void onMusicFragmentInteraction() {
+        // Tạm dừng phát video khi người dùng tương tác với Music Fragment
+        if (prewedding_mPhotoMoviePlayer != null && prewedding_mPhotoMoviePlayer.isPlaying()) {
+            onPauseVideo();
+            // Cập nhật trạng thái của nút play/pause
+            if (prewedding_btnPlayPause != null) {
+                prewedding_btnPlayPause.setprewedding_isPlaying(false);
+            }
+        }
     }
 
 

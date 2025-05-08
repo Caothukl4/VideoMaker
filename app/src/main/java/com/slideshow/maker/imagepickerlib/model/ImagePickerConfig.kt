@@ -59,8 +59,23 @@ class ImagePickerConfig(
     var customColor: CustomColor? = null,
     var customMessage: CustomMessage? = null,
     var isMultipleMode: Boolean = true,
-    var customDrawable: CustomDrawable? = null
+    var customDrawable: CustomDrawable? = null,
+    var musicDurationInSeconds: Int = 0,
+    var imageDisplayTimeInSeconds: Int = 2000
 ) : Parcelable {
+
+    // Calculate the number of images needed based on music duration
+    fun getRequiredImageCount(): Int {
+        return if (musicDurationInSeconds > 0 && imageDisplayTimeInSeconds > 0) {
+            // Calculate how many images fit in the music duration
+            val count = musicDurationInSeconds *1000 / imageDisplayTimeInSeconds
+            // Ensure at least 1 image is required
+            maxOf(1, count)
+        } else {
+            // If no music duration specified, use limitSize
+            limitSize
+        }
+    }
 
     fun initDefaultValues(context: Context) {
         val resource = context.resources

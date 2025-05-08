@@ -1,0 +1,21 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Viền trên -->
+    <item
+        android:top="0dp"
+        android:left="0dp"
+        android:right="0dp"
+        android:bottom="0dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#D3D3D3" /> <!-- màu xám nhạt cho viền -->
+            <size android:height="1dp" /> <!-- chiều cao của viền -->
+        </shape>
+    </item>
+
+    <!-- Nền bo góc trắng -->
+    <item android:top="1dp"> <!-- đẩy nền xuống dưới viền 1dp -->
+        <shape android:shape="rectangle">
+            <solid android:color="@android:color/white" />
+            <corners android:topLeftRadius="24dp" android:topRightRadius="24dp" />
+        </shape>
+    </item>
+</layer-list>

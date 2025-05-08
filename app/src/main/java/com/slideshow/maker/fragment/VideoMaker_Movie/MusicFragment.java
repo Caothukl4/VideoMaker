@@ -48,6 +48,7 @@ public class MusicFragment extends Fragment {
         void onMyMusic();
         void onMusicSelected(String name, String path);
         void onTypeMusic(int i);
+        void onMusicFragmentInteraction();
     }
 
     public void prewedding_setMusicFragmentListener(MusicFragmentListener musicFragmentListener) {
@@ -67,6 +68,7 @@ public class MusicFragment extends Fragment {
 
         this.prewedding_btnDefaultMusic.setOnClickListener(new View.OnClickListener(){
             public void onClick(View view){
+                notifyInteraction();
                 Intent intent = new Intent(getActivity(), AddMusicActivity.class);
                 startActivityForResult(intent, 101);
             }
@@ -79,11 +81,15 @@ public class MusicFragment extends Fragment {
                     MusicFragment.this.prewedding_adapter.setRowSelected(-1);
                     MusicFragment.this.prewedding_adapter.notifyDataSetChanged();
                     MusicFragment.this.prewedding_btnMyMusicCheck.setImageResource(R.drawable.vb_ic_music_check_shape);
+                    notifyInteraction();
                     return;
                 }
                 Toast.makeText(MusicFragment.this.getActivity(), MusicFragment.this.getString(R.string.try_again), Toast.LENGTH_SHORT).show();
             }
         });
+        if (this.prewedding_listener != null) {
+            this.prewedding_listener.onMusicFragmentInteraction();
+        }
         return inflate;
     }
     @Override
@@ -197,6 +203,11 @@ public class MusicFragment extends Fragment {
 
         this.prewedding_adapter = musicAdapter;
         this.prewedding_recyclerMusic.setAdapter(musicAdapter);
+    }
+    private void notifyInteraction() {
+        if (this.prewedding_listener != null) {
+            this.prewedding_listener.onMusicFragmentInteraction();
+        }
     }
 
 }

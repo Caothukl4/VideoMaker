@@ -31,7 +31,7 @@ public class PhotoSource implements PhotoData.OnDataLoadListener {
         void onPreparing(PhotoSource photoSource, float f);
     }
 
-    public PhotoSource(List<PhotoData> list) {
+    public PhotoSource(List<SimplePhotoData> list) {
         if (list != null) {
             this.prewedding_mPhotoDataList.addAll(list);
         }

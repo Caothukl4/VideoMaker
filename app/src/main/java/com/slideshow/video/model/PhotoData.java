@@ -27,6 +27,10 @@ public abstract class PhotoData {
         mPhotoInfo = photoInfo;
     }
 
+    public PhotoData() {
+
+    }
+
 
     public Bitmap getBitmap() {
         return mBitmap;
