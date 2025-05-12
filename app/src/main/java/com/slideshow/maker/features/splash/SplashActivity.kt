@@ -192,18 +192,11 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                 }
                 val isIntro: Boolean? =
                     StorageLocal.get(IntroActivity::class.java.simpleName, false)
-//                val isIntro: Boolean? = StorageLocal.get(IntroActivity::class.java.simpleName, false)
                 var nativeads = mutableListOf<String>()
 //                var interAds = mutableListOf<String>()
 //                var rewaAds = mutableListOf<String>()
 //                var bannerAds = mutableListOf<String>()
                 Log.d("isIntro", isIntro.toString())
-//
-//                // Kiểm tra xem đây có phải là lần đầu mở app hay không
-//                val isFirstLaunch = StorageLocal.get("isFirstLaunch", true) ?: true
-//
-//                // Preload quảng cáo dành cho onboarding và language chỉ khi lần đầu mở app
-//                if (isFirstLaunch && isIntro != true) {
                 if (isIntro != true) {
                     if (find_remoteConfig_ad(AdConfig.NATIVELANGUAGE).isOn) {
                         nativeads.add(getString(R.string.key_ads_native_language))
