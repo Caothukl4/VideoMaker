@@ -311,9 +311,9 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
         this.stringArrayList = arrayList;
         // Tạo danh sách ảnh mẫu
         ArrayList<String> samplePhotos = new ArrayList<>();
-        samplePhotos.add(Uri.parse("android.resource://" + getPackageName() + "/" + R.drawable.example1).toString());
-        samplePhotos.add(Uri.parse("android.resource://" + getPackageName() + "/" + R.drawable.example2).toString());
-        samplePhotos.add(Uri.parse("android.resource://" + getPackageName() + "/" + R.drawable.example3).toString());
+        samplePhotos.add(Uri.parse("android.resource://" + getPackageName() + "/" + previewImageRes).toString());
+        samplePhotos.add(Uri.parse("android.resource://" + getPackageName() + "/" + R.drawable.love1ex).toString());
+        samplePhotos.add(Uri.parse("android.resource://" + getPackageName() + "/" + R.drawable.mc3ex).toString());
 
         // Tạo danh sách SimplePhotoData
         ArrayList<SimplePhotoData> arrayList2 = new ArrayList<>(samplePhotos.size());

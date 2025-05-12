@@ -3,6 +3,7 @@ package com.slideshow.maker.features.home.adapter
 import android.app.Dialog
 import android.content.Intent
 import android.media.MediaMetadataRetriever
+import android.util.Log
 import android.view.View
 import android.widget.Button
 import androidx.activity.result.ActivityResultLauncher
@@ -38,6 +39,9 @@ class RecentTemplateAdapter : BaseRecyclerViewAdapter<TemplateModel, ItemRecentP
         // Lấy thời gian video
         val duration: Long = getVideoDuration(item.templatePath)
 
+        // ✅ Đặt log kiểm tra duration
+        Log.d("RecentTemplateAdapter", "Video duration for ${item.templatePath}: $duration ms")
+
         // Hiển thị thời gian video đã chuyển đổi
         binding.duration.text = context.getString(R.string.label_duration, formatDuration(duration))
 
@@ -51,20 +55,24 @@ class RecentTemplateAdapter : BaseRecyclerViewAdapter<TemplateModel, ItemRecentP
 
         // Hiển thị hoặc ẩn nút xóa
         binding.toolTipDeleteBtn.visibility = if (isDeleteMode) View.VISIBLE else View.GONE
-
     }
+
     private fun getVideoDuration(videoPath: String): Long {
         val retriever = MediaMetadataRetriever()
         return try {
-            retriever.setDataSource(videoPath)  // Đặt đường dẫn của video
+            retriever.setDataSource(videoPath)
             val time = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)
-            time?.toLong() ?: 0L  // Trả về thời gian, hoặc 0 nếu không có dữ liệu
+            val duration = time?.toLong() ?: 0L
+            Log.d("RecentTemplateAdapter", "getVideoDuration: path=$videoPath, duration=$duration ms")
+            duration
         } catch (e: Exception) {
-            0L  // Nếu có lỗi, trả về 0
+            Log.e("RecentTemplateAdapter", "getVideoDuration error: ${e.message}")
+            0L
         } finally {
             retriever.release()
         }
     }
+
 
     // Chuyển đổi thời gian từ mili giây sang định dạng phút:giây
     private fun formatDuration(duration: Int): String {

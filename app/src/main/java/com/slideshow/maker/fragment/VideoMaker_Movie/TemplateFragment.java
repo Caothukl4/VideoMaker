@@ -121,49 +121,49 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
                 "Daily Neon",
                 "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.dl1,
                 "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill1,
-                R.drawable.example1));
+                R.drawable.dl1ex));
 
-//        dataSet1.add(new AnimationTemplate(
-//                2,
-//                "Daily Party Lights",
-//                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.dl2,
-//                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill2,
-//                R.drawable.example2));
+        dataSet1.add(new AnimationTemplate(
+                2,
+                "Daily Party Lights",
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.dl2,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill2,
+                R.drawable.dl2ex));
 
         dataSet1.add(new AnimationTemplate(
                 3,
                 "Daily Vibes",
                 "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.dl3,
                 "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill3,
-                R.drawable.example2));
+                R.drawable.dl3ex));
 
         dataSet1.add(new AnimationTemplate(
                 4,
                 "Chill Mode",
                 "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.dl4,
                 "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill4,
-                R.drawable.example2));
-
-//        dataSet1.add(new AnimationTemplate(
-//                5,
-//                "Urban Glow",
-//                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.dl5,
-//                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill5,
-//                R.drawable.example2));
-//
-//        dataSet1.add(new AnimationTemplate(
-//                6,
-//                "Everyday Motion",
-//                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.dl6,
-//                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill6,
-//                R.drawable.example2));
+                R.drawable.dl4ex));
 
         dataSet1.add(new AnimationTemplate(
-                7,
-                "Daily Sparkle",
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.dl8,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill7,
-                R.drawable.example2));
+                5,
+                "Urban Glow",
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.dl5,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill5,
+                R.drawable.dl5ex));
+
+        dataSet1.add(new AnimationTemplate(
+                6,
+                "Everyday Motion",
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.dl6,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill6,
+                R.drawable.dl6ex));
+
+//        dataSet1.add(new AnimationTemplate(
+//                7,
+//                "Daily Sparkle",
+//                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.dl8,
+//                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill7,
+//                R.drawable.example2));
 
 //        dataSet1.add(new AnimationTemplate(
 //                8,
@@ -173,40 +173,40 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
 //                R.drawable.example2));
 
 // dataSet2 - Birthday
-//        dataSet2.add(new AnimationTemplate(
-//                1,
-//                "Birthday Rainbow",
-//                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.hb1,
-//                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.birth1,
-//                R.drawable.example1));
-//
-//        dataSet2.add(new AnimationTemplate(
-//                2,
-//                "Birthday Sunset",
-//                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.hb2,
-//                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.birth2,
-//                R.drawable.example2));
+        dataSet2.add(new AnimationTemplate(
+                1,
+                "Birthday Rainbow",
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.bd1,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.birth1,
+                R.drawable.bd1ex));
+
+        dataSet2.add(new AnimationTemplate(
+                2,
+                "Birthday Sunset",
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.bd2,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.birth2,
+                R.drawable.bd2ex));
 
         dataSet2.add(new AnimationTemplate(
                 3,
                 "Ocean Birthday",
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.hb3,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.bd3,
                 "android.resource://" + requireContext().getPackageName() + "/" + R.raw.birth3,
-                R.drawable.example3));
+                R.drawable.bd3ex));
 
-//        dataSet2.add(new AnimationTemplate(
-//                4,
-//                "Birthday Fireworks",
-//                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.hb4,
-//                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.birth4,
-//                R.drawable.example3));
+        dataSet2.add(new AnimationTemplate(
+                4,
+                "Birthday Fireworks",
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.bd4,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.birth4,
+                R.drawable.bd4ex));
 
         dataSet2.add(new AnimationTemplate(
                 5,
                 "Galaxy Birthday",
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.hb5,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.bd5,
                 "android.resource://" + requireContext().getPackageName() + "/" + R.raw.birth5,
-                R.drawable.example3));
+                R.drawable.bd5ex));
 
 //        dataSet2.add(new AnimationTemplate(
 //                6,
@@ -214,7 +214,7 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
 //                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.hb6,
 //                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.birth6,
 //                R.drawable.example3));
-
+//
 //        dataSet2.add(new AnimationTemplate(
 //                7,
 //                "Aurora Birthday",
@@ -223,40 +223,40 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
 //                R.drawable.example3));
 //
 //// dataSet3 - Love
-//        dataSet3.add(new AnimationTemplate(
-//                1,
-//                "Neon Love",
-//                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.love,
-//                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.love1,
-//                R.drawable.example3));
-
-//        dataSet3.add(new AnimationTemplate(
-//                2,
-//                "Glow of Love",
-//                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.love2,
-//                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.love2,
-//                R.drawable.example3));
+        dataSet3.add(new AnimationTemplate(
+                1,
+                "Neon Love",
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.love1,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.love1,
+                R.drawable.love1ex));
+//
+        dataSet3.add(new AnimationTemplate(
+                2,
+                "Glow of Love",
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.love2,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.love2,
+                R.drawable.love2ex));
 
         dataSet3.add(new AnimationTemplate(
                 3,
                 "Love Trails",
                 "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.love3,
                 "android.resource://" + requireContext().getPackageName() + "/" + R.raw.love3,
-                R.drawable.example3));
+                R.drawable.love3ex));
 
         dataSet3.add(new AnimationTemplate(
                 4,
                 "Heart Beat Love",
                 "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.love4,
                 "android.resource://" + requireContext().getPackageName() + "/" + R.raw.love4,
-                R.drawable.example3));
+                R.drawable.love4ex));
 
         dataSet3.add(new AnimationTemplate(
                 5,
                 "Romantic Lights",
                 "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.love5,
                 "android.resource://" + requireContext().getPackageName() + "/" + R.raw.love5,
-                R.drawable.example3));
+                R.drawable.love5ex));
 
 
 // dataSet4 - Christmas
@@ -265,71 +265,65 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
                 "Santa’s Journey",
                 "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.mc1,
                 "android.resource://" + requireContext().getPackageName() + "/" + R.raw.cere1,
-                R.drawable.example3));
+                R.drawable.mc1ex));
 
         dataSet4.add(new AnimationTemplate(
                 2,
                 "Snowfall Magic",
                 "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.mc2,
                 "android.resource://" + requireContext().getPackageName() + "/" + R.raw.cere2,
-                R.drawable.example3));
+                R.drawable.mc2ex));
 
         dataSet4.add(new AnimationTemplate(
                 3,
                 "Christmas Lights",
                 "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.mc3,
                 "android.resource://" + requireContext().getPackageName() + "/" + R.raw.cere3,
-                R.drawable.example3));
+                R.drawable.mc3ex));
 
-//        dataSet4.add(new AnimationTemplate(
-//                4,
-//                "Jingle Bells",
-//                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.mc5,
-//                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.cere5,
-//                R.drawable.example3));
+        dataSet4.add(new AnimationTemplate(
+                4,
+                "Jingle Bells",
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.mc5,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.cere5,
+                R.drawable.mc4ex));
 
-//        dataSet4.add(new AnimationTemplate(
-//                5,
-//                "Holiday Cheer",
-//                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.mc6,
-//                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.cere6,
-//                R.drawable.example3));
-//
-//        dataSet4.add(new AnimationTemplate(
-//                6,
-//                "Winter Wonderland",
-//                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.mc7,
-//                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.cere7,
-//                R.drawable.example3));
+        dataSet4.add(new AnimationTemplate(
+                5,
+                "Holiday Cheer",
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.mc6,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.cere6,
+                R.drawable.mc5ex));
+
 
 // dataSet5 - New Year
-//        dataSet5.add(new AnimationTemplate(
-//                1,
-//                "New Year Party",
-//                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.ny,
-//                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.new1,
-//                R.drawable.example1));
-//
-//        dataSet5.add(new AnimationTemplate(
-//                2,
-//                "Firework Blast",
-//                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.ny1,
-//                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.new2,
-//                R.drawable.example1));
+        dataSet5.add(new AnimationTemplate(
+                1,
+                "New Year Party",
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.ny1,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.new1,
+                R.drawable.ny1ex));
+
+        dataSet5.add(new AnimationTemplate(
+                2,
+                "Firework Blast",
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.ny2,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.new2,
+                R.drawable.ny1ex));
 
         dataSet5.add(new AnimationTemplate(
                 3,
                 "Countdown Vibes",
                 "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.ny3,
                 "android.resource://" + requireContext().getPackageName() + "/" + R.raw.new3,
-                R.drawable.example1));
+                R.drawable.ny3ex));
 
         dataSet5.add(new AnimationTemplate(
                 4,
                 "Midnight Sparkle",
                 "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.ny4,
                 "android.resource://" + requireContext().getPackageName() + "/" + R.raw.new4,
-                R.drawable.example1));
+                R.drawable.ny4ex));
 
     }
 

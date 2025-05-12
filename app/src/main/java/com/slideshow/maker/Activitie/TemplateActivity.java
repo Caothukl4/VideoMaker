@@ -174,6 +174,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
     private LoadingDialogApp loadingDialogApp;
     TextView prewedding_tittletxt;
     TextView prewedding_btnFinish;
+    String videoDurationStr;
     private File outputFile;
     private int durationmusic = 0;
 
@@ -923,9 +924,9 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
         // Initialize video recording with current implementation
         GLMovieRecorder gLMovieRecorder = new GLMovieRecorder(this);
-        tempOutputFile = new File(getExternalCacheDir(),
-                "temp_" + nameVideo + "_" + System.currentTimeMillis() + ".mp4");
-        Log.d("TemplateActivity", "Initial output file path: " + tempOutputFile.getAbsolutePath());
+//        tempOutputFile = new File(getExternalCacheDir(),
+//                "temp_" + nameVideo + "_" + System.currentTimeMillis() + ".mp4");
+//        Log.d("TemplateActivity", "Initial output file path: " + tempOutputFile.getAbsolutePath());
 
         // Step 3: Final output file path (what users see)
         outputFile = new File(getExternalFilesDir(Environment.DIRECTORY_MOVIES),
@@ -933,7 +934,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
         Log.d("TemplateActivity", "Final output file path: " + outputFile.getAbsolutePath());
 
         // Store output file path for later use
-        initVideoFile = outputFile; // Make sure this is the FINAL file we'll use
+        initVideoFile = initVideoCacheFile(nameVideo); // Make sure this is the FINAL file we'll use
 
         // Configure video recorder
         gLMovieRecorder.configOutput(
@@ -942,7 +943,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                 4000000, // Bitrate
                 30,      // Framerate
                 1,       // Speed
-                tempOutputFile.getAbsolutePath());
+                initVideoFile.getAbsolutePath());
 
         // Create and configure PhotoMovie
         PhotoMovie generatePhotoMovie = PhotoMovieFactory.generatePhotoMovie(
@@ -985,7 +986,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                     }
 
                     // IMPORTANT: Process the temporary output file to create the FINAL output file
-                    processVideoWithFFmpeg(tempOutputFile, outputFile, overlayGifPath, () -> {
+                    processVideoWithFFmpeg(initVideoFile, outputFile, overlayGifPath, () -> {
                         finishRecordVideo(gLMovieRecorder, outputFile, nameVideo, true);
                     });
 
@@ -998,6 +999,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                         finishRecordVideo(gLMovieRecorder, initVideoFile, nameVideo, false);
                     });
                 }
+
             }
 
             public void onRecordProgress(final int progress, final int total) {
@@ -1015,9 +1017,19 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                 });
             }
         });
-
+        deleteVideoCache(initVideoFile);
     }
+    private String formatDuration(float seconds) {
+        int hours = (int) (seconds / 3600);
+        int minutes = (int) ((seconds % 3600) / 60);
+        int secs = (int) (seconds % 60);
+        return String.format("%02d:%02d:%02d", hours, minutes, secs);
+    }
+
+
+
     private void finishRecordVideo(GLMovieRecorder gLMovieRecorder2, File file, String nameVideo, boolean z) {
+        videoDurationStr = formatDuration(durationmusic);
         long currentTimeMillis = System.currentTimeMillis();
         String access$100 = MovieActivity.TAG;
         _MLog.i(access$100, "onRecordFinish:" + (0L));
@@ -1032,19 +1044,26 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                 TemplateActivity.this.nativeCreateSuccess.loadAd();
             }
 
-            thumbnail = TemplateUtil.createThumbnailWithOverlay(TemplateActivity.this, initVideoFile.getAbsolutePath(), framePath);
+            thumbnail = TemplateUtil.createThumbnailWithOverlay(TemplateActivity.this, outputFile.getAbsolutePath(), framePath);
 
             //load ad native refix
             ViewGroup adContainer = findViewById(R.id.bannerAdsExitSaved);
             load_adNative(getString(R.string.pop_up_hooray), AdConfig.POP_UP_HOORAY, adContainer);
-            TemplateModel templateModel = new TemplateModel(nameVideo,System.currentTimeMillis(),prewedding_tvControlTotalTime.getText().toString(),thumbnail,outputFile.getPath());
+            TemplateModel templateModel = new TemplateModel(
+                    nameVideo,
+                    System.currentTimeMillis(),
+                    videoDurationStr,
+                    thumbnail,
+                    outputFile.getPath()
+            );
+
             Log.d("TemplateModel", templateModel.toString());
             Log.d("TemplateModel",nameVideo);
             Log.d("TemplateModel",outputFile.getPath());
-            Log.d("TemplateModel",prewedding_tvControlTotalTime.getText().toString());
+            Log.d("TemplateModel",videoDurationStr);
             Log.d("TemplateModel",thumbnail);
 
-            initToLoad(templateModel);
+//            initToLoad(templateModel);
             Log.d("TemplateActivity", templateModel.toString());  // Log thông tin template model
 
             findViewById(R.id.btn_go_to_home).setOnClickListener(view -> {
@@ -1118,8 +1137,8 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                                             " -stream_loop -1 -i " + overlayPath +
                                             " -i " + prewedding_audioPath +
                                             " -filter_complex " +
-                                            "\"[0:v]scale=270:420[scaled];" +
-                                            " [1:v]scale=270:420[ol];" +
+                                            "\"[0:v]scale=1080x1920[scaled];" +
+                                            " [1:v]scale=1080x1920[ol];" +
                                             " [scaled][ol]overlay=0:0:format=auto,format=yuv420p,setsar=1[outv]\"" +
                                             " -map \"[outv]\" -map 2:a" +
                                             " -c:v mpeg4 -c:a aac -b:a 192k" +
@@ -1325,18 +1344,28 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
         void onComplete();
     }
 
-    private File initVideoFile(String nameVideo) {
-        return new File(getParentFile(this), nameVideo + ".mp4");
+    private File initVideoCacheFile(String nameVideo) {
+        // Tạo tệp trong thư mục cache của ứng dụng
+        return new File(getCacheDir(this), nameVideo + ".mp4");
     }
 
-    public File getParentFile(@NonNull Context context) {
-        final File externalSaveDir = context.getExternalCacheDir();
-        if (externalSaveDir == null) {
-            return context.getCacheDir();
-        } else {
-            return externalSaveDir;
+    public File getCacheDir(@NonNull Context context) {
+        // Trả về thư mục cache của ứng dụng
+        return context.getCacheDir();
+    }
+
+    private void deleteVideoCache(File videoFile) {
+        // Xóa tệp video sau khi xử lý xong
+        if (videoFile.exists()) {
+            boolean deleted = videoFile.delete();
+            if (deleted) {
+                Log.d("VideoCache", "Video file deleted successfully.");
+            } else {
+                Log.e("VideoCache", "Failed to delete video file.");
+            }
         }
     }
+
     private void load_adNative(String AdsId, AdConfig adConfig, ViewGroup adContainerf) {
         // Load quảng cáo
         Config_ad config_ad = FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(adConfig);

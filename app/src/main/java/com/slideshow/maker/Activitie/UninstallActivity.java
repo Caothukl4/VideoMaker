@@ -20,14 +20,16 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.facebook.ads.NativeAd;
 import com.google.android.gms.ads.AdError;
 import com.google.android.gms.ads.AdValue;
 import com.google.android.gms.ads.LoadAdError;
 import com.google.android.gms.ads.ResponseInfo;
+import com.google.android.gms.ads.interstitial.InterstitialAd;
+import com.google.android.gms.ads.nativead.NativeAd;
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
 import com.library.ads.code.admanager.AdData;
+import com.library.ads.code.admanager.AdLoad_InterstitialCallback;
 import com.library.ads.code.admanager.AdLoad_NativeCallback;
 import com.library.ads.code.admanager.AdShow_InterstitialCallback;
 import com.library.ads.code.admanager.NativeAdManager;
@@ -48,15 +50,50 @@ public class UninstallActivity extends AppCompatActivity {
     private String uninstallReason = "";
     private final String currentScreen = "UninstallApp";
     private long adRequestTime = 0;
+    List<String> interAds = new ArrayList<>();
+    List<String> adUnitIdsPre = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_uninstall);
 
-        // Kiểm tra xem quảng cáo có được bật hay không
+        interAds.add(getString(R.string.AM_uninstall_inter));
+        adUnitIdsPre.add(getString(R.string.AM_uninstall_native));
+        preloadNativeAds();
+
+        InterAdManager_preloadLiveData.INSTANCE.preloadAd(
+                this,
+                interAds,
+                new AdLoad_InterstitialCallback() {
+                    @Override
+                    public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
+                        VideoMakerApp.getAdEventTracker().logAdRequested(logAdRequested.getAdUnitId(),"interstitial",logAdRequested.getAdType(),currentScreen);
+                    }
+
+                    @Override
+                    public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+                        VideoMakerApp.getAdEventTracker().logOnPaidEvent(logAdRevenue.getAdUnitId(),"interstitial",logAdRevenue.getRevenue(),logAdRevenue.getCurrency(),logAdRevenue.getAdType(),currentScreen);
+                        VideoMakerApp.getRoasManager().addAdRevenue("interstitial",logAdRevenue.getRevenue());
+                    }
+
+                    @Override
+                    public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
+                        VideoMakerApp.getAdEventTracker().logAdLoaded(logAdLoaded.getAdUnitId(),"interstitial",logAdLoaded.getAdType(),currentScreen);
+
+                        Log.d("MovieActivity", "RewardId:" + s);
+                    }
+
+                    @Override
+                    public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
+                        VideoMakerApp.getAdEventTracker().logAdFailed(logAdLoadFailure.getAdUnitId(),"interstitial",logAdLoadFailure.getAdType(),currentScreen,logAdLoadFailure.getErrorCode(),logAdLoadFailure.getErrorMessage());
+                    }
+                }
+        );
+
+
+
         if (find_remoteConfig_ad(AdConfig.INTER_UNINSTALL).isOn()) {
-            // Tải và hiển thị quảng cáo trước, sau đó mới thiết lập UI
             InterAdManager_preloadLiveData.INSTANCE.showPreloadedAd(this,
                     getString(R.string.AM_uninstall_inter),
                     new AdShow_InterstitialCallback() {
@@ -91,6 +128,55 @@ public class UninstallActivity extends AppCompatActivity {
             setupUI();
             loadNativeAd();
         }
+    }
+
+    private void preloadNativeAds() {
+
+        NativeAdManager_preloadLiveData.INSTANCE.preloadAd(this, adUnitIdsPre, new AdLoad_NativeCallback() {
+            @Override
+            public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
+                VideoMakerApp.getAdEventTracker().logAdRequested(logAdRequested.getAdUnitId(),"native",logAdRequested.getAdType(),currentScreen);
+            }
+
+            @Override
+            public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
+                VideoMakerApp.getRoasManager().addAdImpression("native");
+                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
+                VideoMakerApp.getAdEventTracker().logAdImpression(logAdImpression.getAdUnitId(),"native",logAdImpression.getRevenue(),logAdImpression.getCurrency(),logAdImpression.getAdType(),currentScreen);
+
+            }
+
+            @Override
+            public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+                VideoMakerApp.getRoasManager().addAdRevenue("native",logAdRevenue.getRevenue());
+
+                VideoMakerApp.getAdEventTracker().logOnPaidEvent(logAdRevenue.getAdUnitId(),"native",logAdRevenue.getRevenue(),logAdRevenue.getCurrency(),logAdRevenue.getAdType(),currentScreen);
+
+            }
+
+            @Override
+            public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
+
+                VideoMakerApp.getAdEventTracker().logAdLoaded(logAdLoaded.getAdUnitId(),"native",logAdLoaded.getAdType(),currentScreen);
+
+            }
+
+            @Override
+            public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
+
+                VideoMakerApp.getAdEventTracker().logAdFailed(logAdLoadFailure.getAdUnitId(),"native",logAdLoadFailure.getAdType(),currentScreen,logAdLoadFailure.getErrorCode(),logAdLoadFailure.getErrorMessage());
+
+            }
+
+            @Override
+            public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+                VideoMakerApp.getRoasManager().addAdClick("native");
+                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
+                VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"native",logAdClick.getAdType(),currentScreen);
+            }
+
+
+        });
     }
 
     private Config_ad find_remoteConfig_ad(AdConfig nameConfig) {

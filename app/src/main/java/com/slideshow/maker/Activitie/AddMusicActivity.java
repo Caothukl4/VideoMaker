@@ -60,6 +60,8 @@ public class AddMusicActivity extends AppCompatActivity {
     private final Map<String, Map<String, Integer>> countryMusicData = new HashMap<>();
     private TextView  txtSubTitleTrending, txtSubTitleLove, txtSubTitleBirthday, txtSubTitleNewYear, txtSubTitleChills, txtSubTitleCereMony,txtItemGeneral;
     private CardView btnTrending, btnLove, btnBirthday, btnNewYear, btnChills, btnCereMony;
+    ArrayList<String> adIds = new ArrayList<>();
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -181,18 +183,41 @@ public class AddMusicActivity extends AppCompatActivity {
 
                             }
 
-
-
-
                         }
                 );
             }
+            adIds.add(getString(R.string.AM_category_music_inter));
+            InterAdManager_preloadLiveData.INSTANCE.preloadAd(
+                    this,
+                    adIds,
+                    new AdLoad_InterstitialCallback() {
+                        @Override
+                        public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
+                            VideoMakerApp.getAdEventTracker().logAdRequested(logAdRequested.getAdUnitId(),"interstitial",logAdRequested.getAdType(),currentScreen);
+                        }
+
+                        @Override
+                        public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+                            VideoMakerApp.getAdEventTracker().logOnPaidEvent(logAdRevenue.getAdUnitId(),"interstitial",logAdRevenue.getRevenue(),logAdRevenue.getCurrency(),logAdRevenue.getAdType(),currentScreen);
+                            VideoMakerApp.getRoasManager().addAdRevenue("interstitial",logAdRevenue.getRevenue());
+                        }
+
+                        @Override
+                        public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
+                            VideoMakerApp.getAdEventTracker().logAdLoaded(logAdLoaded.getAdUnitId(),"interstitial",logAdLoaded.getAdType(),currentScreen);
+
+                            Log.d("MovieActivity", "RewardId:" + s);
+                        }
+
+                        @Override
+                        public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
+                            VideoMakerApp.getAdEventTracker().logAdFailed(logAdLoadFailure.getAdUnitId(),"interstitial",logAdLoadFailure.getAdType(),currentScreen,logAdLoadFailure.getErrorCode(),logAdLoadFailure.getErrorMessage());
+                        }
+                    }
+            );
         }
     }
     private void showInterstitialAd(String name) {
-
-        ArrayList<String> adIds = new ArrayList<>();
-        adIds.add(getString(R.string.AM_category_music_inter));
         if(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.CATEGORY_MUSIC_INTER).isOn()) {
             InterAdManager_preloadLiveData.INSTANCE.showPreloadedAd(AddMusicActivity.this, getString(R.string.AM_category_music_inter), new AdShow_InterstitialCallback() {
                 @Override
@@ -285,58 +310,58 @@ public class AddMusicActivity extends AppCompatActivity {
         },true);}
 
 
-        private void loadMusicData() {
-            // Dữ liệu bài hát cho General
-            Map<String, Integer> generalMusic = new HashMap<>();
-            generalMusic.put("trending", 22);
-            generalMusic.put("love", 17);
-            generalMusic.put("birthday", 8);
-            generalMusic.put("newyear", 3);
-            generalMusic.put("chills", 11);
-            generalMusic.put("ceremony", 9);
-            countryMusicData.put("General", generalMusic);
+    private void loadMusicData() {
+        // Dữ liệu bài hát cho General
+        Map<String, Integer> generalMusic = new HashMap<>();
+        generalMusic.put("trending", 22);
+        generalMusic.put("love", 17);
+        generalMusic.put("birthday", 8);
+        generalMusic.put("newyear", 3);
+        generalMusic.put("chills", 11);
+        generalMusic.put("ceremony", 9);
+        countryMusicData.put("General", generalMusic);
 
-            // Dữ liệu bài hát cho India
-            Map<String, Integer> indiaMusic = new HashMap<>();
-            indiaMusic.put("trending", 9);
-            indiaMusic.put("love", 8);
-            indiaMusic.put("birthday", 4);
-            indiaMusic.put("newyear", 2);
-            indiaMusic.put("chills", 5);
-            indiaMusic.put("ceremony", 3);
-            countryMusicData.put("India", indiaMusic);
+        // Dữ liệu bài hát cho India
+        Map<String, Integer> indiaMusic = new HashMap<>();
+        indiaMusic.put("trending", 9);
+        indiaMusic.put("love", 8);
+        indiaMusic.put("birthday", 4);
+        indiaMusic.put("newyear", 2);
+        indiaMusic.put("chills", 5);
+        indiaMusic.put("ceremony", 3);
+        countryMusicData.put("India", indiaMusic);
 
-            // Dữ liệu bài hát cho Pakistan
-            Map<String, Integer> pakistanMusic = new HashMap<>();
-            pakistanMusic.put("trending", 5);
-            pakistanMusic.put("love", 2);
-            pakistanMusic.put("birthday", 1);
-            pakistanMusic.put("newyear", 0);
-            pakistanMusic.put("chills", 1);
-            pakistanMusic.put("ceremony", 4);
-            countryMusicData.put("Pakistan", pakistanMusic);
+        // Dữ liệu bài hát cho Pakistan
+        Map<String, Integer> pakistanMusic = new HashMap<>();
+        pakistanMusic.put("trending", 5);
+        pakistanMusic.put("love", 2);
+        pakistanMusic.put("birthday", 1);
+        pakistanMusic.put("newyear", 0);
+        pakistanMusic.put("chills", 1);
+        pakistanMusic.put("ceremony", 4);
+        countryMusicData.put("Pakistan", pakistanMusic);
 
-            // Dữ liệu bài hát cho United States
-            Map<String, Integer> usaMusic = new HashMap<>();
-            usaMusic.put("trending", 8);
-            usaMusic.put("love", 7);
-            usaMusic.put("birthday", 3);
-            usaMusic.put("newyear", 1);
-            usaMusic.put("chills", 5);
-            usaMusic.put("ceremony", 2);
-            countryMusicData.put("United States", usaMusic);
-        }
+        // Dữ liệu bài hát cho United States
+        Map<String, Integer> usaMusic = new HashMap<>();
+        usaMusic.put("trending", 8);
+        usaMusic.put("love", 7);
+        usaMusic.put("birthday", 3);
+        usaMusic.put("newyear", 1);
+        usaMusic.put("chills", 5);
+        usaMusic.put("ceremony", 2);
+        countryMusicData.put("United States", usaMusic);
+    }
 
-        private void updateMusicCounts(String country) {
-            Map<String, Integer> musicData = countryMusicData.getOrDefault(country, countryMusicData.get("General"));
+    private void updateMusicCounts(String country) {
+        Map<String, Integer> musicData = countryMusicData.getOrDefault(country, countryMusicData.get("General"));
 
-            txtSubTitleTrending.setText(musicData.get("trending") + " Tracks");
-            txtSubTitleLove.setText(musicData.get("love") + " Tracks");
-            txtSubTitleBirthday.setText(musicData.get("birthday") + " Tracks");
-            txtSubTitleNewYear.setText(musicData.get("newyear") + " Tracks");
-            txtSubTitleChills.setText(musicData.get("chills") + " Tracks");
-            txtSubTitleCereMony.setText(musicData.get("ceremony") + " Tracks");
-        }
+        txtSubTitleTrending.setText(musicData.get("trending") + " Tracks");
+        txtSubTitleLove.setText(musicData.get("love") + " Tracks");
+        txtSubTitleBirthday.setText(musicData.get("birthday") + " Tracks");
+        txtSubTitleNewYear.setText(musicData.get("newyear") + " Tracks");
+        txtSubTitleChills.setText(musicData.get("chills") + " Tracks");
+        txtSubTitleCereMony.setText(musicData.get("ceremony") + " Tracks");
+    }
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {

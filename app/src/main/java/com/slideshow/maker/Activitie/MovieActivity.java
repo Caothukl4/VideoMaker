@@ -34,6 +34,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.google.android.gms.ads.ResponseInfo;
+import com.google.android.gms.ads.interstitial.InterstitialAd;
 import com.library.ads.code.admanager.AdData;
 
 import androidx.annotation.NonNull;
@@ -57,6 +58,7 @@ import com.google.android.material.tabs.TabLayout;
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
 import com.library.ads.code.admanager.AdLoad_BannerCallback;
+import com.library.ads.code.admanager.AdLoad_InterstitialCallback;
 import com.library.ads.code.admanager.AdLoad_NativeCallback;
 import com.library.ads.code.admanager.AdLoad_RewardCallback;
 import com.library.ads.code.admanager.AdShow_InterstitialCallback;
@@ -141,6 +143,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     private File initVideoFile;
     private ArrayList<String> stringArrayList;
     List<String> rewaAds = new ArrayList<>();
+    List<String> interAds = new ArrayList<>();
     public static final String TAG = MovieActivity.class.getSimpleName();
     private String currentScreen="MovieScreen";
     private final Runnable alphaRunnable = new Runnable() {
@@ -217,7 +220,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
     private ActivityMovieBinding binding;
 
-//    public void onCreate(Bundle bundle) {
+    //    public void onCreate(Bundle bundle) {
 //        Intent intent = getIntent();
 //        if (intent.getExtras() != null) {
 //            selectedRatio = intent.getExtras().getInt("SELECTED_RATIO", 11); // Mặc định là 11 nếu không có
@@ -248,69 +251,70 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 //                MovieActivity.this.onPauseVideo();
 //            }
 //        });
-public void onCreate(Bundle bundle) {
-    Intent intent = getIntent();
+    public void onCreate(Bundle bundle) {
+        Intent intent = getIntent();
 
-    // Kiểm tra intent và intent.getExtras() không null
-    if (intent != null && intent.getExtras() != null) {
-        selectedRatio = intent.getExtras().getInt("SELECTED_RATIO", 11); // Mặc định là 11 nếu không có
-    } else {
-        selectedRatio = 11; // Mặc định khi intent hoặc extras không có
-    }
-
-    super.onCreate(bundle);
-    VideoMakerApp.getAdEventTracker().logScreenView(currentScreen);
-
-    // Gán layout cho Activity
-    binding = ActivityMovieBinding.inflate(LayoutInflater.from(this));
-    setContentView(binding.getRoot());
-
-    hideNavigationBar();
-    showStatusBar();
-
-    // Thêm ID quảng cáo
-    adUnitIdsPre.add(getString(R.string.AM_Popup_Save_native));
-    adUnitIdsPre.add(getString(R.string.AM_Popup_Not_Save_native));
-    rewaAds.add(getString(R.string.save_video_reward));
-
-    // Tiền tải quảng cáo
-    preloadNativeAds();
-
-    // Tiến trình loading
-    ProgressDialog progressDialog2 = new ProgressDialog(this);
-    this.prewedding_progressDialog = progressDialog2;
-    progressDialog2.setMessage("Loading...");
-    this.prewedding_progressDialog.setCanceledOnTouchOutside(false);
-
-    // Khởi tạo giao diện người dùng
-    initView();
-
-    // Kiểm tra giá trị của selectedRatio và thay đổi tỷ lệ
-    if (selectedRatio == 11) {
-        this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 1.0f, 1.0f);
-    } else if (selectedRatio == 34) {
-        this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 3.0f, 4.0f);
-    } else if (selectedRatio == 169) {
-        this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 16.0f, 9.0f);  // Ví dụ mặc định
-    } else if (selectedRatio == 916) {
-        this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 9.0f, 12.0f);
-    }
-    else if (selectedRatio == 43) {
-        this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 4.0f, 3.0f);
-    }else {
-        this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 1.0f, 1.0f);
-    }
-
-    // Lắng nghe sự kiện play/pause của video
-    this.prewedding_btnPlayPause.prewedding_setPlayPauseListener(new PlayPauseView.PlayPauseListener() {
-        public void play() {
-            MovieActivity.this.onResumeVideo();
+        // Kiểm tra intent và intent.getExtras() không null
+        if (intent != null && intent.getExtras() != null) {
+            selectedRatio = intent.getExtras().getInt("SELECTED_RATIO", 11); // Mặc định là 11 nếu không có
+        } else {
+            selectedRatio = 11; // Mặc định khi intent hoặc extras không có
         }
 
-        public void pause() {
-            MovieActivity.this.onPauseVideo();
+        super.onCreate(bundle);
+        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen);
+
+        // Gán layout cho Activity
+        binding = ActivityMovieBinding.inflate(LayoutInflater.from(this));
+        setContentView(binding.getRoot());
+
+        hideNavigationBar();
+        showStatusBar();
+
+        // Thêm ID quảng cáo
+        adUnitIdsPre.add(getString(R.string.AM_Popup_Save_native));
+        adUnitIdsPre.add(getString(R.string.AM_Popup_Not_Save_native));
+        rewaAds.add(getString(R.string.save_video_reward));
+        rewaAds.add(getString(R.string.AM_ratio_reward));
+
+        // Tiền tải quảng cáo
+        preloadNativeAds();
+
+        // Tiến trình loading
+        ProgressDialog progressDialog2 = new ProgressDialog(this);
+        this.prewedding_progressDialog = progressDialog2;
+        progressDialog2.setMessage("Loading...");
+        this.prewedding_progressDialog.setCanceledOnTouchOutside(false);
+
+        // Khởi tạo giao diện người dùng
+        initView();
+
+        // Kiểm tra giá trị của selectedRatio và thay đổi tỷ lệ
+        if (selectedRatio == 11) {
+            this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 1.0f, 1.0f);
+        } else if (selectedRatio == 34) {
+            this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 3.0f, 4.0f);
+        } else if (selectedRatio == 169) {
+            this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 16.0f, 9.0f);  // Ví dụ mặc định
+        } else if (selectedRatio == 916) {
+            this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 9.0f, 12.0f);
         }
-    });
+        else if (selectedRatio == 43) {
+            this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 4.0f, 3.0f);
+        }else {
+            this.prewedding_ratioFrameLayout.setRatio(VideoMaker_RatioDatumMode.valueOf(1), 1.0f, 1.0f);
+        }
+
+        // Lắng nghe sự kiện play/pause của video
+        this.prewedding_btnPlayPause.prewedding_setPlayPauseListener(new PlayPauseView.PlayPauseListener() {
+            public void play() {
+                MovieActivity.this.onResumeVideo();
+            }
+
+            public void pause() {
+                MovieActivity.this.onPauseVideo();
+            }
+        });
 
 
         if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.VIDEO_EDIT_BANNER).isOn()) {
@@ -396,6 +400,40 @@ public void onCreate(Bundle bundle) {
                     }
                 }
         );
+        interAds.add(getString(R.string.AM_frame_selected_inter));
+        interAds.add(getString(R.string.AM_filter_selected_inter));
+        interAds.add(getString(R.string.AM_transition_selected_inter));
+        interAds.add(getString(R.string.selected_image_inter));
+
+        InterAdManager_preloadLiveData.INSTANCE.preloadAd(
+                this,
+                interAds,
+                new AdLoad_InterstitialCallback() {
+                    @Override
+                    public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
+                        VideoMakerApp.getAdEventTracker().logAdRequested(logAdRequested.getAdUnitId(),"interstitial",logAdRequested.getAdType(),currentScreen);
+                    }
+
+                    @Override
+                    public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+                        VideoMakerApp.getAdEventTracker().logOnPaidEvent(logAdRevenue.getAdUnitId(),"interstitial",logAdRevenue.getRevenue(),logAdRevenue.getCurrency(),logAdRevenue.getAdType(),currentScreen);
+                        VideoMakerApp.getRoasManager().addAdRevenue("interstitial",logAdRevenue.getRevenue());
+                    }
+
+                    @Override
+                    public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
+                        VideoMakerApp.getAdEventTracker().logAdLoaded(logAdLoaded.getAdUnitId(),"interstitial",logAdLoaded.getAdType(),currentScreen);
+
+                        Log.d("MovieActivity", "RewardId:" + s);
+                    }
+
+                    @Override
+                    public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
+                        VideoMakerApp.getAdEventTracker().logAdFailed(logAdLoadFailure.getAdUnitId(),"interstitial",logAdLoadFailure.getAdType(),currentScreen,logAdLoadFailure.getErrorCode(),logAdLoadFailure.getErrorMessage());
+                    }
+                }
+        );
+
 
 
 
@@ -446,8 +484,6 @@ public void onCreate(Bundle bundle) {
         onPhotoPick(stringArrayList);
 
         if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SELECT_IMAGE_INTER).isOn()) {
-            ArrayList<String> interSelect = new ArrayList<String>();
-            interSelect.add(getString(R.string.selected_image_inter));
             //interads2
             InterAdManager_preloadLiveData.INSTANCE.showPreloadedAd(this, getString(R.string.selected_image_inter),
                     new AdShow_InterstitialCallback() {
@@ -997,7 +1033,7 @@ public void onCreate(Bundle bundle) {
 
         // Initialize new video recorder
         gLMovieRecorder = new GLMovieRecorder(this);
-            initVideoFile = initVideoFile(nameVideo);
+        initVideoFile = initVideoFile(nameVideo);
 
         // Configure video recorder with width, height, bitrate, and frame rate
         gLMovieRecorder.configOutput(this.prewedding_mGLTextureView.getWidth(), this.prewedding_mGLTextureView.getHeight(),
@@ -1478,7 +1514,7 @@ public void onCreate(Bundle bundle) {
         setMusicFromAssets(prewedding_musicPath);
     }
 
-//    private void setMusicFromAssets(String assetPath) {
+    //    private void setMusicFromAssets(String assetPath) {
 //        String fileName = assetPath.substring(assetPath.lastIndexOf("/") + 1) + ".m4r";
 //
 //        // Tạo đường dẫn mới trong thư mục Download/StoryMaker
@@ -1498,55 +1534,55 @@ public void onCreate(Bundle bundle) {
 //            Log.e("MusicError", "Không thể sao chép file nhạc từ assets");
 //        }
 //    }
-private void setMusicFromAssets(String assetPath) {
-    String fileName = assetPath.substring(assetPath.lastIndexOf("/") + 1) + ".mp3";
-    String newFilePath = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
-            .getAbsolutePath() + "/StoryMaker/" + fileName;
-    prewedding_musicPath = newFilePath;
-    prewedding_mMusicUri = Uri.parse(assetPath);
+    private void setMusicFromAssets(String assetPath) {
+        String fileName = assetPath.substring(assetPath.lastIndexOf("/") + 1) + ".mp3";
+        String newFilePath = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
+                .getAbsolutePath() + "/StoryMaker/" + fileName;
+        prewedding_musicPath = newFilePath;
+        prewedding_mMusicUri = Uri.parse(assetPath);
 
-    // Copy file từ raw ra newFilePath
-    try {
-        // Xác định resource ID từ assetPath
-        Uri uri = Uri.parse(assetPath);
-        int resId = getResources().getIdentifier(
-                uri.getLastPathSegment(), "raw", getPackageName()
-        );
+        // Copy file từ raw ra newFilePath
+        try {
+            // Xác định resource ID từ assetPath
+            Uri uri = Uri.parse(assetPath);
+            int resId = getResources().getIdentifier(
+                    uri.getLastPathSegment(), "raw", getPackageName()
+            );
 
-        if (resId == 0) {
-            Log.e("MusicError", "Không tìm thấy resource: " + assetPath);
-            return;
+            if (resId == 0) {
+                Log.e("MusicError", "Không tìm thấy resource: " + assetPath);
+                return;
+            }
+
+            InputStream in = getResources().openRawResource(resId);
+            File outFile = new File(newFilePath);
+
+            // Đảm bảo thư mục tồn tại
+            outFile.getParentFile().mkdirs();
+
+            OutputStream out = new FileOutputStream(outFile);
+
+            byte[] buffer = new byte[1024];
+            int read;
+            while ((read = in.read(buffer)) != -1) {
+                out.write(buffer, 0, read);
+            }
+            in.close();
+            out.flush();
+            out.close();
+
+            Log.d("MusicCopy", "Copy thành công ra: " + newFilePath);
+
+            if (prewedding_musicPath != null) {
+                createVideo(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType);
+            } else {
+                Log.e("MusicError", "Không thể sao chép file nhạc từ raw");
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+            Log.e("MusicError", "Lỗi khi sao chép file nhạc từ raw: " + e.getMessage());
         }
-
-        InputStream in = getResources().openRawResource(resId);
-        File outFile = new File(newFilePath);
-
-        // Đảm bảo thư mục tồn tại
-        outFile.getParentFile().mkdirs();
-
-        OutputStream out = new FileOutputStream(outFile);
-
-        byte[] buffer = new byte[1024];
-        int read;
-        while ((read = in.read(buffer)) != -1) {
-            out.write(buffer, 0, read);
-        }
-        in.close();
-        out.flush();
-        out.close();
-
-        Log.d("MusicCopy", "Copy thành công ra: " + newFilePath);
-
-        if (prewedding_musicPath != null) {
-            createVideo(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType);
-        } else {
-            Log.e("MusicError", "Không thể sao chép file nhạc từ raw");
-        }
-    } catch (IOException e) {
-        e.printStackTrace();
-        Log.e("MusicError", "Lỗi khi sao chép file nhạc từ raw: " + e.getMessage());
     }
-}
 
     public void onTypeMusic(int i) {
         getMusicData(i);

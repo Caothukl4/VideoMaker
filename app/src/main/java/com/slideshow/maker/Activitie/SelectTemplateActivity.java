@@ -1,6 +1,8 @@
 package com.slideshow.maker.Activitie;
 
+import android.annotation.SuppressLint;
 import android.content.Intent;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageButton;
@@ -12,12 +14,13 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.slideshow.maker.dialog.PhotoDiscardDialog;
 import com.slideshow.maker.features.home.HomeActivityV2;
 import com.slideshow.maker.fragment.VideoMaker_Movie.TemplateFragment;
 import com.slideshow.maker.fragment.VideoMaker_Movie.MyProjectFragment;
 import com.triple.photo.video.maker.R;
 
-
+import java.util.Objects;
 
 
 public class SelectTemplateActivity extends AppCompatActivity {
@@ -31,9 +34,8 @@ public class SelectTemplateActivity extends AppCompatActivity {
 
 //        findViewById(R.id.btn_back).setOnClickListener(v -> HomeActivityV2);
         findViewById(R.id.btn_back).setOnClickListener(v -> {
-            Intent intent = new Intent(this, HomeActivityV2.class);
-            startActivity(intent);
-            finish(); // Optional: nếu bạn muốn đóng TemplateActivity luôn
+            onBackPressed();
+//            finish(); // Optional: nếu bạn muốn đóng TemplateActivity luôn
         });
 
         buttonDelete = findViewById(R.id.btn_delete);
@@ -73,5 +75,13 @@ public class SelectTemplateActivity extends AppCompatActivity {
         FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
         transaction.replace(R.id.fragment_container, fragment);
         transaction.commit();
+    }
+    @SuppressLint("MissingSuperCall")
+    @Override
+    public void onBackPressed() {
+            PhotoDiscardDialog photoDiscardDialog = new PhotoDiscardDialog(SelectTemplateActivity.this);
+            Objects.requireNonNull(photoDiscardDialog.getWindow()).setBackgroundDrawable(new ColorDrawable(0));
+            photoDiscardDialog.setCancelable(false);
+            photoDiscardDialog.show();
     }
 }

@@ -1,13 +1,17 @@
 package com.slideshow.maker.features.home
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.app.AlertDialog
+import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import android.util.Log
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
 import androidx.work.Data
 import androidx.work.ExistingPeriodicWorkPolicy
@@ -18,6 +22,7 @@ import com.google.android.gms.ads.AdError
 import com.google.android.gms.ads.AdValue
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.ResponseInfo
+import com.google.android.gms.ads.interstitial.InterstitialAd
 import com.google.android.gms.ads.nativead.NativeAd
 import com.google.android.play.core.review.ReviewManagerFactory
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
@@ -34,9 +39,11 @@ import com.library.ads.code.admanager.AdData.LogAdClosed
 import com.library.ads.code.admanager.AdData.LogAdImpression
 import com.library.ads.code.admanager.AdData.LogAdShowFailure
 import com.library.ads.code.admanager.AdData.LogBidderPerformance
+import com.library.ads.code.admanager.AdLoad_InterstitialCallback
 import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.AdShow_InterstitialCallback
 import com.library.ads.code.admanager.NativeAdManager
+import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData
 import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData.showPreloadedAd
 import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData
 import com.slideshow.maker.Activitie.SelectTemplateActivity
@@ -74,6 +81,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
     private var adDisplayStartTime: Long = 0
     private var ratingDialogAppearingTime = 1
     private var locate = ""
+    val NOTIFICATION_PERMISSION_CODE: Int = 1001
     private lateinit var nativeCreateSuccess: NativeVideoCreationView
     private var currentScreen="HomeScreen"
     private val recentProjectImageAdapter: RecentProjectImageAdapter by lazy {
@@ -108,7 +116,8 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
 //    }
 
     private val permission = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) arrayOf(
-        "android.permission.READ_MEDIA_AUDIO"
+        "android.permission.READ_MEDIA_AUDIO",
+//        "android.permission.POST_NOTIFICATIONS"
     ) else arrayOf(
         "android.permission.READ_EXTERNAL_STORAGE", "android.permission.WRITE_EXTERNAL_STORAGE"
     )
@@ -142,7 +151,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                 NativeAdManager_preloadLiveData.showPreloadedAd(
                     this,
                     findViewById(R.id.bannerAds),
-                    adconfig.layoutTemplate,    
+                    adconfig.layoutTemplate,
                     nativeAdProperties,
                     getString(R.string.AM_home_native_1), object: AdLoad_NativeCallback {
 
@@ -168,7 +177,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
 
                             VideoMakerApp.getRoasManager().addAdImpression("native")
                             VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression")
-                           VideoMakerApp.getAdEventTracker().logAdImpression(logImpression.adUnitId,"native",logImpression.revenue,logImpression.currency,logImpression.adType,currentScreen)
+                            VideoMakerApp.getAdEventTracker().logAdImpression(logImpression.adUnitId,"native",logImpression.revenue,logImpression.currency,logImpression.adType,currentScreen)
 
                         }
 
@@ -287,6 +296,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
         }
 
         var nativeads = mutableListOf<String>()
+        var interAds = mutableListOf<String>()
         if (find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
             nativeads.add(getString(R.string.AM_home_native_1))
         }
@@ -296,6 +306,46 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
         if (find_remoteConfig_ad(AdConfig.POP_UP_LOADING).isOn) {
             nativeads.add(getString(R.string.pop_up_loading))
         }
+        if (find_remoteConfig_ad(AdConfig.INTER_CREATE).isOn) {
+            interAds.add(getString(R.string.AM_create_inter))
+        }
+
+        InterAdManager_preloadLiveData.preloadAd(
+            this,
+            interAds,
+            object : AdLoad_InterstitialCallback {
+                override fun onAdFailedToLoad(
+                    id: String,
+                    adError: LoadAdError,
+                    logFalse: AdData.LogAdLoadFailure
+                ) {
+                    VideoMakerApp.getAdEventTracker().logAdFailed(logFalse.adUnitId,"interstitial",logFalse.adType,currentScreen,logFalse.errorCode,logFalse.errorMessage)
+                }
+
+                override fun onAdLoaded(
+                    id: String,
+                    responseInfo: ResponseInfo,
+                    logSuccess: AdData.LogAdLoaded
+                ) {
+                    VideoMakerApp.getAdEventTracker().logAdLoaded(logSuccess.adUnitId,"interstitial",logSuccess.adType,currentScreen)
+                }
+
+                override fun onPaidEvent(
+                    adValue: AdValue,
+                    adUnitId: String,
+                    ad: InterstitialAd,
+                    logPaid: AdData.LogAdRevenue,
+                    logBiddingAuction: AdData.LogBiddingAuction
+                ) {
+                    VideoMakerApp.getRoasManager().addAdRevenue("interstitial",logPaid.revenue)
+                    VideoMakerApp.getAdEventTracker().logOnPaidEvent(logPaid.adUnitId,"interstitial",logPaid.revenue,logPaid.currency,logPaid.adType,currentScreen)
+                }
+
+                override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
+                    VideoMakerApp.getAdEventTracker().logAdRequested(logger.adUnitId,"interstitial",logger.adType,currentScreen)
+                }
+            }
+        )
 
         NativeAdManager_preloadLiveData.preloadAd(
             this,
@@ -350,15 +400,12 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                     VideoMakerApp.getAdEventTracker().logAdRequested(logger.adUnitId,"native",logger.adType,currentScreen)
 
                 }
-
-
             }
-
         )
 
         Log.d("AdsDebug", "Loading ads in HomeActivity")
 
-        // Các logi khởi tạo khác nếu có
+        // Các logic khởi tạo khác nếu có
 //        initData()
     }
 
@@ -402,7 +449,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             // Chuyển sang màn hình khác hoặc thực hiện hành động tiếp theo
         }, 3000)
     }
-//    fun showLoadingPopUpVd(){
+    //    fun showLoadingPopUpVd(){
 //        val loadingDialogApp2 =
 //            LoadingDialogAppV2(this,this::createNewProject)
 //        loadingDialogApp2.show()
@@ -553,6 +600,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                     override fun onAdDismissed(s: String, logAdClosed: LogAdClosed) {
                         // Sau khi quảng cáo tắt, tiến hành xin quyền
                         requestPermissions()
+                        requestPermission()
                     }
 
                     override fun onAdFailedToShow(
@@ -562,6 +610,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                     ) {
                         // Nếu quảng cáo lỗi, vẫn tiếp tục xin quyền
                         requestPermissions()
+                        requestPermission()
                     }
 
                     override fun onAdImpression(
@@ -577,6 +626,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
         } else {
             // Không có quảng cáo, tiếp tục xin quyền luôn
             requestPermissions()
+            requestPermission()
         }
     }
 
@@ -601,6 +651,43 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             }).withErrorListener {
             }.onSameThread().check()
     }
+    fun requestPermission() {
+        Log.d("PermissionCheck", "Checking Android version: ${Build.VERSION.SDK_INT}")
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            Log.d("PermissionCheck", "Requesting notification permission")
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED
+            ) {
+                ActivityCompat.requestPermissions(
+                    this,
+                    arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+                    NOTIFICATION_PERMISSION_CODE
+                )
+            } else {
+                Log.d("PermissionCheck", "Permission already granted")
+            }
+        } else {
+            Log.d("PermissionCheck", "Android version < 13, no need to request permission")
+        }
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == NOTIFICATION_PERMISSION_CODE) {
+            if (grantResults.size > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                // Người dùng đã cấp quyền
+                Log.d("HOME", "Notification permission granted!")
+            } else {
+                // Người dùng từ chối quyền
+                Log.d("HOME", "Notification permission denied!")
+            }
+        }
+    }
+
 
 
 //    private fun createNewProjectVd() {

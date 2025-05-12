@@ -59,8 +59,7 @@ public class FileUtils {
                     inputChannel.close();
                     if (srcFileOrDirectory.exists()) {
                         System.out.println("srcFileOrDirectory" + "Delete" + srcFileOrDirectory.getAbsolutePath());
-                        boolean deleted = srcFileOrDirectory.delete();
-                        System.out.println("File deleted: " + deleted);
+                        srcFileOrDirectory.deleteOnExit();
 
                     }
                     return newFile;
@@ -141,11 +140,6 @@ public class FileUtils {
             // Close streams
             inputStream.close();
             outputStream.close();
-            if (srcFileOrDirectory.exists()) {
-                boolean deleted = srcFileOrDirectory.delete();
-                Log.d("FileUtils", "Original file deleted: " + deleted);
-            }
-
 
 
             // Optional: Delete the original file after copying

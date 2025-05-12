@@ -25,14 +25,17 @@ import com.google.android.gms.ads.AdValue;
 import com.google.android.gms.ads.LoadAdError;
 import com.google.android.gms.ads.ResponseInfo;
 import com.google.android.gms.ads.interstitial.InterstitialAd;
+import com.google.android.gms.ads.rewarded.RewardedAd;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
 import com.library.ads.code.admanager.AdData;
 import com.library.ads.code.admanager.AdLoad_InterstitialCallback;
+import com.library.ads.code.admanager.AdLoad_RewardCallback;
 import com.library.ads.code.admanager.AdShow_InterstitialCallback;
 import com.library.ads.code.admanager.InterAdManager;
 import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData;
+import com.library.ads.code.admanager_v1_9.RewardNormalAdManager_preloadLiveData;
 import com.slideshow.maker.VideoMakerApp;
 import com.slideshow.maker.adaper.PhotoAdapter;
 import com.slideshow.maker.ads.natip.NativeVideoCreationView;
@@ -135,6 +138,9 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
     private ArrayList<String> prewedding_selectedPhotos = new ArrayList<>();
     private final ArrayList<String> prewedding_sendPhotos = new ArrayList<>();
     private Uri prewedding_uriSelected = null;
+    List<String> rewaAds = new ArrayList<>();
+    ArrayList<String> adIds = new ArrayList<>();
+
 
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
@@ -162,7 +168,67 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
             showRatioFragment();
             //
         });
+        rewaAds.add(getString(R.string.AM_ratio_reward));
+        RewardNormalAdManager_preloadLiveData.INSTANCE.preloadAd(
+                this,
+                rewaAds,
+                new AdLoad_RewardCallback() {
+                    @Override
+                    public void onAdFailedToLoad(@NonNull String adId, @NonNull LoadAdError adError, @NonNull AdData.LogAdLoadFailure logAdClosed) {
+                        VideoMakerApp.getAdEventTracker().logAdFailed(logAdClosed.getAdUnitId(),"reward",logAdClosed.getAdType(),currentScreen,logAdClosed.getErrorCode(),logAdClosed.getErrorMessage());
 
+                    }
+
+                    @Override
+                    public void onAdLoaded(@NonNull String adId, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logSuccess) {
+                        VideoMakerApp.getAdEventTracker().logAdLoaded(logSuccess.getAdUnitId(),"reward",logSuccess.getAdType(),currentScreen);
+
+                        Log.d("SplashActivity", "RewardId:" + adId);
+                    }
+
+                    @Override
+                    public void onPaidEvent(@NonNull AdValue adValue, @NonNull String adUnitId, @NonNull RewardedAd ad, @NonNull AdData.LogAdRevenue logPaid, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+                        VideoMakerApp.getAdEventTracker().logOnPaidEvent(logPaid.getAdUnitId(),"reward",logPaid.getRevenue(),logPaid.getCurrency(),logPaid.getAdType(),currentScreen);
+                        VideoMakerApp.getRoasManager().addAdRevenue("reward",logPaid.getRevenue());
+
+                    }
+
+                    @Override
+                    public void onRequest(@NonNull String adUnitId, @NonNull AdData.LogAdRequested logger) {
+                        VideoMakerApp.getAdEventTracker().logAdRequested(logger.getAdUnitId(),"reward",logger.getAdType(),currentScreen);
+
+                    }
+                }
+        );
+        adIds.add(getString(R.string.edit_image_inter));
+        InterAdManager_preloadLiveData.INSTANCE.preloadAd(
+                this,
+                adIds,
+                new AdLoad_InterstitialCallback() {
+                    @Override
+                    public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
+                        VideoMakerApp.getAdEventTracker().logAdRequested(logAdRequested.getAdUnitId(),"interstitial",logAdRequested.getAdType(),currentScreen);
+                    }
+
+                    @Override
+                    public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+                        VideoMakerApp.getAdEventTracker().logOnPaidEvent(logAdRevenue.getAdUnitId(),"interstitial",logAdRevenue.getRevenue(),logAdRevenue.getCurrency(),logAdRevenue.getAdType(),currentScreen);
+                        VideoMakerApp.getRoasManager().addAdRevenue("interstitial",logAdRevenue.getRevenue());
+                    }
+
+                    @Override
+                    public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
+                        VideoMakerApp.getAdEventTracker().logAdLoaded(logAdLoaded.getAdUnitId(),"interstitial",logAdLoaded.getAdType(),currentScreen);
+
+                        Log.d("MovieActivity", "RewardId:" + s);
+                    }
+
+                    @Override
+                    public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
+                        VideoMakerApp.getAdEventTracker().logAdFailed(logAdLoadFailure.getAdUnitId(),"interstitial",logAdLoadFailure.getAdType(),currentScreen,logAdLoadFailure.getErrorCode(),logAdLoadFailure.getErrorMessage());
+                    }
+                }
+        );
 
     }
 
@@ -288,49 +354,49 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
         }
     }
 
-private void handleOnActivityResult(ArrayList<Image> imageList) {
-    this.prewedding_selectedPhotos.clear();
-    ArrayList<String> arrayList = new ArrayList<>(ImagePickerHelper.asListOfString(this, imageList));
-    this.prewedding_selectedPhotos = arrayList;
+    private void handleOnActivityResult(ArrayList<Image> imageList) {
+        this.prewedding_selectedPhotos.clear();
+        ArrayList<String> arrayList = new ArrayList<>(ImagePickerHelper.asListOfString(this, imageList));
+        this.prewedding_selectedPhotos = arrayList;
 
-    if (arrayList != null && !arrayList.isEmpty()) {
-        int currentCount = this.prewedding_listPhoto.size();
-        int remainingSpace = 30 - currentCount;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            int currentCount = this.prewedding_listPhoto.size();
+            int remainingSpace = 30 - currentCount;
 
-        // Nếu người dùng chọn nhiều ảnh hơn số lượng còn lại được phép
-        if (arrayList.size() > remainingSpace && remainingSpace > 0) {
-            Toast.makeText(this, getString(R.string.only_selected_first_n_images, remainingSpace), Toast.LENGTH_SHORT).show();
-            // Chỉ lấy số lượng ảnh được phép
-            List<String> limitedList = arrayList.subList(0, Math.min(arrayList.size(), remainingSpace));
-            arrayList = new ArrayList<>(limitedList);
-            this.prewedding_selectedPhotos = arrayList;
+            // Nếu người dùng chọn nhiều ảnh hơn số lượng còn lại được phép
+            if (arrayList.size() > remainingSpace && remainingSpace > 0) {
+                Toast.makeText(this, getString(R.string.only_selected_first_n_images, remainingSpace), Toast.LENGTH_SHORT).show();
+                // Chỉ lấy số lượng ảnh được phép
+                List<String> limitedList = arrayList.subList(0, Math.min(arrayList.size(), remainingSpace));
+                arrayList = new ArrayList<>(limitedList);
+                this.prewedding_selectedPhotos = arrayList;
+            }
+
+            this.prewedding_llHolderRecyclerView.setVisibility(View.VISIBLE);
+            this.prewedding_btnAddMore.setVisibility(View.VISIBLE);
+            this.prewedding_btnEditPhoto.setVisibility(View.VISIBLE);
+
+            for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                this.prewedding_listPhoto.add(new VideoMaker_Photo((long) (currentCount + i3), arrayList.get(i3)));
+            }
+
+            // Nếu đã đạt đủ 30 ảnh, vô hiệu hóa nút thêm
+            if (this.prewedding_listPhoto.size() >= 30) {
+                this.prewedding_btnAddMore.setEnabled(false);
+                Toast.makeText(this, getString(R.string.max_photos_limit_reached), Toast.LENGTH_SHORT).show();
+            }
+
+            if (currentCount == 0 && !this.prewedding_listPhoto.isEmpty()) {
+                this.prewedding_photo1 = this.prewedding_listPhoto.get(0);
+                this.prewedding_uriSelected = Uri.fromFile(new File(this.prewedding_photo1.paths));
+                RequestOptions requestOptions = new RequestOptions();
+                ((RequestOptions) ((RequestOptions) requestOptions.centerCrop()).placeholder((int) R.drawable.vb_picker_ic_photo_black_48dp)).error((int) R.drawable.vb_picker_ic_broken_image_black_48dp);
+                Glide.with((FragmentActivity) this).load(this.prewedding_uriSelected).apply((BaseRequestOptions<?>) requestOptions).thumbnail(0.1f).into(this.prewedding_imgPhoto);
+            }
+
+            this.prewedding_photoAdapter.notifyDataSetChanged();
         }
-
-        this.prewedding_llHolderRecyclerView.setVisibility(View.VISIBLE);
-        this.prewedding_btnAddMore.setVisibility(View.VISIBLE);
-        this.prewedding_btnEditPhoto.setVisibility(View.VISIBLE);
-
-        for (int i3 = 0; i3 < arrayList.size(); i3++) {
-            this.prewedding_listPhoto.add(new VideoMaker_Photo((long) (currentCount + i3), arrayList.get(i3)));
-        }
-
-        // Nếu đã đạt đủ 30 ảnh, vô hiệu hóa nút thêm
-        if (this.prewedding_listPhoto.size() >= 30) {
-            this.prewedding_btnAddMore.setEnabled(false);
-            Toast.makeText(this, getString(R.string.max_photos_limit_reached), Toast.LENGTH_SHORT).show();
-        }
-
-        if (currentCount == 0 && !this.prewedding_listPhoto.isEmpty()) {
-            this.prewedding_photo1 = this.prewedding_listPhoto.get(0);
-            this.prewedding_uriSelected = Uri.fromFile(new File(this.prewedding_photo1.paths));
-            RequestOptions requestOptions = new RequestOptions();
-            ((RequestOptions) ((RequestOptions) requestOptions.centerCrop()).placeholder((int) R.drawable.vb_picker_ic_photo_black_48dp)).error((int) R.drawable.vb_picker_ic_broken_image_black_48dp);
-            Glide.with((FragmentActivity) this).load(this.prewedding_uriSelected).apply((BaseRequestOptions<?>) requestOptions).thumbnail(0.1f).into(this.prewedding_imgPhoto);
-        }
-
-        this.prewedding_photoAdapter.notifyDataSetChanged();
     }
-}
 
     private void initDataPhotos() {
         this.prewedding_selectedPhotos.clear();
@@ -497,8 +563,7 @@ private void handleOnActivityResult(ArrayList<Image> imageList) {
             ;
             clickEdit = 1;
 
-            ArrayList<String> adIds = new ArrayList<>();
-            adIds.add(getString(R.string.edit_image_inter));
+
 
             //interads1
             if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.EDIT_IMAGE_INTER).isOn()) {

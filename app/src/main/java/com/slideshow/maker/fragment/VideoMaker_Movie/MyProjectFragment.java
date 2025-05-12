@@ -145,4 +145,3 @@ public class MyProjectFragment extends Fragment {
         startActivity(intent);
     }
 }
-
