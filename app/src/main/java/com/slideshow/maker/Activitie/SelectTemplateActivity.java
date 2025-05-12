@@ -31,11 +31,9 @@ public class SelectTemplateActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_select_template);
-
-//        findViewById(R.id.btn_back).setOnClickListener(v -> HomeActivityV2);
+        
         findViewById(R.id.btn_back).setOnClickListener(v -> {
             onBackPressed();
-//            finish(); // Optional: nếu bạn muốn đóng TemplateActivity luôn
         });
 
         buttonDelete = findViewById(R.id.btn_delete);
@@ -44,7 +42,6 @@ public class SelectTemplateActivity extends AppCompatActivity {
         if (savedInstanceState == null) {
             loadFragment(new TemplateFragment());
         }
-
         setupBottomNavigation();
     }
 
