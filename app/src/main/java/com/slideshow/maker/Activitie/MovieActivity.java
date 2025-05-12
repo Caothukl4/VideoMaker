@@ -17,6 +17,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
+import android.os.PersistableBundle;
 import android.os.SystemClock;
 import android.text.TextUtils;
 import android.util.Log;
@@ -1100,13 +1101,10 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 });
             }
         });
-
     }
+
     @SuppressLint("CheckResult")
     private void initToLoad(VideoModel video) {
-        LoadingDialogApp loadingDialogApp = new LoadingDialogApp();
-        loadingDialogApp.show(getSupportFragmentManager(), LoadingDialogApp.class.getName());
-
         try {
             Thread.sleep(300);
         } catch (InterruptedException e) {
@@ -1121,20 +1119,20 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                         System.out.println("Download video successfully");
                         runOnUiThread(() -> {
                             Toast.makeText(getApplicationContext(), "Download video successfully", Toast.LENGTH_SHORT).show();
-                            loadingDialogApp.dismissAllowingStateLoss();
+//                            loadingDialogApp.dismissAllowingStateLoss();
                         });
                     }, error -> {
                         System.err.println("Download video error: " + error.getMessage());
                         runOnUiThread(() -> {
                             Toast.makeText(getApplicationContext(), "Download video error", Toast.LENGTH_SHORT).show();
-                            loadingDialogApp.dismissAllowingStateLoss();
+//                            loadingDialogApp.dismissAllowingStateLoss();
                         });
                     });
         } else {
             System.err.println("File is null, unable to proceed.");
             runOnUiThread(() -> {
                 Toast.makeText(getApplicationContext(), "File is null", Toast.LENGTH_SHORT).show();
-                loadingDialogApp.dismissAllowingStateLoss();
+//                loadingDialogApp.dismissAllowingStateLoss();
             });
         }
     }
