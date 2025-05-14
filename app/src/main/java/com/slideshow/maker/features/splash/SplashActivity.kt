@@ -14,6 +14,7 @@ import android.util.Log
 import android.widget.Toast
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import com.bumptech.glide.Glide
 import com.facebook.appevents.AppEventsLogger
 import com.google.android.gms.ads.AdValue
 import com.google.android.gms.ads.AdView
@@ -375,6 +376,17 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
 //                            VideoMakerApp.getAdEventTracker().logAdRequested(logger.adUnitId,"interstitial",logger.adType,currentScreen)
 //                                }
 //                    })
+                val introImageResIds = listOf(
+                    R.drawable.cici,
+                    R.drawable.onb2,
+                    R.drawable.onb3,
+                    R.drawable.onb4
+                )
+                for (resId in introImageResIds) {
+                    Glide.with(this)
+                        .load(resId)
+                        .preload()
+                }
                 NativeAdManager_preloadLiveData.preloadAd(
                     this,
                     nativeads,

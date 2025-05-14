@@ -4,17 +4,9 @@ import android.content.Intent
 import android.net.ConnectivityManager
 import android.net.Uri
 import android.os.Bundle
-import android.util.Log
-import android.view.View
-import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
-import com.slideshow.maker.ads.AdsAppListener
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.base.viewmodel.NoneViewModel
-import com.slideshow.maker.features.home.HomeActivityV2
 import com.slideshow.maker.features.language.LanguageActivity
-import com.slideshow.maker.remote.FbRemoteConfig
-import com.slideshow.maker.storage.data.StorageLocal
-import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ActivitySettingBinding
 
 class SettingActivity : BaseActivity<ActivitySettingBinding, NoneViewModel>() {
@@ -98,8 +90,20 @@ class SettingActivity : BaseActivity<ActivitySettingBinding, NoneViewModel>() {
             finish()
         }
     }
-
     private fun openUrl(url: String) {
+        var webpage = Uri.parse(url)
+
+        if (!url.startsWith("http://") && !url.startsWith("https://")) {
+            webpage = Uri.parse("http://$url")
+        }
+
+        val intent = Intent(Intent.ACTION_VIEW, webpage)
+        if (intent.resolveActivity(packageManager) != null) {
+            startActivity(intent)
+        }
+    }
+    private fun openUrl2(url: String) {
+
         val uri = Uri.parse(url)
         val intent = Intent(Intent.ACTION_VIEW, uri)
         startActivity(intent)
