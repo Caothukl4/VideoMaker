@@ -5,14 +5,25 @@ import android.content.Intent;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 
+import com.google.android.gms.ads.AdValue;
+import com.google.android.gms.ads.AdView;
+import com.google.android.gms.ads.LoadAdError;
+import com.google.android.gms.ads.ResponseInfo;
+import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
+import com.library.ads.code.admanager.AdData;
+import com.library.ads.code.admanager.AdLoad_BannerCallback;
+import com.library.ads.code.admanager.BannerAdManager;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.slideshow.maker.dialog.PhotoDiscardDialog;
 import com.slideshow.maker.features.home.HomeActivityV2;
@@ -26,7 +37,7 @@ import java.util.Objects;
 public class SelectTemplateActivity extends AppCompatActivity {
 
     ImageView buttonDelete;
-
+    FrameLayout frameLayoutAds;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -37,14 +48,52 @@ public class SelectTemplateActivity extends AppCompatActivity {
         });
 
         buttonDelete = findViewById(R.id.btn_delete);
+        frameLayoutAds=findViewById(R.id.bannerAds);
         buttonDelete.setVisibility(View.GONE);
 
         if (savedInstanceState == null) {
             loadFragment(new TemplateFragment());
         }
         setupBottomNavigation();
-    }
+        run_Banner(frameLayoutAds);
+        }
+    private void run_Banner(FrameLayout ads) {
+        if(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.BANNER_TEMPLATE).isOn()) {
+            BannerAdManager a=new BannerAdManager();
+            a.loadCollapsibleBanner(this, ads, this, getString(R.string.am_template_view_banner), new AdLoad_BannerCallback() {
+                @Override
+                public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
 
+                }
+
+                @Override
+                public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
+
+                }
+
+                @Override
+                public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull AdView adView, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+
+                }
+
+                @Override
+                public void onImpression(@NonNull String s, @NonNull AdView adView, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
+
+                }
+
+                @Override
+                public void onClick(@NonNull String s, @NonNull AdView adView, @NonNull AdData.LogAdClick logAdClick) {
+
+                }
+
+                @Override
+                public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
+
+                }
+            });
+
+        }
+    }
     private void setupBottomNavigation() {
         BottomNavigationView bottomNavigationView = findViewById(R.id.bottom_navigation);
 

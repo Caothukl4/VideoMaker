@@ -54,7 +54,13 @@ enum class AdConfig(val configName: String) {
     INTER_UNINSTALL("uninstall_inter"),
     NATIVE_UNINSTALL("uninstall_native"),
     INTER_CREATE("create_inter"),
-    RATIO_SELECTED_REWARD("ratio_selected_reward");
+    RATIO_SELECTED_REWARD("ratio_selected_reward"),
+
+    BANNER_TEMPLATE_MYPROJECT("template_my_project_banner"),
+    BANNER_DETAIL("detail_template_banner"),
+    INTER_DETAIL("detail_template_inter"),
+    TEMPLATE_VIEW("template_view_banner"),
+    BANNER_TEMPLATE("template_banner");
 
 
     // Constructor to get the configName
