@@ -67,37 +67,32 @@ public class PhotoDiscardDialog extends Dialog {
 
 
 //        analyticsHelper.logAdRequested("ca-app-pub-9407055650066012/5272488493", "native");
-            NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getContext(), adContainer,
+            NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(activity, adContainer,
                     config_ad.getLayoutTemplate(), config, "ca-app-pub-9407055650066012/5272488493", new AdLoad_NativeCallback() {
                 @Override
                 public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-                    VideoMakerApp.getAdEventTracker().logAdRequested(logAdRequested.getAdUnitId(),"native",logAdRequested.getAdType(),currentScreen);
 
                 }
 
                 @Override
                 public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
                     VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
-                    VideoMakerApp.getAdEventTracker().logAdImpression(logAdImpression.getAdUnitId(),"native", logAdImpression.getRevenue(), logAdImpression.getCurrency(),logAdImpression.getAdType(),currentScreen);
                     VideoMakerApp.getRoasManager().addAdImpression("native");
                 }
 
                 @Override
                 public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                    VideoMakerApp.getAdEventTracker().logOnPaidEvent(logAdRevenue.getAdUnitId(),"native",logAdRevenue.getRevenue(),logAdRevenue.getCurrency(),logAdRevenue.getAdType(),currentScreen);
                     VideoMakerApp.getRoasManager().addAdRevenue("native",logAdRevenue.getRevenue());
 
                 }
 
                 @Override
                 public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-                    VideoMakerApp.getAdEventTracker().logAdLoaded(logAdLoaded.getAdUnitId(),"native",logAdLoaded.getAdType(),currentScreen);
 
                 }
 
                 @Override
                 public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-                    VideoMakerApp.getAdEventTracker().logAdFailed(logAdLoadFailure.getAdUnitId(),"native",logAdLoadFailure.getAdType(),currentScreen, logAdLoadFailure.getErrorCode(), logAdLoadFailure.getErrorMessage());
 
                 }
 
@@ -105,7 +100,6 @@ public class PhotoDiscardDialog extends Dialog {
                 public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
                     VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
                     VideoMakerApp.getRoasManager().addAdClick("native");
-                    VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"native",logAdClick.getAdType(),currentScreen);
 
                 }
 

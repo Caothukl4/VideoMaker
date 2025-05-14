@@ -54,7 +54,6 @@ class DetailSampleVideoActivity :
     private var adDisplayStartTime: Long = 0
     private var currentScreen="SampleVideoScreen"
     override fun initData() {
-        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen)
         val videoName = intent.getStringExtra("VIDEO_NAME")?.toString() ?: ""
         binding.title.text = videoName
         val config_ad = find_remoteConfig_ad(AdConfig.SAMPLE_VIDEO_NATIVE)
@@ -73,7 +72,7 @@ class DetailSampleVideoActivity :
         }
         if (find_remoteConfig_ad(AdConfig.SAMPLE_VIDEO_NATIVE).isOn) {
             NativeAdManager_preloadLiveData.showPreloadedAd(
-                applicationContext,
+                this,
                 binding.bannerAds,
                 config_ad.getLayoutTemplate(),
                 config,
@@ -83,7 +82,6 @@ class DetailSampleVideoActivity :
                         VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
                         VideoMakerApp.getRoasManager().addAdClick("native")
 
-                        VideoMakerApp.getAdEventTracker().logAdClick(logImpression.adUnitId,"native",logImpression.adType,currentScreen)
                     }
 
                     override fun onAdFailedToLoad(
@@ -92,7 +90,6 @@ class DetailSampleVideoActivity :
                         logAdLoadFailure: AdData.LogAdLoadFailure
 
                     ) {
-                        VideoMakerApp.getAdEventTracker().logAdFailed(logAdLoadFailure.adUnitId,"native",logAdLoadFailure.adType,currentScreen,logAdLoadFailure.errorCode,logAdLoadFailure.errorMessage)
                     }
 
                     override fun onAdImpression(
@@ -101,7 +98,6 @@ class DetailSampleVideoActivity :
                     ) {
                         VideoMakerApp.getRoasManager().addAdImpression("native")
                         VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression")
-                        VideoMakerApp.getAdEventTracker().logAdImpression(logImpression.adUnitId,"native",logImpression.revenue,logImpression.currency,logImpression.adType,currentScreen)
 
                     }
 
@@ -110,7 +106,6 @@ class DetailSampleVideoActivity :
                         responseInfo: ResponseInfo,
                         logSuccess: AdData.LogAdLoaded
                     ) {
-                        VideoMakerApp.getAdEventTracker().logAdLoaded(logSuccess.adUnitId,"native",logSuccess.adType,currentScreen)
                     }
 
                     override fun onPaidEvent(
@@ -122,11 +117,9 @@ class DetailSampleVideoActivity :
                     ) {
                         VideoMakerApp.getRoasManager().addAdRevenue("native",logPaid.revenue)
 
-                        VideoMakerApp.getAdEventTracker().logOnPaidEvent(logPaid.adUnitId,"native",logPaid.revenue,logPaid.currency,logPaid.adType,currentScreen)
                     }
 
                     override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
-                        VideoMakerApp.getAdEventTracker().logAdRequested(logger.adUnitId,"native",logger.adType,currentScreen)
                     }
                 }
             )

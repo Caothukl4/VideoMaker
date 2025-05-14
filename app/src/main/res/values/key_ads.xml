@@ -62,6 +62,19 @@
 
     <string name="key_ads_native_onboard_4_1" translatable="false">ca-app-pub-9407055650066012/7647370394</string>//done
 
+<!--    ///// new-->
+    <string name="key_ads_banner_language" translatable="false">ca-app-pub-9407055650066012/6006473285</string>//done
+
+    <string name="key_ads_banner_language_dup" translatable="false">ca-app-pub-9407055650066012/3193683080</string>//done
+
+    <string name="key_ads_banner_onboard_1" translatable="false">ca-app-pub-9407055650066012/6623444596</string>//done
+
+    <string name="key_ads_banner_onboard_2" translatable="false">ca-app-pub-9407055650066012/4693391611</string>//done
+
+    <string name="key_ads_banner_onboard_3" translatable="false">ca-app-pub-9407055650066012/2356896520</string>//done
+
+    <string name="key_ads_banner_onboard_4" translatable="false">ca-app-pub-9407055650066012/6000643973</string>//done
+
 
     <string name="key_native_onboard_full_src_1" translatable="false">ca-app-pub-9407055650066012/4977999121</string>//done
 

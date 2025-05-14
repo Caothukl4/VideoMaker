@@ -86,7 +86,6 @@ public class  VideoMakerApp extends MultiDexApplication {
         FirebaseAnalytics firebaseAnalytics = FirebaseAnalytics.getInstance(this);
         roasManager = new ROASReportingManager(this);
         userSegmentationManager = new UserSegmentationManager(this);
-        adEventTracker = new AdEventTracker(firebaseAnalytics);
         FirebaseAnalytics.getInstance(this).setAnalyticsCollectionEnabled(!BuildConfig.DEBUG);
         FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(!BuildConfig.DEBUG);
 

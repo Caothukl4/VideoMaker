@@ -30,7 +30,6 @@ class VideoProcessingFragment : Fragment() {
     ): View {
 
         val binding = FragmentVideoProcessingBinding.inflate(inflater, container, false)
-        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen)
         if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.SAVING_PROCESS_NATIVE).isOn) {
             val adconfig: Config_ad =
                 FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.SAVING_PROCESS_NATIVE)
@@ -47,7 +46,7 @@ class VideoProcessingFragment : Fragment() {
 
 
             NativeAdManager_preloadLiveData.showPreloadedAd(
-                requireContext(),
+                requireActivity(),
                 binding.bannerAdsProcess,
                 adconfig.layoutTemplate,
                 nativeAdProperties,
@@ -55,9 +54,6 @@ class VideoProcessingFragment : Fragment() {
                     override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
                         VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
                         VideoMakerApp.getRoasManager().addAdClick("native")
-
-                        VideoMakerApp.getAdEventTracker().logAdClick(logImpression.adUnitId,"native",logImpression.adType,currentScreen)
-
                     }
 
                     override fun onAdFailedToLoad(
@@ -65,7 +61,6 @@ class VideoProcessingFragment : Fragment() {
                         adError: LoadAdError,
                         logAdLoadFailure: AdData.LogAdLoadFailure
                     ) {
-                        VideoMakerApp.getAdEventTracker().logAdFailed(logAdLoadFailure.adUnitId,"native",logAdLoadFailure.adType,currentScreen,logAdLoadFailure.errorCode,logAdLoadFailure.errorMessage)
 
                     }
 
@@ -75,7 +70,6 @@ class VideoProcessingFragment : Fragment() {
                     ) {
                         VideoMakerApp.getRoasManager().addAdImpression("native")
                         VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression")
-                        VideoMakerApp.getAdEventTracker().logAdImpression(logImpression.adUnitId,"native",logImpression.revenue,logImpression.currency,logImpression.adType,currentScreen)
                     }
 
                     override fun onAdLoaded(
@@ -83,7 +77,6 @@ class VideoProcessingFragment : Fragment() {
                         responseInfo: ResponseInfo,
                         logSuccess: AdData.LogAdLoaded
                     ) {
-                        VideoMakerApp.getAdEventTracker().logAdLoaded(logSuccess.adUnitId,"native",logSuccess.adType,currentScreen)
                     }
 
                     override fun onPaidEvent(
@@ -96,11 +89,9 @@ class VideoProcessingFragment : Fragment() {
                         VideoMakerApp.getRoasManager()
                             .addAdRevenue("native", logPaid.revenue)
 
-                        VideoMakerApp.getAdEventTracker().logOnPaidEvent(logPaid.adUnitId,"native",logPaid.revenue,logPaid.currency,logPaid.adType,currentScreen)
                     }
 
                     override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
-                        VideoMakerApp.getAdEventTracker().logAdRequested(logger.adUnitId,"native",logger.adType,currentScreen)
                     }
                 }
             )

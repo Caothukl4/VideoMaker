@@ -103,7 +103,6 @@ public class FilterFragment extends Fragment {
                 public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
                     VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
                     VideoMakerApp.getRoasManager().addAdClick("interstitial");
-                    VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"interstitial",logAdClick.getAdType(),currentScreen);
 
 
                 }
@@ -116,7 +115,6 @@ public class FilterFragment extends Fragment {
 
                 @Override
                 public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
-                    VideoMakerApp.getAdEventTracker().logAdShowFailure(logAdShowFailure.getAdUnitId(),"interstitial",logAdShowFailure.getAdType(),currentScreen, logAdShowFailure.getErrorCode(), logAdShowFailure.getErrorMessage());
                     onAdDismissed.run();
                     Log.d("onAdFailedToShow","false");
                 }
@@ -124,7 +122,6 @@ public class FilterFragment extends Fragment {
                 @Override
                 public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
                     VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
-                    VideoMakerApp.getAdEventTracker().logAdImpression(logAdImpression.getAdUnitId(),"interstitial", logAdImpression.getRevenue(), logAdImpression.getCurrency(),logAdImpression.getAdType(),currentScreen);
                     VideoMakerApp.getRoasManager().addAdImpression("interstitial");
 
                 }

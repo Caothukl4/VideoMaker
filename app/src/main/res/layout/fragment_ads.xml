@@ -13,7 +13,7 @@
             layout="@layout/item_loading_native_light" />
     </RelativeLayout>
 
-    <LinearLayout
+    <FrameLayout
         android:id="@+id/bannerAds"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

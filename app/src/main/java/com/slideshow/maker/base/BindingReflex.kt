@@ -48,7 +48,8 @@ object BindingReflex {
         } finally {
             exception?.printStackTrace()
         }
-        throw  exception ?: Throwable(exception)
+        throw exception ?: Throwable(cause = null)
+
     }
 
     /**
@@ -109,7 +110,7 @@ object BindingReflex {
         } finally {
             exception?.printStackTrace()
         }
-        throw exception ?: java.lang.RuntimeException("Error binding")
+        throw exception ?: Throwable(cause = null)
     }
 
 }

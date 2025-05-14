@@ -15,6 +15,7 @@ import android.widget.Toast
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.facebook.appevents.AppEventsLogger
+import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdValue
 import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.LoadAdError
@@ -34,6 +35,7 @@ import com.library.ads.code.admanager.AdLoad_InterstitialCallback
 import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.AdLoad_RewardCallback
 import com.library.ads.code.admanager.BannerAdManager
+import com.library.ads.code.admanager_v1_9.BannerAdManager_preloadLiveData
 import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData
 import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData
 import com.library.ads.code.admanager_v1_9.RewardNormalAdManager_preloadLiveData
@@ -63,7 +65,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
     private val remoteConfig = Firebase.remoteConfig
     override fun initData() {
 
-        VideoMakerApp.getAdEventTracker().logScreenView("SplashScreen")
 
         Handler(Looper.getMainLooper()).postDelayed({
             AdsConsentManager.getInstance()
@@ -118,7 +119,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
             AppOpenController.getInstance().SetAdsListener { gotoMain() }
             AppOpenController.getInstance().fetchAdWithId(
                 "ca-app-pub-9407055650066012/4412421719",
-//                ca-app-pub-9407055650066012/4412421719
             )
             this@SplashActivity.runOnUiThread {
                 AppOpenController.getInstance().init(VideoMakerApp.getInstance())
@@ -127,14 +127,11 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                     adRequestTime = SystemClock.elapsedRealtime();
                     BannerAdManager().loadBannerAds(this, this, binding.banner, bannerids,
                         object : AdLoad_BannerCallback {
-
-
                             override fun onAdFailedToLoad(
                                 adId: String,
                                 adError: LoadAdError,
                                 logger: AdData.LogAdLoadFailure
                             ) {
-                                VideoMakerApp.getAdEventTracker().logAdFailed(logger.adUnitId, "banner", logger.adType, currentScreen,logger.errorCode,logger.errorMessage )
                             }
 
                             override fun onAdLoaded(
@@ -142,7 +139,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                                 responseInfo: ResponseInfo,
                                 logger: AdData.LogAdLoaded
                             ) {
-                                VideoMakerApp.getAdEventTracker().logAdLoaded(logger.adUnitId,"banner",logger.adType,currentScreen)
 
                             }
 
@@ -151,7 +147,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                                 ad: AdView,
                                 logger: AdData.LogAdClick
                             ) {
-                                VideoMakerApp.getAdEventTracker().logAdClick(logger.adUnitId,"banner",logger.adType,currentScreen)
                                 VideoMakerApp.getRoasManager().addAdClick("banner")
                                 VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
 
@@ -163,7 +158,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                                 logger: AdData.LogAdImpression,
                                 logger2: AdData.LogBidderPerformance
                             ) {
-                                VideoMakerApp.getAdEventTracker().logAdImpression(logger.adUnitId,"banner",logger.revenue,logger.currency,logger.adType,currentScreen)
                                 VideoMakerApp.getRoasManager().addAdImpression("banner")
                                 VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression")
                             }
@@ -176,7 +170,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                                 logger2: AdData.LogBiddingAuction
                             ) {
                                 VideoMakerApp.getRoasManager().addAdRevenue("banner",logger.revenue)
-                                VideoMakerApp.getAdEventTracker().logOnPaidEvent(logger.adUnitId,"banner",logger.revenue,logger.currency,logger.adType,currentScreen)
 
                             }
 
@@ -185,253 +178,46 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                                 logger: AdData.LogAdRequested
                             ) {
 
-                                VideoMakerApp.getAdEventTracker().logAdRequested(logger.adUnitId,"banner",logger.adType,currentScreen)
                             }
 
                         })
                 }
                 val isIntro: Boolean? =
                     StorageLocal.get(IntroActivity::class.java.simpleName, false)
-                var nativeads = mutableListOf<String>()
-//                var interAds = mutableListOf<String>()
-//                var rewaAds = mutableListOf<String>()
-//                var bannerAds = mutableListOf<String>()
+                val Bannerads = mutableListOf<String>()
                 Log.d("isIntro", isIntro.toString())
                 if (isIntro != true) {
                     if (find_remoteConfig_ad(AdConfig.NATIVELANGUAGE).isOn) {
-                        nativeads.add(getString(R.string.key_ads_native_language))
+                        Bannerads.add(getString(R.string.key_ads_banner_language))
                     }
                     if (find_remoteConfig_ad(AdConfig.NATIVELANGUAGE_SELECT).isOn) {
-                        nativeads.add(getString(R.string.key_ads_native_language_dup))
+                        Bannerads.add(getString(R.string.key_ads_banner_language_dup))
                     }
                     if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_1).isOn) {
-                        nativeads.add(getString(R.string.key_ads_native_onboard_1_1))
+                        Bannerads.add(getString(R.string.key_ads_banner_onboard_1))
                     }
                     if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_2).isOn) {
-                        nativeads.add(getString(R.string.key_ads_native_onboard_2_1))
+                        Bannerads.add(getString(R.string.key_ads_banner_onboard_2))
                     }
                     if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_3).isOn) {
-                        nativeads.add(getString(R.string.key_ads_native_onboard_3_1))
+                        Bannerads.add(getString(R.string.key_ads_banner_onboard_3))
                     }
                     if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_4).isOn) {
-                        nativeads.add(getString(R.string.key_ads_native_onboard_4_1))
+                        Bannerads.add(getString(R.string.key_ads_banner_onboard_4))
+                    }
+                    if (find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
+                        Bannerads.add(getString(R.string.key_ads_home_banner))
                     }
                     if (find_remoteConfig_ad(AdConfig.FULL_SCREEN_ONBOARDING).isOn) {
                         AdsIntroUtils.instance.loadAll()
                     }
-                }
-//                if (find_remoteConfig_ad(AdConfig.STUIO_NATIVE).isOn) {
-//                    nativeads.add(getString(R.string.studio_native))
-//
-//                }
-//                if (find_remoteConfig_ad(AdConfig.IMAGE_EDIT_BANNER).isOn) {
-//                    bannerAds.add(getString(R.string.image_edit_banner))
-//                }
-//                if (find_remoteConfig_ad(AdConfig.VIDEO_EDIT_BANNER).isOn) {
-//                    bannerAds.add(getString(R.string.video_edit_banner))
-//                }
-//                if (find_remoteConfig_ad(AdConfig.SAMPLE_VIDEO_NATIVE).isOn) {
-//                    nativeads.add(getString(R.string.AM_Studio_Detail_Sample_Video_Native))
-//                }
-//                if (find_remoteConfig_ad(AdConfig.SAVING_PROCESS_NATIVE).isOn) {
-//                    nativeads.add(getString(R.string.AM_Popup_Saving_Process_native))
-//                }
-//                if (find_remoteConfig_ad(AdConfig.SAVE_NATIVE).isOn) {
-//                    nativeads.add(getString(R.string.AM_Popup_Save_native))
-//                }
-//                if (find_remoteConfig_ad(AdConfig.FRAME_SELECTED_INTER).isOn) {
-//                    interAds.add(getString(R.string.AM_frame_selected_inter))
-//                }
-//                if (find_remoteConfig_ad(AdConfig.FILTER_SELECTED_INTER).isOn) {
-//                    interAds.add(getString(R.string.AM_filter_selected_inter))
-//                }
-//                if (find_remoteConfig_ad(AdConfig.EDIT_IMAGE_INTER).isOn) {
-//                    interAds.add(getString(R.string.edit_image_inter))
-//                }
-//                if (find_remoteConfig_ad(AdConfig.SELECT_IMAGE_INTER).isOn) {
-//                    interAds.add(getString(R.string.selected_image_inter))
-//                }
-//                if (find_remoteConfig_ad(AdConfig.CATEGORY_MUSIC_INTER).isOn) {
-//                    interAds.add(getString(R.string.AM_category_music_inter))
-//                }
-//                if (find_remoteConfig_ad(AdConfig.INTER_UNINSTALL).isOn) {
-//                    interAds.add(getString(R.string.AM_uninstall_inter))
-//                }
-//                if (find_remoteConfig_ad(AdConfig.INTER_CREATE).isOn) {
-//                    interAds.add(getString(R.string.AM_create_inter))
-//                }
-//                if (find_remoteConfig_ad(AdConfig.SAVE_VIDEO_REWARD).isOn) {
-//                    rewaAds.add(getString(R.string.save_video_reward))
-//                }
-//                if (find_remoteConfig_ad(AdConfig.TRANSITION_SELECTED_INTER).isOn) {
-//                    interAds.add(getString(R.string.AM_transition_selected_inter))
-//                }
-//                if (find_remoteConfig_ad(AdConfig.DEFAULT_MUSIC_NATIVE).isOn) {
-//                    nativeads.add(getString(R.string.AM_default_music_native))
-//                }
-//                if (find_remoteConfig_ad(AdConfig.LIST_MUSIC_NATIVE).isOn) {
-//                    nativeads.add(getString(R.string.AM_list_music_native))
-//                }
-//                if (find_remoteConfig_ad(AdConfig.POP_UP_HOORAY).isOn) {
-//                    nativeads.add(getString(R.string.pop_up_hooray))
-//                }
-//                if (find_remoteConfig_ad(AdConfig.SAVE_VIDEO_REWARD_FINAL).isOn) {
-//                    rewaAds.add(getString(R.string.save_video_reward_final))
-//                }
-//                if (find_remoteConfig_ad(AdConfig.RATIO_SELECTED_REWARD).isOn) {
-//                    rewaAds.add(getString(R.string.AM_ratio_reward))
-//                }
-//                if (find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
-//                    nativeads.add(getString(R.string.AM_home_native_1))
-//                }
-//                if (find_remoteConfig_ad(AdConfig.HOME_NATIVE2).isOn) {
-//                    nativeads.add(getString(R.string.AM_home_native2))
-//                }
-//                if (find_remoteConfig_ad(AdConfig.ALL_MEDIA_NATIVE).isOn) {
-//                    nativeads.add(getString(R.string.AM_all_media_native))
-//                }
-//                if (find_remoteConfig_ad(AdConfig.POP_UP_DISCARD).isOn) {
-//                    nativeads.add(getString(R.string.pop_up_discard))
-//                }
-//                if (find_remoteConfig_ad(AdConfig.POP_UP_LOADING).isOn) {
-//                    nativeads.add(getString(R.string.pop_up_loading))
-//                }
-//                if (find_remoteConfig_ad(AdConfig.NATIVE_UNINSTALL).isOn) {
-//                    nativeads.add(getString(R.string.AM_uninstall_native))
-//                }
-//                RewardNormalAdManager_preloadLiveData.preloadAd(
-//                    this,
-//                    rewaAds,
-//                    object : AdLoad_RewardCallback {
-//
-//
-//                        override fun onAdFailedToLoad(
-//                            adId: String,
-//                            adError: LoadAdError,
-//                            logAdClosed: AdData.LogAdLoadFailure
-//                        ) {
-//                            VideoMakerApp.getAdEventTracker().logAdFailed(logAdClosed.adUnitId,"reward",logAdClosed.adType,currentScreen,logAdClosed.errorCode,logAdClosed.errorMessage)
-//
-//
-//                        }
-//
-//                        override fun onAdLoaded(
-//                            adId: String,
-//                            responseInfo: ResponseInfo,
-//                            logSuccess: AdData.LogAdLoaded
-//                        ) {
-//                            VideoMakerApp.getAdEventTracker().logAdLoaded(logSuccess.adUnitId,"reward",logSuccess.adType,currentScreen)
-//                        }
-//
-//                        override fun onPaidEvent(
-//                            adValue: AdValue,
-//                            adUnitId: String,
-//                            ad: RewardedAd,
-//                            logPaid: AdData.LogAdRevenue,
-//                            logBiddingAuction: AdData.LogBiddingAuction
-//                        ) {
-//                            VideoMakerApp.getRoasManager().addAdRevenue("reward",logPaid.revenue)
-//                            VideoMakerApp.getAdEventTracker().logOnPaidEvent(logPaid.adUnitId,"reward",logPaid.revenue,logPaid.currency,logPaid.adType,currentScreen)
-//                        }
-//
-//                        override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
-//                            VideoMakerApp.getAdEventTracker().logAdRequested(logger.adUnitId,"reward",logger.adType,currentScreen)
-//                        }
-//
-//                    }
-//                )
-//                InterAdManager_preloadLiveData.preloadAd(
-//                    this,
-//                    interAds,
-//                    object : AdLoad_InterstitialCallback {
-//                        override fun onAdFailedToLoad(
-//                            id: String,
-//                            adError: LoadAdError,
-//                            logFalse: AdData.LogAdLoadFailure
-//                        ) {
-//                            VideoMakerApp.getAdEventTracker().logAdFailed(logFalse.adUnitId,"interstitial",logFalse.adType,currentScreen,logFalse.errorCode,logFalse.errorMessage)
-//                        }
-//
-//                        override fun onAdLoaded(
-//                            id: String,
-//                            responseInfo: ResponseInfo,
-//                            logSuccess: AdData.LogAdLoaded
-//                        ) {
-//                            VideoMakerApp.getAdEventTracker().logAdLoaded(logSuccess.adUnitId,"interstitial",logSuccess.adType,currentScreen)
-//                        }
-//
-//                        override fun onPaidEvent(
-//                            adValue: AdValue,
-//                            adUnitId: String,
-//                            ad: InterstitialAd,
-//                            logPaid: AdData.LogAdRevenue,
-//                            logBiddingAuction: AdData.LogBiddingAuction
-//                        ) {
-//                            VideoMakerApp.getRoasManager().addAdRevenue("interstitial",logPaid.revenue)
-//                            VideoMakerApp.getAdEventTracker().logOnPaidEvent(logPaid.adUnitId,"interstitial",logPaid.revenue,logPaid.currency,logPaid.adType,currentScreen)
-//                        }
-//
-//                        override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
-//                            VideoMakerApp.getAdEventTracker().logAdRequested(logger.adUnitId,"interstitial",logger.adType,currentScreen)
-//                                }
-//                    })
-                NativeAdManager_preloadLiveData.preloadAd(
-                    this,
-                    nativeads,
-                    object : AdLoad_NativeCallback {
-                        override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
-                            VideoMakerApp.getRoasManager().addAdClick("native")
-                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
-
-                            VideoMakerApp.getAdEventTracker().logAdClick(logImpression.adUnitId,"native",logImpression.adType,currentScreen)
-
-                        }
-
-                        override fun onAdFailedToLoad(
-                            adId: String,
-                            adError: LoadAdError,
-                            logAdLoadFailure: AdData.LogAdLoadFailure
-                        ) {
-                            VideoMakerApp.getAdEventTracker().logAdFailed(logAdLoadFailure.adUnitId,"native",logAdLoadFailure.adType,currentScreen,logAdLoadFailure.errorCode,logAdLoadFailure.errorMessage)
-
-                        }
-
-                        override fun onAdImpression(
-                            adId: String,
-                            logImpression: AdData.LogAdImpression
-                        ) {
-                            VideoMakerApp.getRoasManager().addAdImpression("native")
-                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression")
-                            VideoMakerApp.getAdEventTracker().logAdImpression(logImpression.adUnitId,"native",logImpression.revenue,logImpression.currency,logImpression.adType,currentScreen)
-
-                        }
-
-                        override fun onAdLoaded(
-                            adId: String,
-                            responseInfo: ResponseInfo,
-                            logSuccess: AdData.LogAdLoaded
-                        ) {
-
-                            VideoMakerApp.getAdEventTracker().logAdLoaded(logSuccess.adUnitId,"native",logSuccess.adType,currentScreen)
-                        }
-
-                        override fun onPaidEvent(
-                            adValue: AdValue,
-                            adUnitId: String,
-                            ad: NativeAd,
-                            logPaid: AdData.LogAdRevenue,
-                            logBiddingAuction: AdData.LogBiddingAuction
-                        ) {
-                            VideoMakerApp.getRoasManager().addAdRevenue("native",logPaid.revenue)
-                            VideoMakerApp.getAdEventTracker().logOnPaidEvent(logPaid.adUnitId,"native",logPaid.revenue,logPaid.currency,logPaid.adType,currentScreen)
-
-                        }
-
-                        override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
-                            VideoMakerApp.getAdEventTracker().logAdRequested(logger.adUnitId,"native",logger.adType,currentScreen)
-                        }
+                }else{
+                    if (find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
+                        Bannerads.add(getString(R.string.key_ads_home_banner))
                     }
-                )
+                }
+
+                BannerAdManager_preloadLiveData.preloadBanner(this, AdSize.MEDIUM_RECTANGLE, Bannerads)
 
             }
 

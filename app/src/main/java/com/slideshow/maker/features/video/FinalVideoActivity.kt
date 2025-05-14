@@ -69,7 +69,6 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
     }
 
     override fun initListener() {
-        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen)
         binding.back.setOnClickListener {
             val photoDiscardDialog = PhotoDiscardDialogV2(this)
             photoDiscardDialog.window?.setBackgroundDrawable(ColorDrawable(0))
@@ -188,12 +187,7 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
             object : AdShow_RewardCallback {
                 override fun onAdClicked(adId: String, logClick: AdData.LogAdClick) {
                     VideoMakerApp.getRoasManager().addAdClick("reward")
-                    VideoMakerApp.getAdEventTracker().logAdClick(
-                        logClick.adUnitId,
-                        "reward",
-                        logClick.adType,
-                        currentScreen
-                    )
+
                     VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
                 }
 
@@ -206,14 +200,6 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
                     adError: AdError,
                     logFailedToShow: AdData.LogAdShowFailure
                 ) {
-                    VideoMakerApp.getAdEventTracker().logAdShowFailure(
-                        logFailedToShow.adUnitId,
-                        "reward",
-                        logFailedToShow.adType,
-                        currentScreen,
-                        logFailedToShow.errorCode,
-                        logFailedToShow.errorMessage
-                    )
                     Log.d("RewardActivity", "onAdFailedToShow")
                     initToLoad()
                 }
@@ -225,14 +211,6 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
                 ) {
                     VideoMakerApp.getRoasManager().addAdImpression("reward")
                     VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression")
-                    VideoMakerApp.getAdEventTracker().logAdImpression(
-                        logAdImpression.adUnitId,
-                        "reward",
-                        logAdImpression.revenue,
-                        logAdImpression.currency,
-                        logAdImpression.adType,
-                        currentScreen
-                    )
                 }
 
                 override fun onAdShowed(adId: String) {

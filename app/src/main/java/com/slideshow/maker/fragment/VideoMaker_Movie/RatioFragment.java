@@ -206,7 +206,6 @@ public class RatioFragment extends Fragment implements View.OnClickListener {
                         public void onAdClicked(@NonNull String adId, @NonNull AdData.LogAdClick logClick) {
                             VideoMakerApp.getRoasManager().addAdClick("reward");
                             VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
-                            VideoMakerApp.getAdEventTracker().logAdClick(logClick.getAdUnitId(),"reward",logClick.getAdType(),currentScreen);
                         }
 
                         @Override
@@ -219,7 +218,6 @@ public class RatioFragment extends Fragment implements View.OnClickListener {
                         @Override
                         public void onAdFailedToShow(@NonNull String adId, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
                             Log.d("RatioFragment","onAdFailedToShow");
-                            VideoMakerApp.getAdEventTracker().logAdShowFailure(logAdShowFailure.getAdUnitId(),"reward",logAdShowFailure.getAdType(),currentScreen,logAdShowFailure.getErrorCode(),logAdShowFailure.getErrorMessage());
                             viewedAdRatios.add(type);
                             hideAdLabel(type);
                             onAdDismissed.run();
@@ -229,7 +227,6 @@ public class RatioFragment extends Fragment implements View.OnClickListener {
                         public void onAdImpression(@NonNull String adId, @NonNull AdData.LogBidderPerformance logBiddingAuction, @NonNull AdData.LogAdImpression logAdImpression) {
                             VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
                             VideoMakerApp.getRoasManager().addAdImpression("reward");
-                            VideoMakerApp.getAdEventTracker().logAdImpression(logAdImpression.getAdUnitId(),"reward",logAdImpression.getRevenue(),logAdImpression.getCurrency(),logAdImpression.getAdType(),currentScreen);
                         }
 
                         @Override

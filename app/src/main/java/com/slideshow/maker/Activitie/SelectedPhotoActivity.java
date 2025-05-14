@@ -175,27 +175,23 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
                 new AdLoad_RewardCallback() {
                     @Override
                     public void onAdFailedToLoad(@NonNull String adId, @NonNull LoadAdError adError, @NonNull AdData.LogAdLoadFailure logAdClosed) {
-                        VideoMakerApp.getAdEventTracker().logAdFailed(logAdClosed.getAdUnitId(),"reward",logAdClosed.getAdType(),currentScreen,logAdClosed.getErrorCode(),logAdClosed.getErrorMessage());
 
                     }
 
                     @Override
                     public void onAdLoaded(@NonNull String adId, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logSuccess) {
-                        VideoMakerApp.getAdEventTracker().logAdLoaded(logSuccess.getAdUnitId(),"reward",logSuccess.getAdType(),currentScreen);
 
                         Log.d("SplashActivity", "RewardId:" + adId);
                     }
 
                     @Override
                     public void onPaidEvent(@NonNull AdValue adValue, @NonNull String adUnitId, @NonNull RewardedAd ad, @NonNull AdData.LogAdRevenue logPaid, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                        VideoMakerApp.getAdEventTracker().logOnPaidEvent(logPaid.getAdUnitId(),"reward",logPaid.getRevenue(),logPaid.getCurrency(),logPaid.getAdType(),currentScreen);
                         VideoMakerApp.getRoasManager().addAdRevenue("reward",logPaid.getRevenue());
 
                     }
 
                     @Override
                     public void onRequest(@NonNull String adUnitId, @NonNull AdData.LogAdRequested logger) {
-                        VideoMakerApp.getAdEventTracker().logAdRequested(logger.getAdUnitId(),"reward",logger.getAdType(),currentScreen);
 
                     }
                 }
@@ -207,25 +203,21 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
                 new AdLoad_InterstitialCallback() {
                     @Override
                     public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-                        VideoMakerApp.getAdEventTracker().logAdRequested(logAdRequested.getAdUnitId(),"interstitial",logAdRequested.getAdType(),currentScreen);
                     }
 
                     @Override
                     public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                        VideoMakerApp.getAdEventTracker().logOnPaidEvent(logAdRevenue.getAdUnitId(),"interstitial",logAdRevenue.getRevenue(),logAdRevenue.getCurrency(),logAdRevenue.getAdType(),currentScreen);
                         VideoMakerApp.getRoasManager().addAdRevenue("interstitial",logAdRevenue.getRevenue());
                     }
 
                     @Override
                     public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-                        VideoMakerApp.getAdEventTracker().logAdLoaded(logAdLoaded.getAdUnitId(),"interstitial",logAdLoaded.getAdType(),currentScreen);
 
                         Log.d("MovieActivity", "RewardId:" + s);
                     }
 
                     @Override
                     public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-                        VideoMakerApp.getAdEventTracker().logAdFailed(logAdLoadFailure.getAdUnitId(),"interstitial",logAdLoadFailure.getAdType(),currentScreen,logAdLoadFailure.getErrorCode(),logAdLoadFailure.getErrorMessage());
                     }
                 }
         );
@@ -573,7 +565,6 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
                             public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
                                 VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
                                 VideoMakerApp.getRoasManager().addAdClick("interstitial");
-                                VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"interstitial",logAdClick.getAdType(),currentScreen);
                             }
 
                             @Override
@@ -597,7 +588,6 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
 
                             @Override
                             public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
-                                VideoMakerApp.getAdEventTracker().logAdShowFailure(logAdShowFailure.getAdUnitId(),"interstitial",logAdShowFailure.getAdType(),currentScreen,logAdShowFailure.getErrorCode(),logAdShowFailure.getErrorMessage());
                                 ArrayList<String> arrayList = new ArrayList<String>();
                                 for (int i = 0; i < SelectedPhotoActivity.this.prewedding_listPhoto.size(); i++) {
                                     arrayList.add(SelectedPhotoActivity.this.prewedding_listPhoto.get(i).paths);
@@ -617,7 +607,6 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
                             public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
                                 VideoMakerApp.getRoasManager().addAdImpression("impression");
                                 VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
-                                VideoMakerApp.getAdEventTracker().logAdImpression(logAdImpression.getAdUnitId(),"interstitial",logAdImpression.getRevenue(),logAdImpression.getCurrency(),logAdImpression.getAdType(),currentScreen);
 
 
                             }

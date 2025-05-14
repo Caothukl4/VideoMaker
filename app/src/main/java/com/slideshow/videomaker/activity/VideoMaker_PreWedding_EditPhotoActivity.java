@@ -102,7 +102,6 @@ import java.util.Objects;
 
 public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity implements View.OnClickListener, VideoMaker_PreWedding_OnPhotoEditorListener, VideoMaker_PreWedding_FormatTextFragmentListener, VideoMaker_PreWedding_FontFragmentListener, VideoMaker_PreWedding_HightLightFragmentListener, VideoMaker_PreWedding_ColorFragmentListener, VideoMaker_PreWedding_SpacingFragmentListener, VideoMaker_PreWedding_StrokeFragmentListener, VideoMaker_PreWedding_ShadowFragmentListener, VideoMaker_PreWedding_EmojiFragment.EmojiListener, VideoMaker_PreWedding_StickerFragment.StickerFragmentListener, VideoMaker_PreWedding_OverlayListener, VideoMaker_PreWedding_OverlaysFragmentListener, VideoMaker_PreWedding_TuneFragment.TuneFragmentListener, VideoMaker_PreWedding_TextEditorDialog.TextFragmentListener {
     public static Typeface prewedding_defaultTypeface;
-
     public int prewedding_addTextTabIndex = 0;
     private VideoMaker_PreWedding_RoundFrameLayout prewedding_border;
     private int prewedding_brightnessFinal = 0;
@@ -961,8 +960,6 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
             new BannerAdManager().loadBannerAds(this, this, binding.bannerAds, getString(R.string.image_edit_banner), new AdLoad_BannerCallback() {
                 @Override
                 public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-                    VideoMakerApp.getAdEventTracker().logAdRequested(logAdRequested.getAdUnitId(),"banner",logAdRequested.getAdType(),currentScreen);
-
                 }
 
                 @Override
@@ -970,7 +967,6 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
                     VideoMakerApp.getRoasManager().addAdImpression("click");
                     VideoMakerApp.getRoasManager().addAdClick("banner");
 
-                    VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"banner",logAdClick.getAdType(),currentScreen);
 
 
                 }
@@ -979,7 +975,6 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
                 public void onImpression(@NonNull String s, @NonNull AdView adView, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
                     VideoMakerApp.getRoasManager().addAdImpression("banner");
                     VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
-                    VideoMakerApp.getAdEventTracker().logAdImpression(logAdImpression.getAdUnitId(),"banner",logAdImpression.getRevenue(),logAdImpression.getCurrency(),logAdImpression.getAdType(),currentScreen);
 
                 }
 
@@ -987,20 +982,17 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
                 public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull AdView adView, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
                     VideoMakerApp.getRoasManager().addAdRevenue("banner",logAdRevenue.getRevenue());
 
-                    VideoMakerApp.getAdEventTracker().logOnPaidEvent(logAdRevenue.getAdUnitId(),"banner",logAdRevenue.getRevenue(),logAdRevenue.getCurrency(),logAdRevenue.getAdType(),currentScreen);
 
                 }
 
                 @Override
                 public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-                    VideoMakerApp.getAdEventTracker().logAdLoaded(logAdLoaded.getAdUnitId(),"banner",logAdLoaded.getAdType(),currentScreen);
 
 //                    analyticsHelper.logAdLoaded(s,"Banner",loadTime,true);
                 }
 
                 @Override
                 public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-                    VideoMakerApp.getAdEventTracker().logAdFailed(logAdLoadFailure.getAdUnitId(),"banner",logAdLoadFailure.getAdType(),currentScreen,logAdLoadFailure.getErrorCode(),logAdLoadFailure.getErrorMessage());
 
                 }
             });

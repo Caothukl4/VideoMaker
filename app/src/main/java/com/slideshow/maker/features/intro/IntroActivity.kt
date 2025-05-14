@@ -40,7 +40,6 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
     private var normalWidth: Float = 0f
     private var checkedWidth: Float = 0f
     private var introAdapter: IntroAdapter = IntroAdapter()
-    private var currentScreen="IntroScreen"
     private var countdownTime: Long = 0L
     override fun initView() {
 //        binding.next.isEnabled = false
@@ -57,7 +56,6 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
 
         initIntroAdapter()
         initAdapterAds()
-        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen)
         countdownTime=SplashActivity.AppConfig.countdownTime
         updateUI(0)
     }
@@ -230,56 +228,6 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
         }
     }
 
-    //    private fun updateUI(position: Int) {
-//        val titleArray = resources.getStringArray(R.array.title_intro)
-//        val contentArray = resources.getStringArray(R.array.content_intro)
-//
-//        binding.titleIntro.text = titleArray[position]
-//        binding.contentIntro.text = contentArray[position]
-//
-//        // Cập nhật background và text style
-//        when (position) {
-//            0 -> {
-////                binding.tvMain.setBackgroundResource(R.drawable.img_bg_ob1)
-//                binding.contentIntro.setTextColor(Color.parseColor("#F5EAA9"))
-//                binding.contentIntro.setTextSize(15F)
-//                binding.contentIntro.setTypeface(null, Typeface.BOLD)
-//            }
-//            1 -> {
-////                binding.tvMain.setBackgroundResource(R.drawable.img_bg_ob2)
-//                binding.contentIntro.setTextColor(Color.WHITE)
-//                binding.contentIntro.setTextSize(12F)
-//                binding.contentIntro.setTypeface(null, Typeface.NORMAL)
-//                binding.tvSkip.visibility=View.VISIBLE
-//                binding.tvSkip.isEnabled = true
-//            }
-//            2 -> {
-////                binding.tvMain.setBackgroundResource(R.drawable.img_bg_ob3)
-//                binding.contentIntro.setTextColor(Color.WHITE)
-//                binding.contentIntro.setTextSize(12F)
-//                binding.contentIntro.setTypeface(null, Typeface.NORMAL)
-//                binding.tvSkip.visibility=View.VISIBLE
-//                binding.tvSkip.isEnabled = true
-//            }
-//            3 -> {
-////                binding.tvMain.setBackgroundResource(R.drawable.img_bg_ob4)
-//                binding.contentIntro.setTextColor(Color.WHITE)
-//                binding.contentIntro.setTextSize(12F)
-//                binding.contentIntro.setTypeface(null, Typeface.NORMAL)
-//                binding.tvSkip.visibility=View.VISIBLE
-//                binding.tvSkip.isEnabled = true
-//            }
-//        }
-//
-//        // Cập nhật text của nút "Next"
-//        binding.next.text =
-//            if (position == getLastPosition()) getString(R.string.label_get_started)
-//            else getString(R.string.label_next)
-//
-//        // Cập nhật trạng thái quảng cáo nếu có
-//        updateUIAds(position)
-//        startCountdown()
-//    }
     private fun getLastPosition(): Int {
         return introAdapter.dataList.size - 1;
     }
@@ -295,11 +243,8 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
             val nextPosition = binding.viewPager.currentItem + 1
             if (nextPosition <= getLastPosition()) {
                 binding.viewPager.setCurrentItem(nextPosition, true)
-                VideoMakerApp.getAdEventTracker().logButtonClick(R.id.next.toString(),Contants.KEY_ONBOARDING_CLICK_NEXT,Contants.ONBOARDING)
                 updateUI(nextPosition)
             } else {
-                VideoMakerApp.getAdEventTracker().logButtonClick(R.id.next.toString(),Contants.KEY_ONBOARDING_CLICK_STARTED,Contants.ONBOARDING)
-
                 gotoMain()
             }
         }
@@ -341,15 +286,9 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
         StorageLocal.put(IntroActivity::class.java.simpleName, true)
         StorageLocal.put("Key", true)
         val locate = StorageLocal.get<String>("countryLocate")
-//        if (FbRemoteConfig_v2.IsV1ListCountry.contains(locate.lowercase())) {
-//            openActivity(
-//                HomeActivity::class.java, true
-//            )
-//        }else{
         openActivity(
             HomeActivityV2::class.java, true
         )
-//        }
     }
 
     private fun setupRoundRectIndicator() {

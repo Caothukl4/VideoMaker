@@ -84,7 +84,6 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
 //            Contants.MEDIA,
 //            Contants.KEY_MEDIA_CLICK_BACK
 //        )
-        VideoMakerApp.getAdEventTracker().logButtonClick(R.id.back.toString(),Contants.KEY_MEDIA_CLICK_BACK, Contants.MEDIA)
         val photoDiscardDialog =
             PhotoDiscardDialogV2(this)
         photoDiscardDialog.window?.setBackgroundDrawable(ColorDrawable(0))
@@ -128,7 +127,6 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
             finish()
             return
         }
-VideoMakerApp.getAdEventTracker().logScreenView(currentScreen)
         config = intent.getParcelableExtra(Constants.EXTRA_CONFIG)!!
         config.initDefaultValues(this@ImagePickerActivity)
 
@@ -197,7 +195,6 @@ VideoMakerApp.getAdEventTracker().logScreenView(currentScreen)
                             VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
                             VideoMakerApp.getRoasManager().addAdClick("native")
 
-                            VideoMakerApp.getAdEventTracker().logAdClick(logImpression.adUnitId,"native",logImpression.adType,currentScreen)
                         }
 
                         override fun onAdFailedToLoad(
@@ -205,7 +202,6 @@ VideoMakerApp.getAdEventTracker().logScreenView(currentScreen)
                             adError: LoadAdError,
                             logAdLoadFailure: AdData.LogAdLoadFailure
                         ) {
-                            VideoMakerApp.getAdEventTracker().logAdFailed(logAdLoadFailure.adUnitId,"native",logAdLoadFailure.adType,currentScreen,logAdLoadFailure.errorCode,logAdLoadFailure.errorMessage)
 
                         }
 
@@ -216,7 +212,6 @@ VideoMakerApp.getAdEventTracker().logScreenView(currentScreen)
 
                             VideoMakerApp.getRoasManager().addAdImpression("native")
                             VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression")
-                            VideoMakerApp.getAdEventTracker().logAdImpression(logImpression.adUnitId,"native",logImpression.revenue,logImpression.currency,logImpression.adType,currentScreen)
 
                         }
 
@@ -226,7 +221,6 @@ VideoMakerApp.getAdEventTracker().logScreenView(currentScreen)
                             logSuccess: AdData.LogAdLoaded
                         ) {
 
-                            VideoMakerApp.getAdEventTracker().logAdLoaded(logSuccess.adUnitId,"native",logSuccess.adType,currentScreen)
 
 
                         }
@@ -240,12 +234,10 @@ VideoMakerApp.getAdEventTracker().logScreenView(currentScreen)
                         ) {
                             VideoMakerApp.getRoasManager().addAdRevenue("native",logPaid.revenue)
 
-                            VideoMakerApp.getAdEventTracker().logOnPaidEvent(logPaid.adUnitId,"native",logPaid.revenue,logPaid.currency,logPaid.adType,currentScreen)
                         }
 
                         override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
 
-                            VideoMakerApp.getAdEventTracker().logAdRequested(logger.adUnitId,"native",logger.adType,currentScreen)
 
                         }
 
@@ -404,7 +396,6 @@ VideoMakerApp.getAdEventTracker().logScreenView(currentScreen)
 //            Contants.MEDIA,
 //            Contants.KEY_MEDIA_CLICK_NEXT
 //        )
-        VideoMakerApp.getAdEventTracker().logButtonClick(R.id.text_toolbar_done.toString(),Contants.KEY_MEDIA_CLICK_NEXT, Contants.MEDIA)
         val selectedImages = viewModel.selectedImages.value
         finishPickImages(selectedImages ?: arrayListOf())
         finish()
