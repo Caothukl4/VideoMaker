@@ -858,9 +858,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                 new AdShow_RewardCallback() {
                     @Override
                     public void onAdClicked(@NonNull String adId, @NonNull AdData.LogAdClick logClick) {
-                        VideoMakerApp.getRoasManager().addAdClick("reward");
-                        VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
-                    }
+                     }
 
                     @Override
                     public void onAdDismissed(@NonNull String adId, @NonNull AdData.LogAdClosed logAdClosed) {
@@ -879,9 +877,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
                     @Override
                     public void onAdImpression(@NonNull String adId, @NonNull AdData.LogBidderPerformance logBiddingAuction, @NonNull AdData.LogAdImpression logAdImpression) {
-                        VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
-                        VideoMakerApp.getRoasManager().addAdImpression("reward");
-                    }
+                      }
 
                     @Override
                     public void onAdShowed(@NonNull String adId) {
@@ -889,9 +885,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
                     @Override
                     public void onUserEarnedReward(@NonNull RewardItem rewardItem, @NonNull AdData.LogRewardEarned logUserEarned) {
-
-                        VideoMakerApp.getUserSegmentationManager().trackAdInteraction("conversion");
-                    }
+}
                 },
                 true
         );

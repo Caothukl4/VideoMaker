@@ -266,43 +266,32 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
             a.loadCollapsibleBanner(this, binding.bannerAds, this, getString(R.string.am_detail_template_banner), new AdLoad_BannerCallback() {
                 @Override
                 public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-                    VideoMakerApp.getAdEventTracker().logAdFailed(logAdLoadFailure.getAdUnitId(), "banner", logAdLoadFailure.getAdType(), currentScreen,logAdLoadFailure.getErrorCode(),logAdLoadFailure.getErrorMessage() );
 
                 }
 
                 @Override
                 public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-                    VideoMakerApp.getAdEventTracker().logAdLoaded(logAdLoaded.getAdUnitId(),"banner",logAdLoaded.getAdType(),currentScreen);
 
                 }
 
                 @Override
                 public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull AdView adView, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                    VideoMakerApp.getRoasManager().addAdRevenue("banner",logAdRevenue.getRevenue());
-                    VideoMakerApp.getAdEventTracker().logOnPaidEvent(logAdRevenue.getAdUnitId(),"banner",logAdRevenue.getRevenue(),logAdRevenue.getCurrency(),logAdRevenue.getAdType(),currentScreen);
 
 
                 }
 
                 @Override
                 public void onImpression(@NonNull String s, @NonNull AdView adView, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-                    VideoMakerApp.getAdEventTracker().logAdImpression(logAdImpression.getAdUnitId(),"banner",logAdImpression.getRevenue(),logAdImpression.getCurrency(),logAdImpression.getAdType(),currentScreen);
-                    VideoMakerApp.getRoasManager().addAdImpression("banner");
-                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
 
                 }
 
                 @Override
                 public void onClick(@NonNull String s, @NonNull AdView adView, @NonNull AdData.LogAdClick logAdClick) {
-                    VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"banner",logAdClick.getAdType(),currentScreen);
-                    VideoMakerApp.getRoasManager().addAdClick("banner");
-                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
 
                 }
 
                 @Override
                 public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-                    VideoMakerApp.getAdEventTracker().logAdRequested(logAdRequested.getAdUnitId(),"banner",logAdRequested.getAdType(),currentScreen);
 
                 }
             });
@@ -319,25 +308,25 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
                 new AdLoad_InterstitialCallback() {
                     @Override
                     public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-                        VideoMakerApp.getAdEventTracker().logAdRequested(logAdRequested.getAdUnitId(),"interstitial",logAdRequested.getAdType(),currentScreen);
+
                     }
 
                     @Override
                     public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                        VideoMakerApp.getAdEventTracker().logOnPaidEvent(logAdRevenue.getAdUnitId(),"interstitial",logAdRevenue.getRevenue(),logAdRevenue.getCurrency(),logAdRevenue.getAdType(),currentScreen);
-                        VideoMakerApp.getRoasManager().addAdRevenue("interstitial",logAdRevenue.getRevenue());
+
+
                     }
 
                     @Override
                     public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-                        VideoMakerApp.getAdEventTracker().logAdLoaded(logAdLoaded.getAdUnitId(),"interstitial",logAdLoaded.getAdType(),currentScreen);
+
 
 
                     }
 
                     @Override
                     public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-                        VideoMakerApp.getAdEventTracker().logAdFailed(logAdLoadFailure.getAdUnitId(),"interstitial",logAdLoadFailure.getAdType(),currentScreen,logAdLoadFailure.getErrorCode(),logAdLoadFailure.getErrorMessage());
+
                     }
                 }
         );
@@ -355,9 +344,6 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
             InterAdManager_preloadLiveData.INSTANCE.showPreloadedAd(TemplatePreviewActivity.this, getString(R.string.am_detail_template_inter), new AdShow_InterstitialCallback() {
                 @Override
                 public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
-                    VideoMakerApp.getRoasManager().addAdClick("interstitial");
-                    VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"interstitial",logAdClick.getAdType(),currentScreen);
 
                 }
 
@@ -368,16 +354,12 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
 
                 @Override
                 public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
-                    VideoMakerApp.getAdEventTracker().logAdShowFailure(logAdShowFailure.getAdUnitId(),"interstitial",logAdShowFailure.getAdType(),currentScreen, logAdShowFailure.getErrorCode(), logAdShowFailure.getErrorMessage());
                     Log.d("AdDebug", "Ad failed to show, running onAdDismissed Runnable");
                 onAdDismissed.run();
                 }
 
                 @Override
                 public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
-                    VideoMakerApp.getAdEventTracker().logAdImpression(logAdImpression.getAdUnitId(),"interstitial", logAdImpression.getRevenue(), logAdImpression.getCurrency(),logAdImpression.getAdType(),currentScreen);
-                    VideoMakerApp.getRoasManager().addAdImpression("interstitial");
 
 
                 }

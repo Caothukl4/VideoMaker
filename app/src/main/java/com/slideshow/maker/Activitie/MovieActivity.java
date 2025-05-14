@@ -263,7 +263,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         }
 
         super.onCreate(bundle);
-        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen);
+
 
         // Gán layout cho Activity
         binding = ActivityMovieBinding.inflate(LayoutInflater.from(this));
@@ -476,10 +476,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                     new AdShow_InterstitialCallback() {
                         @Override
                         public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-
-                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
-                            VideoMakerApp.getRoasManager().addAdClick("interstitial");
-                        }
+}
 
                         @Override
                         public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
@@ -491,10 +488,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
                         @Override
                         public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-                            VideoMakerApp.getRoasManager().addAdImpression("interstitial");
-                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
-
-                        }
+                             }
 
                         @Override
                         public void onAdShowed(@NonNull String s) {
@@ -826,9 +820,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 new AdShow_RewardCallback() {
                     @Override
                     public void onAdClicked(@NonNull String adId, @NonNull AdData.LogAdClick logClick) {
-                        VideoMakerApp.getRoasManager().addAdClick("reward");
-                        VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
-                    }
+                       }
 
                     @Override
                     public void onAdDismissed(@NonNull String adId, @NonNull AdData.LogAdClosed logAdClosed) {
@@ -847,9 +839,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
                     @Override
                     public void onAdImpression(@NonNull String adId, @NonNull AdData.LogBidderPerformance logBiddingAuction, @NonNull AdData.LogAdImpression logAdImpression) {
-                        VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
-                        VideoMakerApp.getRoasManager().addAdImpression("reward");
-                    }
+                      }
 
                     @Override
                     public void onAdShowed(@NonNull String adId) {
@@ -857,9 +847,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
                     @Override
                     public void onUserEarnedReward(@NonNull RewardItem rewardItem, @NonNull AdData.LogRewardEarned logUserEarned) {
-
-                        VideoMakerApp.getUserSegmentationManager().trackAdInteraction("conversion");
-                    }
+ }
                 },
                 true
         );

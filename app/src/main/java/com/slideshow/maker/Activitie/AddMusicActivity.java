@@ -212,8 +212,6 @@ public class AddMusicActivity extends AppCompatActivity {
             InterAdManager_preloadLiveData.INSTANCE.showPreloadedAd(AddMusicActivity.this, getString(R.string.AM_category_music_inter), new AdShow_InterstitialCallback() {
                 @Override
                 public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
-                    VideoMakerApp.getRoasManager().addAdClick("interstitial");
 
                 }
 
@@ -235,11 +233,7 @@ public class AddMusicActivity extends AppCompatActivity {
 
                 @Override
                 public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
-                    VideoMakerApp.getRoasManager().addAdImpression("interstitial");
-
-
-                }
+                  }
 
                 @Override
                 public void onAdShowed(@NonNull String s) {
@@ -259,8 +253,6 @@ public class AddMusicActivity extends AppCompatActivity {
         InterAdManager_preloadLiveData.INSTANCE.showPreloadedAd(this, getString(R.string.AM_category_music_inter), new AdShow_InterstitialCallback() {
             @Override
             public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
-                VideoMakerApp.getRoasManager().addAdClick("interstitial");
 
             }
 
@@ -281,8 +273,6 @@ public class AddMusicActivity extends AppCompatActivity {
 
             @Override
             public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
-                VideoMakerApp.getRoasManager().addAdImpression("interstitial");
 
 
             }
