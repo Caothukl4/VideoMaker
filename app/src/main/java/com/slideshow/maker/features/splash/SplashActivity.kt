@@ -14,8 +14,8 @@ import android.util.Log
 import android.widget.Toast
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import com.bumptech.glide.Glide
 import com.facebook.appevents.AppEventsLogger
-import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdValue
 import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.LoadAdError
@@ -35,7 +35,6 @@ import com.library.ads.code.admanager.AdLoad_InterstitialCallback
 import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.AdLoad_RewardCallback
 import com.library.ads.code.admanager.BannerAdManager
-import com.library.ads.code.admanager_v1_9.BannerAdManager_preloadLiveData
 import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData
 import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData
 import com.library.ads.code.admanager_v1_9.RewardNormalAdManager_preloadLiveData
@@ -119,6 +118,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
             AppOpenController.getInstance().SetAdsListener { gotoMain() }
             AppOpenController.getInstance().fetchAdWithId(
                 "ca-app-pub-9407055650066012/4412421719",
+//                ca-app-pub-9407055650066012/4412421719
             )
             this@SplashActivity.runOnUiThread {
                 AppOpenController.getInstance().init(VideoMakerApp.getInstance())
@@ -127,6 +127,8 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                     adRequestTime = SystemClock.elapsedRealtime();
                     BannerAdManager().loadBannerAds(this, this, binding.banner, bannerids,
                         object : AdLoad_BannerCallback {
+
+
                             override fun onAdFailedToLoad(
                                 adId: String,
                                 adError: LoadAdError,
@@ -147,8 +149,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                                 ad: AdView,
                                 logger: AdData.LogAdClick
                             ) {
-                                VideoMakerApp.getRoasManager().addAdClick("banner")
-                                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
 
                             }
 
@@ -157,10 +157,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                                 ad: AdView,
                                 logger: AdData.LogAdImpression,
                                 logger2: AdData.LogBidderPerformance
-                            ) {
-                                VideoMakerApp.getRoasManager().addAdImpression("banner")
-                                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression")
-                            }
+                            ) {}
 
                             override fun onPaidEvent(
                                 adValue: AdValue,
@@ -169,7 +166,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                                 logger: AdData.LogAdRevenue,
                                 logger2: AdData.LogBiddingAuction
                             ) {
-                                VideoMakerApp.getRoasManager().addAdRevenue("banner",logger.revenue)
 
                             }
 
@@ -177,47 +173,93 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                                 adUnitId: String,
                                 logger: AdData.LogAdRequested
                             ) {
-
-                            }
+}
 
                         })
                 }
                 val isIntro: Boolean? =
                     StorageLocal.get(IntroActivity::class.java.simpleName, false)
-                val Bannerads = mutableListOf<String>()
+                var nativeads = mutableListOf<String>()
+//                var interAds = mutableListOf<String>()
+//                var rewaAds = mutableListOf<String>()
+//                var bannerAds = mutableListOf<String>()
                 Log.d("isIntro", isIntro.toString())
                 if (isIntro != true) {
                     if (find_remoteConfig_ad(AdConfig.NATIVELANGUAGE).isOn) {
-                        Bannerads.add(getString(R.string.key_ads_banner_language))
+                        nativeads.add(getString(R.string.key_ads_native_language))
                     }
                     if (find_remoteConfig_ad(AdConfig.NATIVELANGUAGE_SELECT).isOn) {
-                        Bannerads.add(getString(R.string.key_ads_banner_language_dup))
+                        nativeads.add(getString(R.string.key_ads_native_language_dup))
                     }
                     if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_1).isOn) {
-                        Bannerads.add(getString(R.string.key_ads_banner_onboard_1))
+                        nativeads.add(getString(R.string.key_ads_native_onboard_1_1))
                     }
                     if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_2).isOn) {
-                        Bannerads.add(getString(R.string.key_ads_banner_onboard_2))
+                        nativeads.add(getString(R.string.key_ads_native_onboard_2_1))
                     }
                     if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_3).isOn) {
-                        Bannerads.add(getString(R.string.key_ads_banner_onboard_3))
+                        nativeads.add(getString(R.string.key_ads_native_onboard_3_1))
                     }
                     if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_4).isOn) {
-                        Bannerads.add(getString(R.string.key_ads_banner_onboard_4))
-                    }
-                    if (find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
-                        Bannerads.add(getString(R.string.key_ads_home_banner))
+                        nativeads.add(getString(R.string.key_ads_native_onboard_4_1))
                     }
                     if (find_remoteConfig_ad(AdConfig.FULL_SCREEN_ONBOARDING).isOn) {
                         AdsIntroUtils.instance.loadAll()
                     }
-                }else{
-                    if (find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
-                        Bannerads.add(getString(R.string.key_ads_home_banner))
-                    }
                 }
+                val introImageResIds = listOf(
+                    R.drawable.cici,
+                    R.drawable.onb2,
+                    R.drawable.onb3,
+                    R.drawable.onb4
+                )
+                for (resId in introImageResIds) {
+                    Glide.with(this)
+                        .load(resId)
+                        .preload()
+                }
+                NativeAdManager_preloadLiveData.preloadAd(
+                    this,
+                    nativeads,
+                    object : AdLoad_NativeCallback {
+                        override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
 
-                BannerAdManager_preloadLiveData.preloadBanner(this, AdSize.MEDIUM_RECTANGLE, Bannerads)
+                        }
+
+                        override fun onAdFailedToLoad(
+                            adId: String,
+                            adError: LoadAdError,
+                            logAdLoadFailure: AdData.LogAdLoadFailure
+                        ) {
+
+                        }
+
+                        override fun onAdImpression(
+                            adId: String,
+                            logImpression: AdData.LogAdImpression
+                        ) {
+                        }
+
+                        override fun onAdLoaded(
+                            adId: String,
+                            responseInfo: ResponseInfo,
+                            logSuccess: AdData.LogAdLoaded
+                        ) {
+}
+
+                        override fun onPaidEvent(
+                            adValue: AdValue,
+                            adUnitId: String,
+                            ad: NativeAd,
+                            logPaid: AdData.LogAdRevenue,
+                            logBiddingAuction: AdData.LogBiddingAuction
+                        ) {
+                        }
+
+                        override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
+                        }
+                    }
+                )
 
             }
 

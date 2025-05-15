@@ -57,7 +57,7 @@ public class LoadingDialogAppV2 extends Dialog {
         getWindow().setBackgroundDrawableResource(R.drawable.bg_loading);
         adUnitIdsPre.add("ca-app-pub-9407055650066012/8241169285");
 
-        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen);
+
         // Tìm ViewGroup để hiển thị quảng cáo
         ViewGroup adContainer = findViewById(R.id.bannerAdsExit);
 

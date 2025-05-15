@@ -24,7 +24,25 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.bumptech.glide.Glide;
+import com.google.android.gms.ads.AdError;
+import com.google.android.gms.ads.AdSize;
+import com.google.android.gms.ads.AdValue;
+import com.google.android.gms.ads.AdView;
+import com.google.android.gms.ads.LoadAdError;
+import com.google.android.gms.ads.ResponseInfo;
+import com.google.android.gms.ads.interstitial.InterstitialAd;
 import com.google.android.material.tabs.TabLayout;
+import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
+import com.library.ads.code.admanager.AdData;
+import com.library.ads.code.admanager.AdLoad_BannerCallback;
+import com.library.ads.code.admanager.AdLoad_InterstitialCallback;
+import com.library.ads.code.admanager.AdShow_InterstitialCallback;
+import com.library.ads.code.admanager.BannerAdManager;
+import com.library.ads.code.admanager_v1_9.BannerAdManager_preloadLiveData;
+import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData;
+
+import com.slideshow.maker.VideoMakerApp;
 import com.slideshow.maker.fragment.VideoMaker_Movie.DurationFragment;
 import com.slideshow.maker.helper.DeviceUtils;
 import com.slideshow.maker.helper.ImagePickerHelper;
@@ -49,6 +67,8 @@ import com.triple.photo.video.maker.R;
 import com.triple.photo.video.maker.databinding.ActivityTemplatePreviewBinding;
 
 import com.slideshow.maker.imagepickerlib.ui.imagepicker.ImagePicker;
+
+import androidx.annotation.NonNull;
 import androidx.constraintlayout.widget.ConstraintLayout;
 
 import java.io.File;
@@ -56,6 +76,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.List;
 
 import kotlin.Unit;
 
@@ -80,7 +101,7 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
     public PhotoMoviePlayer prewedding_mPhotoMoviePlayer;
     private GLSurfaceMovieRenderer prewedding_mMovieRenderer;
     public ViewGroup prewedding_controlContainer;
-
+    private String currentScreen="DetailTemplate";
     public ViewGroup createdNameVideoLayout;
     private SeekBar prewedding_sbControl;
     private final boolean prewedding_isSeekBarTracking = false;
@@ -101,6 +122,7 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
     private PhotoMovieFactory.PhotoMovieType prewedding_mMovieType = PhotoMovieFactory.PhotoMovieType.RANDOM;
     private ArrayList<String> stringArrayList;
     private ArrayList<String> prewedding_selectedPhotos = new ArrayList<>();
+    List<String> adId;
 
 
     private final ImagePickerLauncher launcher = ImagePicker.registerImagePicker(
@@ -137,6 +159,7 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
 
         // Xử lý nút back
         binding.backButton.setOnClickListener(v -> finish());
+        adId=new ArrayList<>();
 
         // Optional: Hiện status bar hoặc ẩn navigation
         showStatusBar();
@@ -196,9 +219,13 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
 
         ImageButton imageButton = (ImageButton) findViewById(R.id.back_button);
         this.prewedding_btnBack = imageButton;
+
+        run_preLoad();
         imageButton.setOnClickListener(v -> finish());
         Button button = (Button) findViewById(R.id.use_button);
         this.useButton = button;
+        run_Banner();
+
         button.setOnClickListener(v -> {
             if (prewedding_mPhotoMoviePlayer != null && prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer != null) {
                 prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer.pause();
@@ -209,13 +236,14 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
                 prewedding_mPhotoMoviePlayer.prewedding_stop();
             }
             duration = getMusicDurationInSeconds(musicPathFinal);
-
-            // Lưu config được trả về từ pickTp
-            this.imagePickerConfig = ImagePickerHelper.pickTp(
-                    TemplatePreviewActivity.this,
-                    launcher,
-                    duration
-            );
+            showInterstitialAd(() -> {
+                this.imagePickerConfig = ImagePickerHelper.pickTp(
+                        TemplatePreviewActivity.this,
+                        launcher,
+                        duration
+                );
+            });
+            // Lưu config được trả về từ pickT
         });
 
         this.prewedding_controlContainer = (ViewGroup) findViewById(R.id.control_container);
@@ -238,6 +266,83 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
             binding.gifOverlay.setLayoutParams(params);
         }
     }
+    private void prelad()
+    {
+
+        if(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.BANNER_DETAIL).isOn()) {
+            adId.add(getString(R.string.am_detail_template_banner));
+            BannerAdManager_preloadLiveData.INSTANCE.preloadBannerAdaptive(this, adId, true, new AdLoad_BannerCallback() {
+                @Override
+                public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
+
+                }
+
+                @Override
+                public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
+
+                }
+
+                @Override
+                public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull AdView adView, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+
+                }
+
+                @Override
+                public void onImpression(@NonNull String s, @NonNull AdView adView, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
+
+                }
+
+                @Override
+                public void onClick(@NonNull String s, @NonNull AdView adView, @NonNull AdData.LogAdClick logAdClick) {
+
+                }
+
+                @Override
+                public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
+
+                }
+            });
+        }
+    }
+
+    private void run_Banner() {
+        if(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.BANNER_DETAIL).isOn()) {
+            BannerAdManager_preloadLiveData.INSTANCE.showPreload(this,getString(R.string.am_detail_template_banner), AdSize.FULL_BANNER,binding.bannerAds,true,true);
+        }
+    }
+    ArrayList<String> adIds = new ArrayList<>();
+    void run_preLoad()
+    {
+        adIds.add(getString(R.string.am_detail_template_inter));
+        InterAdManager_preloadLiveData.INSTANCE.preloadAd(
+                this,
+                adIds,
+                new AdLoad_InterstitialCallback() {
+                    @Override
+                    public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
+
+                    }
+
+                    @Override
+                    public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+
+
+                    }
+
+                    @Override
+                    public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
+
+
+
+                    }
+
+                    @Override
+                    public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
+
+                    }
+                }
+        );
+    }
 
     @SuppressWarnings("deprecation")
     private void showStatusBar() {
@@ -245,6 +350,42 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
         window.clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
         View view = window.getDecorView();
         view.setSystemUiVisibility(view.getSystemUiVisibility() | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+    }
+    private void showInterstitialAd(Runnable onAdDismissed) {
+        if(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.INTER_DETAIL).isOn()) {
+            InterAdManager_preloadLiveData.INSTANCE.showPreloadedAd(TemplatePreviewActivity.this, getString(R.string.am_detail_template_inter), new AdShow_InterstitialCallback() {
+                @Override
+                public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+
+                }
+
+                @Override
+                public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
+                onAdDismissed.run();
+                }
+
+                @Override
+                public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
+                    Log.d("AdDebug", "Ad failed to show, running onAdDismissed Runnable");
+                onAdDismissed.run();
+                }
+
+                @Override
+                public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
+
+
+                }
+
+                @Override
+                public void onAdShowed(@NonNull String s) {
+                    Log.d("log", "onAdShowed");
+                }
+            }, true);
+        }else {
+          onAdDismissed.run();
+        }
+
+
     }
 
     private void hideNavigationBar() {

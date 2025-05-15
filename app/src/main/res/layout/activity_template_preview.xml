@@ -118,12 +118,17 @@
         <Button
             android:id="@+id/use_button"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
+            android:layout_height="46dp"
             android:layout_margin="16dp"
             android:background="@drawable/rounded_button_bg"
             android:text="Use"
             android:textColor="#FFFFFF"
             android:textSize="18sp" />
+        <FrameLayout
+            android:id="@+id/bannerAds"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="visible"/>
     </LinearLayout>
 
     <!-- Back button overlays on top of the template display -->

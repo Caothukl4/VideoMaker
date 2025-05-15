@@ -197,7 +197,7 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
         VideoMaker_PreWedding_EditPhotoActivity.super.onCreate(bundle);
         getWindow().setFlags(1024, 1024);
         setContentView(binding.getRoot());
-        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen);
+
         Log.d("XXXXXX", "Time1 " + (SystemClock.currentThreadTimeMillis() - currentThreadTimeMillis));
         long currentThreadTimeMillis2 = SystemClock.currentThreadTimeMillis();
         prewedding_addControls();

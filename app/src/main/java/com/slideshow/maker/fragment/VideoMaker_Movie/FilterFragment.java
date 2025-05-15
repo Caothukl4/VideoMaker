@@ -53,7 +53,7 @@ public class FilterFragment extends Fragment {
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         View inflate = layoutInflater.inflate(R.layout.fragment_movie_filter, viewGroup, false);
         this.prewedding_recyclerFilter = (RecyclerView) inflate.findViewById(R.id.recyclerFilter);
-        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen);
+
         prewedding_setRecyclerFilter();
         return inflate;
     }
@@ -121,8 +121,6 @@ public class FilterFragment extends Fragment {
 
                 @Override
                 public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
-                    VideoMakerApp.getRoasManager().addAdImpression("interstitial");
 
                 }
 

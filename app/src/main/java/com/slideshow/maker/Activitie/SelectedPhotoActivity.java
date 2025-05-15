@@ -146,7 +146,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
         super.onCreate(bundle);
         setContentView(getBinding().getRoot());
         clickEdit = 0;
-        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen);
+
         Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
             public void uncaughtException(Thread thread, Throwable th) {
                 Log.e("EXCEPTION_IN_THREAD", thread.getName() + " : " + th.getMessage());
@@ -563,9 +563,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
                         this, getString(R.string.edit_image_inter), new AdShow_InterstitialCallback() {
                             @Override
                             public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
-                                VideoMakerApp.getRoasManager().addAdClick("interstitial");
-                            }
+                                }
 
                             @Override
                             public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
@@ -605,9 +603,6 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
 
                             @Override
                             public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-                                VideoMakerApp.getRoasManager().addAdImpression("impression");
-                                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
-
 
                             }
 
