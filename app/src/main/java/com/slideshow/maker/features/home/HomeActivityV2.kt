@@ -82,6 +82,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
     private var adRequestTime: Long = 0
     private var adDisplayStartTime: Long = 0
     private var ratingDialogAppearingTime = 1
+    var interAds = mutableListOf<String>()
     private var locate = ""
     val NOTIFICATION_PERMISSION_CODE: Int = 1001
     private lateinit var nativeCreateSuccess: NativeVideoCreationView
@@ -205,52 +206,13 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
         }
 
         var nativeads = mutableListOf<String>()
-        var interAds = mutableListOf<String>()
-        if (find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
-            nativeads.add(getString(R.string.AM_home_native_1))
-        }
         if (find_remoteConfig_ad(AdConfig.POP_UP_DISCARD).isOn) {
             nativeads.add(getString(R.string.pop_up_discard))
         }
         if (find_remoteConfig_ad(AdConfig.POP_UP_LOADING).isOn) {
             nativeads.add(getString(R.string.pop_up_loading))
         }
-        if (find_remoteConfig_ad(AdConfig.INTER_CREATE).isOn) {
-            interAds.add(getString(R.string.AM_create_inter))
-        }
 
-        InterAdManager_preloadLiveData.preloadAd(
-            this,
-            interAds,
-            object : AdLoad_InterstitialCallback {
-                override fun onAdFailedToLoad(
-                    id: String,
-                    adError: LoadAdError,
-                    logFalse: AdData.LogAdLoadFailure
-                ) {
-                }
-
-                override fun onAdLoaded(
-                    id: String,
-                    responseInfo: ResponseInfo,
-                    logSuccess: AdData.LogAdLoaded
-                ) {
-                }
-
-                override fun onPaidEvent(
-                    adValue: AdValue,
-                    adUnitId: String,
-                    ad: InterstitialAd,
-                    logPaid: AdData.LogAdRevenue,
-                    logBiddingAuction: AdData.LogBiddingAuction
-                ) {
-                    VideoMakerApp.getRoasManager().addAdRevenue("interstitial",logPaid.revenue)
-                }
-
-                override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
-                }
-            }
-        )
 
         NativeAdManager_preloadLiveData.preloadAd(
             this,
@@ -449,18 +411,11 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
         )
     }
 
-//    private fun gotoVideo() {
-//        VideoPickerHelper.pick(
-//            this@HomeActivityV2,
-//            launcherVd
-//        )
-//    }
 
 
     private fun createNewProject() {
         if (find_remoteConfig_ad(AdConfig.INTER_CREATE).isOn) {
-            // Load và hiển thị quảng cáo trước
-            showPreloadedAd(
+            InterAdManager_preloadLiveData.loadAndShow(
                 this,
                 getString(R.string.AM_create_inter),
                 object : AdShow_InterstitialCallback {
@@ -489,10 +444,8 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
 
                     override fun onAdShowed(s: String) {}
                 },
-                true
             )
         } else {
-            // Không có quảng cáo, tiếp tục xin quyền luôn
             requestPermissions()
             requestPermission()
         }

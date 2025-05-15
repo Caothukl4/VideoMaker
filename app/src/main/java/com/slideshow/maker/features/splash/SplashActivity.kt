@@ -256,7 +256,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
         AppOpenController.getInstance().DeleteAdsListener()
         val isIntro: Boolean? = StorageLocal.get(IntroActivity::class.java.simpleName, false)
         val isIntrNew: Boolean? = StorageLocal.get("Key", false)
-        //isIntro == true&&isIntrNew==true
         if (isIntro == true) {
             openActivity(
                 HomeActivityV2::class.java, true

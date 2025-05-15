@@ -391,35 +391,6 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                     }
                 }
         );
-        interAds.add(getString(R.string.AM_frame_selected_inter));
-        interAds.add(getString(R.string.AM_filter_selected_inter));
-        interAds.add(getString(R.string.AM_transition_selected_inter));
-        interAds.add(getString(R.string.selected_image_inter));
-
-        InterAdManager_preloadLiveData.INSTANCE.preloadAd(
-                this,
-                interAds,
-                new AdLoad_InterstitialCallback() {
-                    @Override
-                    public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-                    }
-
-                    @Override
-                    public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                        VideoMakerApp.getRoasManager().addAdRevenue("interstitial",logAdRevenue.getRevenue());
-                    }
-
-                    @Override
-                    public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-
-                        Log.d("MovieActivity", "RewardId:" + s);
-                    }
-
-                    @Override
-                    public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-                    }
-                }
-        );
 
 
 
@@ -472,7 +443,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
         if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SELECT_IMAGE_INTER).isOn()) {
             //interads2
-            InterAdManager_preloadLiveData.INSTANCE.showPreloadedAd(this, getString(R.string.selected_image_inter),
+            InterAdManager_preloadLiveData.INSTANCE.loadAndShow(this, getString(R.string.selected_image_inter),
                     new AdShow_InterstitialCallback() {
                         @Override
                         public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
@@ -494,7 +465,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                         public void onAdShowed(@NonNull String s) {
 
                         }
-                    }, true);
+                    });
         }
         Data data = new Data.Builder()
                 .putString("reminder_type", "edit_video")
