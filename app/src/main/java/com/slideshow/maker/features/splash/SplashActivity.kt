@@ -16,6 +16,7 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.bumptech.glide.Glide
 import com.facebook.appevents.AppEventsLogger
+import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdValue
 import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.LoadAdError
@@ -35,6 +36,7 @@ import com.library.ads.code.admanager.AdLoad_InterstitialCallback
 import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.AdLoad_RewardCallback
 import com.library.ads.code.admanager.BannerAdManager
+import com.library.ads.code.admanager_v1_9.BannerAdManager_preloadLiveData
 import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData
 import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData
 import com.library.ads.code.admanager_v1_9.RewardNormalAdManager_preloadLiveData
@@ -186,25 +188,32 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                 Log.d("isIntro", isIntro.toString())
                 if (isIntro != true) {
                     if (find_remoteConfig_ad(AdConfig.NATIVELANGUAGE).isOn) {
-                        nativeads.add(getString(R.string.key_ads_native_language))
+                        nativeads.add(getString(R.string.key_ads_banner_language))
                     }
                     if (find_remoteConfig_ad(AdConfig.NATIVELANGUAGE_SELECT).isOn) {
-                        nativeads.add(getString(R.string.key_ads_native_language_dup))
+                        nativeads.add(getString(R.string.key_ads_banner_language_dup))
                     }
                     if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_1).isOn) {
-                        nativeads.add(getString(R.string.key_ads_native_onboard_1_1))
+                        nativeads.add(getString(R.string.key_ads_banner_onboard_1))
                     }
                     if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_2).isOn) {
-                        nativeads.add(getString(R.string.key_ads_native_onboard_2_1))
+                        nativeads.add(getString(R.string.key_ads_banner_onboard_2))
                     }
                     if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_3).isOn) {
-                        nativeads.add(getString(R.string.key_ads_native_onboard_3_1))
+                        nativeads.add(getString(R.string.key_ads_banner_onboard_3))
                     }
                     if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_4).isOn) {
-                        nativeads.add(getString(R.string.key_ads_native_onboard_4_1))
+                        nativeads.add(getString(R.string.key_ads_banner_onboard_4))
                     }
                     if (find_remoteConfig_ad(AdConfig.FULL_SCREEN_ONBOARDING).isOn) {
                         AdsIntroUtils.instance.loadAll()
+                    }
+                    if (find_remoteConfig_ad(AdConfig.HOME_BANNER).isOn) {
+                        nativeads.add(getString(R.string.key_ads_home_banner))
+                    }
+                }else{
+                    if (find_remoteConfig_ad(AdConfig.HOME_BANNER).isOn) {
+                        nativeads.add(getString(R.string.key_ads_home_banner))
                     }
                 }
                 val introImageResIds = listOf(
@@ -218,48 +227,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                         .load(resId)
                         .preload()
                 }
-                NativeAdManager_preloadLiveData.preloadAd(
-                    this,
-                    nativeads,
-                    object : AdLoad_NativeCallback {
-                        override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
-
-                        }
-
-                        override fun onAdFailedToLoad(
-                            adId: String,
-                            adError: LoadAdError,
-                            logAdLoadFailure: AdData.LogAdLoadFailure
-                        ) {
-
-                        }
-
-                        override fun onAdImpression(
-                            adId: String,
-                            logImpression: AdData.LogAdImpression
-                        ) {
-                        }
-
-                        override fun onAdLoaded(
-                            adId: String,
-                            responseInfo: ResponseInfo,
-                            logSuccess: AdData.LogAdLoaded
-                        ) {
-}
-
-                        override fun onPaidEvent(
-                            adValue: AdValue,
-                            adUnitId: String,
-                            ad: NativeAd,
-                            logPaid: AdData.LogAdRevenue,
-                            logBiddingAuction: AdData.LogBiddingAuction
-                        ) {
-                        }
-
-                        override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
-                        }
-                    }
-                )
+                BannerAdManager_preloadLiveData.preloadBanner(this, AdSize.MEDIUM_RECTANGLE,nativeads)
 
             }
 
