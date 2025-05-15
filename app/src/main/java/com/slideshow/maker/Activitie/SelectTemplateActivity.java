@@ -15,6 +15,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 
+import com.google.android.gms.ads.AdSize;
 import com.google.android.gms.ads.AdValue;
 import com.google.android.gms.ads.AdView;
 import com.google.android.gms.ads.LoadAdError;
@@ -25,12 +26,15 @@ import com.library.ads.code.admanager.AdData;
 import com.library.ads.code.admanager.AdLoad_BannerCallback;
 import com.library.ads.code.admanager.BannerAdManager;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.library.ads.code.admanager_v1_9.BannerAdManager_preloadLiveData;
 import com.slideshow.maker.dialog.PhotoDiscardDialog;
 import com.slideshow.maker.features.home.HomeActivityV2;
 import com.slideshow.maker.fragment.VideoMaker_Movie.TemplateFragment;
 import com.slideshow.maker.fragment.VideoMaker_Movie.MyProjectFragment;
 import com.triple.photo.video.maker.R;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 
@@ -38,6 +42,7 @@ public class SelectTemplateActivity extends AppCompatActivity {
 
     ImageView buttonDelete;
     FrameLayout frameLayoutAds;
+    List<String> adId;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -46,7 +51,8 @@ public class SelectTemplateActivity extends AppCompatActivity {
         findViewById(R.id.btn_back).setOnClickListener(v -> {
             onBackPressed();
         });
-
+        adId=new ArrayList<>();
+        prelad();
         buttonDelete = findViewById(R.id.btn_delete);
         frameLayoutAds=findViewById(R.id.bannerAds);
         buttonDelete.setVisibility(View.GONE);
@@ -54,13 +60,15 @@ public class SelectTemplateActivity extends AppCompatActivity {
         if (savedInstanceState == null) {
             loadFragment(new TemplateFragment());
         }
+
         setupBottomNavigation();
         run_Banner(frameLayoutAds);
         }
-    private void run_Banner(FrameLayout ads) {
+    private void prelad()
+    {
+        adId.add(getString(R.string.am_template_view_banner));
         if(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.BANNER_TEMPLATE).isOn()) {
-            BannerAdManager a=new BannerAdManager();
-            a.loadCollapsibleBanner(this, ads, this, getString(R.string.am_template_view_banner), new AdLoad_BannerCallback() {
+            BannerAdManager_preloadLiveData.INSTANCE.preloadBannerAdaptive(this, adId, true, new AdLoad_BannerCallback() {
                 @Override
                 public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
 
@@ -91,7 +99,11 @@ public class SelectTemplateActivity extends AppCompatActivity {
 
                 }
             });
-
+        }
+    }
+    private void run_Banner(FrameLayout ads) {
+        if(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.BANNER_TEMPLATE).isOn()) {
+            BannerAdManager_preloadLiveData.INSTANCE.showPreload(this,getString(R.string.am_template_view_banner), AdSize.FULL_BANNER,ads,true,true);
         }
     }
     private void setupBottomNavigation() {

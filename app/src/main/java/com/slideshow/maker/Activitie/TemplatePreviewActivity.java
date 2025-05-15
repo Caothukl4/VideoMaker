@@ -25,6 +25,7 @@ import android.widget.Toast;
 
 import com.bumptech.glide.Glide;
 import com.google.android.gms.ads.AdError;
+import com.google.android.gms.ads.AdSize;
 import com.google.android.gms.ads.AdValue;
 import com.google.android.gms.ads.AdView;
 import com.google.android.gms.ads.LoadAdError;
@@ -38,6 +39,7 @@ import com.library.ads.code.admanager.AdLoad_BannerCallback;
 import com.library.ads.code.admanager.AdLoad_InterstitialCallback;
 import com.library.ads.code.admanager.AdShow_InterstitialCallback;
 import com.library.ads.code.admanager.BannerAdManager;
+import com.library.ads.code.admanager_v1_9.BannerAdManager_preloadLiveData;
 import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData;
 
 import com.slideshow.maker.VideoMakerApp;
@@ -74,6 +76,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.List;
 
 import kotlin.Unit;
 
@@ -119,6 +122,7 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
     private PhotoMovieFactory.PhotoMovieType prewedding_mMovieType = PhotoMovieFactory.PhotoMovieType.RANDOM;
     private ArrayList<String> stringArrayList;
     private ArrayList<String> prewedding_selectedPhotos = new ArrayList<>();
+    List<String> adId;
 
 
     private final ImagePickerLauncher launcher = ImagePicker.registerImagePicker(
@@ -155,6 +159,7 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
 
         // Xử lý nút back
         binding.backButton.setOnClickListener(v -> finish());
+        adId=new ArrayList<>();
 
         // Optional: Hiện status bar hoặc ẩn navigation
         showStatusBar();
@@ -214,11 +219,13 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
 
         ImageButton imageButton = (ImageButton) findViewById(R.id.back_button);
         this.prewedding_btnBack = imageButton;
+
+        run_preLoad();
         imageButton.setOnClickListener(v -> finish());
         Button button = (Button) findViewById(R.id.use_button);
         this.useButton = button;
         run_Banner();
-        run_preLoad();
+
         button.setOnClickListener(v -> {
             if (prewedding_mPhotoMoviePlayer != null && prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer != null) {
                 prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer.pause();
@@ -259,11 +266,12 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
             binding.gifOverlay.setLayoutParams(params);
         }
     }
+    private void prelad()
+    {
 
-    private void run_Banner() {
         if(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.BANNER_DETAIL).isOn()) {
-            BannerAdManager a=new BannerAdManager();
-            a.loadCollapsibleBanner(this, binding.bannerAds, this, getString(R.string.am_detail_template_banner), new AdLoad_BannerCallback() {
+            adId.add(getString(R.string.am_detail_template_banner));
+            BannerAdManager_preloadLiveData.INSTANCE.preloadBannerAdaptive(this, adId, true, new AdLoad_BannerCallback() {
                 @Override
                 public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
 
@@ -276,7 +284,6 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
 
                 @Override
                 public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull AdView adView, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-
 
                 }
 
@@ -295,7 +302,12 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
 
                 }
             });
+        }
+    }
 
+    private void run_Banner() {
+        if(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.BANNER_DETAIL).isOn()) {
+            BannerAdManager_preloadLiveData.INSTANCE.showPreload(this,getString(R.string.am_detail_template_banner), AdSize.FULL_BANNER,binding.bannerAds,true,true);
         }
     }
     ArrayList<String> adIds = new ArrayList<>();
