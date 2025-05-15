@@ -47,6 +47,8 @@ public class SelectTemplateActivity extends AppCompatActivity {
     ImageView buttonDelete;
     private boolean isDeleteMode = false;
     private OnDeleteMode listener = null;
+    FrameLayout frameLayoutAds;
+    List<String> adId = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
