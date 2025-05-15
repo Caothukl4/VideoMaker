@@ -54,7 +54,7 @@ public class TransferFragment extends Fragment {
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         View inflate = layoutInflater.inflate(R.layout.fragment_movie_transfer, viewGroup, false);
         this.prewedding_recyclerTransfer = (RecyclerView) inflate.findViewById(R.id.recyclerTransfer);
-        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen);
+
 
         prewedding_setRecyclerTransfer();
         return inflate;

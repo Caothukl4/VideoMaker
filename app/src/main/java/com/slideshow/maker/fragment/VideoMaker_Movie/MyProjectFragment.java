@@ -90,7 +90,7 @@ public class MyProjectFragment extends Fragment implements OnDeleteMode {
 
         initAdapter();
         initListener();
-        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen);
+
     }
 
     private void initAdapter() {

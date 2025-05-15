@@ -51,7 +51,7 @@ public class PhotoDiscardDialog extends Dialog {
         this.prewedding_context = activity;
         setContentView(R.layout.dialog_discard3);
         getWindow().setLayout(dpToPx(350), ViewGroup.LayoutParams.WRAP_CONTENT);
-        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen);
+
         adUnitIdsPre.add("ca-app-pub-9407055650066012/2616387640");
         // Tìm ViewGroup để hiển thị quảng cáo
         ViewGroup adContainer = findViewById(R.id.bannerAdsExit);

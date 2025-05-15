@@ -72,7 +72,7 @@ public class FrameFragment extends Fragment {
         // Ánh xạ RecyclerView
         this.prewedding_recyclerFrame = inflate.findViewById(R.id.frameRecyclerView);
         prewedding_setRecyclerFrame(dataSet1); // Hiển thị bộ dữ liệu mặc định (dataSet1)
-        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen);
+
         // Ánh xạ các button
         btn1 = inflate.findViewById(R.id.btn1);
         btn2 = inflate.findViewById(R.id.btn2);

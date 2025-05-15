@@ -343,7 +343,9 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             LoadingDialogAppV2(this,this::createNewProject)
         loadingDialogApp2.show()
         Handler(Looper.getMainLooper()).postDelayed({
-            loadingDialogApp2.dismiss()
+            if (loadingDialogApp2.isShowing && !isFinishing && !isDestroyed) {
+                loadingDialogApp2.dismiss()
+            }
             createNewProject()
             // Chuyển sang màn hình khác hoặc thực hiện hành động tiếp theo
         }, 3000)

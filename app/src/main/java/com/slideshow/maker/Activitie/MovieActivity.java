@@ -17,6 +17,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
+import android.os.PersistableBundle;
 import android.os.SystemClock;
 import android.text.TextUtils;
 import android.util.Log;
@@ -262,7 +263,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         }
 
         super.onCreate(bundle);
-        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen);
+
 
         // Gán layout cho Activity
         binding = ActivityMovieBinding.inflate(LayoutInflater.from(this));
@@ -475,10 +476,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                     new AdShow_InterstitialCallback() {
                         @Override
                         public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-
-                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
-                            VideoMakerApp.getRoasManager().addAdClick("interstitial");
-                        }
+}
 
                         @Override
                         public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
@@ -490,10 +488,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
                         @Override
                         public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-                            VideoMakerApp.getRoasManager().addAdImpression("interstitial");
-                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
-
-                        }
+                             }
 
                         @Override
                         public void onAdShowed(@NonNull String s) {
@@ -825,9 +820,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 new AdShow_RewardCallback() {
                     @Override
                     public void onAdClicked(@NonNull String adId, @NonNull AdData.LogAdClick logClick) {
-                        VideoMakerApp.getRoasManager().addAdClick("reward");
-                        VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
-                    }
+                       }
 
                     @Override
                     public void onAdDismissed(@NonNull String adId, @NonNull AdData.LogAdClosed logAdClosed) {
@@ -846,9 +839,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
                     @Override
                     public void onAdImpression(@NonNull String adId, @NonNull AdData.LogBidderPerformance logBiddingAuction, @NonNull AdData.LogAdImpression logAdImpression) {
-                        VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
-                        VideoMakerApp.getRoasManager().addAdImpression("reward");
-                    }
+                      }
 
                     @Override
                     public void onAdShowed(@NonNull String adId) {
@@ -856,9 +847,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
                     @Override
                     public void onUserEarnedReward(@NonNull RewardItem rewardItem, @NonNull AdData.LogRewardEarned logUserEarned) {
-
-                        VideoMakerApp.getUserSegmentationManager().trackAdInteraction("conversion");
-                    }
+ }
                 },
                 true
         );
@@ -1067,13 +1056,10 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 });
             }
         });
-
     }
+
     @SuppressLint("CheckResult")
     private void initToLoad(VideoModel video) {
-        LoadingDialogApp loadingDialogApp = new LoadingDialogApp();
-        loadingDialogApp.show(getSupportFragmentManager(), LoadingDialogApp.class.getName());
-
         try {
             Thread.sleep(300);
         } catch (InterruptedException e) {
@@ -1088,20 +1074,20 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                         System.out.println("Download video successfully");
                         runOnUiThread(() -> {
                             Toast.makeText(getApplicationContext(), "Download video successfully", Toast.LENGTH_SHORT).show();
-                            loadingDialogApp.dismissAllowingStateLoss();
+//                            loadingDialogApp.dismissAllowingStateLoss();
                         });
                     }, error -> {
                         System.err.println("Download video error: " + error.getMessage());
                         runOnUiThread(() -> {
                             Toast.makeText(getApplicationContext(), "Download video error", Toast.LENGTH_SHORT).show();
-                            loadingDialogApp.dismissAllowingStateLoss();
+//                            loadingDialogApp.dismissAllowingStateLoss();
                         });
                     });
         } else {
             System.err.println("File is null, unable to proceed.");
             runOnUiThread(() -> {
                 Toast.makeText(getApplicationContext(), "File is null", Toast.LENGTH_SHORT).show();
-                loadingDialogApp.dismissAllowingStateLoss();
+//                loadingDialogApp.dismissAllowingStateLoss();
             });
         }
     }
