@@ -58,39 +58,15 @@ public class UninstallActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_uninstall);
 
-        interAds.add(getString(R.string.AM_uninstall_inter));
+//        interAds.add(getString(R.string.AM_uninstall_inter));
         adUnitIdsPre.add(getString(R.string.AM_uninstall_native));
         preloadNativeAds();
 
-        InterAdManager_preloadLiveData.INSTANCE.preloadAd(
-                this,
-                interAds,
-                new AdLoad_InterstitialCallback() {
-                    @Override
-                    public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-                    }
-
-                    @Override
-                    public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                        VideoMakerApp.getRoasManager().addAdRevenue("interstitial",logAdRevenue.getRevenue());
-                    }
-
-                    @Override
-                    public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-
-                        Log.d("MovieActivity", "RewardId:" + s);
-                    }
-
-                    @Override
-                    public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-                    }
-                }
-        );
 
 
 
         if (find_remoteConfig_ad(AdConfig.INTER_UNINSTALL).isOn()) {
-            InterAdManager_preloadLiveData.INSTANCE.showPreloadedAd(this,
+            InterAdManager_preloadLiveData.INSTANCE.loadAndShow(this,
                     getString(R.string.AM_uninstall_inter),
                     new AdShow_InterstitialCallback() {
                         @Override
@@ -117,8 +93,8 @@ public class UninstallActivity extends AppCompatActivity {
 
                         @Override
                         public void onAdShowed(String s) {}
-                    },
-                    true);
+                    }
+            );
         } else {
             // Nếu quảng cáo không được bật, thiết lập UI ngay lập tức
             setupUI();

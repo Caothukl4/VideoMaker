@@ -48,7 +48,6 @@ public class SelectTemplateActivity extends AppCompatActivity {
     FrameLayout frameLayoutAds;
     private boolean isDeleteMode = false;
     private OnDeleteMode listener = null;
-    FrameLayout frameLayoutAds;
     List<String> adId = new ArrayList<>();
 
 

@@ -124,9 +124,9 @@ public class PhotoDiscardDialogV2 extends Dialog {
                     VideoMakerApp.getAdEventTracker().logButtonClick(String.valueOf(R.id.tvDiscard), Contants.KEY_MEDIA_POP_UP_DISCARD, Contants.MEDIA);
                 }
                 PhotoDiscardDialogV2.this.dismiss();
-                Intent intent = new Intent(PhotoDiscardDialogV2.this.prewedding_context, HomeActivityV2.class);
-                intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
-                PhotoDiscardDialogV2.this.prewedding_context.startActivity(intent);
+//                Intent intent = new Intent(PhotoDiscardDialogV2.this.prewedding_context, HomeActivityV2.class);
+//                intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+//                PhotoDiscardDialogV2.this.prewedding_context.startActivity(intent);
                 PhotoDiscardDialogV2.this.prewedding_context.finish();
 
                 events.setValue(true);

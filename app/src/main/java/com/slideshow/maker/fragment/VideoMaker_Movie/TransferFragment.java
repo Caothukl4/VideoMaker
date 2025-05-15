@@ -98,7 +98,7 @@ public class TransferFragment extends Fragment {
         adRequestTime = SystemClock.elapsedRealtime();
         if(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.TRANSITION_SELECTED_INTER).isOn())
         {
-        InterAdManager_preloadLiveData.INSTANCE.showPreloadedAd(
+        InterAdManager_preloadLiveData.INSTANCE.loadAndShow(
                 getActivity(), getString(R.string.AM_transition_selected_inter), new AdShow_InterstitialCallback() {
                     @Override
                     public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
@@ -130,7 +130,7 @@ public class TransferFragment extends Fragment {
                     public void onAdShowed(@NonNull String s) {
 
                     }
-                },true);
+                });
         }else
         {
 //            viewedAdPositions.add(name);

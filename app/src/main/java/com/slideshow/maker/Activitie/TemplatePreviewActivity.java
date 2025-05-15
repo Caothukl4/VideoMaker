@@ -123,6 +123,7 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
     private ArrayList<String> stringArrayList;
     private ArrayList<String> prewedding_selectedPhotos = new ArrayList<>();
     List<String> adId;
+    Boolean isOn = true;
 
 
     private final ImagePickerLauncher launcher = ImagePicker.registerImagePicker(
@@ -219,8 +220,6 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
 
         ImageButton imageButton = (ImageButton) findViewById(R.id.back_button);
         this.prewedding_btnBack = imageButton;
-
-        run_preLoad();
         imageButton.setOnClickListener(v -> finish());
         Button button = (Button) findViewById(R.id.use_button);
         this.useButton = button;
@@ -311,38 +310,6 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
         }
     }
     ArrayList<String> adIds = new ArrayList<>();
-    void run_preLoad()
-    {
-        adIds.add(getString(R.string.am_detail_template_inter));
-        InterAdManager_preloadLiveData.INSTANCE.preloadAd(
-                this,
-                adIds,
-                new AdLoad_InterstitialCallback() {
-                    @Override
-                    public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-
-                    }
-
-                    @Override
-                    public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-
-
-                    }
-
-                    @Override
-                    public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-
-
-
-                    }
-
-                    @Override
-                    public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-
-                    }
-                }
-        );
-    }
 
     @SuppressWarnings("deprecation")
     private void showStatusBar() {
@@ -353,7 +320,7 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
     }
     private void showInterstitialAd(Runnable onAdDismissed) {
         if(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.INTER_DETAIL).isOn()) {
-            InterAdManager_preloadLiveData.INSTANCE.showPreloadedAd(TemplatePreviewActivity.this, getString(R.string.am_detail_template_inter), new AdShow_InterstitialCallback() {
+            InterAdManager_preloadLiveData.INSTANCE.loadAndShow(TemplatePreviewActivity.this, getString(R.string.am_detail_template_inter), new AdShow_InterstitialCallback() {
                 @Override
                 public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
 
@@ -380,7 +347,7 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
                 public void onAdShowed(@NonNull String s) {
                     Log.d("log", "onAdShowed");
                 }
-            }, true);
+            });
         }else {
           onAdDismissed.run();
         }
