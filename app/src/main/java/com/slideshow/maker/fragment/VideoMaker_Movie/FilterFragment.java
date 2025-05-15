@@ -98,7 +98,7 @@ public class FilterFragment extends Fragment {
         //interads3
         if(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.FILTER_SELECTED_INTER).isOn())
         {
-            InterAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getActivity(), getString(R.string.AM_frame_selected_inter), new AdShow_InterstitialCallback() {
+            InterAdManager_preloadLiveData.INSTANCE.loadAndShow(getActivity(), getString(R.string.AM_frame_selected_inter), new AdShow_InterstitialCallback() {
                 @Override
                 public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
                     VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
@@ -128,7 +128,7 @@ public class FilterFragment extends Fragment {
                 public void onAdShowed(@NonNull String s) {
 
                 }
-            },true);
+            });
 
         }else
         {

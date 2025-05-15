@@ -168,59 +168,31 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
             showRatioFragment();
             //
         });
-        rewaAds.add(getString(R.string.AM_ratio_reward));
-        RewardNormalAdManager_preloadLiveData.INSTANCE.preloadAd(
-                this,
-                rewaAds,
-                new AdLoad_RewardCallback() {
-                    @Override
-                    public void onAdFailedToLoad(@NonNull String adId, @NonNull LoadAdError adError, @NonNull AdData.LogAdLoadFailure logAdClosed) {
-
-                    }
-
-                    @Override
-                    public void onAdLoaded(@NonNull String adId, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logSuccess) {
-
-                        Log.d("SplashActivity", "RewardId:" + adId);
-                    }
-
-                    @Override
-                    public void onPaidEvent(@NonNull AdValue adValue, @NonNull String adUnitId, @NonNull RewardedAd ad, @NonNull AdData.LogAdRevenue logPaid, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                        VideoMakerApp.getRoasManager().addAdRevenue("reward",logPaid.getRevenue());
-
-                    }
-
-                    @Override
-                    public void onRequest(@NonNull String adUnitId, @NonNull AdData.LogAdRequested logger) {
-
-                    }
-                }
-        );
-        adIds.add(getString(R.string.edit_image_inter));
-        InterAdManager_preloadLiveData.INSTANCE.preloadAd(
-                this,
-                adIds,
-                new AdLoad_InterstitialCallback() {
-                    @Override
-                    public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-                    }
-
-                    @Override
-                    public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                        VideoMakerApp.getRoasManager().addAdRevenue("interstitial",logAdRevenue.getRevenue());
-                    }
-
-                    @Override
-                    public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-
-                        Log.d("MovieActivity", "RewardId:" + s);
-                    }
-
-                    @Override
-                    public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-                    }
-                }
-        );
+//        adIds.add(getString(R.string.edit_image_inter));
+//        InterAdManager_preloadLiveData.INSTANCE.preloadAd(
+//                this,
+//                adIds,
+//                new AdLoad_InterstitialCallback() {
+//                    @Override
+//                    public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
+//                    }
+//
+//                    @Override
+//                    public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+//                        VideoMakerApp.getRoasManager().addAdRevenue("interstitial",logAdRevenue.getRevenue());
+//                    }
+//
+//                    @Override
+//                    public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
+//
+//                        Log.d("MovieActivity", "RewardId:" + s);
+//                    }
+//
+//                    @Override
+//                    public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
+//                    }
+//                }
+//        );
 
     }
 
@@ -559,7 +531,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
 
             //interads1
             if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.EDIT_IMAGE_INTER).isOn()) {
-                InterAdManager_preloadLiveData.INSTANCE.showPreloadedAd(
+                InterAdManager_preloadLiveData.INSTANCE.loadAndShow(
                         this, getString(R.string.edit_image_inter), new AdShow_InterstitialCallback() {
                             @Override
                             public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
@@ -610,7 +582,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
                             public void onAdShowed(@NonNull String s) {
 
                             }
-                        }, true
+                        }
                 );
             } else {
                 ArrayList<String> arrayList = new ArrayList<String>();

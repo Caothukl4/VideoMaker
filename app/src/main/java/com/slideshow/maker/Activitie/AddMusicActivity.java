@@ -180,36 +180,11 @@ public class AddMusicActivity extends AppCompatActivity {
                         }
                 );
             }
-            adIds.add(getString(R.string.AM_category_music_inter));
-            InterAdManager_preloadLiveData.INSTANCE.preloadAd(
-                    this,
-                    adIds,
-                    new AdLoad_InterstitialCallback() {
-                        @Override
-                        public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-                        }
-
-                        @Override
-                        public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                            VideoMakerApp.getRoasManager().addAdRevenue("interstitial",logAdRevenue.getRevenue());
-                        }
-
-                        @Override
-                        public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-
-                            Log.d("MovieActivity", "RewardId:" + s);
-                        }
-
-                        @Override
-                        public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-                        }
-                    }
-            );
         }
     }
     private void showInterstitialAd(String name) {
         if(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.CATEGORY_MUSIC_INTER).isOn()) {
-            InterAdManager_preloadLiveData.INSTANCE.showPreloadedAd(AddMusicActivity.this, getString(R.string.AM_category_music_inter), new AdShow_InterstitialCallback() {
+            InterAdManager_preloadLiveData.INSTANCE.loadAndShow(AddMusicActivity.this, getString(R.string.AM_category_music_inter), new AdShow_InterstitialCallback() {
                 @Override
                 public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
 
@@ -239,49 +214,49 @@ public class AddMusicActivity extends AppCompatActivity {
                 public void onAdShowed(@NonNull String s) {
                     Log.d("log", "onAdShowed");
                 }
-            }, true);
+            });
         }else {
             openDefaultMusicActivity(name);
         }
 
 
     }
-    private void showInterstitialAd(Runnable onAdDismissed) {
-
-        ArrayList<String> adIds = new ArrayList<>();
-        adIds.add(getString(R.string.AM_category_music_inter));
-        InterAdManager_preloadLiveData.INSTANCE.showPreloadedAd(this, getString(R.string.AM_category_music_inter), new AdShow_InterstitialCallback() {
-            @Override
-            public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-
-            }
-
-            @Override
-            public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
-
-
-//                onAdDismissed.run();
-            }
-
-            @Override
-            public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
-
-                Log.d("AdDebug", "Ad failed to show, running onAdDismissed Runnable");
-
-//                onAdDismissed.run();
-            }
-
-            @Override
-            public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-
-
-            }
-
-            @Override
-            public void onAdShowed(@NonNull String s) {
-
-            }
-        },true);}
+//    private void showInterstitialAd(Runnable onAdDismissed) {
+//
+//        ArrayList<String> adIds = new ArrayList<>();
+//        adIds.add(getString(R.string.AM_category_music_inter));
+//        InterAdManager_preloadLiveData.INSTANCE.showPreloadedAd(this, getString(R.string.AM_category_music_inter), new AdShow_InterstitialCallback() {
+//            @Override
+//            public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+//
+//            }
+//
+//            @Override
+//            public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
+//
+//
+////                onAdDismissed.run();
+//            }
+//
+//            @Override
+//            public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
+//
+//                Log.d("AdDebug", "Ad failed to show, running onAdDismissed Runnable");
+//
+////                onAdDismissed.run();
+//            }
+//
+//            @Override
+//            public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
+//
+//
+//            }
+//
+//            @Override
+//            public void onAdShowed(@NonNull String s) {
+//
+//            }
+//        },true);}
 
 
     private void loadMusicData() {
