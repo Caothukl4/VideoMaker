@@ -65,10 +65,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
     private var currentScreen= "SplashScreen"
     private val remoteConfig = Firebase.remoteConfig
     override fun initData() {
-
-
-        Handler(Looper.getMainLooper()).postDelayed({
-            AdsConsentManager.getInstance()
+        AdsConsentManager.getInstance()
                 .init(this@SplashActivity, object : AdsConsentManager.OnReloadAds {
                     override fun reloadAds(canRequestAds: Boolean) {
                         initDataX()
@@ -78,7 +75,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                         initDataX()
                     }
                 })
-        }, 500)
 
     }
 
@@ -118,24 +114,21 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
         FbRemoteConfig_v2.requestRemoteConfig {
             AppOpenController.getInstance().init(VideoMakerApp.getInstance())
             AppOpenController.getInstance().SetAdsListener { gotoMain() }
-            AppOpenController.getInstance().fetchAdWithId(
-                "ca-app-pub-9407055650066012/4412421719",
-//                ca-app-pub-9407055650066012/4412421719
-            )
+
             this@SplashActivity.runOnUiThread {
-                AppOpenController.getInstance().init(VideoMakerApp.getInstance())
                 if (find_remoteConfig_ad(AdConfig.SPLASHBANNER).isOn) {
                     var bannerids = getString(R.string.key_ads_banner_splash)
                     adRequestTime = SystemClock.elapsedRealtime();
                     BannerAdManager().loadBannerAds(this, this, binding.banner, bannerids,
                         object : AdLoad_BannerCallback {
-
-
                             override fun onAdFailedToLoad(
                                 adId: String,
                                 adError: LoadAdError,
                                 logger: AdData.LogAdLoadFailure
                             ) {
+                                AppOpenController.getInstance().fetchAdWithId(
+                                    "ca-app-pub-9407055650066012/4412421719",
+                                )
                             }
 
                             override fun onAdLoaded(
@@ -168,7 +161,9 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                                 logger: AdData.LogAdRevenue,
                                 logger2: AdData.LogBiddingAuction
                             ) {
-
+                                AppOpenController.getInstance().fetchAdWithId(
+                                    "ca-app-pub-9407055650066012/4412421719",
+                                )
                             }
 
                             override fun onRequest(
@@ -182,9 +177,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                 val isIntro: Boolean? =
                     StorageLocal.get(IntroActivity::class.java.simpleName, false)
                 var nativeads = mutableListOf<String>()
-//                var interAds = mutableListOf<String>()
-//                var rewaAds = mutableListOf<String>()
-//                var bannerAds = mutableListOf<String>()
                 Log.d("isIntro", isIntro.toString())
                 if (isIntro != true) {
                     if (find_remoteConfig_ad(AdConfig.NATIVELANGUAGE).isOn) {

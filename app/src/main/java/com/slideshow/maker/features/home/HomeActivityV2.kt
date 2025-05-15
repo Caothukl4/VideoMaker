@@ -312,16 +312,6 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             // Chuyển sang màn hình khác hoặc thực hiện hành động tiếp theo
         }, 3000)
     }
-    //    fun showLoadingPopUpVd(){
-//        val loadingDialogApp2 =
-//            LoadingDialogAppV2(this,this::createNewProject)
-//        loadingDialogApp2.show()
-//        Handler(Looper.getMainLooper()).postDelayed({
-//            loadingDialogApp2.dismiss()
-//            createNewProjectVd()
-//            // Chuyển sang màn hình khác hoặc thực hiện hành động tiếp theo
-//        }, 3000)
-//    }
     override fun initListener() {
 
         // id bntHome them vao trong home.xml cho imagebutton
@@ -381,14 +371,10 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             override fun onEvent(event: EventBusData?) {
                 event?.let {
                     if (event.key.equals("MY_PROJECT")) {
-//                        FirebaseLogAnalyze.logEvent(applicationContext,Contants.HOME,Contants.KEY_HOME_CLICK_STUDIO)
                         openActivity(MyProjectActivity::class.java)
                     } else if (event.key.equals("NEW_PROJECT")) {
-//                        FirebaseLogAnalyze.logEvent(applicationContext,Contants.HOME,Contants.KEY_HOME_CLICK_CREATE)
                         showLoadingPopUp()
-//                        createNewProject()
                     }
-//                    loadVideo()
                 }
             }
 
