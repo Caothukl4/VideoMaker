@@ -784,44 +784,45 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     void showRewaAds(String name) {
         ArrayList<String> list=new ArrayList<>();
         list.add(getString(R.string.save_video_reward));
+        if(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SAVE_VIDEO_REWARD).isOn()) {
+            RewardNormalAdManager_preloadLiveData.INSTANCE.showPreloadedAd(
+                    this,
+                    getString(R.string.save_video_reward),
+                    new AdShow_RewardCallback() {
+                        @Override
+                        public void onAdClicked(@NonNull String adId, @NonNull AdData.LogAdClick logClick) {
+                        }
 
-        RewardNormalAdManager_preloadLiveData.INSTANCE.showPreloadedAd(
-                this,
-                getString(R.string.save_video_reward_final),
-                new AdShow_RewardCallback() {
-                    @Override
-                    public void onAdClicked(@NonNull String adId, @NonNull AdData.LogAdClick logClick) {
-                       }
+                        @Override
+                        public void onAdDismissed(@NonNull String adId, @NonNull AdData.LogAdClosed logAdClosed) {
 
-                    @Override
-                    public void onAdDismissed(@NonNull String adId, @NonNull AdData.LogAdClosed logAdClosed) {
+                            saveCreateVideo(name);
+                        }
 
-                        saveCreateVideo(name);
-                    }
+                        @Override
+                        public void onAdFailedToShow(@NonNull String adId, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
+                            Log.d("MovieActivity", "onAdFailedToShow");
+                            findViewById(R.id.btnBack).setEnabled(true);
+                            setTabsEnabled(true);
+                            binding.bannerAds.setVisibility(View.GONE);
+                            saveCreateVideo(name);
+                        }
 
-                    @Override
-                    public void onAdFailedToShow(@NonNull String adId, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
-                        Log.d("MovieActivity","onAdFailedToShow");
-                        findViewById(R.id.btnBack).setEnabled(true);
-                        setTabsEnabled(true);
-                        binding.bannerAds.setVisibility(View.GONE);
-                        saveCreateVideo(name);
-                    }
+                        @Override
+                        public void onAdImpression(@NonNull String adId, @NonNull AdData.LogBidderPerformance logBiddingAuction, @NonNull AdData.LogAdImpression logAdImpression) {
+                        }
 
-                    @Override
-                    public void onAdImpression(@NonNull String adId, @NonNull AdData.LogBidderPerformance logBiddingAuction, @NonNull AdData.LogAdImpression logAdImpression) {
-                      }
+                        @Override
+                        public void onAdShowed(@NonNull String adId) {
+                        }
 
-                    @Override
-                    public void onAdShowed(@NonNull String adId) {
-                    }
-
-                    @Override
-                    public void onUserEarnedReward(@NonNull RewardItem rewardItem, @NonNull AdData.LogRewardEarned logUserEarned) {
- }
-                },
-                true
-        );
+                        @Override
+                        public void onUserEarnedReward(@NonNull RewardItem rewardItem, @NonNull AdData.LogRewardEarned logUserEarned) {
+                        }
+                    },
+                    true
+            );
+        }
 
 
     }

@@ -5,6 +5,7 @@ import static android.view.View.VISIBLE;
 
 import android.app.Activity;
 import android.app.Dialog;
+import android.content.Intent;
 import android.os.SystemClock;
 import android.view.View;
 import android.view.ViewGroup;
@@ -28,6 +29,7 @@ import com.slideshow.maker.Activitie.MovieActivity;
 import com.slideshow.maker.Activitie.ResultActivity;
 import com.slideshow.maker.VideoMakerApp;
 
+import com.slideshow.maker.features.home.HomeActivityV2;
 import com.slideshow.maker.imagepickerlib.ui.imagepicker.ImagePickerActivity;
 import com.slideshow.maker.remotev2.Config_ad;
 import com.slideshow.maker.utils.Contants;
@@ -122,7 +124,11 @@ public class PhotoDiscardDialogV2 extends Dialog {
                     VideoMakerApp.getAdEventTracker().logButtonClick(String.valueOf(R.id.tvDiscard), Contants.KEY_MEDIA_POP_UP_DISCARD, Contants.MEDIA);
                 }
                 PhotoDiscardDialogV2.this.dismiss();
+                Intent intent = new Intent(PhotoDiscardDialogV2.this.prewedding_context, HomeActivityV2.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+                PhotoDiscardDialogV2.this.prewedding_context.startActivity(intent);
                 PhotoDiscardDialogV2.this.prewedding_context.finish();
+
                 events.setValue(true);
                 if (PhotoDiscardDialogV2.this.prewedding_context instanceof MovieActivity) {
                     ((MovieActivity) PhotoDiscardDialogV2.this.prewedding_context).prewedding_destroyMovie();

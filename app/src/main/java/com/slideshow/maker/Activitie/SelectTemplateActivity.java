@@ -48,7 +48,9 @@ public class SelectTemplateActivity extends AppCompatActivity {
     FrameLayout frameLayoutAds;
     private boolean isDeleteMode = false;
     private OnDeleteMode listener = null;
-    private List<String> adId;
+    FrameLayout frameLayoutAds;
+    List<String> adId = new ArrayList<>();
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
