@@ -45,8 +45,10 @@ import java.util.Objects;
 public class SelectTemplateActivity extends AppCompatActivity {
 
     ImageView buttonDelete;
+    FrameLayout frameLayoutAds;
     private boolean isDeleteMode = false;
     private OnDeleteMode listener = null;
+    private List<String> adId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
