@@ -181,9 +181,6 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                             responseInfo: ResponseInfo,
                             logSuccess: AdData.LogAdLoaded
                         ) {
-
-
-
                         }
 
                         override fun onPaidEvent(

@@ -123,7 +123,7 @@ class RecentTemplateAdapter : BaseRecyclerViewAdapter<TemplateModel, ItemRecentP
 
     private fun itemListener(item: TemplateModel, binding: ItemRecentProjectBinding) {
 
-        val viewModel = MyTemplateViewModel()
+        val templateModel = MyTemplateViewModel()
 
         binding.toolTipDeleteBtn.setOnClickListener {
             val dialog = Dialog(context, R.style.AppDialogTheme)
@@ -138,7 +138,7 @@ class RecentTemplateAdapter : BaseRecyclerViewAdapter<TemplateModel, ItemRecentP
 
             confirmBtn.setOnClickListener {
                 dialog.dismiss()
-                viewModel.deleteTemplate(item) { updatedList ->
+                templateModel.deleteTemplate(item) { updatedList ->
                     setList(updatedList)
                     if (updatedList.isEmpty()) {
                         onEmptyListProject()

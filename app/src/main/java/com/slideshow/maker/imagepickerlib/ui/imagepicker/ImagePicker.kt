@@ -65,12 +65,14 @@ private fun createImagePickerIntent(context: Context, config: ImagePickerConfig)
             }
             return intent
         } else {
-            // Trường hợp trước Android 13, vẫn dùng gallery mặc định
-            intent = Intent(Intent.ACTION_PICK)
-            intent.type = "image/*" // Chỉ cho phép chọn ảnh
-            if (config.isMultipleMode) {
-                intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true) // Cho phép chọn nhiều ảnh
-            }
+            // Cho phiên bản Android cũ hơn
+            intent = Intent(Intent.ACTION_GET_CONTENT)
+            intent.type = "image/*"
+            intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, config.isMultipleMode)
+            intent.addCategory(Intent.CATEGORY_OPENABLE)
+
+            // Bọc trong Intent.createChooser để hiển thị dialog chọn ứng dụng
+            return Intent.createChooser(intent, "Select Pictures")
         }
     }
     intent.putExtra(Constants.EXTRA_CONFIG, config)
@@ -100,12 +102,14 @@ private fun createImagePickerTemplate(context: Context, config: ImagePickerConfi
             }
             return intent
         } else {
-            // Trường hợp trước Android 13, vẫn dùng gallery mặc định
-            intent = Intent(Intent.ACTION_PICK)
-            intent.type = "image/*" // Chỉ cho phép chọn ảnh
-            if (config.isMultipleMode) {
-                intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true) // Cho phép chọn nhiều ảnh
-            }
+            // Cho phiên bản Android cũ hơn
+            intent = Intent(Intent.ACTION_GET_CONTENT)
+            intent.type = "image/*"
+            intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, config.isMultipleMode)
+            intent.addCategory(Intent.CATEGORY_OPENABLE)
+
+            // Bọc trong Intent.createChooser để hiển thị dialog chọn ứng dụng
+            return Intent.createChooser(intent, "Select Pictures")
         }
     }
     intent.putExtra(Constants.EXTRA_CONFIG, config)
