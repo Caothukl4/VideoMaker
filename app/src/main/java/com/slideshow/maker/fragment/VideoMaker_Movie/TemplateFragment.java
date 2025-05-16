@@ -26,6 +26,8 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
 
     private RecyclerView recyclerView;
     private TemplateAdapter adapter;
+    private boolean isInMainScreen = false;
+
     private List<AnimationTemplate> templates;
     private TextView btn1, btn2, btn3, btn4, btn5, btn6;
 
@@ -38,6 +40,16 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
 
     public TemplateFragment() {
         // Required empty public constructor
+    }
+
+    @Override
+    public void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        isInMainScreen = getArguments() != null && getArguments().getBoolean("isInMain", false);
+
+    }
+    private List<AnimationTemplate> getLimitedList(List<AnimationTemplate> fullList) {
+        return isInMainScreen ? fullList.subList(0, Math.min(4, fullList.size())) : fullList;
     }
 
     @Nullable
@@ -62,9 +74,12 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
         // Load datasets
         loadAllDataSets();
 
-        // Setup adapter with default data
-        adapter = new TemplateAdapter(requireContext(), dataSet1, this);
+        List<AnimationTemplate> initialList = getLimitedList(dataSet1);
+        adapter = new TemplateAdapter(requireContext(), initialList, this);
         recyclerView.setAdapter(adapter);
+//        // Setup adapter with default data
+//        adapter = new TemplateAdapter(requireContext(), dataSet1, this);
+//        recyclerView.setAdapter(adapter);
 
         // Set listeners cho các button
         setupButtonListeners();
@@ -114,7 +129,7 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
 
 
     private void updateTemplateList(List<AnimationTemplate> newData) {
-        adapter.updateData(newData);
+        adapter.updateData(getLimitedList(newData));
     }
 
     private void loadAllDataSets() {
