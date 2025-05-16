@@ -1,10 +1,13 @@
 package com.slideshow.maker.fragment.VideoMaker_Movie;
 
+import static com.slideshow.maker.adaper.TemplateAdapter.VIEW_TYPE_AD;
+
 import android.content.Intent;
 import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
@@ -49,7 +52,7 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
 
     }
     private List<AnimationTemplate> getLimitedList(List<AnimationTemplate> fullList) {
-        return isInMainScreen ? fullList.subList(0, Math.min(4, fullList.size())) : fullList;
+        return isInMainScreen ? fullList.subList(0, Math.min(6, fullList.size())) : fullList;
     }
 
     @Nullable
@@ -75,11 +78,18 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
         loadAllDataSets();
 
         List<AnimationTemplate> initialList = getLimitedList(dataSet1);
-        adapter = new TemplateAdapter(requireContext(), initialList, this);
-        recyclerView.setAdapter(adapter);
-//        // Setup adapter with default data
-//        adapter = new TemplateAdapter(requireContext(), dataSet1, this);
+        adapter = new TemplateAdapter(getActivity(), initialList, this);
 //        recyclerView.setAdapter(adapter);
+        GridLayoutManager layoutManager2 = new GridLayoutManager(getActivity(), 2);
+        layoutManager2.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() {
+            @Override
+            public int getSpanSize(int position) {
+                return adapter.getItemViewType(position) == VIEW_TYPE_AD ? 2 : 1;
+            }
+        });
+        recyclerView.setLayoutManager(layoutManager2);
+        recyclerView.setAdapter(adapter);
+
 
         // Set listeners cho các button
         setupButtonListeners();

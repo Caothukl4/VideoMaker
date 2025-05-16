@@ -150,63 +150,6 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                     adconfig.textCTAColor
                 )
             adRequestTime = SystemClock.elapsedRealtime();
-            if (find_remoteConfig_ad(AdConfig.HOME_NATIVE2).isOn) {
-                NativeAdManager_preloadLiveData.showPreloadedAd(
-                    this,
-                    binding.bannerCollapView,
-                    adconfig.layoutTemplate,
-                    nativeAdProperties,
-                    getString(R.string.AM_home_native2), object: AdLoad_NativeCallback {
-
-                        override fun onAdClick(adId: String, logImpression: LogAdClick) {
-                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
-                            VideoMakerApp.getRoasManager().addAdClick("native")
-                        }
-
-                        override fun onAdFailedToLoad(
-                            adId: String,
-                            adError: LoadAdError,
-                            logAdLoadFailure: AdData.LogAdLoadFailure
-                        ) {
-
-                        }
-
-                        override fun onAdImpression(
-                            adId: String,
-                            logImpression: LogAdImpression
-                        ) {
-
-                            VideoMakerApp.getRoasManager().addAdImpression("native")
-                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression")
-
-                        }
-
-                        override fun onAdLoaded(
-                            adId: String,
-                            responseInfo: ResponseInfo,
-                            logSuccess: AdData.LogAdLoaded
-                        ) {
-                        }
-
-                        override fun onPaidEvent(
-                            adValue: AdValue,
-                            adUnitId: String,
-                            ad: NativeAd,
-                            logPaid: AdData.LogAdRevenue,
-                            logBiddingAuction: AdData.LogBiddingAuction
-                        ) {
-                            VideoMakerApp.getRoasManager().addAdRevenue("native",logPaid.revenue)
-
-                        }
-
-                        override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
-
-
-                        }
-
-                    }
-                )
-            }
 
         }
 

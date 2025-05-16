@@ -293,8 +293,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:paddingHorizontal="16dp"
-                    android:paddingVertical="8dp"
-                    android:layout_marginBottom="10dp"
+                    android:paddingVertical="16dp"
+                    android:layout_marginBottom="15dp"
                     app:layout_constraintTop_toBottomOf="@id/bannerAds"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -335,16 +335,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     app:layout_constraintTop_toBottomOf="@id/header_template"
-                    app:layout_constraintBottom_toTopOf="@id/bannerCollapView"
-                    />
-                <FrameLayout
-                    android:id="@+id/bannerCollapView"
-                    android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:visibility="visible"
                     app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent" />
+                    />
             </androidx.constraintlayout.widget.ConstraintLayout>
         </ScrollView>
 
