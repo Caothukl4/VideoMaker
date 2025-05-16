@@ -265,12 +265,23 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
                 }
 
                 override fun onFinish() {
-                    binding.next.isEnabled = true
-                    binding.next.background=getDrawable(R.drawable.background_btn_intro_active)
-                    binding.next.setTextColor(ContextCompat.getColor(applicationContext, R.color.colorPrimary))
-                    binding.next.text = if (binding.viewPager.currentItem == getLastPosition())
-                        getString(R.string.label_get_started)
-                    else getString(R.string.label_next)
+//                    binding.next.isEnabled = true
+//                    binding.next.background=getDrawable(R.drawable.background_btn_intro_active)
+//                    binding.next.setTextColor(ContextCompat.getColor(applicationContext, R.color.colorPrimary))
+//                    binding.next.text = if (binding.viewPager.currentItem == getLastPosition())
+//                        getString(R.string.label_get_started)
+//                    else getString(R.string.label_next)
+                    val currentPosition = binding.viewPager.currentItem
+                    val lastPosition = getLastPosition()
+
+                    if (currentPosition < lastPosition) {
+                        val nextPosition = currentPosition + 1
+                        binding.viewPager.setCurrentItem(nextPosition, true)
+                        updateUI(nextPosition)
+                        startCountdown() // Gọi lại countdown cho trang kế tiếp
+                    } else {
+                        gotoMain() // Tự chuyển sang màn Home nếu là trang cuối
+                    }
                 }
             }.start()
         } else {
