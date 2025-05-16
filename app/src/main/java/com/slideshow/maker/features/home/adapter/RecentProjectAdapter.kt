@@ -80,8 +80,9 @@ class RecentProjectAdapter : BaseRecyclerViewAdapter<ProjectItem, ItemRecentProj
     private fun bindTemplate(binding: ItemRecentProjectBinding, item: TemplateModel) {
         GlideUtil.loadImage(context, binding.avatar, item.thumbnailPath)
         binding.nameVideo.text = item.title
-        binding.duration.text = context.getString(R.string.label_duration, "--:--")
-        binding.createOnVideo.text = context.getString(R.string.label_created_on_video, "--/--/----")
+        val duration = getVideoDuration(item.templatePath)
+        binding.duration.text = context.getString(R.string.label_duration, formatDuration(duration))
+        binding.createOnVideo.text = context.getString(R.string.label_created_on_video, TimeUtils.convertTime(item.createdAt))
     }
 
     private fun openVideo(item: VideoModel) {
@@ -91,7 +92,6 @@ class RecentProjectAdapter : BaseRecyclerViewAdapter<ProjectItem, ItemRecentProj
     }
 
     private fun openTemplate(item: TemplateModel) {
-        // TODO: Implement template preview activity or logic if needed
         val intent = Intent(context, FinalVideoActivity::class.java)
         intent.putExtras(pushBundle(item))
         context.startActivity(intent)
