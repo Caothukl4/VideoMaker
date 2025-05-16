@@ -1051,8 +1051,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                 Log.d("TemplateActivity", "Template saved");
 
                 Log.d("TemplateActivity", "Navigating back to home...");
-                Intent intent = new Intent(TemplateActivity.this, HomeActivityV2.class);
-                startActivity(intent);
+                WorkingManager.goToBackHome();
             });
 
 
