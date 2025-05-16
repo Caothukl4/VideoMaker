@@ -56,7 +56,7 @@ public class SelectTemplateActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_select_template);
         
-        findViewById(R.id.btn_back).setOnClickListener(v -> {
+        findViewById(R.id.backMyProjectBtn).setOnClickListener(v -> {
             onBackPressed();
         });
         ImageView iconTrash = findViewById(R.id.btn_delete);
@@ -84,8 +84,8 @@ public class SelectTemplateActivity extends AppCompatActivity {
         if (savedInstanceState == null) {
             loadFragment(new TemplateFragment());
         }
+        prelad();
 
-        setupBottomNavigation();
         run_Banner(frameLayoutAds);
         }
     private void prelad()
@@ -130,28 +130,7 @@ public class SelectTemplateActivity extends AppCompatActivity {
             BannerAdManager_preloadLiveData.INSTANCE.showPreload(this,getString(R.string.am_template_view_banner), AdSize.FULL_BANNER,ads,true,true);
         }
     }
-    private void setupBottomNavigation() {
-        BottomNavigationView bottomNavigationView = findViewById(R.id.bottom_navigation);
 
-        bottomNavigationView.setOnItemSelectedListener(item -> {
-            Fragment selectedFragment = null;
-
-            int itemId = item.getItemId();
-            if (itemId == R.id.menu_template) {
-                selectedFragment = new TemplateFragment();
-                buttonDelete.setVisibility(View.GONE);
-            } else if (itemId == R.id.menu_my_project) {
-                selectedFragment = new MyProjectFragment();
-                buttonDelete.setVisibility(View.VISIBLE);
-            }
-
-            if (selectedFragment != null) {
-                loadFragment(selectedFragment);
-                return true;
-            }
-            return false;
-        });
-    }
 
     private void loadFragment(Fragment fragment) {
         FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();

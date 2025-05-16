@@ -12,6 +12,7 @@ import android.os.SystemClock
 import android.util.Log
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
 import androidx.work.Data
 import androidx.work.ExistingPeriodicWorkPolicy
@@ -23,11 +24,9 @@ import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdValue
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.ResponseInfo
-import com.google.android.gms.ads.interstitial.InterstitialAd
 import com.google.android.gms.ads.nativead.NativeAd
 import com.google.android.play.core.review.ReviewManagerFactory
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
-import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.find_remoteConfig_ad
 import com.karumi.dexter.Dexter
 import com.karumi.dexter.MultiplePermissionsReport
@@ -40,13 +39,11 @@ import com.library.ads.code.admanager.AdData.LogAdClosed
 import com.library.ads.code.admanager.AdData.LogAdImpression
 import com.library.ads.code.admanager.AdData.LogAdShowFailure
 import com.library.ads.code.admanager.AdData.LogBidderPerformance
-import com.library.ads.code.admanager.AdLoad_InterstitialCallback
 import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.AdShow_InterstitialCallback
 import com.library.ads.code.admanager.NativeAdManager
 import com.library.ads.code.admanager_v1_9.BannerAdManager_preloadLiveData
 import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData
-import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData.showPreloadedAd
 import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData
 import com.slideshow.maker.Activitie.SelectTemplateActivity
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
@@ -65,6 +62,7 @@ import com.slideshow.maker.features.project.MyProjectActivity
 import com.slideshow.maker.features.reminder.ReminderWorker
 import com.slideshow.maker.features.setting.SettingActivity
 import com.slideshow.maker.features.video.FinalVideoActivity
+import com.slideshow.maker.fragment.VideoMaker_Movie.TemplateFragment
 import com.slideshow.maker.helper.ImagePickerHelper
 import com.slideshow.maker.imagepickerlib.ui.imagepicker.registerImagePicker
 import com.slideshow.maker.listener.RatingDialogListener
@@ -72,7 +70,6 @@ import com.slideshow.maker.model.AppFeatureModel
 import com.slideshow.maker.model.VideoModel
 import com.slideshow.maker.remotev2.Config_ad
 import com.slideshow.maker.storage.VideoStoreManager
-import com.slideshow.maker.utils.Contants
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ActivityHomeV2Binding
 import java.util.concurrent.TimeUnit
@@ -126,7 +123,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState);
-        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
+        if (find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
             BannerAdManager_preloadLiveData.showPreload(
                 this,
                 getString(R.string.key_ads_home_banner),
@@ -134,9 +131,16 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                 binding.bannerAds,true
             )
         }
-        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_NATIVE2).isOn) {
+        if (savedInstanceState == null) {
+            val fragment = TemplateFragment()
+            val bundle = Bundle()
+            bundle.putBoolean("isInMain", true)
+            fragment.arguments = bundle
+            loadFragment(fragment)
+        }
+        if (find_remoteConfig_ad(AdConfig.HOME_NATIVE2).isOn) {
             val adconfig: Config_ad =
-                FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_NATIVE2)
+                find_remoteConfig_ad(AdConfig.HOME_NATIVE2)
 
             val nativeAdProperties =
                 NativeAdManager.NativeAdProperties(
@@ -146,7 +150,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                     adconfig.textCTAColor
                 )
             adRequestTime = SystemClock.elapsedRealtime();
-            if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.HOME_NATIVE2).isOn) {
+            if (find_remoteConfig_ad(AdConfig.HOME_NATIVE2).isOn) {
                 NativeAdManager_preloadLiveData.showPreloadedAd(
                     this,
                     binding.bannerCollapView,
@@ -154,7 +158,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                     nativeAdProperties,
                     getString(R.string.AM_home_native2), object: AdLoad_NativeCallback {
 
-                        override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
+                        override fun onAdClick(adId: String, logImpression: LogAdClick) {
                             VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
                             VideoMakerApp.getRoasManager().addAdClick("native")
                         }
@@ -169,7 +173,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
 
                         override fun onAdImpression(
                             adId: String,
-                            logImpression: AdData.LogAdImpression
+                            logImpression: LogAdImpression
                         ) {
 
                             VideoMakerApp.getRoasManager().addAdImpression("native")
@@ -203,6 +207,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                     }
                 )
             }
+
         }
 
         var nativeads = mutableListOf<String>()
@@ -218,7 +223,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             this,
             nativeads,
             object : AdLoad_NativeCallback {
-                override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
+                override fun onAdClick(adId: String, logImpression: LogAdClick) {
 
                     VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
                     VideoMakerApp.getRoasManager().addAdClick("native")
@@ -233,7 +238,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
 
                 override fun onAdImpression(
                     adId: String,
-                    logImpression: AdData.LogAdImpression
+                    logImpression: LogAdImpression
                 ) {
                     VideoMakerApp.getRoasManager().addAdImpression("native")
                     VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression")
@@ -291,8 +296,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
 
     override fun onResume() {
         super.onResume()
-//        AdsManager.loadInterstitialAdHome()
-//        loadVideo()
+
 
     }
 
@@ -300,7 +304,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
         super.onPause()
         VideoMakerApp.getRoasManager().sendSessionReport();
     }
-    fun showLoadingPopUp(){
+    fun showLoadingPopUp(runnable: () -> Unit){
         val loadingDialogApp2 =
             LoadingDialogAppV2(this,this::createNewProject)
         loadingDialogApp2.show()
@@ -308,61 +312,34 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             if (loadingDialogApp2.isShowing && !isFinishing && !isDestroyed) {
                 loadingDialogApp2.dismiss()
             }
-            createNewProject()
-            // Chuyển sang màn hình khác hoặc thực hiện hành động tiếp theo
+            runnable()
         }, 3000)
     }
     override fun initListener() {
-
-        // id bntHome them vao trong home.xml cho imagebutton
         binding.btnHome.setOnClickListener {
-//            FirebaseLogAnalyze.logEvent(this,Contants.HOME,Contants.KEY_HOME_CLICK_CREATE)
-            showLoadingPopUp()
+            showLoadingPopUp {
+                createNewProject()
+            }
 
         }
         binding.myProject.setOnClickListener {
+            showLoadingPopUp {
+                createNewProject()
+            }
 
-
-            showLoadingPopUp()
         }
-        binding.filterVideo?.setOnClickListener {
 
-            showLoadingPopUp()
-        }
         binding.mystudio.setOnClickListener {
 
             openActivity(MyProjectActivity::class.java)
         }
-        binding.filterVideoV2?.setOnClickListener {
-
-
-            showLoadingPopUp()
-        }
-        binding.formatVd.setOnClickListener {
-            showLoadingPopUp()
-
-        }
-        binding.musicEd?.setOnClickListener {
-            showLoadingPopUp()
-        }
-        binding.musicEd1?.setOnClickListener {
-            showLoadingPopUp()
-        }
-        binding.duration1?.setOnClickListener {
-            showLoadingPopUp()
-        }
-
-        binding.trendingMain?.setOnClickListener {
-            showLoadingPopUp()
-        }
-        binding.trendingFrameMain?.setOnClickListener {
-            showLoadingPopUp()
-        }
         binding.ivSetting.setOnClickListener {
             openActivity(SettingActivity::class.java)
         }
-        binding.btnTemp.setOnClickListener {
-            openActivity(SelectTemplateActivity::class.java)
+        binding.tvSeeMore.setOnClickListener{
+            showLoadingPopUp {
+                openActivity(SelectTemplateActivity::class.java)
+            }
         }
 
 
@@ -373,7 +350,9 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                     if (event.key.equals("MY_PROJECT")) {
                         openActivity(MyProjectActivity::class.java)
                     } else if (event.key.equals("NEW_PROJECT")) {
-                        showLoadingPopUp()
+                        showLoadingPopUp {
+                            createNewProject()
+                        }
                     }
                 }
             }
@@ -386,7 +365,11 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             }
         })
     }
-
+    fun loadFragment(fragment: Fragment) {
+        val transaction = supportFragmentManager.beginTransaction()
+        transaction.replace(R.id.fragment_container, fragment)
+        transaction.commit()
+    }
     override fun initView() {
     }
 
@@ -531,7 +514,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
 
     private fun showRatingDialog() {
         if (!dialogShown) {  // Kiểm tra nếu dialog chưa được hiển thị
-            android.os.Handler(Looper.getMainLooper()).postDelayed({
+            Handler(Looper.getMainLooper()).postDelayed({
                 val builder = AlertDialog.Builder(this)
                 val dialogView = layoutInflater.inflate(R.layout.popup_rating_layout, null)
                 builder.setView(dialogView)
