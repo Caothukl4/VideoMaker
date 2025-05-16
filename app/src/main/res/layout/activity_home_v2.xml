@@ -316,7 +316,7 @@
                         android:layout_centerInParent="true"
                         android:layout_marginStart="@dimen/_5sdp"
                         android:layout_toEndOf="@+id/top"
-                        android:text="HotTemplate"
+                        android:text="Hot Template"
                         android:layout_weight="1"
                         android:textColor="@color/colorPrimary"
                         android:textSize="@dimen/_15sdp"

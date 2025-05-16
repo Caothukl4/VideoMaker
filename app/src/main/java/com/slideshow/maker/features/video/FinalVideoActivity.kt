@@ -34,6 +34,7 @@ import com.slideshow.maker.features.project.MyProjectActivity
 import com.slideshow.maker.features.project.MyProjectViewModel
 import com.slideshow.maker.features.project.MyTemplateViewModel
 import com.slideshow.maker.Activitie.SelectTemplateActivity
+import com.slideshow.maker.features.project.ProjectItem
 import com.slideshow.maker.features.widget.cropvideoview.MediaPlayerListener
 import com.slideshow.maker.model.TemplateModel
 import com.slideshow.maker.model.VideoModel
@@ -105,20 +106,15 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
     }
 
     private fun deleteCurrentMedia() {
-        when (mediaType) {
-            MediaType.VIDEO -> {
-                video?.let { videoModel ->
-                    projectViewModel.deleteProject(videoModel) {
-                        navigateToMyProjectActivity()
-                    }
-                }
-            }
-            MediaType.TEMPLATE -> {
-                template?.let { templateModel ->
-                    templateViewModel.deleteTemplate(templateModel) {
-                        navigateToSelectedTemplateActivity()
-                    }
-                }
+        val item: ProjectItem = when (mediaType) {
+            MediaType.VIDEO -> video?.let { ProjectItem.Video(it) }
+            MediaType.TEMPLATE -> template?.let { ProjectItem.Template(it) }
+        } ?: return
+
+        projectViewModel.deleteProject(item) {
+            when (mediaType) {
+                MediaType.VIDEO -> navigateToMyProjectActivity()
+                MediaType.TEMPLATE -> navigateToSelectedTemplateActivity()
             }
         }
     }
