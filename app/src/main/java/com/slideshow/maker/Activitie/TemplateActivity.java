@@ -96,6 +96,7 @@ import com.slideshow.maker.utils.EmptyUtils;
 import com.slideshow.maker.utils.FileUtils;
 import com.slideshow.maker.utils.GlideUtil;
 import com.slideshow.maker.utils.ImageUtil;
+import com.slideshow.maker.utils.StringUtils;
 import com.slideshow.maker.utils.TemplateUtil;
 import com.slideshow.maker.utils.ThreadUtils;
 import com.slideshow.maker.utils.VideoUtil;
@@ -722,12 +723,13 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
                 textViewApp.setVisibility(View.GONE);
                 String nameVideo = Objects.requireNonNull(edName.getText()).toString();
-                if (EmptyUtils.isNotEmpty(nameVideo)) {
-                    nameVideo = TemplateManager.checkNameTemplate(nameVideo);
+                String nameVideoCon= StringUtils.encodeName(nameVideo);
+                if (EmptyUtils.isNotEmpty(nameVideoCon)) {
+                    nameVideoCon = TemplateManager.checkNameTemplate(nameVideoCon);
                     TemplateActivity.this.onPauseVideo();
                     //dat qc o day
 //                    saveCreateVideo(nameVideo);
-                    showRewaAds(nameVideo);
+                    showRewaAds(nameVideoCon);
                     // Kích hoạt lại các tab sau khi lưu xong
                     findViewById(R.id.btnBack).setEnabled(true);
 //                    setTabsEnabled(true);
@@ -1051,7 +1053,8 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                 Log.d("TemplateActivity", "Template saved");
 
                 Log.d("TemplateActivity", "Navigating back to home...");
-                WorkingManager.goToBackHome();
+                 Intent intent = new Intent(TemplateActivity.this, HomeActivityV2.class);
+                startActivity(intent);
             });
 
 

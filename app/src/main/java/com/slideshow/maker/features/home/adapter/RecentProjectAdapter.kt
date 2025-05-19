@@ -17,6 +17,7 @@ import com.slideshow.maker.imagepickerlib.listener.OnDeleteMode
 import com.slideshow.maker.model.TemplateModel
 import com.slideshow.maker.model.VideoModel
 import com.slideshow.maker.utils.GlideUtil
+import com.slideshow.maker.utils.StringUtils
 import com.slideshow.maker.utils.TimeUtils
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ItemRecentProjectBinding
@@ -71,7 +72,7 @@ class RecentProjectAdapter : BaseRecyclerViewAdapter<ProjectItem, ItemRecentProj
 
     private fun bindVideo(binding: ItemRecentProjectBinding, item: VideoModel) {
         GlideUtil.loadImage(context, binding.avatar, item.pathImage)
-        binding.nameVideo.text = item.nameVideo
+        binding.nameVideo.text = StringUtils.decodeName(item.nameVideo)
         val duration = getVideoDuration(item.pathVideo)
         binding.duration.text = context.getString(R.string.label_duration, formatDuration(duration))
         binding.createOnVideo.text = context.getString(R.string.label_created_on_video, TimeUtils.convertTime(item.timeCreated))
@@ -79,7 +80,7 @@ class RecentProjectAdapter : BaseRecyclerViewAdapter<ProjectItem, ItemRecentProj
 
     private fun bindTemplate(binding: ItemRecentProjectBinding, item: TemplateModel) {
         GlideUtil.loadImage(context, binding.avatar, item.thumbnailPath)
-        binding.nameVideo.text = item.title
+        binding.nameVideo.text = StringUtils.decodeName(item.title)
         val duration = getVideoDuration(item.templatePath)
         binding.duration.text = context.getString(R.string.label_duration, formatDuration(duration))
         binding.createOnVideo.text = context.getString(R.string.label_created_on_video, TimeUtils.convertTime(item.createdAt))

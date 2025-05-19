@@ -98,6 +98,7 @@ import com.slideshow.maker.utils.EmptyUtils;
 import com.slideshow.maker.utils.FileUtils;
 import com.slideshow.maker.utils.GlideUtil;
 import com.slideshow.maker.utils.ImageUtil;
+import com.slideshow.maker.utils.StringUtils;
 import com.slideshow.maker.utils.ThreadUtils;
 import com.slideshow.maker.utils.VideoUtil;
 import com.slideshow.maker.viewsvideo.PlayPauseView;
@@ -839,12 +840,13 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
                 textViewApp.setVisibility(View.GONE);
                 String nameVideo = Objects.requireNonNull(edName.getText()).toString();
-                if (EmptyUtils.isNotEmpty(nameVideo)) {
-                    nameVideo = VideoStoreManager.checkNameVideo(nameVideo);
+                String nameVideoCon= StringUtils.encodeName(nameVideo);
+                if (EmptyUtils.isNotEmpty(nameVideoCon)) {
+                    nameVideoCon = VideoStoreManager.checkNameVideo(nameVideoCon);
                     MovieActivity.this.onPauseVideo();
                     //dat qc o day
 //                    saveCreateVideo(nameVideo);
-                    showRewaAds(nameVideo);
+                    showRewaAds(nameVideoCon);
                     // Kích hoạt lại các tab sau khi lưu xong
                     findViewById(R.id.btnBack).setEnabled(true);
                     setTabsEnabled(true);
