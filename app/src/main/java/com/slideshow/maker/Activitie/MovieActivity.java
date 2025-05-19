@@ -77,6 +77,7 @@ import com.slideshow.maker.ads.natip.NativeVideoCreationView;
 import com.slideshow.maker.base.WorkingManager;
 import com.slideshow.maker.dialog.LoadingDialogApp;
 import com.slideshow.maker.dialog.PhotoDiscardDialog;
+import com.slideshow.maker.features.home.HomeActivityV2;
 import com.slideshow.maker.features.reminder.ReminderWorker;
 import com.slideshow.maker.features.widget.EditTextApp;
 import com.slideshow.maker.features.widget.TextViewApp;
@@ -1164,7 +1165,10 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             findViewById(R.id.btn_go_to_home).setOnClickListener(view -> {
 //                VideoModel videoModel=new VideoModel(nameVideo, System.currentTimeMillis(), file.getPath(), prewedding_tvControlTotalTime.getText().toString(), thumbnailPath, ratioVideo);
                 VideoStoreManager.saveVideo(videoModel);
-                WorkingManager.goToBackHome();
+                Intent intent = new Intent(MovieActivity.this, HomeActivityV2.class);
+                finish();
+                startActivity(intent);
+//                WorkingManager.goToBackHome();
             });
 
             // Go to project screen

@@ -214,6 +214,8 @@
     <string name="text_stroke" translatable="false">Width</string>
     <string name="text_editor" translatable="false">ADD</string>
     <string name="item_music" translatable="false">Happy</string>
+    <string name="uset" translatable="false">Use</string>
+    <string name="template_preview" translatable="false">Template Preview</string>
 
     <string name="item_recent_project" translatable="false">Time lapse</string>
 

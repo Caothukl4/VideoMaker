@@ -24,6 +24,7 @@
     <string name="loading_content">हम आपके लिए सब कुछ तैयार कर रहे हैं। इसमें कुछ समय लग सकता है...</string>
     <string name="discard_title">क्या आप सुनिश्चित हैं?</string>
     <string name="discard_content">क्या आप इस पेज को छोड़ना चाहते हैं? आपके परिवर्तन सहेजे नहीं जा सकते हैं।</string>
+    <string name="template_a">टेम्पलेट</string>
 
     <string name="com_facebook_loading" translatable="false">लोड हो रहा है...</string>
     <string name="discard" translatable="false">त्यागें</string>

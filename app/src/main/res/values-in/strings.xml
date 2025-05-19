@@ -38,6 +38,7 @@
     <string name="rating_dialog_experience" translatable="false">Kami adalah tim yang bekerja sangat keras untuk memberi Anda aplikasi terbaik secara gratis.
         Bintang 5 Anda lebih berharga daripada apa pun di dunia!
     </string>
+    <string name="template_a">Templat</string>
 
     <string name="rating_dialog_feedback_title" translatable="false">Umpan Balik</string>
     <string name="rating_dialog_maybe_later" translatable="false">Mungkin nanti</string>

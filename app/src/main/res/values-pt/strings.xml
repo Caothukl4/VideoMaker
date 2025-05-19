@@ -23,6 +23,7 @@
     <string name="loading_content">Estamos preparando tudo para você. Isso pode levar alguns instantes...</string>
     <string name="discard_title">Tem certeza?</string>
     <string name="discard_content">Tem certeza de que deseja sair desta página? Suas alterações podem não ser salvas.</string>
+    <string name="template_a">Modelo</string>
 
     <string name="com_facebook_loading" translatable="false">Carregando...</string>
     <string name="discard" translatable="false">Descartar</string>
