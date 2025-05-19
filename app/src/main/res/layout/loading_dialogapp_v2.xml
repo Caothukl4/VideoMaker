@@ -44,7 +44,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_margin="5dp"
-                android:text="Loading ..."
+                android:text="@string/loading_title"
                 android:textColor="@color/black"
                 android:textSize="20.0sp"
                 android:textStyle="bold" />
@@ -55,7 +55,7 @@
                 android:layout_gravity="center"
                 android:layout_margin="5dp"
                 android:gravity="center"
-                android:text="We're getting everything ready for you. This may take a few moments..."
+                android:text="@string/loading_content"
                 android:textColor="@color/black"
                 android:textSize="14.0sp" />
 

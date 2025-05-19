@@ -138,7 +138,7 @@
                                             android:layout_height="wrap_content"
                                             android:layout_marginBottom="-3dp"
                                             android:maxLines="1"
-                                            android:text="Create"
+                                            android:text="@string/create_video"
                                             android:textColor="@color/white"
                                             android:textSize="@dimen/_14sdp"
                                             android:textStyle="bold" />
@@ -182,7 +182,7 @@
                                             android:layout_width="wrap_content"
                                             android:layout_height="wrap_content"
                                             android:layout_marginEnd="@dimen/_10sdp"
-                                            android:text="Explore Now"
+                                            android:text="@string/text_explore_now"
                                             android:textColor="@color/colorPrimary"
                                             android:textSize="@dimen/_15sdp"
                                             android:textStyle="bold"
@@ -316,7 +316,7 @@
                         android:layout_centerInParent="true"
                         android:layout_marginStart="@dimen/_5sdp"
                         android:layout_toEndOf="@+id/top"
-                        android:text="Hot Template"
+                        android:text="@string/hot_template"
                         android:layout_weight="1"
                         android:textColor="@color/colorPrimary"
                         android:textSize="@dimen/_15sdp"
@@ -326,7 +326,7 @@
                         android:id="@+id/tvSeeMore"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="See more"
+                        android:text="@string/see_more"
                         android:textColor="@color/colorPrimary"
                         android:textSize="14sp" />
                 </LinearLayout>

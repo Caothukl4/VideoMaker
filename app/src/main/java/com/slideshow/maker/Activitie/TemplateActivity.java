@@ -96,6 +96,7 @@ import com.slideshow.maker.utils.EmptyUtils;
 import com.slideshow.maker.utils.FileUtils;
 import com.slideshow.maker.utils.GlideUtil;
 import com.slideshow.maker.utils.ImageUtil;
+import com.slideshow.maker.utils.LanguageUtils;
 import com.slideshow.maker.utils.StringUtils;
 import com.slideshow.maker.utils.TemplateUtil;
 import com.slideshow.maker.utils.ThreadUtils;
@@ -297,6 +298,13 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
         initMoviePlayer();
         onPhotoPick(stringArrayList);
     }
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        Context context = LanguageUtils.getInstance().setLocale(newBase);
+        super.attachBaseContext(context);
+    }
+
     private void CopyRAWtoSDCard(int id, String path) throws IOException {
         InputStream in = getResources().openRawResource(id);
         FileOutputStream out = new FileOutputStream(path);
@@ -1053,8 +1061,10 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                 Log.d("TemplateActivity", "Template saved");
 
                 Log.d("TemplateActivity", "Navigating back to home...");
+
                  Intent intent = new Intent(TemplateActivity.this, HomeActivityV2.class);
-                startActivity(intent);
+                 finish();
+                 startActivity(intent);
             });
 
 

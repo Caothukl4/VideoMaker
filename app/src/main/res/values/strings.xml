@@ -197,14 +197,14 @@
     <string name="show_inter_ad_error" translatable="false">This action can contain ads error</string>
 
     <string name="fr_image_1" translatable="false">Daily</string>
-    <string name="fr_image_2" translatable="false">Birthday</string>
+    <string name="fr_image_2" translatable="false">Happy Birthday</string>
     <string name="fr_image_3" translatable="false">Love</string>
     <string name="fr_image_4" translatable="false">Halloween</string>
     <string name="fr_image_5" translatable="false">Christmas</string>
     <string name="fr_image_6" translatable="false">New year</string>
     <string name="fr_image_7" translatable="false">Happy Birthday</string>
-
-
+    <string name="template_a" translatable="false">Template</string>
+    <string name="see_more" translatable="false">See More</string>
     <string name="edit_photo" translatable="false">Done</string>
     <string name="text_image_1" translatable="false">Bold</string>
     <string name="text_image_2" translatable="false">Medium</string>
@@ -305,11 +305,17 @@
     <string name="default_musics">Default Musics</string>
     <string name="record">Record</string>
     <string name="general">General</string>
-
+    <string name="hooray_title" translatable="false">Video not saved yet!</string>
+    <string name="hooray_content" translatable="false">Are you sure you want to go back without saving this video? Any unsaved changes will be lost.</string>
+    <string name="loading_title" translatable="false">Loading...</string>
+    <string name="loading_content" translatable="false">We\'re getting everything ready for you. This may take a few moments...</string>
+    <string name="discard_title" translatable="false">Are you sure?</string>
+    <string name="discard_content" translatable="false">Are you sure you want to leave this page? Your changes may not be saved.</string>
     <string name="shortcut_my_project_short" translatable="false">My project</string>
     <string name="shortcut_my_project_long">Open My Projects</string>
     <string name="create_video" translatable="false">Create Video</string>
-
+    <string name="hot_template" translatable="false">Hot Template</string>
+    <string name="text_use" translatable="false">Use</string>
     <string name="shortcut_uninstall_short" translatable="false">Uninstall</string>
     <string name="shortcut_uninstall_long">Uninstall the app</string>
     <string name="vec_edit_add_music">Add Music</string>

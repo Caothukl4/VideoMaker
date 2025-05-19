@@ -1,6 +1,7 @@
 package com.slideshow.maker.features.language
 
 import android.annotation.SuppressLint
+import android.content.Intent
 import android.os.Bundle
 import android.os.SystemClock
 import android.view.LayoutInflater
@@ -21,6 +22,7 @@ import com.library.ads.code.admanager_v1_9.BannerAdManager_preloadLiveData
 import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData
 import com.slideshow.maker.VideoMakerApp
 import com.slideshow.maker.base.BaseActivity
+import com.slideshow.maker.features.home.HomeActivityV2
 import com.slideshow.maker.features.setting.SettingActivity
 import com.slideshow.maker.model.Lang
 import com.slideshow.maker.remotev2.Config_ad
@@ -94,7 +96,12 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
 
 
 
-
+    private fun restartApp() {
+        val intent = packageManager.getLaunchIntentForPackage(packageName)
+        intent?.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
+        startActivity(intent)
+        finishAffinity()
+    }
     override fun initListener() {
         binding.btnChecked.setOnClickListener {
             if (viewModel.lang == null) {
@@ -104,6 +111,8 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
                 if (binding.back.visibility == View.VISIBLE) {
                    // WorkingManager.finishAll()
                    finish()
+                    startActivity(Intent(this,HomeActivityV2::class.java))
+//                    restartApp()
                 } else {
                     Toast.makeText(this, "Please select language!", Toast.LENGTH_SHORT).show()
 
@@ -113,6 +122,7 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
         }
         binding.back.setOnClickListener {
             finish()
+
         }
     }
 

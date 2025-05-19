@@ -6,6 +6,7 @@ import android.net.Uri
 import android.os.Bundle
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.base.viewmodel.NoneViewModel
+import com.slideshow.maker.features.home.HomeActivityV2
 import com.slideshow.maker.features.language.LanguageActivity
 import com.triple.photo.video.maker.databinding.ActivitySettingBinding
 
@@ -87,8 +88,14 @@ class SettingActivity : BaseActivity<ActivitySettingBinding, NoneViewModel>() {
 //        }
 
         binding.back.setOnClickListener {
-            finish()
+            onBackPressed()
         }
+    }
+
+    override fun onBackPressed() {
+        super.onBackPressed()
+        finish()
+        startActivity(Intent(this, HomeActivityV2::class.java))
     }
     private fun openUrl(url: String) {
         var webpage = Uri.parse(url)

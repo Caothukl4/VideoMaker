@@ -277,6 +277,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             openActivity(MyProjectActivity::class.java)
         }
         binding.ivSetting.setOnClickListener {
+            finish()
             openActivity(SettingActivity::class.java)
         }
         binding.tvSeeMore.setOnClickListener{

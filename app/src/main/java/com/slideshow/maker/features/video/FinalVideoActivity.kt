@@ -40,6 +40,7 @@ import com.slideshow.maker.model.TemplateModel
 import com.slideshow.maker.model.VideoModel
 import com.slideshow.maker.remote.FbRemoteConfig.remoteConfig
 import com.slideshow.maker.utils.FileUtils
+import com.slideshow.maker.utils.StringUtils
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ActivityFinalVideoBinding
 import io.reactivex.Observable
@@ -247,7 +248,7 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
         if (video != null) {
             mediaType = MediaType.VIDEO
             videoUri = Uri.parse(video?.pathVideo)
-            binding.title.text = video?.nameVideo
+            binding.title.text = StringUtils.decodeName( video?.nameVideo)
             return
         }
 
@@ -256,7 +257,7 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
         if (template != null) {
             mediaType = MediaType.TEMPLATE
             videoUri = Uri.parse(template?.templatePath)
-            binding.title.text = template?.title
+            binding.title.text =StringUtils.decodeName( template?.title)
             return
         }
 

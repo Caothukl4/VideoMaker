@@ -32,7 +32,7 @@
             <com.slideshow.maker.features.widget.TextViewApp
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Are you sure ?"
+                android:text="@string/discard_title"
                 android:textColor="@color/black"
                 android:textSize="22.0sp"
                 android:layout_margin="5dp"
@@ -45,7 +45,7 @@
                 android:layout_margin="5dp"
                 android:padding="5dp"
                 android:gravity="center"
-                android:text="Are you sure you want to leave this page? Your changes may not be saved."
+                android:text="@string/discard_content"
                 android:maxLines="3"
                 android:textColor="@color/black"
                 android:textSize="18.0sp" />

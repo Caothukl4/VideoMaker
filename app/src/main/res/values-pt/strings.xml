@@ -15,6 +15,14 @@
     <string name="app_not_install" translatable="false">Não foi possível encontrar este App, por favor, faça o download e tente novamente</string>
     <string name="appbar_scrolling_view_behavior" translatable="false">com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior</string>
     <string name="bottom_sheet_behavior" translatable="false">com.google.android.material.bottomsheet.BottomSheetBehavior</string>
+    <string name="see_more" translatable="false">Ver mais</string>
+    <string name="hot_template" translatable="false">Modelo Popular</string>
+    <string name="hooray_title">Tem certeza?</string>
+    <string name="hooray_content">Tem certeza de que deseja voltar sem salvar este vídeo? Quaisquer alterações não salvas serão perdidas.</string>
+    <string name="loading_title">Carregando...</string>
+    <string name="loading_content">Estamos preparando tudo para você. Isso pode levar alguns instantes...</string>
+    <string name="discard_title">Tem certeza?</string>
+    <string name="discard_content">Tem certeza de que deseja sair desta página? Suas alterações podem não ser salvas.</string>
 
     <string name="com_facebook_loading" translatable="false">Carregando...</string>
     <string name="discard" translatable="false">Descartar</string>

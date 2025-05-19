@@ -16,6 +16,14 @@
     <string name="app_not_install" translatable="false">इस ऐप को नहीं ढूंढा जा सका, कृपया इसे डाउनलोड करें और पुनः प्रयास करें</string>
     <string name="appbar_scrolling_view_behavior" translatable="false">com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior</string>
     <string name="bottom_sheet_behavior" translatable="false">com.google.android.material.bottomsheet.BottomSheetBehavior</string>
+    <string name="see_more" translatable="false">और देखें</string>
+    <string name="hot_template" translatable="false">हॉट टेम्पलेट</string>
+    <string name="hooray_title">क्या आप सुनिश्चित हैं?</string>
+    <string name="hooray_content">क्या आप बिना यह वीडियो सहेजे वापस जाना चाहते हैं? कोई भी असहेजे परिवर्तन खो जाएंगे।</string>
+    <string name="loading_title">लोड हो रहा है...</string>
+    <string name="loading_content">हम आपके लिए सब कुछ तैयार कर रहे हैं। इसमें कुछ समय लग सकता है...</string>
+    <string name="discard_title">क्या आप सुनिश्चित हैं?</string>
+    <string name="discard_content">क्या आप इस पेज को छोड़ना चाहते हैं? आपके परिवर्तन सहेजे नहीं जा सकते हैं।</string>
 
     <string name="com_facebook_loading" translatable="false">लोड हो रहा है...</string>
     <string name="discard" translatable="false">त्यागें</string>

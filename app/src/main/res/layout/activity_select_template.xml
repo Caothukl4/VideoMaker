@@ -40,7 +40,7 @@
             android:layout_centerVertical="true"
             android:layout_toEndOf="@id/backMyProjectBtn"
             android:layout_marginStart="10dp"
-            android:text="Template"
+            android:text="@string/template_a"
             android:textColor="#000000"
             android:textSize="25sp"
             android:textStyle="bold" />
