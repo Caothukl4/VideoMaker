@@ -126,7 +126,8 @@
     <string name="AM_create_inter" translatable="false">ca-app-pub-9407055650066012/8593298128</string>
     <string name="AM_uninstall_inter" translatable="false">ca-app-pub-9407055650066012/7280216451</string>
     <string name="AM_uninstall_native" translatable="false">ca-app-pub-9407055650066012/6255270781</string>
-
+    <string name="AM_setting_banner" translatable="false">ca-app-pub-9407055650066012/5592755330
+</string>
     <string name="am_template_banner" translatable="false">ca-app-pub-9407055650066012/1096619893</string>
     <string name="am_template_my_project_banner" translatable="false">ca-app-pub-9407055650066012/4844293219</string>
     <string name="am_detail_template_banner" translatable="false">ca-app-pub-9407055650066012/9537398455</string>

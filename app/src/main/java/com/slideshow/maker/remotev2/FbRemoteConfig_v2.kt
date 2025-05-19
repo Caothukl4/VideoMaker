@@ -55,7 +55,7 @@ enum class AdConfig(val configName: String) {
     NATIVE_UNINSTALL("uninstall_native"),
     INTER_CREATE("create_inter"),
     RATIO_SELECTED_REWARD("ratio_selected_reward"),
-
+    SETTING_BANNER("setting_banner"),
     BANNER_TEMPLATE_MYPROJECT("template_my_project_banner"),
     BANNER_DETAIL("detail_template_banner"),
     INTER_DETAIL("detail_template_inter"),

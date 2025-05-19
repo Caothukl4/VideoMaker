@@ -4,10 +4,16 @@ import android.content.Intent
 import android.net.ConnectivityManager
 import android.net.Uri
 import android.os.Bundle
+import com.google.android.gms.ads.AdSize
+import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.find_remoteConfig_ad
+import com.library.ads.code.admanager.AdLoad_BannerCallback
+import com.library.ads.code.admanager_v1_9.BannerAdManager_preloadLiveData
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.base.viewmodel.NoneViewModel
 import com.slideshow.maker.features.home.HomeActivityV2
 import com.slideshow.maker.features.language.LanguageActivity
+import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ActivitySettingBinding
 
 class SettingActivity : BaseActivity<ActivitySettingBinding, NoneViewModel>() {
@@ -20,7 +26,20 @@ class SettingActivity : BaseActivity<ActivitySettingBinding, NoneViewModel>() {
 
 
     override fun initView() {
+        var nativeads = mutableListOf<String>()
+        nativeads.add(getString(R.string.AM_setting_banner))
+        if (find_remoteConfig_ad(AdConfig.SETTING_BANNER).isOn) {
+            BannerAdManager_preloadLiveData.preloadBanner(this, AdSize.MEDIUM_RECTANGLE,nativeads)
 
+        }
+        if (find_remoteConfig_ad(AdConfig.SETTING_BANNER).isOn) {
+            BannerAdManager_preloadLiveData.showPreload(
+                this,
+                getString(R.string.AM_setting_banner),
+                AdSize.MEDIUM_RECTANGLE,
+                binding.viewPagerAds,false
+            )
+        }
     }
 
 
