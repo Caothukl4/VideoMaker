@@ -378,7 +378,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                     @Override
                     public void onAdLoaded(@NonNull String adId, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logSuccess) {
 
-                        Log.d("SplashActivity", "RewardId:" + adId);
+                        Log.d("MovieActivity", "RewardId:" + adId);
                     }
 
                     @Override

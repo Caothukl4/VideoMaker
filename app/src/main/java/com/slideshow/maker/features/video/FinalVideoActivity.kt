@@ -17,12 +17,24 @@ import android.widget.Toast
 import androidx.core.content.FileProvider
 import androidx.lifecycle.ViewModelProvider
 import com.google.android.gms.ads.AdError
+import com.google.android.gms.ads.AdValue
+import com.google.android.gms.ads.LoadAdError
+import com.google.android.gms.ads.ResponseInfo
 import com.google.android.gms.ads.rewarded.RewardItem
+import com.google.android.gms.ads.rewarded.RewardedAd
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.library.ads.code.admanager.AdData
+import com.library.ads.code.admanager.AdData.LogAdLoadFailure
+import com.library.ads.code.admanager.AdData.LogAdLoaded
+import com.library.ads.code.admanager.AdData.LogAdRequested
+import com.library.ads.code.admanager.AdData.LogAdRevenue
+import com.library.ads.code.admanager.AdData.LogBiddingAuction
+import com.library.ads.code.admanager.AdLoad_RewardCallback
 import com.library.ads.code.admanager.AdShow_RewardCallback
 import com.library.ads.code.admanager_v1_9.RewardNormalAdManager_preloadLiveData
+import com.library.ads.code.admanager_v1_9.RewardNormalAdManager_preloadLiveData.preloadAd
+import com.slideshow.maker.Activitie.SelectTemplateActivity
 import com.slideshow.maker.VideoMakerApp
 import com.slideshow.maker.ads.reward.RewardManage
 import com.slideshow.maker.base.BaseActivity
@@ -33,7 +45,6 @@ import com.slideshow.maker.ex.getParcelable
 import com.slideshow.maker.features.project.MyProjectActivity
 import com.slideshow.maker.features.project.MyProjectViewModel
 import com.slideshow.maker.features.project.MyTemplateViewModel
-import com.slideshow.maker.Activitie.SelectTemplateActivity
 import com.slideshow.maker.features.project.ProjectItem
 import com.slideshow.maker.features.widget.cropvideoview.MediaPlayerListener
 import com.slideshow.maker.model.TemplateModel
@@ -178,6 +189,41 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
 
     @SuppressLint("CheckResult")
     private fun downloadVideo() {
+        val list = ArrayList<String>()
+        list.add(getString(R.string.save_video_reward_final))
+        preloadAd(
+            this,
+            list,
+            object : AdLoad_RewardCallback {
+                override fun onAdFailedToLoad(
+                    adId: String,
+                    adError: LoadAdError,
+                    logAdClosed: LogAdLoadFailure
+                ) {
+                }
+
+                override fun onAdLoaded(
+                    adId: String,
+                    responseInfo: ResponseInfo,
+                    logSuccess: LogAdLoaded
+                ) {
+                    Log.d("FinalVideoActivity", "RewardId:$adId")
+                }
+
+                override fun onPaidEvent(
+                    adValue: AdValue,
+                    adUnitId: String,
+                    ad: RewardedAd,
+                    logPaid: LogAdRevenue,
+                    logBiddingAuction: LogBiddingAuction
+                ) {
+                    VideoMakerApp.getRoasManager().addAdRevenue("reward", logPaid.revenue)
+                }
+
+                override fun onRequest(adUnitId: String, logger: LogAdRequested) {
+                }
+            }
+        )
         RewardNormalAdManager_preloadLiveData.showPreloadedAd(
             this,
             getString(R.string.save_video_reward_final),

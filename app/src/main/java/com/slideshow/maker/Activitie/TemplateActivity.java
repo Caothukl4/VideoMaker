@@ -56,12 +56,14 @@ import com.google.android.gms.ads.LoadAdError;
 import com.google.android.gms.ads.ResponseInfo;
 import com.google.android.gms.ads.nativead.NativeAd;
 import com.google.android.gms.ads.rewarded.RewardItem;
+import com.google.android.gms.ads.rewarded.RewardedAd;
 import com.google.android.gms.common.util.GmsVersion;
 import com.google.android.material.tabs.TabLayout;
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
 import com.library.ads.code.admanager.AdData;
 import com.library.ads.code.admanager.AdLoad_NativeCallback;
+import com.library.ads.code.admanager.AdLoad_RewardCallback;
 import com.library.ads.code.admanager.AdShow_RewardCallback;
 import com.library.ads.code.admanager.NativeAdManager;
 import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData;
@@ -861,10 +863,37 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
     void showRewaAds(String name) {
         ArrayList<String> list=new ArrayList<>();
         list.add(getString(R.string.save_video_reward));
+        RewardNormalAdManager_preloadLiveData.INSTANCE.preloadAd(
+                this,
+                list,
+                new AdLoad_RewardCallback() {
+                    @Override
+                    public void onAdFailedToLoad(@NonNull String adId, @NonNull LoadAdError adError, @NonNull AdData.LogAdLoadFailure logAdClosed) {
+
+                    }
+
+                    @Override
+                    public void onAdLoaded(@NonNull String adId, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logSuccess) {
+
+                        Log.d("TemplateActivity", "RewardId:" + adId);
+                    }
+
+                    @Override
+                    public void onPaidEvent(@NonNull AdValue adValue, @NonNull String adUnitId, @NonNull RewardedAd ad, @NonNull AdData.LogAdRevenue logPaid, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+                        VideoMakerApp.getRoasManager().addAdRevenue("reward",logPaid.getRevenue());
+
+                    }
+
+                    @Override
+                    public void onRequest(@NonNull String adUnitId, @NonNull AdData.LogAdRequested logger) {
+
+                    }
+                }
+        );
 
         RewardNormalAdManager_preloadLiveData.INSTANCE.showPreloadedAd(
                 this,
-                getString(R.string.save_video_reward_final),
+                getString(R.string.save_video_reward),
                 new AdShow_RewardCallback() {
                     @Override
                     public void onAdClicked(@NonNull String adId, @NonNull AdData.LogAdClick logClick) {
@@ -878,7 +907,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
                     @Override
                     public void onAdFailedToShow(@NonNull String adId, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
-                        Log.d("MovieActivity","onAdFailedToShow");
+                        Log.d("TemplateActivity","onAdFailedToShow");
                         findViewById(R.id.btnBack).setEnabled(true);
 //                        setTabsEnabled(true);
                         binding.bannerAds.setVisibility(View.GONE);
