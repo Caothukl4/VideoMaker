@@ -297,17 +297,11 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
         super.onPause()
         VideoMakerApp.getRoasManager().sendSessionReport();
     }
-    fun showLoadingPopUp(runnable: () -> Unit){
-        val loadingDialogApp2 =
-            LoadingDialogAppV2(this,this::createNewProject)
+    fun showLoadingPopUp(runnable: () -> Unit) {
+        val loadingDialogApp2 = LoadingDialogAppV2(this, runnable)
         loadingDialogApp2.show()
-        Handler(Looper.getMainLooper()).postDelayed({
-            if (loadingDialogApp2.isShowing && !isFinishing && !isDestroyed) {
-                loadingDialogApp2.dismiss()
-            }
-            runnable()
-        }, 3000)
     }
+
     override fun initListener() {
         binding.btnHome.setOnClickListener {
             showLoadingPopUp {
@@ -425,45 +419,8 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
     }
 
     // Hàm xử lý xin quyền
-    private fun requestPermissions() {
-        Dexter.withContext(this).withPermissions(*permission)
-            .withListener(object : MultiplePermissionsListener {
-                override fun onPermissionsChecked(multiplePermissionsReport: MultiplePermissionsReport) {
-                    if (multiplePermissionsReport.areAllPermissionsGranted()) {
-                        PopupManage.getInstance().countInterHomeClick += 1
-                        gotoListPhoto()
-                    } else if (multiplePermissionsReport.isAnyPermissionPermanentlyDenied) {
-                        SettingDialog.prewedding_showSettingDialog(this@HomeActivityV2)
-                    }
-                }
 
-                override fun onPermissionRationaleShouldBeShown(
-                    list: List<PermissionRequest>, permissionToken: PermissionToken
-                ) {
-                    permissionToken.continuePermissionRequest()
-                }
-            }).withErrorListener {
-            }.onSameThread().check()
-    }
-    fun requestPermission() {
-        Log.d("PermissionCheck", "Checking Android version: ${Build.VERSION.SDK_INT}")
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            Log.d("PermissionCheck", "Requesting notification permission")
-            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
-                != PackageManager.PERMISSION_GRANTED
-            ) {
-                ActivityCompat.requestPermissions(
-                    this,
-                    arrayOf(Manifest.permission.POST_NOTIFICATIONS),
-                    NOTIFICATION_PERMISSION_CODE
-                )
-            } else {
-                Log.d("PermissionCheck", "Permission already granted")
-            }
-        } else {
-            Log.d("PermissionCheck", "Android version < 13, no need to request permission")
-        }
-    }
+
 
     override fun onRequestPermissionsResult(
         requestCode: Int,

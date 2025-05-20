@@ -52,7 +52,7 @@ public class PhotoDiscardDialog extends Dialog {
         setContentView(R.layout.dialog_discard3);
         getWindow().setLayout(dpToPx(350), ViewGroup.LayoutParams.WRAP_CONTENT);
 
-        adUnitIdsPre.add("ca-app-pub-9407055650066012/2616387640");
+        adUnitIdsPre.add("ca-app-pub-9407055650066012/5272488493");
         // Tìm ViewGroup để hiển thị quảng cáo
         ViewGroup adContainer = findViewById(R.id.bannerAdsExit);
 
@@ -65,47 +65,47 @@ public class PhotoDiscardDialog extends Dialog {
                 config_ad.getTextCTAColor()
         );
 
-
-//        analyticsHelper.logAdRequested("ca-app-pub-9407055650066012/5272488493", "native");
+        if(FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.SAVE_NATIVE).isOn())
+        {
             NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(activity, adContainer,
                     config_ad.getLayoutTemplate(), config, "ca-app-pub-9407055650066012/5272488493", new AdLoad_NativeCallback() {
-                @Override
-                public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
+                        @Override
+                        public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
 
-                }
+                        }
 
-                @Override
-                public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
-                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
-                    VideoMakerApp.getRoasManager().addAdImpression("native");
-                }
+                        @Override
+                        public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
+                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
+                            VideoMakerApp.getRoasManager().addAdImpression("native");
+                        }
 
-                @Override
-                public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                    VideoMakerApp.getRoasManager().addAdRevenue("native",logAdRevenue.getRevenue());
+                        @Override
+                        public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+                            VideoMakerApp.getRoasManager().addAdRevenue("native",logAdRevenue.getRevenue());
 
-                }
+                        }
 
-                @Override
-                public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
+                        @Override
+                        public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
 
-                }
+                        }
 
-                @Override
-                public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
+                        @Override
+                        public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
 
-                }
+                        }
 
-                @Override
-                public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
-                    VideoMakerApp.getRoasManager().addAdClick("native");
+                        @Override
+                        public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
+                            VideoMakerApp.getRoasManager().addAdClick("native");
 
-                }
+                        }
 
-            });
+                    });
 
-
+        }
 
 
 

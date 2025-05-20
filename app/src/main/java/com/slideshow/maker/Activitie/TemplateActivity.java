@@ -219,9 +219,12 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
         Log.d("MUSIC", "MUSIC_DURATION: " + durationmusic);
         Log.d("GIF", "Received framePath: " + framePath);
         Log.d("MUSIC", "Received musicPath: " + musicPath);
-        this.prewedding_mMusicUri = Uri.parse(musicPath);
-
-        // Optional: Hiện status bar hoặc ẩn navigation
+        if (musicPath != null) {
+            this.prewedding_mMusicUri = Uri.parse(musicPath);
+        } else {
+            Log.e("TemplateActivity", "musicPath is null!");
+            this.prewedding_mMusicUri = null;
+        }
         showStatusBar();
         hideNavigationBar();
         ProgressDialog progressDialog2 = new ProgressDialog(this);
@@ -744,17 +747,16 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                     nameVideoCon = TemplateManager.checkNameTemplate(nameVideoCon);
                     TemplateActivity.this.onPauseVideo();
                     //dat qc o day
-//                    saveCreateVideo(nameVideo);
                     showRewaAds(nameVideoCon);
                     // Kích hoạt lại các tab sau khi lưu xong
                     findViewById(R.id.btnBack).setEnabled(true);
-//                    setTabsEnabled(true);
+//
                     binding.bannerAds.setVisibility(View.VISIBLE);
                 } else {
                     edName.requestFocus();
                     textViewApp.setVisibility(View.VISIBLE);
                     // Kích hoạt lại các tab nếu không có tên video
-//                    setTabsEnabled(true);
+//
                 }
             });
 
@@ -763,7 +765,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                 createdNameVideoLayoutpa.setVisibility(View.GONE);
                 binding.createNameVideo.edName.setText("");
                 findViewById(R.id.btnBack).setEnabled(true);
-//                setTabsEnabled(true);
+//
                 PhotoMoviePlayer photoMoviePlayer = this.prewedding_mPhotoMoviePlayer;
                 if (photoMoviePlayer != null) {
                     photoMoviePlayer.prewedding_start();
@@ -773,7 +775,6 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
             Config_ad config_ad = FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SAVE_NATIVE);
             NativeAdManager.NativeAdProperties config = new NativeAdManager.NativeAdProperties(config_ad.getCtaColor(), config_ad.getBackGroundColor(), config_ad.getTextContentColor(), config_ad.getTextCTAColor());
             adRequestTime = SystemClock.elapsedRealtime();
-//            analyticsHelper.logAdRequested(getString(R.string.AM_Popup_Save_native), "native");
 
             if(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SAVE_NATIVE).isOn()) {
                 NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(this, binding.createNameVideo.bannerAds, config_ad.getLayoutTemplate(), config, getString(R.string.AM_Popup_Save_native), new AdLoad_NativeCallback() {
@@ -1105,21 +1106,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                     finish();
                     startActivity(intent);});
             }
-//            findViewById(R.id.btn_go_to_home).setOnClickListener(view -> {
-//                Log.d("TemplateActivity", "Go to home button clicked");
-//
-//                // VideoModel videoModel = new VideoModel(nameVideo, System.currentTimeMillis(), file.getPath(), prewedding_tvControlTotalTime.getText().toString(), thumbnailPath, ratioVideo);
-//
-//                Log.d("TemplateActivity", "Saving template...");
-//                TemplateManager.saveTemplate(templateModel);
-//                Log.d("TemplateActivity", "Template saved");
-//
-//                Log.d("TemplateActivity", "Navigating back to home...");
-//
-//                 Intent intent = new Intent(TemplateActivity.this, HomeActivityV2.class);
-//                 finish();
-//                 startActivity(intent);
-//            });
+
 
 
         } else {

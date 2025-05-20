@@ -60,7 +60,7 @@ public class PhotoDiscardDialogV2 extends Dialog {
         super(activity);
         this.prewedding_context = activity;
         setContentView(R.layout.dialog_discard2);
-        adUnitIdsPre.add("ca-app-pub-9407055650066012/2616387640");
+        adUnitIdsPre.add(getContext().getString(R.string.pop_up_discard));
         getWindow().setLayout(dpToPx(350), ViewGroup.LayoutParams.WRAP_CONTENT);
         // Tìm ViewGroup để hiển thị quảng cáo
         ViewGroup adContainer = findViewById(R.id.bannerAdsExit);
