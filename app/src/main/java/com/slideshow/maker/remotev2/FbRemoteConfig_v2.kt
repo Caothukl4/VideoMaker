@@ -60,6 +60,7 @@ enum class AdConfig(val configName: String) {
     BANNER_DETAIL("detail_template_banner"),
     INTER_DETAIL("detail_template_inter"),
     TEMPLATE_VIEW("template_view_banner"),
+    HOME_INTER("home_inter"),
     BANNER_TEMPLATE("template_banner");
 
 

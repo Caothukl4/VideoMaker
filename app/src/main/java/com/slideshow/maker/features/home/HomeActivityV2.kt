@@ -24,6 +24,7 @@ import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdValue
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.ResponseInfo
+import com.google.android.gms.ads.interstitial.InterstitialAd
 import com.google.android.gms.ads.nativead.NativeAd
 import com.google.android.play.core.review.ReviewManagerFactory
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
@@ -39,12 +40,14 @@ import com.library.ads.code.admanager.AdData.LogAdClosed
 import com.library.ads.code.admanager.AdData.LogAdImpression
 import com.library.ads.code.admanager.AdData.LogAdShowFailure
 import com.library.ads.code.admanager.AdData.LogBidderPerformance
+import com.library.ads.code.admanager.AdLoad_InterstitialCallback
 import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.AdShow_InterstitialCallback
 import com.library.ads.code.admanager.NativeAdManager
 import com.library.ads.code.admanager_v1_9.BannerAdManager_preloadLiveData
 import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData
 import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData
+import com.slideshow.maker.Activitie.PermissionActivity
 import com.slideshow.maker.Activitie.SelectTemplateActivity
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
 import com.slideshow.maker.VideoMakerApp
@@ -105,6 +108,22 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
         }
     }
 
+    fun hasStoragePermission(): Boolean {
+        return when {
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> {
+                ContextCompat.checkSelfPermission(this, Manifest.permission.READ_MEDIA_IMAGES) == PackageManager.PERMISSION_GRANTED &&
+                        ContextCompat.checkSelfPermission(this, Manifest.permission.READ_MEDIA_VIDEO) == PackageManager.PERMISSION_GRANTED &&
+                        ContextCompat.checkSelfPermission(this, Manifest.permission.READ_MEDIA_AUDIO) == PackageManager.PERMISSION_GRANTED
+            }
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q -> {
+                ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED
+            }
+            else -> {
+                ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED &&
+                        ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED
+            }
+        }
+    }
 
     private val permission = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) arrayOf(
         "android.permission.READ_MEDIA_AUDIO",
@@ -152,7 +171,39 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             adRequestTime = SystemClock.elapsedRealtime();
 
         }
+        if (find_remoteConfig_ad(AdConfig.HOME_INTER).isOn) {
+            interAds.add(getString(R.string.AM_home_inter))
+           InterAdManager_preloadLiveData.preloadAd(this,interAds,object:
+               AdLoad_InterstitialCallback {
+               override fun onAdFailedToLoad(
+                   id: String,
+                   adError: LoadAdError,
+                   logFalse: AdData.LogAdLoadFailure
+               ) {
 
+               }
+
+               override fun onAdLoaded(
+                   id: String,
+                   responseInfo: ResponseInfo,
+                   logSuccess: AdData.LogAdLoaded
+               ) {
+               }
+
+               override fun onPaidEvent(
+                   adValue: AdValue,
+                   adUnitId: String,
+                   ad: InterstitialAd,
+                   logPaid: AdData.LogAdRevenue,
+                   logBiddingAuction: AdData.LogBiddingAuction
+               ) {
+               }
+
+               override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
+               }
+           })
+
+        }
         var nativeads = mutableListOf<String>()
         if (find_remoteConfig_ad(AdConfig.POP_UP_DISCARD).isOn) {
             nativeads.add(getString(R.string.pop_up_discard))
@@ -160,7 +211,6 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
         if (find_remoteConfig_ad(AdConfig.POP_UP_LOADING).isOn) {
             nativeads.add(getString(R.string.pop_up_loading))
         }
-
 
         NativeAdManager_preloadLiveData.preloadAd(
             this,
@@ -330,14 +380,14 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
         if (find_remoteConfig_ad(AdConfig.INTER_CREATE).isOn) {
             InterAdManager_preloadLiveData.loadAndShow(
                 this,
-                getString(R.string.AM_create_inter),
+                getString(R.string.AM_home_inter),
                 object : AdShow_InterstitialCallback {
                     override fun onAdClicked(s: String, logAdClick: LogAdClick) {}
 
                     override fun onAdDismissed(s: String, logAdClosed: LogAdClosed) {
                         // Sau khi quảng cáo tắt, tiến hành xin quyền
-                        requestPermissions()
-                        requestPermission()
+                        checkPermission()
+
                     }
 
                     override fun onAdFailedToShow(
@@ -345,8 +395,8 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                         adError: AdError,
                         logAdShowFailure: LogAdShowFailure
                     ) {
-                        requestPermissions()
-                        requestPermission()
+                        checkPermission()
+
                     }
 
                     override fun onAdImpression(
@@ -359,9 +409,19 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                 },
             )
         } else {
-            requestPermissions()
-            requestPermission()
+            checkPermission()
+
         }
+    }
+    fun checkPermission(){
+        if (PermissionActivity.isAudioPermissionGranted(this)) {
+            // Quyền đã được cấp
+            gotoListPhoto()
+        } else {
+            // Quyền chưa được cấp
+            SettingDialog.prewedding_showSettingDialog(this)
+        }
+
     }
 
     // Hàm xử lý xin quyền

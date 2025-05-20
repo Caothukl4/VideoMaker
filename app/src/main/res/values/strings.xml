@@ -184,7 +184,6 @@
     <string name="template" translatable="false">Template</string>
 
 
-
     <string name="music_edit" translatable="false">Music Edit</string>
 
     <string name="label_go_to_projects" translatable="false">New Project</string>
@@ -216,7 +215,8 @@
     <string name="item_music" translatable="false">Happy</string>
     <string name="uset" translatable="false">Use</string>
     <string name="template_preview" translatable="false">Template Preview</string>
-
+    <string name="Per">Permission</string>
+    <string name="Pertitle" translatable="false">Allow app to access photos, media, and files on your device?</string>
     <string name="item_recent_project" translatable="false">Time lapse</string>
 
     <string name="popup_rating" translatable="false">Rate us</string>

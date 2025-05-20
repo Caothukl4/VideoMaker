@@ -43,6 +43,7 @@ import com.library.ads.code.admanager_v1_9.BannerAdManager_preloadLiveData;
 import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData;
 
 import com.slideshow.maker.VideoMakerApp;
+import com.slideshow.maker.dialog.SettingDialog;
 import com.slideshow.maker.fragment.VideoMaker_Movie.DurationFragment;
 import com.slideshow.maker.helper.DeviceUtils;
 import com.slideshow.maker.helper.ImagePickerHelper;
@@ -236,11 +237,18 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
             }
             duration = getMusicDurationInSeconds(musicPathFinal);
             showInterstitialAd(() -> {
-                this.imagePickerConfig = ImagePickerHelper.pickTp(
-                        TemplatePreviewActivity.this,
-                        launcher,
-                        duration
-                );
+                if(PermissionActivity.isAudioPermissionGranted(this))
+                {
+                    this.imagePickerConfig = ImagePickerHelper.pickTp(
+                            TemplatePreviewActivity.this,
+                            launcher,
+                            duration
+                    );
+                }else
+                {
+                    SettingDialog.prewedding_showSettingDialog(this);
+                }
+
             });
             // Lưu config được trả về từ pickT
         });

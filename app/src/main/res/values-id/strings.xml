@@ -41,6 +41,8 @@
         Bintang 5 Anda lebih berharga daripada apa pun di dunia!
     </string>
     <string name="template_a">Templat</string>
+    <string name="Pertitle" translatable="false">Izinkan aplikasi mengakses foto, media, dan file di perangkat Anda?</string>
+    <string name="Per">Izin</string>
 
     <string name="rating_dialog_feedback_title" translatable="false">Umpan Balik</string>
     <string name="rating_dialog_maybe_later" translatable="false">Mungkin nanti</string>

@@ -17,6 +17,7 @@ import com.google.firebase.remoteconfig.get
 import com.google.firebase.remoteconfig.ktx.remoteConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
+import com.slideshow.maker.Activitie.PermissionActivity
 import com.slideshow.maker.VideoMakerApp
 
 
@@ -278,7 +279,7 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
                         val nextPosition = currentPosition + 1
                         binding.viewPager.setCurrentItem(nextPosition, true)
                         updateUI(nextPosition)
-                        startCountdown() // Gọi lại countdown cho trang kế tiếp
+//                        startCountdown() // Gọi lại countdown cho trang kế tiếp
                     } else {
                         gotoMain() // Tự chuyển sang màn Home nếu là trang cuối
                     }
@@ -297,9 +298,16 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
         StorageLocal.put(IntroActivity::class.java.simpleName, true)
         StorageLocal.put("Key", true)
         val locate = StorageLocal.get<String>("countryLocate")
-        openActivity(
-            HomeActivityV2::class.java, true
-        )
+        val per =StorageLocal.get(PermissionActivity::class.java.name, false)
+        if(per){
+            openActivity(
+                HomeActivityV2::class.java, true
+            )
+        }else{
+            openActivity(
+                PermissionActivity::class.java, true
+            )
+        }
     }
 
     private fun setupRoundRectIndicator() {

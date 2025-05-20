@@ -7,6 +7,7 @@ import android.widget.Button
 import android.widget.TextView
 import androidx.constraintlayout.widget.ConstraintLayout
 import com.bumptech.glide.Glide
+import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.slideshow.maker.base.adapter.BaseRecyclerViewAdapter
@@ -19,7 +20,7 @@ class IntroAdapter : BaseRecyclerViewAdapter<SliderItem, ItemIntroBinding>() {
     override fun bindData(binding: ItemIntroBinding, item: SliderItem, position: Int) {
 //        GlideUtil.loadImage(context, binding.image, item.id)
 //        binding.image.setImageResource(item.id)
-        Glide.with(binding.image).load(item.id).dontAnimate().into(binding.image)
+        Glide.with(binding.image).load(item.id).transition(DrawableTransitionOptions.withCrossFade(300)).into(binding.image)
         binding.ads.nativeAdView.visibility = if (item.id == 0) View.VISIBLE else View.GONE
         binding.image.visibility = if (item.id != 0) View.VISIBLE else View.GONE
         val config_ad = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.FULL_SCREEN_ONBOARDING)

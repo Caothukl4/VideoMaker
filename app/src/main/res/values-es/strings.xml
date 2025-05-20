@@ -24,6 +24,8 @@
     <string name="discard_title">¿Estás seguro?</string>
     <string name="discard_content">¿Estás seguro de que deseas salir de esta página? Es posible que tus cambios no se guarden.</string>
     <string name="template_a">Plantilla</string>
+    <string name="Pertitle" translatable="false">¿Permitir que la aplicación acceda a fotos, medios y archivos en tu dispositivo?</string>
+    <string name="Per">Permiso</string>
 
     <string name="com_facebook_loading" translatable="false">Cargando...</string>
     <string name="discard" translatable="false">Descartar</string>
