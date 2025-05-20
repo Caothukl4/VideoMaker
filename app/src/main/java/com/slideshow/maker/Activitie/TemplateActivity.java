@@ -85,6 +85,8 @@ import com.slideshow.maker.fragment.VideoMaker_Movie.FrameFragment;
 import com.slideshow.maker.fragment.VideoMaker_Movie.MusicFragment;
 import com.slideshow.maker.fragment.VideoMaker_Movie.RatioFragment;
 import com.slideshow.maker.fragment.VideoMaker_Movie.TransferFragment;
+import com.slideshow.maker.fragment.VideoProcessingFragment;
+import com.slideshow.maker.fragment.VideoSuccessFragment;
 import com.slideshow.maker.helper.DeviceUtils;
 import com.slideshow.maker.helper.ImagePickerHelper;
 import com.slideshow.maker.model.AnimationTemplate;
@@ -196,8 +198,8 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
     public String thumbnail;
     private String currentScreen = "TemplateScreen";
     private ViewPager prewedding_viewPagerMovie;
-
-
+    VideoSuccessFragment fragmentSuccess ;
+    VideoProcessingFragment fragmentProcessing ;
     private final boolean prewedding_isSeekBarTracking = false;
 
     @Override
@@ -265,7 +267,11 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                 R.raw.us_trending_dj_viral, R.raw.us_trending_happy, R.raw.us_trending_united_states_nation, R.raw.us_trending_vibes,
                 R.raw.us_trending_vuk_vuk_trending, R.raw.us_trending_your_new_favorite_song
         };
-
+        fragmentSuccess =
+                (VideoSuccessFragment) getSupportFragmentManager()
+                        .findFragmentById(R.id.frVideoSuccess);
+        fragmentProcessing=(VideoProcessingFragment)getSupportFragmentManager()
+                .findFragmentById(R.id.frVideoProcessing);
         this.prewedding_path = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS).getAbsolutePath() + "/StoryMaker";
         File folder = new File(prewedding_path);
         if (!folder.exists()) {
@@ -1017,18 +1023,22 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
             }
 
             public void onRecordProgress(final int progress, final int total) {
-                ProgressBar progressBar = findViewById(R.id.progressBar);
-                TextView textViewPercentage = findViewById(R.id.tvProgress);
-                TemplateActivity.this.runOnUiThread(() -> {
-                    int per = ((int) ((((float) progress) / ((float) total)) * 100.0f));
-                    if (per > 100) {
-                        per = 100;
-                    }
-                    ImageView videoThumbnail = findViewById(R.id.videoThumbnailProcessing);
-                    progressBar.setProgress(per);
-                    textViewPercentage.setText(String.valueOf(per) + "%");
-                    GlideUtil.INSTANCE.loadImage(TemplateActivity.this, videoThumbnail, stringArrayList.get(0));
-                });
+                if (fragmentProcessing != null && fragmentProcessing.getView() != null) {
+                    View fragmentRoot = fragmentProcessing.getView();
+                    ProgressBar progressBar = fragmentRoot.findViewById(R.id.progressBar);
+                    TextView textViewPercentage = fragmentRoot.findViewById(R.id.tvProgress);
+                    TemplateActivity.this.runOnUiThread(() -> {
+                        int per = ((int) ((((float) progress) / ((float) total)) * 100.0f));
+                        if (per > 100) {
+                            per = 100;
+                        }
+                        ImageView videoThumbnail = fragmentRoot.findViewById(R.id.videoThumbnailProcessing);
+                        progressBar.setProgress(per);
+                        textViewPercentage.setText(String.valueOf(per) + "%");
+                        GlideUtil.INSTANCE.loadImage(TemplateActivity.this, videoThumbnail, stringArrayList.get(0));
+                    });
+                }
+
             }
         });
         deleteVideoCache(initVideoFile);
@@ -1079,22 +1089,37 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
 //            initToLoad(templateModel);
             Log.d("TemplateActivity", templateModel.toString());  // Log thông tin template model
+;
+            if (fragmentSuccess != null && fragmentSuccess.getView() != null) {
+                View fragmentRoot = fragmentSuccess.getView();
+                Button btnGoHome = fragmentRoot.findViewById(R.id.btn_go_to_home);
+                btnGoHome.setOnClickListener(v -> {
+                    Log.d("TemplateActivity", "Go to home button clicked");
+                    Log.d("TemplateActivity", "Saving template...");
+                    TemplateManager.saveTemplate(templateModel);
+                    Log.d("TemplateActivity", "Template saved");
 
-            findViewById(R.id.btn_go_to_home).setOnClickListener(view -> {
-                Log.d("TemplateActivity", "Go to home button clicked");
+                    Log.d("TemplateActivity", "Navigating back to home...");
 
-                // VideoModel videoModel = new VideoModel(nameVideo, System.currentTimeMillis(), file.getPath(), prewedding_tvControlTotalTime.getText().toString(), thumbnailPath, ratioVideo);
-
-                Log.d("TemplateActivity", "Saving template...");
-                TemplateManager.saveTemplate(templateModel);
-                Log.d("TemplateActivity", "Template saved");
-
-                Log.d("TemplateActivity", "Navigating back to home...");
-
-                 Intent intent = new Intent(TemplateActivity.this, HomeActivityV2.class);
-                 finish();
-                 startActivity(intent);
-            });
+                    Intent intent = new Intent(TemplateActivity.this, HomeActivityV2.class);
+                    finish();
+                    startActivity(intent);});
+            }
+//            findViewById(R.id.btn_go_to_home).setOnClickListener(view -> {
+//                Log.d("TemplateActivity", "Go to home button clicked");
+//
+//                // VideoModel videoModel = new VideoModel(nameVideo, System.currentTimeMillis(), file.getPath(), prewedding_tvControlTotalTime.getText().toString(), thumbnailPath, ratioVideo);
+//
+//                Log.d("TemplateActivity", "Saving template...");
+//                TemplateManager.saveTemplate(templateModel);
+//                Log.d("TemplateActivity", "Template saved");
+//
+//                Log.d("TemplateActivity", "Navigating back to home...");
+//
+//                 Intent intent = new Intent(TemplateActivity.this, HomeActivityV2.class);
+//                 finish();
+//                 startActivity(intent);
+//            });
 
 
         } else {

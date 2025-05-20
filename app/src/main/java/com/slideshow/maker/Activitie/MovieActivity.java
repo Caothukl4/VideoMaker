@@ -1163,27 +1163,11 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
             initToLoad(videoModel);
             findViewById(R.id.btn_go_to_home).setOnClickListener(view -> {
-//                VideoModel videoModel=new VideoModel(nameVideo, System.currentTimeMillis(), file.getPath(), prewedding_tvControlTotalTime.getText().toString(), thumbnailPath, ratioVideo);
                 VideoStoreManager.saveVideo(videoModel);
                 Intent intent = new Intent(MovieActivity.this, HomeActivityV2.class);
                 finish();
                 startActivity(intent);
-//                WorkingManager.goToBackHome();
             });
-
-            // Go to project screen
-//            findViewById(R.id.btn_go_to_project).setOnClickListener(v -> {
-//                  WorkingManager.goToBackHome();
-//                VideoStoreManager.saveVideo(new VideoModel(nameVideo, System.currentTimeMillis(), file.getPath(), prewedding_tvControlTotalTime.getText().toString(), thumbnailPath, ratioVideo));
-//                RxBus.getDefault().postSticky(new EventBusData("NEW_PROJECT"));
-//            });
-//
-//            // Create a new project button
-//            findViewById(R.id.btn_create_new_project).setOnClickListener(v -> {
-//                WorkingManager.goToBackHome();
-//                VideoStoreManager.saveVideo(new VideoModel(nameVideo, System.currentTimeMillis(), file.getPath(), prewedding_tvControlTotalTime.getText().toString(), thumbnailPath, ratioVideo));
-//                RxBus.getDefault().postSticky(new EventBusData("MY_PROJECT"));
-//            });
 
         } else {
             Toast.makeText(MovieActivity.this.getApplicationContext(), "Record error!", Toast.LENGTH_LONG).show();
@@ -1352,14 +1336,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         }
     }
 
-//    private void gotoResuiltActivity() {
-//        Intent intent = new Intent(MovieActivity.this, MovieResuilt_Activity.class);
-//        Bundle bundle = new Bundle();
-//        bundle.putStringArrayList("PHOTO", stringArrayList);
-//        intent.putExtras(bundle);
-//        startActivity(intent);
-//        //finish();
-//    }
+
 
     public void onClick(View view) {
         int id = view.getId();
@@ -1888,7 +1865,6 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         Runtime.getRuntime().gc();
     }
 
-    private RewardAdManager rewardAdManager;
 
     @Override
     public void onAttachedToWindow() {
@@ -1896,46 +1872,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         if (!FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.VIDEO_EDIT_BANNER).isOn()) {
             binding.itemAds.removeAllViews();
         }
-//        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SAVE_VIDEO_REWARD).isOn()) {
-//            List<String> rewardAds = new ArrayList<>();
-//            rewardAds.add(getString(R.string.save_video_reward));
-//            RewardNormalManager_preloadLiveData.INSTANCE.showPreloadedAd(this, getString(R.string.save_video_reward), new AdShow_RewardCallback() {
-//                @Override
-//                public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-//                            analyticsHelper.logAdClick(logAdClick);
-//                }
-//
-//                @Override
-//                public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
-//                    analyticsHelper.logAdClosed(logAdClosed);
-//                }
-//
-//                @Override
-//                public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
-//                    Log.d("Reward2","onAdFailedToShow");
-//                    analyticsHelper.logAdShowFailure(logAdShowFailure);
-//                }
-//
-//                @Override
-//                public void onAdImpression(@NonNull String s, @NonNull AdData.LogBidderPerformance logBidderPerformance, @NonNull AdData.LogAdImpression logAdImpression) {
-//                        analyticsHelper.logAdImpression(logAdImpression);
-//                }
-//
-//                @Override
-//                public void onAdShowed(@NonNull String s) {
-//
-//                }
-//
-//                @Override
-//                public void onUserEarnedReward(@NonNull RewardItem rewardItem, @NonNull AdData.LogRewardEarned logRewardEarned) {
-//                        analyticsHelper.logRewardEarned(logRewardEarned);
-//                }
-//            },true,3);
 
-
-
-
-//        }
     }
 
     @Override

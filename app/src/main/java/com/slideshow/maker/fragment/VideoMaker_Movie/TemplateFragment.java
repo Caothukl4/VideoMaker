@@ -503,7 +503,7 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
     }
     private void chuyen(AnimationTemplate template)
     {
-        Intent intent = new Intent(requireContext(), TemplatePreviewActivity.class);
+        Intent intent = new Intent(getContext(), TemplatePreviewActivity.class);
         intent.putExtra("TEMPLATE_ID", template.getId());
         intent.putExtra("TEMPLATE_NAME", template.getName());
         intent.putExtra("FRAME_PATH", template.getFramePath());
