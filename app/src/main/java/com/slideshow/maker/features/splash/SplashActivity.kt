@@ -214,8 +214,9 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                     R.drawable.onb3,
                     R.drawable.onb4
                 )
+                //
                 for (resId in introImageResIds) {
-                    Glide.with(this)
+                    Glide.with(this@SplashActivity)
                         .load(resId)
                         .preload()
                 }
