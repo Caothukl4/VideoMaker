@@ -17,6 +17,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
+import android.os.Looper;
 import android.os.PersistableBundle;
 import android.os.SystemClock;
 import android.text.TextUtils;
@@ -996,19 +997,24 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             public void onRecordFinish(boolean z) {
                 if (currentFrameId == -1) {
                     Log.d("MovieActivity","OnFinishRecord");
-                    finishRecordVideo(gLMovieRecorder2, initVideoFile, nameVideo, z);
+                    simulateFakeProgressFrom80To100(() -> {
+                        finishRecordVideo(gLMovieRecorder2, initVideoFile, nameVideo, true);
+                    });
                     return;
                 }
                 VideoUtil.addOverlayImage(MovieActivity.this, initVideoFile, currentFrameId, prewedding_mGLTextureView.getWidth(), prewedding_mGLTextureView.getHeight(), new VideoUtil.VideoProcessorListener() {
                     @Override
                     public void onVideoProcessed(File outputVideo) {
                         Log.d("MovieActivity","OnFinishRecord OnVideoProcessed");
-                        ThreadUtils.runOnMainThread(() -> finishRecordVideo(gLMovieRecorder2, outputVideo, nameVideo, z));
+                        simulateFakeProgressFrom80To100(() -> {
+                            finishRecordVideo(gLMovieRecorder2, outputVideo, nameVideo, true);
+                        });
 
                     }
 
                     @Override
                     public void onVideoProcessingFailed() {
+                        updateProgress(100);
                         Log.d("MovieActivity","OnFinishRecord onVideoProcessingFailed");
                         ThreadUtils.runOnMainThread(() -> finishRecordVideo(gLMovieRecorder2, initVideoFile, nameVideo, false));
                     }
@@ -1016,19 +1022,42 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             }
 
             public void onRecordProgress(final int i, final int i2) {
-                ProgressBar progressBar = findViewById(R.id.progressBar);
-                TextView textViewPercentage = findViewById(R.id.tvProgress);
-                MovieActivity.this.runOnUiThread(() -> {
-                    int per = ((int) ((((float) i) / ((float) i2)) * 100.0f));
-                    if (per > 100) {
-                        per = 100;
-                    }
-                    ImageView videoThumbnail = findViewById(R.id.videoThumbnailProcessing);
-                    progressBar.setProgress(per);
-                    textViewPercentage.setText(String.valueOf(per) + "%");
-                    GlideUtil.INSTANCE.loadImage(MovieActivity.this, videoThumbnail, stringArrayList.get(0));
-                    // Update progress (Optional: can add progress bar and percentage display)
-                });
+                int progress = (int) ((((float) i) / ((float) i2)) * 80.0f); // max 80%
+                updateProgress(progress);
+            }
+        });
+    }
+    private void simulateFakeProgressFrom80To100(Runnable onComplete) {
+        final Handler handler = new Handler(Looper.getMainLooper());
+        final int[] fakeProgress = {80};
+
+        handler.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                fakeProgress[0]++;
+                updateProgress(fakeProgress[0]);
+
+                if (fakeProgress[0] < 100) {
+                    handler.postDelayed(this, 50); // tốc độ tăng
+                } else {
+                    onComplete.run();
+                }
+            }
+        }, 50);
+    }
+
+    private void updateProgress(int progress) {
+        ProgressBar progressBar = findViewById(R.id.progressBar);
+        TextView textViewPercentage = findViewById(R.id.tvProgress);
+        int per = Math.min(progress, 100);
+
+        runOnUiThread(() -> {
+            progressBar.setProgress(per);
+            textViewPercentage.setText(per + "%");
+
+            ImageView videoThumbnail = findViewById(R.id.videoThumbnailProcessing);
+            if (stringArrayList != null && !stringArrayList.isEmpty()) {
+                GlideUtil.INSTANCE.loadImage(MovieActivity.this, videoThumbnail, stringArrayList.get(0));
             }
         });
     }
