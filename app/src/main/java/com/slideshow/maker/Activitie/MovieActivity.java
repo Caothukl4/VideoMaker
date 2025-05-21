@@ -1270,7 +1270,6 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             public void onPreparing(PhotoMoviePlayer photoMoviePlayer, float f) {
                 Log.d("onPrepare", "onPreparing " + f);
             }
-
             public void onPrepared(PhotoMoviePlayer photoMoviePlayer, int i, int i2) {
                 Log.d("onPrepare", "onPrepared " + i2);
                 MovieActivity.this.runOnUiThread(() -> {

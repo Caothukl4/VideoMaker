@@ -11,6 +11,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.util.Log;
+import android.view.View;
 import android.widget.Button;
 import android.widget.Switch;
 import android.widget.Toast;
@@ -99,6 +100,7 @@ public class PermissionActivity extends AppCompatActivity {
                     binding.adContainer4,false,true
             );
         }
+        hideUI();
     }
     private void updateSwitchState() {
         binding.switchFileMedia.setChecked(isAudioPermissionGranted(this));
@@ -173,6 +175,13 @@ public class PermissionActivity extends AppCompatActivity {
         startActivity(intent);
     }
 
+    void hideUI()
+    {
+        View decorView = getWindow().getDecorView();
+        int uiOptions = View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                | View.SYSTEM_UI_FLAG_FULLSCREEN;
+        decorView.setSystemUiVisibility(uiOptions);
+    }
 
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions,

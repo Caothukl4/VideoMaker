@@ -41,10 +41,6 @@ class VideoProcessingFragment : Fragment() {
                     adconfig.textContentColor,
                     adconfig.textCTAColor
                 )
-
-
-
-
             NativeAdManager_preloadLiveData.showPreloadedAd(
                 requireActivity(),
                 binding.bannerAdsProcess,

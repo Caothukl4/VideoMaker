@@ -1005,7 +1005,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                         e.printStackTrace();
                         overlayGifPath = null; // fallback nếu muốn FFmpeg vẫn chạy không overlay
                     }
-
+                    startFakeProgress();
                     // IMPORTANT: Process the temporary output file to create the FINAL output file
                     processVideoWithFFmpeg(initVideoFile, outputFile, overlayGifPath, () -> {
                         finishRecordVideo(gLMovieRecorder, outputFile, nameVideo, true);
@@ -1013,6 +1013,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
                 } else {
                     // Handle recording failure
+                    startFakeProgress();
                     runOnUiThread(() -> {
                         Toast.makeText(TemplateActivity.this,
                                 "Failed to record video", Toast.LENGTH_LONG).show();
@@ -1029,10 +1030,9 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                     ProgressBar progressBar = fragmentRoot.findViewById(R.id.progressBar);
                     TextView textViewPercentage = fragmentRoot.findViewById(R.id.tvProgress);
                     TemplateActivity.this.runOnUiThread(() -> {
-                        int per = ((int) ((((float) progress) / ((float) total)) * 100.0f));
-                        if (per > 100) {
-                            per = 100;
-                        }
+                        int per = (int) ((((float) progress) / ((float) total)) * 100.0f);
+                        if (per > 50) per = 50; // Giới hạn tối đa là 50%
+                        currentProgress = per;
                         ImageView videoThumbnail = fragmentRoot.findViewById(R.id.videoThumbnailProcessing);
                         progressBar.setProgress(per);
                         textViewPercentage.setText(String.valueOf(per) + "%");
@@ -1044,6 +1044,37 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
         });
         deleteVideoCache(initVideoFile);
     }
+    private void startFakeProgress() {
+        if (isFakeProgressStarted) return;
+        isFakeProgressStarted = true;
+
+        new Thread(() -> {
+            int fakeProgress = 51;
+
+            while (fakeProgress <= 100) {
+                int finalFakeProgress = fakeProgress;
+                runOnUiThread(() -> {
+                    if (fragmentProcessing != null && fragmentProcessing.getView() != null) {
+                        View fragmentRoot = fragmentProcessing.getView();
+                        ProgressBar progressBar = fragmentRoot.findViewById(R.id.progressBar);
+                        TextView textViewPercentage = fragmentRoot.findViewById(R.id.tvProgress);
+
+                        progressBar.setProgress(finalFakeProgress);
+                        textViewPercentage.setText(finalFakeProgress + "%");
+                    }
+                });
+
+                try {
+                    Thread.sleep(40); // Tăng đều mỗi 40ms (khoảng 2 giây để từ 51 → 100)
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+
+                fakeProgress++;
+            }
+        }).start();
+    }
+
     private String formatDuration(float seconds) {
         int hours = (int) (seconds / 3600);
         int minutes = (int) ((seconds % 3600) / 60);
@@ -1052,6 +1083,8 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
     }
 
 
+    private int currentProgress = 0;
+    private boolean isFakeProgressStarted = false;
 
     private void finishRecordVideo(GLMovieRecorder gLMovieRecorder2, File file, String nameVideo, boolean z) {
         videoDurationStr = formatDuration(durationmusic);
