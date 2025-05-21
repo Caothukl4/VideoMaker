@@ -945,9 +945,6 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
         // Initialize video recording with current implementation
         GLMovieRecorder gLMovieRecorder = new GLMovieRecorder(this);
-//        tempOutputFile = new File(getExternalCacheDir(),
-//                "temp_" + nameVideo + "_" + System.currentTimeMillis() + ".mp4");
-//        Log.d("TemplateActivity", "Initial output file path: " + tempOutputFile.getAbsolutePath());
 
         // Step 3: Final output file path (what users see)
         outputFile = new File(getExternalFilesDir(Environment.DIRECTORY_MOVIES),
@@ -996,6 +993,9 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
             public void onRecordFinish(boolean success) {
                 if (success) {
                     try {
+                        // Giữ tiến trình ở mức 70%, không hiển thị 100% khi chỉ mới ghi xong video
+                        updateProgress(70);
+
                         // Lưu .gif vào file tạm thời
                         overlayGifPath = saveGifToTempFile(framePath, "frame_overlay.gif");
                         Log.d("overlay", overlayGifPath);
@@ -1005,15 +1005,23 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                         e.printStackTrace();
                         overlayGifPath = null; // fallback nếu muốn FFmpeg vẫn chạy không overlay
                     }
-                    startFakeProgress();
+
                     // IMPORTANT: Process the temporary output file to create the FINAL output file
                     processVideoWithFFmpeg(initVideoFile, outputFile, overlayGifPath, () -> {
-                        finishRecordVideo(gLMovieRecorder, outputFile, nameVideo, true);
+                        // Chỉ hiển thị 100% và hoàn thành sau khi FFmpeg xử lý xong
+                        updateProgress(96);
+                        updateProgress(97);
+                        updateProgress(98);
+                        updateProgress(99);
+                        updateProgress(100);
+                        // Chỉ gọi finishRecordVideo sau khi FFmpeg đã hoàn thành
+                        new Handler(Looper.getMainLooper()).postDelayed(() -> {
+                            finishRecordVideo(gLMovieRecorder, outputFile, nameVideo, true);
+                        }, 200);
                     });
 
                 } else {
                     // Handle recording failure
-                    startFakeProgress();
                     runOnUiThread(() -> {
                         Toast.makeText(TemplateActivity.this,
                                 "Failed to record video", Toast.LENGTH_LONG).show();
@@ -1021,58 +1029,37 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                         finishRecordVideo(gLMovieRecorder, initVideoFile, nameVideo, false);
                     });
                 }
-
             }
 
             public void onRecordProgress(final int progress, final int total) {
-                if (fragmentProcessing != null && fragmentProcessing.getView() != null) {
-                    View fragmentRoot = fragmentProcessing.getView();
-                    ProgressBar progressBar = fragmentRoot.findViewById(R.id.progressBar);
-                    TextView textViewPercentage = fragmentRoot.findViewById(R.id.tvProgress);
-                    TemplateActivity.this.runOnUiThread(() -> {
-                        int per = (int) ((((float) progress) / ((float) total)) * 100.0f);
-                        if (per > 50) per = 50; // Giới hạn tối đa là 50%
-                        currentProgress = per;
-                        ImageView videoThumbnail = fragmentRoot.findViewById(R.id.videoThumbnailProcessing);
-                        progressBar.setProgress(per);
-                        textViewPercentage.setText(String.valueOf(per) + "%");
-                        GlideUtil.INSTANCE.loadImage(TemplateActivity.this, videoThumbnail, stringArrayList.get(0));
-                    });
-                }
-
+                // Điều chỉnh tiến trình để chỉ chiếm 70% của tổng quá trình
+                final int adjustedProgress = (int)(((float)progress / total) * 70);
+                updateProgress(adjustedProgress);
             }
         });
         deleteVideoCache(initVideoFile);
     }
-    private void startFakeProgress() {
-        if (isFakeProgressStarted) return;
-        isFakeProgressStarted = true;
 
-        new Thread(() -> {
-            int fakeProgress = 51;
+    // Helper method to update progress UI
+    private void updateProgress(int progress) {
+        if (fragmentProcessing != null && fragmentProcessing.getView() != null) {
+            View fragmentRoot = fragmentProcessing.getView();
+            ProgressBar progressBar = fragmentRoot.findViewById(R.id.progressBar);
+            TextView textViewPercentage = fragmentRoot.findViewById(R.id.tvProgress);
 
-            while (fakeProgress <= 100) {
-                int finalFakeProgress = fakeProgress;
-                runOnUiThread(() -> {
-                    if (fragmentProcessing != null && fragmentProcessing.getView() != null) {
-                        View fragmentRoot = fragmentProcessing.getView();
-                        ProgressBar progressBar = fragmentRoot.findViewById(R.id.progressBar);
-                        TextView textViewPercentage = fragmentRoot.findViewById(R.id.tvProgress);
+            int per = Math.min(progress, 100);
 
-                        progressBar.setProgress(finalFakeProgress);
-                        textViewPercentage.setText(finalFakeProgress + "%");
-                    }
-                });
+            runOnUiThread(() -> {
+                progressBar.setProgress(per);
+                textViewPercentage.setText(String.valueOf(per) + "%");
 
-                try {
-                    Thread.sleep(40); // Tăng đều mỗi 40ms (khoảng 2 giây để từ 51 → 100)
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
+                // Load thumbnail if needed
+                ImageView videoThumbnail = fragmentRoot.findViewById(R.id.videoThumbnailProcessing);
+                if (stringArrayList != null && !stringArrayList.isEmpty()) {
+                    GlideUtil.INSTANCE.loadImage(TemplateActivity.this, videoThumbnail, stringArrayList.get(0));
                 }
-
-                fakeProgress++;
-            }
-        }).start();
+            });
+        }
     }
 
     private String formatDuration(float seconds) {
@@ -1081,10 +1068,6 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
         int secs = (int) (seconds % 60);
         return String.format("%02d:%02d:%02d", hours, minutes, secs);
     }
-
-
-    private int currentProgress = 0;
-    private boolean isFakeProgressStarted = false;
 
     private void finishRecordVideo(GLMovieRecorder gLMovieRecorder2, File file, String nameVideo, boolean z) {
         videoDurationStr = formatDuration(durationmusic);
@@ -1116,14 +1099,11 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
             );
 
             Log.d("TemplateModel", templateModel.toString());
-            Log.d("TemplateModel",nameVideo);
-            Log.d("TemplateModel",outputFile.getPath());
-            Log.d("TemplateModel",videoDurationStr);
-            Log.d("TemplateModel",thumbnail);
+            Log.d("TemplateModel", nameVideo);
+            Log.d("TemplateModel", outputFile.getPath());
+            Log.d("TemplateModel", videoDurationStr);
+            Log.d("TemplateModel", thumbnail);
 
-//            initToLoad(templateModel);
-            Log.d("TemplateActivity", templateModel.toString());  // Log thông tin template model
-;
             if (fragmentSuccess != null && fragmentSuccess.getView() != null) {
                 View fragmentRoot = fragmentSuccess.getView();
                 Button btnGoHome = fragmentRoot.findViewById(R.id.btn_go_to_home);
@@ -1137,11 +1117,9 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
                     Intent intent = new Intent(TemplateActivity.this, HomeActivityV2.class);
                     finish();
-                    startActivity(intent);});
+                    startActivity(intent);
+                });
             }
-
-
-
         } else {
             Toast.makeText(TemplateActivity.this.getApplicationContext(), "Record error!", Toast.LENGTH_LONG).show();
         }
@@ -1154,14 +1132,18 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
         TemplateActivity.this.binding.frVideoProcessing.setVisibility(View.GONE);
     }
-    private void processVideoWithFFmpeg(File inputVideo, File outputVideo, String overlayPath,OnFFmpegComplete callback) {
+
+    private void processVideoWithFFmpeg(File inputVideo, File outputVideo, String overlayPath, OnFFmpegComplete callback) {
         try {
             // Kiểm tra overlay
             if (overlayPath != null && !overlayPath.isEmpty()) {
                 File overlayFile = new File(overlayPath);
                 if (!overlayFile.exists()) {
                     Log.e("FFmpeg", "Overlay file does not exist: " + overlayPath);
-                    runOnUiThread(() -> Toast.makeText(TemplateActivity.this, "Overlay file not found", Toast.LENGTH_LONG).show());
+                    runOnUiThread(() -> {
+                        Toast.makeText(TemplateActivity.this, "Overlay file not found", Toast.LENGTH_LONG).show();
+                        updateProgress(0);
+                    });
                     return;
                 }
             }
@@ -1169,10 +1151,16 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
             // Kiểm tra nếu có nhạc
             boolean hasMusicToAdd = prewedding_audioPath != null && !prewedding_audioPath.isEmpty();
 
+            // Update progress: Started FFmpeg processing
+            updateProgress(75);  // Cập nhật tiến trình khi bắt đầu xử lý FFmpeg
+
             if (hasMusicToAdd) {
                 // Trước tiên, lấy thời lượng của file âm nhạc
                 FFprobeKit.executeAsync("-v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 " + prewedding_audioPath,
                         session -> {
+                            // Update progress when analyzing music
+                            updateProgress(80);
+
                             if (ReturnCode.isSuccess(session.getReturnCode())) {
                                 String durationStr = session.getOutput().trim();
                                 float musicDuration = Float.parseFloat(durationStr);
@@ -1183,17 +1171,8 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
                                 if (overlayPath != null && !overlayPath.isEmpty()) {
                                     // Thêm cả overlay và nhạc
-//                                    ffmpegCommand = "-y -i " + inputVideo.getAbsolutePath() +
-//                                            " -stream_loop -1 -i " + overlayPath +
-//                                            " -i " + prewedding_audioPath +
-//                                            " -filter_complex " +
-//                                            "\"[0:v]scale=270:420[scaled];" +
-//                                            " [1:v]scale=270:420[ol];" +
-//                                            " [scaled][ol]overlay=0:0:format=auto,format=yuv420p[outv]\"" +
-//                                            " -map \"[outv]\" -map 2:a" +
-//                                            " -c:v mpeg4 -c:a aac -b:a 192k" +
-//                                            " -t " + musicDuration + " " +
-//                                            outputVideo.getAbsolutePath();
+                                    updateProgress(85);  // Cập nhật tiến trình
+
                                     ffmpegCommand = "-y -i " + inputVideo.getAbsolutePath() +
                                             " -stream_loop -1 -i " + overlayPath +
                                             " -i " + prewedding_audioPath +
@@ -1208,6 +1187,8 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
                                 } else {
                                     // Không overlay, chỉ thêm nhạc
+                                    updateProgress(85);
+
                                     ffmpegCommand = "-y -i " + inputVideo.getAbsolutePath() +
                                             " -i " + prewedding_audioPath +
                                             " -filter_complex " +
@@ -1222,12 +1203,14 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                                 executeFFmpegCommand(ffmpegCommand, inputVideo, outputVideo, callback);
                             } else {
                                 Log.e("FFmpeg", "Failed to get music duration");
-                                processVideoWithoutMusic(inputVideo, outputVideo, overlayPath,callback);
+                                updateProgress(80);
+                                processVideoWithoutMusic(inputVideo, outputVideo, overlayPath, callback);
                             }
                         });
             } else {
                 // Xử lý video không có nhạc
-                processVideoWithoutMusic(inputVideo, outputVideo, overlayPath,callback);
+                updateProgress(80);
+                processVideoWithoutMusic(inputVideo, outputVideo, overlayPath, callback);
             }
         } catch (Exception e) {
             Log.e("FFmpeg", "Error executing FFmpeg", e);
@@ -1239,10 +1222,13 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
         }
     }
 
-    private void processVideoWithoutMusic(File inputVideo, File outputVideo, String overlayPath,OnFFmpegComplete callback) {
+    private void processVideoWithoutMusic(File inputVideo, File outputVideo, String overlayPath, OnFFmpegComplete callback) {
         String ffmpegCommand;
 
         if (overlayPath != null && !overlayPath.isEmpty()) {
+            // Cập nhật tiến trình khi thêm overlay
+            updateProgress(85);
+
             // Chỉ có overlay, không có nhạc
             ffmpegCommand = "-y -i " + inputVideo.getAbsolutePath() +
                     " -stream_loop -1 -i " + overlayPath +
@@ -1252,6 +1238,9 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                     " -map [v] -map 0:a? -c:v mpeg4 -c:a copy " +
                     outputVideo.getAbsolutePath();
         } else {
+            // Cập nhật tiến trình khi xử lý video
+            updateProgress(85);
+
             // Không overlay và không nhạc
             ffmpegCommand = "-y -i " + inputVideo.getAbsolutePath() +
                     " -c:v mpeg4 -preset medium -crf 23" +
@@ -1265,18 +1254,27 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
     private void executeFFmpegCommand(String ffmpegCommand, File inputVideo, File outputVideo, OnFFmpegComplete callback) {
         Log.d("FFmpeg", "Running command: " + ffmpegCommand);
 
+        // Cập nhật tiến trình khi bắt đầu xử lý FFmpeg
+        updateProgress(90);
+
         FFmpegKit.executeAsync(ffmpegCommand, session -> {
             ReturnCode returnCode = session.getReturnCode();
 
             if (ReturnCode.isSuccess(returnCode)) {
                 Log.d("FFmpeg", "Command execution completed successfully");
 
+                // Cập nhật tiến trình khi xử lý FFmpeg hoàn tất
+                updateProgress(95);
+
                 inputVideo.delete();
                 saveToMediaStore(outputVideo);
 
-                runOnUiThread(() -> {
-                    callback.onComplete(); // Gọi khi xong
-                });
+                // Thêm một độ trễ nhỏ để hiển thị 95% trước khi gọi callback
+                new Handler(Looper.getMainLooper()).postDelayed(() -> {
+                    callback.onComplete();  // Callback này giờ chạy trên Main Thread
+                }, 300);
+
+
             } else {
                 Log.e("FFmpeg", "Command execution failed with rc=" + returnCode);
                 Log.e("FFmpeg", "Error logs: " + session.getAllLogsAsString());
@@ -1289,6 +1287,13 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
             }
         });
     }
+
+    // Interface for FFmpeg completion callback
+    interface OnFFmpegComplete {
+        void onComplete();
+    }
+
+
 
     @Override
     public void onMyMusic() {
@@ -1401,9 +1406,6 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
 
 
-    interface OnFFmpegComplete {
-        void onComplete();
-    }
 
     private File initVideoCacheFile(String nameVideo) {
         // Tạo tệp trong thư mục cache của ứng dụng

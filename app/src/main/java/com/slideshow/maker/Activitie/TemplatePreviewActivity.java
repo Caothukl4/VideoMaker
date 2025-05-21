@@ -195,14 +195,19 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
                     new MusicPlayer.OnMusicOKListener() {
                         public void onMusicOK() {
                             new Handler().postDelayed(() -> {
-                                prewedding_mPhotoMoviePlayer.seekTo(0);
-                                prewedding_mPhotoMoviePlayer.onMovieStarted();
+                                if (prewedding_mPhotoMoviePlayer != null) {
+                                    prewedding_mPhotoMoviePlayer.seekTo(0);
+                                    prewedding_mPhotoMoviePlayer.onMovieStarted();
+                                } else {
+                                    Log.e("TemplatePreview", "prewedding_mPhotoMoviePlayer is null in onMusicOK()");
+                                }
 
-                                // Close progress dialog if showing
-                                if (TemplatePreviewActivity.this.prewedding_progressDialog.isShowing()) {
+                                if (TemplatePreviewActivity.this.prewedding_progressDialog != null &&
+                                        TemplatePreviewActivity.this.prewedding_progressDialog.isShowing()) {
                                     TemplatePreviewActivity.this.prewedding_progressDialog.dismiss();
                                 }
                             }, 1000);
+
                             Log.d("onPrepare", "Music OK");
                         }
                     });

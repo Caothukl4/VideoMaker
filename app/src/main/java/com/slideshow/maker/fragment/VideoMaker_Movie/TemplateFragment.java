@@ -495,11 +495,7 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
     private void show_popUp_before_OnScreen(AnimationTemplate template) {
         LoadingDialogAppV2 loadingDialogAppV2 = new LoadingDialogAppV2(getActivity(),()->chuyen(template));
         loadingDialogAppV2.show();
-        new Handler(Looper.getMainLooper()).postDelayed(() -> {
-            loadingDialogAppV2.dismiss();
-            chuyen(template);
-            // Chuyển sang màn hình khác hoặc thực hiện hành động tiếp theo
-        }, 3000);
+
     }
     private void chuyen(AnimationTemplate template)
     {
