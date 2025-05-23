@@ -937,96 +937,90 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
         );
     }
     public void saveCreateVideo(String nameVideo) {
-        // First, pause the player
-        this.prewedding_mPhotoMoviePlayer.prewedding_pause();
-
-        // Show a processing UI
+        // 1. Tạm dừng trình phát & hiển thị UI xử lý
+        prewedding_mPhotoMoviePlayer.prewedding_pause();
         binding.frVideoProcessing.setVisibility(View.VISIBLE);
 
-        // Initialize video recording with current implementation
-        GLMovieRecorder gLMovieRecorder = new GLMovieRecorder(this);
-
-        // Step 3: Final output file path (what users see)
-        outputFile = new File(getExternalFilesDir(Environment.DIRECTORY_MOVIES),
+        // 2. Khởi tạo output path (cache và final)
+        File finalOutputFile = new File(getExternalFilesDir(Environment.DIRECTORY_MOVIES),
                 nameVideo + "_" + System.currentTimeMillis() + ".mp4");
-        Log.d("TemplateActivity", "Final output file path: " + outputFile.getAbsolutePath());
+        File cachedVideoFile = initVideoCacheFile(nameVideo);
+        Log.d("TemplateActivity", "Cached output: " + cachedVideoFile.getAbsolutePath());
+        Log.d("TemplateActivity", "Final output: " + finalOutputFile.getAbsolutePath());
 
-        // Store output file path for later use
-        initVideoFile = initVideoCacheFile(nameVideo); // Make sure this is the FINAL file we'll use
-
-        // Configure video recorder
+        // 3. Khởi tạo GLMovieRecorder
+        GLMovieRecorder gLMovieRecorder = new GLMovieRecorder(this);
         gLMovieRecorder.configOutput(
-                this.prewedding_mGLTextureView.getWidth(),
-                this.prewedding_mGLTextureView.getHeight(),
-                4000000, // Bitrate
-                30,      // Framerate
-                1,       // Speed
-                initVideoFile.getAbsolutePath());
+                prewedding_mGLTextureView.getWidth(),
+                prewedding_mGLTextureView.getHeight(),
+                4000000, // bitrate
+                30,      // framerate
+                1,       // speed
+                cachedVideoFile.getAbsolutePath()
+        );
 
-        // Create and configure PhotoMovie
-        PhotoMovie generatePhotoMovie = PhotoMovieFactory.generatePhotoMovie(
-                this.prewedding_mPhotoMovie.getPhotoSource(),
-                this.prewedding_mMovieType,
-                this.prewedding_duration);
+        // 4. Tạo renderer & PhotoMovie
+        PhotoMovie photoMovie = PhotoMovieFactory.generatePhotoMovie(
+                prewedding_mPhotoMovie.getPhotoSource(),
+                prewedding_mMovieType,
+                prewedding_duration
+        );
+        GLSurfaceMovieRenderer renderer = new GLSurfaceMovieRenderer(prewedding_mMovieRenderer);
+        renderer.prewedding_setPhotoMovie(photoMovie);
+        gLMovieRecorder.setDataSource(renderer);
 
-        GLSurfaceMovieRenderer gLSurfaceMovieRenderer = new GLSurfaceMovieRenderer(this.prewedding_mMovieRenderer);
-        gLSurfaceMovieRenderer.prewedding_setPhotoMovie(generatePhotoMovie);
-
-        // Set audio if available
-        if (this.prewedding_mMusicUri != null) {
-            this.prewedding_audioPath = this.prewedding_musicPath;
+        // 5. Cài nhạc (nếu có)
+        if (prewedding_mMusicUri != null) {
+            prewedding_audioPath = prewedding_musicPath;
         }
-        if (!TextUtils.isEmpty(this.prewedding_audioPath)) {
-            if (Build.VERSION.SDK_INT < 18) {
-                Toast.makeText(getApplicationContext(), "Mix audio needs api18!", Toast.LENGTH_LONG).show();
-            } else {
-                gLMovieRecorder.setMusic(this.prewedding_audioPath);
-            }
+        if (!TextUtils.isEmpty(prewedding_audioPath) && Build.VERSION.SDK_INT >= 18) {
+            gLMovieRecorder.setMusic(prewedding_audioPath);
         }
 
-        // Set data source and start recording
-        gLMovieRecorder.setDataSource(gLSurfaceMovieRenderer);
-
-        // Start recording
+        // 6. Bắt đầu ghi video
         gLMovieRecorder.prewedding_startRecord(new GLMovieRecorder.OnRecordListener() {
             @Override
             public void onRecordFinish(boolean success) {
                 if (success) {
-                    try {
+                    String overlayGifPath = null;
 
+                    // 6.1 Lưu overlay GIF nếu có
+                    try {
                         overlayGifPath = saveGifToTempFile(framePath, "frame_overlay.gif");
+                        Log.d("TemplateActivity", "Saved overlay GIF: " + overlayGifPath);
                     } catch (IOException e) {
-                        // Lỗi khi lưu .gif
-                        Log.e("FFmpeg", "Error saving .gif to temp file: " + e.getMessage());
+                        Log.e("FFmpeg", "Error saving GIF: " + e.getMessage());
                         e.printStackTrace();
-                        overlayGifPath = null; // fallback nếu muốn FFmpeg vẫn chạy không overlay
                     }
 
-                    processVideoWithFFmpeg(initVideoFile,outputFile,overlayGifPath,()->{
+                    // 6.2 Chạy FFmpeg để chồng GIF (nếu có)
+                    processVideoWithFFmpeg(cachedVideoFile, finalOutputFile, overlayGifPath, () -> {
                         simulateFakeProgressFrom80To100(() -> {
-                            finishRecordVideo(gLMovieRecorder, outputFile, nameVideo, true);
+                            finishRecordVideo(gLMovieRecorder, finalOutputFile, nameVideo, true);
                         });
                     });
                 } else {
-                    // Handle recording failure
+                    // Ghi video thất bại
                     updateProgress(100);
                     runOnUiThread(() -> {
-                        Toast.makeText(TemplateActivity.this,
-                                "Failed to record video", Toast.LENGTH_LONG).show();
+                        Toast.makeText(TemplateActivity.this, "Failed to record video", Toast.LENGTH_LONG).show();
                         binding.frVideoProcessing.setVisibility(View.GONE);
-                        finishRecordVideo(gLMovieRecorder, initVideoFile, nameVideo, false);
+                        finishRecordVideo(gLMovieRecorder, cachedVideoFile, nameVideo, false);
                     });
                 }
             }
 
-            public void onRecordProgress(final int progress, final int total) {
-                // Điều chỉnh tiến trình để chỉ chiếm 70% của tổng quá trình
-                final int adjustedProgress = (int)(((float)progress / total) * 80.0f);
+            @Override
+            public void onRecordProgress(int progress, int total) {
+                int adjustedProgress = (int)(((float) progress / total) * 80.0f);
                 updateProgress(adjustedProgress);
             }
         });
-        deleteVideoCache(initVideoFile);
+
+        // Xoá file cache cũ (nếu có)
+        deleteVideoCache(cachedVideoFile);
     }
+
 
     // Helper method to update progress UI
     private void updateProgress(int progress) {
@@ -1064,7 +1058,14 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
         _MLog.i(access$100, "onRecordFinish:" + (0L));
 
         if (z) {
-            TemplateActivity.this.sendBroadcast(new Intent("android.intent.action.MEDIA_SCANNER_SCAN_FILE", Uri.fromFile(initVideoFile)));
+            if (file != null) {
+                TemplateActivity.this.sendBroadcast(
+                        new Intent("android.intent.action.MEDIA_SCANNER_SCAN_FILE", Uri.fromFile(file))
+                );
+            } else {
+                Log.e("TemplateActivity", "initVideoFile is null. Skipping media scan.");
+            }
+
             TemplateActivity.this.binding.frVideoProcessing.setVisibility(View.GONE);
             TemplateActivity.this.binding.frVideoSuccess.setVisibility(View.VISIBLE);
 
@@ -1073,7 +1074,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                 TemplateActivity.this.nativeCreateSuccess.loadAd();
             }
 
-            thumbnail = TemplateUtil.createThumbnailWithOverlay(TemplateActivity.this, outputFile.getAbsolutePath(), framePath);
+            thumbnail = TemplateUtil.createThumbnailWithOverlay(TemplateActivity.this, file.getAbsolutePath(), framePath);
 
             //load ad native refix
             View fragmentRoot = fragmentSuccess.getView();
@@ -1084,12 +1085,12 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                     System.currentTimeMillis(),
                     videoDurationStr,
                     thumbnail,
-                    outputFile.getPath()
+                    file.getPath()
             );
 
             Log.d("TemplateModel", templateModel.toString());
             Log.d("TemplateModel", nameVideo);
-            Log.d("TemplateModel", outputFile.getPath());
+            Log.d("TemplateModel", file.getPath());
             Log.d("TemplateModel", videoDurationStr);
             Log.d("TemplateModel", thumbnail);
 
@@ -1140,111 +1141,50 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
     }
     private void processVideoWithFFmpeg(File inputVideo, File outputVideo, String overlayPath, OnFFmpegComplete callback) {
         try {
-            // Kiểm tra overlay
+            // Kiểm tra overlay file
             if (overlayPath != null && !overlayPath.isEmpty()) {
                 File overlayFile = new File(overlayPath);
                 if (!overlayFile.exists()) {
                     Log.e("FFmpeg", "Overlay file does not exist: " + overlayPath);
-                    runOnUiThread(() -> {
-                        Toast.makeText(TemplateActivity.this, "Overlay file not found", Toast.LENGTH_LONG).show();
-                    });
+                    runOnUiThread(() ->
+                            Toast.makeText(TemplateActivity.this, "Overlay file not found", Toast.LENGTH_LONG).show()
+                    );
                     return;
                 }
             }
 
-            // Kiểm tra nếu có nhạc
-            boolean hasMusicToAdd = prewedding_audioPath != null && !prewedding_audioPath.isEmpty();
+            // Không cần xử lý nhạc vì đã có trong video khi render
+            processVideoWithoutMusic(inputVideo, outputVideo, overlayPath, callback);
 
-            // Update progress: Started FFmpeg processing
-
-            if (hasMusicToAdd) {
-                // Trước tiên, lấy thời lượng của file âm nhạc
-                FFprobeKit.executeAsync("-v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 " + prewedding_audioPath,
-                        session -> {
-                            // Update progress when analyzing music
-
-                            if (ReturnCode.isSuccess(session.getReturnCode())) {
-                                String durationStr = session.getOutput().trim();
-                                float musicDuration = Float.parseFloat(durationStr);
-                                Log.d("FFmpeg", "Music duration: " + musicDuration + " seconds");
-
-                                // Bây giờ xử lý video với thời lượng âm nhạc đã biết
-                                String ffmpegCommand;
-
-                                if (overlayPath != null && !overlayPath.isEmpty()) {
-                                    // Thêm cả overlay và nhạc
-
-                                    ffmpegCommand = "-y -i " + inputVideo.getAbsolutePath() +
-                                            " -stream_loop -1 -i " + overlayPath +
-                                            " -i " + prewedding_audioPath +
-                                            " -filter_complex " +
-                                            "\"[0:v]scale=1080x1920[scaled];" +
-                                            " [1:v]scale=1080x1920[ol];" +
-                                            " [scaled][ol]overlay=0:0:format=auto,format=yuv420p,setsar=1[outv]\"" +
-                                            " -map \"[outv]\" -map 2:a" +
-                                            " -c:v mpeg4 -c:a aac -b:a 192k" +
-                                            " -t " + musicDuration + " " +
-                                            outputVideo.getAbsolutePath();
-
-                                } else {
-                                    // Không overlay, chỉ thêm nhạc
-                                    ffmpegCommand = "-y -i " + inputVideo.getAbsolutePath() +
-                                            " -i " + prewedding_audioPath +
-                                            " -filter_complex " +
-                                            "\"[0:v]loop=loop=-1:size=1:start=0[loopedvid]\"" +
-                                            " -map \"[loopedvid]\" -map 1:a " +
-                                            " -c:v mpeg4 -preset medium -crf 23" +
-                                            " -c:a aac -b:a 192k " +
-                                            " -t " + musicDuration + " " +  // Đặt thời lượng video bằng thời lượng âm nhạc
-                                            outputVideo.getAbsolutePath();
-                                }
-
-                                executeFFmpegCommand(ffmpegCommand, inputVideo, outputVideo, callback);
-                            } else {
-                                Log.e("FFmpeg", "Failed to get music duration");
-                                processVideoWithoutMusic(inputVideo, outputVideo, overlayPath, callback);
-                            }
-                        });
-            } else {
-                // Xử lý video không có nhạc
-                processVideoWithoutMusic(inputVideo, outputVideo, overlayPath, callback);
-            }
         } catch (Exception e) {
             Log.e("FFmpeg", "Error executing FFmpeg", e);
             runOnUiThread(() -> {
-                Toast.makeText(TemplateActivity.this,
-                        "Error: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                Toast.makeText(TemplateActivity.this, "Error: " + e.getMessage(), Toast.LENGTH_LONG).show();
                 binding.frVideoProcessing.setVisibility(View.GONE);
             });
         }
     }
-
     private void processVideoWithoutMusic(File inputVideo, File outputVideo, String overlayPath, OnFFmpegComplete callback) {
         String ffmpegCommand;
 
         if (overlayPath != null && !overlayPath.isEmpty()) {
-            // Cập nhật tiến trình khi thêm overlay
-
-            // Chỉ có overlay, không có nhạc
+            // Có overlay (GIF)
             ffmpegCommand = "-y -i " + inputVideo.getAbsolutePath() +
-                    " -stream_loop -1 -i " + overlayPath +
-                    " -filter_complex " +
-                    "[1:v]format=rgba[gif];" +
-                    "[0:v][gif]overlay=0:0:shortest=1:eof_action=pass,format=yuv420p[v]" +
-                    " -map [v] -map 0:a? -c:v mpeg4 -c:a copy " +
+                    " -ignore_loop 0 -i " + overlayPath +
+                    " -filter_complex \"[1:v][0:v]scale2ref=w=iw:h=ih[ol][base];[base][ol]overlay=0:0:shortest=1\" " +
+                    "-c:v libx264 -crf 23 -preset veryfast -c:a copy " +
                     outputVideo.getAbsolutePath();
         } else {
-            // Cập nhật tiến trình khi xử lý video
-
-            // Không overlay và không nhạc
+            // Không có overlay
             ffmpegCommand = "-y -i " + inputVideo.getAbsolutePath() +
-                    " -c:v mpeg4 -preset medium -crf 23" +
-                    " -c:a aac -b:a 128k " +
+                    " -c:v libx264 -crf 23 -preset veryfast -c:a copy " +
                     outputVideo.getAbsolutePath();
         }
 
         executeFFmpegCommand(ffmpegCommand, inputVideo, outputVideo, callback);
     }
+
+
 
     private void executeFFmpegCommand(String ffmpegCommand, File inputVideo, File outputVideo, OnFFmpegComplete callback) {
         Log.d("FFmpeg", "Running command: " + ffmpegCommand);
