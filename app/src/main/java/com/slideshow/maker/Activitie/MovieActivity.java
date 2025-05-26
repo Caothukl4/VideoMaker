@@ -1048,8 +1048,6 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         ProgressBar progressBar = findViewById(R.id.progressBar);
         TextView textViewPercentage = findViewById(R.id.tvProgress);
         int per = Math.min(progress, 100);
-        TextView textView =findViewById(R.id.textLabel);
-        textView.setText(getString(R.string.label_saving));
         runOnUiThread(() -> {
             progressBar.setProgress(per);
             textViewPercentage.setText(per + "%");

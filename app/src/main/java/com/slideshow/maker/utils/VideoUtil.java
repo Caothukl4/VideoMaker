@@ -10,6 +10,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -23,6 +24,7 @@ import com.arthenica.ffmpegkit.FFprobeKit;
 import com.arthenica.ffmpegkit.MediaInformation;
 import com.arthenica.ffmpegkit.MediaInformationSession;
 import com.arthenica.ffmpegkit.ReturnCode;
+import com.slideshow.maker.Activitie.MovieActivity;
 import com.triple.photo.video.maker.R;
 
 import java.io.File;
@@ -81,6 +83,7 @@ public class VideoUtil {
             if(totalDurationMS>0)
             {  runOnUiThread(() -> {
                 int progress = 51 + (int)((timeMii * 49) / totalDurationMS);
+                if(progress>100) progress=100;
                 textViewPercentage.setText(String.valueOf(progress)+" %");
                 progressBar.setProgress(progress);
             });
