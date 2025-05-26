@@ -2,6 +2,7 @@ package com.slideshow.maker.Activitie;
 
 import android.animation.Animator;
 import android.annotation.SuppressLint;
+import android.app.ActivityManager;
 import android.app.ProgressDialog;
 import android.content.ContentResolver;
 import android.content.ContentValues;
@@ -47,6 +48,8 @@ import androidx.work.WorkManager;
 
 import com.arthenica.ffmpegkit.FFmpegKit;
 import com.arthenica.ffmpegkit.FFprobeKit;
+import com.arthenica.ffmpegkit.MediaInformation;
+import com.arthenica.ffmpegkit.MediaInformationSession;
 import com.arthenica.ffmpegkit.ReturnCode;
 import com.arthenica.ffmpegkit.Level;
 import com.bumptech.glide.Glide;
@@ -123,8 +126,10 @@ import com.triple.photo.video.maker.R;
 import com.triple.photo.video.maker.databinding.ActivityTemplateBinding;
 import com.triple.photo.video.maker.databinding.ActivityTemplatePreviewBinding;
 
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.FileReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -904,7 +909,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                 new AdShow_RewardCallback() {
                     @Override
                     public void onAdClicked(@NonNull String adId, @NonNull AdData.LogAdClick logClick) {
-                     }
+                    }
 
                     @Override
                     public void onAdDismissed(@NonNull String adId, @NonNull AdData.LogAdClosed logAdClosed) {
@@ -923,7 +928,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
                     @Override
                     public void onAdImpression(@NonNull String adId, @NonNull AdData.LogBidderPerformance logBiddingAuction, @NonNull AdData.LogAdImpression logAdImpression) {
-                      }
+                    }
 
                     @Override
                     public void onAdShowed(@NonNull String adId) {
@@ -931,7 +936,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
                     @Override
                     public void onUserEarnedReward(@NonNull RewardItem rewardItem, @NonNull AdData.LogRewardEarned logUserEarned) {
-}
+                    }
                 },
                 true
         );
@@ -976,7 +981,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
         if (!TextUtils.isEmpty(prewedding_audioPath) && Build.VERSION.SDK_INT >= 18) {
             gLMovieRecorder.setMusic(prewedding_audioPath);
         }
-
+        View fragmentRoot = fragmentProcessing.getView();
         // 6. Bắt đầu ghi video
         gLMovieRecorder.prewedding_startRecord(new GLMovieRecorder.OnRecordListener() {
             @Override
@@ -992,12 +997,13 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                         Log.e("FFmpeg", "Error saving GIF: " + e.getMessage());
                         e.printStackTrace();
                     }
-
+                    TextView textView =fragmentRoot.findViewById(R.id.textLabel);
+                    textView.setText(getString(R.string.label_processing));
                     // 6.2 Chạy FFmpeg để chồng GIF (nếu có)
                     processVideoWithFFmpeg(cachedVideoFile, finalOutputFile, overlayGifPath, () -> {
-                        simulateFakeProgressFrom80To100(() -> {
+//                        simulateFakeProgressFrom80To100(() ->
                             finishRecordVideo(gLMovieRecorder, finalOutputFile, nameVideo, true);
-                        });
+//                        });
                     });
                 } else {
                     // Ghi video thất bại
@@ -1012,7 +1018,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
             @Override
             public void onRecordProgress(int progress, int total) {
-                int adjustedProgress = (int)(((float) progress / total) * 80.0f);
+                int adjustedProgress = (int)(((float) progress / total) * 100.0f);
                 updateProgress(adjustedProgress);
             }
         });
@@ -1028,7 +1034,8 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
             View fragmentRoot = fragmentProcessing.getView();
             ProgressBar progressBar = fragmentRoot.findViewById(R.id.progressBar);
             TextView textViewPercentage = fragmentRoot.findViewById(R.id.tvProgress);
-
+            TextView textView =fragmentRoot.findViewById(R.id.textLabel);
+            textView.setText(getString(R.string.label_saving));
             int per = Math.min(progress, 100);
 
             runOnUiThread(() -> {
@@ -1185,15 +1192,19 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
     }
 
 
-
+    long encodeStartWallTime = 0;
     private void executeFFmpegCommand(String ffmpegCommand, File inputVideo, File outputVideo, OnFFmpegComplete callback) {
         Log.d("FFmpeg", "Running command: " + ffmpegCommand);
 
         // Cập nhật tiến trình khi bắt đầu xử lý FFmpeg
-
+        long totalDurationMS=getVideoDuration(inputVideo.getPath());
+        View fragmentRoot = fragmentProcessing.getView();
+        ProgressBar progressBar = fragmentRoot.findViewById(R.id.progressBar);
+        progressBar.setProgress(0);
+        TextView textViewPercentage = fragmentRoot.findViewById(R.id.tvProgress);
         FFmpegKit.executeAsync(ffmpegCommand, session -> {
             ReturnCode returnCode = session.getReturnCode();
-
+            encodeStartWallTime = System.currentTimeMillis();
             if (ReturnCode.isSuccess(returnCode)) {
                 Log.d("FFmpeg", "Command execution completed successfully");
 
@@ -1218,7 +1229,27 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                     binding.frVideoProcessing.setVisibility(View.GONE);
                 });
             }
+        },log -> {},statistics -> {
+            double timeMii=statistics.getTime();
+            if(totalDurationMS>0)
+            {  runOnUiThread(() -> {
+                int progress=(int)((timeMii*100)/totalDurationMS);
+                textViewPercentage.setText(String.valueOf(progress)+" %");
+                progressBar.setProgress(progress);
+            });
+            }
         });
+    }
+    public long getVideoDuration(String videoPath)
+    {
+        MediaInformationSession informationSession=FFprobeKit.getMediaInformation(videoPath);
+        MediaInformation information=informationSession.getMediaInformation();
+        if(information!=null&&information.getDuration()!=null)
+        {
+            float duratioSeconds=Float.parseFloat(information.getDuration());
+            return (long) duratioSeconds*1000;
+        }
+        return 0;
     }
 
     // Interface for FFmpeg completion callback

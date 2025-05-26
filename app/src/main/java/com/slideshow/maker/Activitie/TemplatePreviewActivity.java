@@ -244,10 +244,9 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
             showInterstitialAd(() -> {
                 if(PermissionActivity.isAudioPermissionGranted(this))
                 {
-                    this.imagePickerConfig = ImagePickerHelper.pickTp(
+                    this.imagePickerConfig = ImagePickerHelper.pick(
                             TemplatePreviewActivity.this,
-                            launcher,
-                            duration
+                            launcher
                     );
                 }else
                 {

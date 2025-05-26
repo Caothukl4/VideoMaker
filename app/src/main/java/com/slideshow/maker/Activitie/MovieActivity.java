@@ -938,7 +938,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
     }
 
-
+    private boolean isFakeProgressStarted = false;
     @SuppressLint("SetTextI18n")
     public void saveCreateVideo(String nameVideo) {
         // Hide soft keyboard if focused
@@ -997,37 +997,37 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             public void onRecordFinish(boolean z) {
                 if (currentFrameId == -1) {
                     Log.d("MovieActivity","OnFinishRecord");
-                    simulateFakeProgressFrom80To100(() -> {
                         finishRecordVideo(gLMovieRecorder2, initVideoFile, nameVideo, true);
-                    });
                     return;
                 }
+                TextView textView=findViewById(R.id.textLabel);
+                textView.setText(getString(R.string.label_processing));
                 VideoUtil.addOverlayImage(MovieActivity.this, initVideoFile, currentFrameId, prewedding_mGLTextureView.getWidth(), prewedding_mGLTextureView.getHeight(), new VideoUtil.VideoProcessorListener() {
                     @Override
                     public void onVideoProcessed(File outputVideo) {
                         Log.d("MovieActivity","OnFinishRecord OnVideoProcessed");
-                        simulateFakeProgressFrom80To100(() -> {
                             finishRecordVideo(gLMovieRecorder2, outputVideo, nameVideo, true);
-                        });
 
                     }
-
                     @Override
                     public void onVideoProcessingFailed() {
-                        updateProgress(100);
+//                        updateProgress(100);
                         Log.d("MovieActivity","OnFinishRecord onVideoProcessingFailed");
                         ThreadUtils.runOnMainThread(() -> finishRecordVideo(gLMovieRecorder2, initVideoFile, nameVideo, false));
                     }
-                });
+                },binding.frVideoProcessing);
             }
 
             public void onRecordProgress(final int i, final int i2) {
-                int progress = (int) ((((float) i) / ((float) i2)) * 80.0f); // max 80%
+                if (isFakeProgressStarted) return;
+                int progress = (int) ((((float) i) / ((float) i2)) * 100.0f); // max 80%
                 updateProgress(progress);
             }
         });
     }
     private void simulateFakeProgressFrom80To100(Runnable onComplete) {
+        isFakeProgressStarted = true;
+
         final Handler handler = new Handler(Looper.getMainLooper());
         final int[] fakeProgress = {80};
 
@@ -1050,11 +1050,11 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         ProgressBar progressBar = findViewById(R.id.progressBar);
         TextView textViewPercentage = findViewById(R.id.tvProgress);
         int per = Math.min(progress, 100);
-
+        TextView textView =findViewById(R.id.textLabel);
+        textView.setText(getString(R.string.label_saving));
         runOnUiThread(() -> {
             progressBar.setProgress(per);
             textViewPercentage.setText(per + "%");
-
             ImageView videoThumbnail = findViewById(R.id.videoThumbnailProcessing);
             if (stringArrayList != null && !stringArrayList.isEmpty()) {
                 GlideUtil.INSTANCE.loadImage(MovieActivity.this, videoThumbnail, stringArrayList.get(0));

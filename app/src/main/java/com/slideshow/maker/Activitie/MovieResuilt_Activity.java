@@ -613,7 +613,7 @@ public class MovieResuilt_Activity extends BaseSplitActivity implements View.OnC
                     public void onVideoProcessingFailed() {
                         ThreadUtils.runOnMainThread(() -> finishRecordVideo(gLMovieRecorder2, initVideoFile, nameVideo, false));
                     }
-                });
+                },null);
             }
 
             public void onRecordProgress(final int i, final int i2) {
