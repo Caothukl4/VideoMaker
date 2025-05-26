@@ -1000,8 +1000,6 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                         finishRecordVideo(gLMovieRecorder2, initVideoFile, nameVideo, true);
                     return;
                 }
-                TextView textView=findViewById(R.id.textLabel);
-                textView.setText(getString(R.string.label_processing));
                 VideoUtil.addOverlayImage(MovieActivity.this, initVideoFile, currentFrameId, prewedding_mGLTextureView.getWidth(), prewedding_mGLTextureView.getHeight(), new VideoUtil.VideoProcessorListener() {
                     @Override
                     public void onVideoProcessed(File outputVideo) {
@@ -1011,7 +1009,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                     }
                     @Override
                     public void onVideoProcessingFailed() {
-//                        updateProgress(100);
+                        updateProgress(100);
                         Log.d("MovieActivity","OnFinishRecord onVideoProcessingFailed");
                         ThreadUtils.runOnMainThread(() -> finishRecordVideo(gLMovieRecorder2, initVideoFile, nameVideo, false));
                     }
@@ -1020,7 +1018,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
             public void onRecordProgress(final int i, final int i2) {
                 if (isFakeProgressStarted) return;
-                int progress = (int) ((((float) i) / ((float) i2)) * 100.0f); // max 80%
+                int progress = (int) ((((float) i) / ((float) i2)) * 50.0f); // max 80%
                 updateProgress(progress);
             }
         });

@@ -41,7 +41,7 @@ public class VideoUtil {
         long totalDurationMS=getVideoDuration(inputVideo.getPath());
         View fragmentRoot = fragmentProcessing.getRootView();
         ProgressBar progressBar = fragmentRoot.findViewById(R.id.progressBar);
-        progressBar.setProgress(0);
+//        progressBar.setProgress(0);
         TextView textViewPercentage = fragmentRoot.findViewById(R.id.tvProgress);
         if(inputImagePath == null) {
             listener.onVideoProcessingFailed();
@@ -80,7 +80,7 @@ public class VideoUtil {
             double timeMii=statistics.getTime();
             if(totalDurationMS>0)
             {  runOnUiThread(() -> {
-                int progress=(int)((timeMii*100)/totalDurationMS);
+                int progress = 51 + (int)((timeMii * 49) / totalDurationMS);
                 textViewPercentage.setText(String.valueOf(progress)+" %");
                 progressBar.setProgress(progress);
             });

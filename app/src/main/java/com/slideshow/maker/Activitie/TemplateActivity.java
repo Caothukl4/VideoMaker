@@ -1,5 +1,7 @@
 package com.slideshow.maker.Activitie;
 
+import static android.view.View.GONE;
+
 import android.animation.Animator;
 import android.annotation.SuppressLint;
 import android.app.ActivityManager;
@@ -362,7 +364,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                 }
 
                 public void onAnimationEnd(Animator animator) {
-                    TemplateActivity.this.prewedding_controlContainer.setVisibility(View.GONE);
+                    TemplateActivity.this.prewedding_controlContainer.setVisibility(GONE);
                 }
             }).start();
         }
@@ -737,7 +739,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
     }
     void fix(EditTextApp edName, TextViewApp textViewApp) {
         if (createdNameVideoLayoutpa.getVisibility() != View.VISIBLE) {
-            binding.bannerAds.setVisibility(View.GONE);
+            binding.bannerAds.setVisibility(GONE);
             createdNameVideoLayoutpa.setVisibility(View.VISIBLE);
             binding.createNameVideo.exitName.setOnClickListener(v -> {
             });
@@ -745,7 +747,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
             binding.createNameVideo.saveVideoWithName.setOnClickListener(v -> {
                 VideoMakerApp.getAdEventTracker().logButtonClick(String.valueOf(R.id.saveVideoWithName), Contants.KEY_VIDEO_NAME_CLICK_SAVE_VIDEO, Contants.SAVE_VIDEO);
 
-                textViewApp.setVisibility(View.GONE);
+                textViewApp.setVisibility(GONE);
                 String nameVideo = Objects.requireNonNull(edName.getText()).toString();
                 String nameVideoCon= StringUtils.encodeName(nameVideo);
                 if (EmptyUtils.isNotEmpty(nameVideoCon)) {
@@ -767,7 +769,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
             binding.createNameVideo.cancelDialogSaveVideoBtn.setOnClickListener(v -> {
                 VideoMakerApp.getAdEventTracker().logButtonClick(String.valueOf(R.id.cancelDialogSaveVideoBtn), Contants.KEY_VIDEO_NAME_CLICK_DISCARD, Contants.SAVE_VIDEO);
-                createdNameVideoLayoutpa.setVisibility(View.GONE);
+                createdNameVideoLayoutpa.setVisibility(GONE);
                 binding.createNameVideo.edName.setText("");
                 findViewById(R.id.btnBack).setEnabled(true);
 //
@@ -922,7 +924,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                         Log.d("TemplateActivity","onAdFailedToShow");
                         findViewById(R.id.btnBack).setEnabled(true);
 //                        setTabsEnabled(true);
-                        binding.bannerAds.setVisibility(View.GONE);
+                        binding.bannerAds.setVisibility(GONE);
                         saveCreateVideo(name);
                     }
 
@@ -944,6 +946,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
     public void saveCreateVideo(String nameVideo) {
         // 1. Tạm dừng trình phát & hiển thị UI xử lý
         prewedding_mPhotoMoviePlayer.prewedding_pause();
+        binding.createNameVideoParent.setVisibility(GONE);
         binding.frVideoProcessing.setVisibility(View.VISIBLE);
 
         // 2. Khởi tạo output path (cache và final)
@@ -997,8 +1000,6 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                         Log.e("FFmpeg", "Error saving GIF: " + e.getMessage());
                         e.printStackTrace();
                     }
-                    TextView textView =fragmentRoot.findViewById(R.id.textLabel);
-                    textView.setText(getString(R.string.label_processing));
                     // 6.2 Chạy FFmpeg để chồng GIF (nếu có)
                     processVideoWithFFmpeg(cachedVideoFile, finalOutputFile, overlayGifPath, () -> {
 //                        simulateFakeProgressFrom80To100(() ->
@@ -1010,7 +1011,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                     updateProgress(100);
                     runOnUiThread(() -> {
                         Toast.makeText(TemplateActivity.this, "Failed to record video", Toast.LENGTH_LONG).show();
-                        binding.frVideoProcessing.setVisibility(View.GONE);
+                        binding.frVideoProcessing.setVisibility(GONE);
                         finishRecordVideo(gLMovieRecorder, cachedVideoFile, nameVideo, false);
                     });
                 }
@@ -1018,7 +1019,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
             @Override
             public void onRecordProgress(int progress, int total) {
-                int adjustedProgress = (int)(((float) progress / total) * 100.0f);
+                int adjustedProgress = (int)(((float) progress / total) * 50.0f);
                 updateProgress(adjustedProgress);
             }
         });
@@ -1034,8 +1035,6 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
             View fragmentRoot = fragmentProcessing.getView();
             ProgressBar progressBar = fragmentRoot.findViewById(R.id.progressBar);
             TextView textViewPercentage = fragmentRoot.findViewById(R.id.tvProgress);
-            TextView textView =fragmentRoot.findViewById(R.id.textLabel);
-            textView.setText(getString(R.string.label_saving));
             int per = Math.min(progress, 100);
 
             runOnUiThread(() -> {
@@ -1073,7 +1072,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                 Log.e("TemplateActivity", "initVideoFile is null. Skipping media scan.");
             }
 
-            TemplateActivity.this.binding.frVideoProcessing.setVisibility(View.GONE);
+            TemplateActivity.this.binding.frVideoProcessing.setVisibility(GONE);
             TemplateActivity.this.binding.frVideoSuccess.setVisibility(View.VISIBLE);
 
             // Load success ad and set click listeners for buttons
@@ -1126,7 +1125,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
             Toast.makeText(applicationContext, "record audio failed:" + gLMovieRecorder2.getAudioRecordException().toString(), Toast.LENGTH_LONG).show();
         }
 
-        TemplateActivity.this.binding.frVideoProcessing.setVisibility(View.GONE);
+        TemplateActivity.this.binding.frVideoProcessing.setVisibility(GONE);
     }
     private void simulateFakeProgressFrom80To100(Runnable onComplete) {
         final Handler handler = new Handler(Looper.getMainLooper());
@@ -1167,7 +1166,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
             Log.e("FFmpeg", "Error executing FFmpeg", e);
             runOnUiThread(() -> {
                 Toast.makeText(TemplateActivity.this, "Error: " + e.getMessage(), Toast.LENGTH_LONG).show();
-                binding.frVideoProcessing.setVisibility(View.GONE);
+                binding.frVideoProcessing.setVisibility(GONE);
             });
         }
     }
@@ -1200,7 +1199,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
         long totalDurationMS=getVideoDuration(inputVideo.getPath());
         View fragmentRoot = fragmentProcessing.getView();
         ProgressBar progressBar = fragmentRoot.findViewById(R.id.progressBar);
-        progressBar.setProgress(0);
+//        progressBar.setProgress(0);
         TextView textViewPercentage = fragmentRoot.findViewById(R.id.tvProgress);
         FFmpegKit.executeAsync(ffmpegCommand, session -> {
             ReturnCode returnCode = session.getReturnCode();
@@ -1217,8 +1216,6 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                 new Handler(Looper.getMainLooper()).postDelayed(() -> {
                     callback.onComplete();  // Callback này giờ chạy trên Main Thread
                 }, 300);
-
-
             } else {
                 Log.e("FFmpeg", "Command execution failed with rc=" + returnCode);
                 Log.e("FFmpeg", "Error logs: " + session.getAllLogsAsString());
@@ -1226,16 +1223,16 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                 runOnUiThread(() -> {
                     Toast.makeText(TemplateActivity.this,
                             "Failed to process video with FFmpeg", Toast.LENGTH_LONG).show();
-                    binding.frVideoProcessing.setVisibility(View.GONE);
+                    binding.frVideoProcessing.setVisibility(GONE);
                 });
             }
         },log -> {},statistics -> {
             double timeMii=statistics.getTime();
             if(totalDurationMS>0)
             {  runOnUiThread(() -> {
-                int progress=(int)((timeMii*100)/totalDurationMS);
-                textViewPercentage.setText(String.valueOf(progress)+" %");
-                progressBar.setProgress(progress);
+                int progress = 51 + (int)((timeMii * 49) / totalDurationMS);
+                if (progress > 100) progress = 100;
+                updateProgress(progress);
             });
             }
         });
