@@ -72,7 +72,7 @@
                 android:id="@+id/textLabel"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/label_processing"
+                android:text="@string/label_saving"
                 android:textColor="@color/black"
                 android:textAlignment="center"
                 android:textSize="@dimen/_16sdp"

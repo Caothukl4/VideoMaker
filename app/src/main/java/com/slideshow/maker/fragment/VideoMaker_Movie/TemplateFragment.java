@@ -2,6 +2,7 @@ package com.slideshow.maker.fragment.VideoMaker_Movie;
 
 import static com.slideshow.maker.adaper.TemplateAdapter.VIEW_TYPE_AD;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import androidx.annotation.NonNull;
@@ -493,13 +494,19 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
 
     }
     private void show_popUp_before_OnScreen(AnimationTemplate template) {
-        LoadingDialogAppV2 loadingDialogAppV2 = new LoadingDialogAppV2(getActivity(),()->chuyen(template));
+        LoadingDialogAppV2 loadingDialogAppV2 = new LoadingDialogAppV2(getActivity(), () -> {
+            if (isAdded() && getContext() != null) {
+                chuyen(template);
+            }
+        });
         loadingDialogAppV2.show();
 
     }
-    private void chuyen(AnimationTemplate template)
-    {
-        Intent intent = new Intent(getContext(), TemplatePreviewActivity.class);
+    private void chuyen(AnimationTemplate template) {
+        Context context = getContext();
+        if (context == null) return;
+
+        Intent intent = new Intent(context, TemplatePreviewActivity.class);
         intent.putExtra("TEMPLATE_ID", template.getId());
         intent.putExtra("TEMPLATE_NAME", template.getName());
         intent.putExtra("FRAME_PATH", template.getFramePath());

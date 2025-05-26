@@ -160,8 +160,8 @@
     <string name="view_all" translatable="false">View all</string>
     <string name="empty_project" translatable="false">You don’t have any projects right now</string>
     <string name="create_new_project" translatable="false">Start Now</string>
-    <string name="label_processing" translatable="false">Saving your video...</string>
-    <string name="label_saving" translatable="false">Processing your video...</string>
+    <string name="label_processing" translatable="false">Processing your video...</string>
+    <string name="label_saving" translatable="false">Saving your video...</string>
     <string name="label_your_video_will_be_created_soon" translatable="false">Your video will be created soon!</string>
     <string name="label_creating_video_percent" translatable="false">Creating video</string>
     <string name="label_created_successfully" translatable="false">Save video successfully!</string>

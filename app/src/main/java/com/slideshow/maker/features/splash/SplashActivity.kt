@@ -169,8 +169,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                             override fun onRequest(
                                 adUnitId: String,
                                 logger: AdData.LogAdRequested
-                            ) {
-}
+                            ) {}
 
                         })
                 }
@@ -208,22 +207,32 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                         nativeads.add(getString(R.string.key_ads_home_banner))
                     }
                 }
-                val introImageResIds = listOf(
-                    R.drawable.cici,
-                    R.drawable.onb2,
-                    R.drawable.onb3,
-                    R.drawable.onb4
-                )
-                //
-                for (resId in introImageResIds) {
-                    Glide.with(this@SplashActivity)
-                        .load(resId)
-                        .preload()
-                }
-                BannerAdManager_preloadLiveData.preloadBanner(this, AdSize.MEDIUM_RECTANGLE,nativeads)
+                loadIntroImagesAndPreloadBanner(nativeads);
 
             }
 
+        }
+    }
+    private fun loadIntroImagesAndPreloadBanner(nativeads: List<String>) {
+        if (!isFinishing && !isDestroyed) {
+            val introImageResIds = listOf(
+                R.drawable.cici,
+                R.drawable.onb2,
+                R.drawable.onb3,
+                R.drawable.onb4
+            )
+
+            for (resId in introImageResIds) {
+                Glide.with(this)
+                    .load(resId)
+                    .preload()
+            }
+
+            BannerAdManager_preloadLiveData.preloadBanner(
+                this,
+                AdSize.MEDIUM_RECTANGLE,
+                nativeads
+            )
         }
     }
 

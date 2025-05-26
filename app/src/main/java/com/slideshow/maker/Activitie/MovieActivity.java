@@ -991,7 +991,10 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         // Set data source and start recording
         gLMovieRecorder.setDataSource(gLSurfaceMovieRenderer);
         _MLog.i(TAG, "saveVideo setDataSource");
-
+        perce=50;
+        if (currentFrameId == -1) {
+            perce=100.0f;
+        }
         final GLMovieRecorder gLMovieRecorder2 = gLMovieRecorder;
         gLMovieRecorder.prewedding_startRecord(new GLMovieRecorder.OnRecordListener() {
             public void onRecordFinish(boolean z) {
@@ -1017,8 +1020,8 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             }
 
             public void onRecordProgress(final int i, final int i2) {
-                if (isFakeProgressStarted) return;
-                int progress = (int) ((((float) i) / ((float) i2)) * 50.0f); // max 80%
+                Log.d("MovieActivity",String.valueOf(perce));
+                int progress = (int) ((((float) i) / ((float) i2)) * perce); // max 80%
                 updateProgress(progress);
             }
         });
@@ -1043,11 +1046,11 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             }
         }, 50);
     }
-
+    float perce=50.0f;
     private void updateProgress(int progress) {
         ProgressBar progressBar = findViewById(R.id.progressBar);
         TextView textViewPercentage = findViewById(R.id.tvProgress);
-        int per = Math.min(progress, 100);
+        int per = (int) Math.min((float)progress,perce);
         runOnUiThread(() -> {
             progressBar.setProgress(per);
             textViewPercentage.setText(per + "%");
