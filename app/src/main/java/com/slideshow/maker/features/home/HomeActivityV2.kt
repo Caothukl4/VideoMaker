@@ -28,6 +28,7 @@ import com.google.android.gms.ads.interstitial.InterstitialAd
 import com.google.android.gms.ads.nativead.NativeAd
 import com.google.android.play.core.review.ReviewManagerFactory
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.find_remoteConfig_ad
 import com.karumi.dexter.Dexter
 import com.karumi.dexter.MultiplePermissionsReport
@@ -171,39 +172,39 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             adRequestTime = SystemClock.elapsedRealtime();
 
         }
-        if (find_remoteConfig_ad(AdConfig.HOME_INTER).isOn) {
-            interAds.add(getString(R.string.AM_home_inter))
-           InterAdManager_preloadLiveData.preloadAd(this,interAds,object:
-               AdLoad_InterstitialCallback {
-               override fun onAdFailedToLoad(
-                   id: String,
-                   adError: LoadAdError,
-                   logFalse: AdData.LogAdLoadFailure
-               ) {
-
-               }
-
-               override fun onAdLoaded(
-                   id: String,
-                   responseInfo: ResponseInfo,
-                   logSuccess: AdData.LogAdLoaded
-               ) {
-               }
-
-               override fun onPaidEvent(
-                   adValue: AdValue,
-                   adUnitId: String,
-                   ad: InterstitialAd,
-                   logPaid: AdData.LogAdRevenue,
-                   logBiddingAuction: AdData.LogBiddingAuction
-               ) {
-               }
-
-               override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
-               }
-           })
-
-        }
+//        if (find_remoteConfig_ad(AdConfig.HOME_INTER).isOn) {
+//            interAds.add(getString(R.string.AM_home_inter))
+//           InterAdManager_preloadLiveData.preloadAd(this,interAds,object:
+//               AdLoad_InterstitialCallback {
+//               override fun onAdFailedToLoad(
+//                   id: String,
+//                   adError: LoadAdError,
+//                   logFalse: AdData.LogAdLoadFailure
+//               ) {
+//
+//               }
+//
+//               override fun onAdLoaded(
+//                   id: String,
+//                   responseInfo: ResponseInfo,
+//                   logSuccess: AdData.LogAdLoaded
+//               ) {
+//               }
+//
+//               override fun onPaidEvent(
+//                   adValue: AdValue,
+//                   adUnitId: String,
+//                   ad: InterstitialAd,
+//                   logPaid: AdData.LogAdRevenue,
+//                   logBiddingAuction: AdData.LogBiddingAuction
+//               ) {
+//               }
+//
+//               override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
+//               }
+//           })
+//
+//        }
         var nativeads = mutableListOf<String>()
         if (find_remoteConfig_ad(AdConfig.POP_UP_DISCARD).isOn) {
             nativeads.add(getString(R.string.pop_up_discard))
@@ -371,40 +372,53 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
 
 
     private fun createNewProject() {
-        if (find_remoteConfig_ad(AdConfig.INTER_CREATE).isOn) {
-            InterAdManager_preloadLiveData.loadAndShow(
+        val isHighEnabled = find_remoteConfig_ad(AdConfig.INTER_CREATE_HIGH).isOn
+
+        val isNormalEnabled = find_remoteConfig_ad(AdConfig.INTER_CREATE).isOn
+
+        if (isHighEnabled) {
+            interAds.add(getString(R.string.AM_home_inter_high)) // ID quảng cáo High
+        }
+
+        if (!isHighEnabled && isNormalEnabled) {
+            // Nếu không dùng HIGH hoặc HIGH bị tắt từ đầu thì dùng NORMAL luôn
+            interAds.add(getString(R.string.AM_home_inter))
+        }
+
+        if (interAds.isNotEmpty()) {
+            InterAdManager_preloadLiveData.loadAndShowHighLow(
                 this,
-                getString(R.string.AM_home_inter),
+                interAds,
                 object : AdShow_InterstitialCallback {
-                    override fun onAdClicked(s: String, logAdClick: LogAdClick) {}
+                    override fun onAdClicked(id: String, logClick: LogAdClick) {
+                    }
 
-                    override fun onAdDismissed(s: String, logAdClosed: LogAdClosed) {
-                        // Sau khi quảng cáo tắt, tiến hành xin quyền
+                    override fun onAdDismissed(id: String, logDissmiss: LogAdClosed) {
                         checkPermission()
-
                     }
 
                     override fun onAdFailedToShow(
-                        s: String,
+                        id: String,
                         adError: AdError,
-                        logAdShowFailure: LogAdShowFailure
+                        logFailedToShow: LogAdShowFailure
                     ) {
                         checkPermission()
-
                     }
 
                     override fun onAdImpression(
-                        s: String,
+                        id: String,
                         logAdImpression: LogAdImpression,
-                        logBidderPerformance: LogBidderPerformance
-                    ) {}
+                        logBiddingAuction: LogBidderPerformance
+                    ) {
+                    }
 
-                    override fun onAdShowed(s: String) {}
-                },
+                    override fun onAdShowed(id: String) {
+                    }
+                }
             )
         } else {
+            // Không có quảng cáo nào bật từ Remote Config
             checkPermission()
-
         }
     }
     fun checkPermission(){

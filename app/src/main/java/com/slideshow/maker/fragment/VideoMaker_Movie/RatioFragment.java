@@ -234,7 +234,8 @@ public class RatioFragment extends Fragment implements View.OnClickListener {
             );
             RewardNormalAdManager_preloadLiveData.INSTANCE.showPreloadedAd(
                     getActivity(),
-                    getString(R.string.AM_ratio_reward), // Sử dụng ID reward thích hợp
+                    getString(R.string.AM_ratio_reward),
+                    true,// Sử dụng ID reward thích hợp
                     new AdShow_RewardCallback() {
                         @Override
                         public void onAdClicked(@NonNull String adId, @NonNull AdData.LogAdClick logClick) {
@@ -272,8 +273,7 @@ public class RatioFragment extends Fragment implements View.OnClickListener {
                         public void onUserEarnedReward(@NonNull RewardItem rewardItem, @NonNull AdData.LogRewardEarned logUserEarned) {
                             VideoMakerApp.getUserSegmentationManager().trackAdInteraction("conversion");
                         }
-                    },
-                    true
+                    }
             );
         } else {
             viewedAdRatios.add(type);

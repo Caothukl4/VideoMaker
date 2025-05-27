@@ -279,7 +279,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         adUnitIdsPre.add(getString(R.string.AM_Popup_Save_native));
         adUnitIdsPre.add(getString(R.string.AM_Popup_Not_Save_native));
         rewaAds.add(getString(R.string.save_video_reward));
-        rewaAds.add(getString(R.string.AM_ratio_reward));
+//        rewaAds.add(getString(R.string.AM_ratio_reward));
 
         // Tiền tải quảng cáo
         preloadNativeAds();
@@ -785,12 +785,23 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     }
 
     void showRewaAds(String name) {
-        ArrayList<String> list=new ArrayList<>();
-        list.add(getString(R.string.save_video_reward));
-        if(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.SAVE_VIDEO_REWARD).isOn()) {
-            RewardNormalAdManager_preloadLiveData.INSTANCE.showPreloadedAd(
+        ArrayList<String> adUnitList = new ArrayList<>();
+        boolean isHighEnabled = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.SAVE_VIDEO_REWARD_HIGH).isOn();
+        boolean isLowEnabled = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.SAVE_VIDEO_REWARD).isOn();
+
+        // Ưu tiên ad cao cấp nếu bật
+        if (isHighEnabled) {
+            adUnitList.add(getString(R.string.save_video_reward_high));
+        }
+
+        // Nếu không có ad cao cấp, và ad thường được bật thì thêm
+        if (!isHighEnabled && isLowEnabled) {
+            adUnitList.add(getString(R.string.save_video_reward));
+        }
+        if(!adUnitList.isEmpty()) {
+            RewardNormalAdManager_preloadLiveData.INSTANCE.loadAndShowRewardHighLow(
                     this,
-                    getString(R.string.save_video_reward),
+                    adUnitList,
                     new AdShow_RewardCallback() {
                         @Override
                         public void onAdClicked(@NonNull String adId, @NonNull AdData.LogAdClick logClick) {
@@ -822,12 +833,12 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                         @Override
                         public void onUserEarnedReward(@NonNull RewardItem rewardItem, @NonNull AdData.LogRewardEarned logUserEarned) {
                         }
-                    },
-                    true
+                    }
             );
         }
-
-
+        else {
+            saveCreateVideo(name);
+        }
     }
 
     void fix(EditTextApp edName, TextViewApp textViewApp) {

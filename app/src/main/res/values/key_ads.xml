@@ -87,6 +87,8 @@
 
     <string name="all_media_banner_collab" translatable="false">ca-app-pub-9407055650066012/1267646951</string>//done
 
+    <string name="edit_image_inter_high" translatable="false">ca-app-pub-9407055650066012/1980480243</string>
+
     <string name="edit_image_inter" translatable="false">ca-app-pub-9407055650066012/1797302010</string>//done
 
     <string name="selected_image_inter" translatable="false">ca-app-pub-9407055650066012/9484220346</string>//done
@@ -94,6 +96,8 @@
     <string name="image_edit_banner" translatable="false">ca-app-pub-9407055650066012/1693360233</string>//done
 
     <string name="video_edit_banner" translatable="false">ca-app-pub-9407055650066012/7434170874</string>//done
+
+    <string name="save_video_reward_high" translatable="false">ca-app-pub-9407055650066012/3293561913</string>
 
     <string name="save_video_reward" translatable="false">ca-app-pub-9407055650066012/8138775665</string>//done
 
@@ -124,10 +128,12 @@
     <string name="AM_all_media_native" translatable="false">ca-app-pub-9407055650066012/7829681689</string>
     <string name="AM_ratio_reward" translatable="false">ca-app-pub-9407055650066012/2219461468</string>
     <string name="AM_create_inter" translatable="false">ca-app-pub-9407055650066012/8593298128</string>
+    <string name="AM_uninstall_inter_high" translatable="false">ca-app-pub-9407055650066012/1608111006</string>
     <string name="AM_uninstall_inter" translatable="false">ca-app-pub-9407055650066012/7280216451</string>
     <string name="AM_uninstall_native" translatable="false">ca-app-pub-9407055650066012/6255270781</string>
     <string name="AM_setting_banner" translatable="false">ca-app-pub-9407055650066012/5592755330
 </string>
+    <string name="AM_home_inter_high" translatable="false">ca-app-pub-9407055650066012/2266827805</string>
     <string name="AM_home_inter" translatable="false">ca-app-pub-9407055650066012/4746577520</string>
     <string name="am_template_banner" translatable="false">ca-app-pub-9407055650066012/1096619893</string>
     <string name="am_template_my_project_banner" translatable="false">ca-app-pub-9407055650066012/4844293219</string>

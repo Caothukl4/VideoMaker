@@ -138,7 +138,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
     private ArrayList<String> prewedding_selectedPhotos = new ArrayList<>();
     private final ArrayList<String> prewedding_sendPhotos = new ArrayList<>();
     private Uri prewedding_uriSelected = null;
-    List<String> rewaAds = new ArrayList<>();
+    List<String> interAds = new ArrayList<>();
     ArrayList<String> adIds = new ArrayList<>();
 
 
@@ -506,9 +506,19 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
     private int clickEdit = 0;
 
     public void prewedding_gotoPhotoEditor() {
+        boolean isHighEnabled = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.EDIT_IMAGE_INTER_HIGH).isOn();
+        boolean isLowEnabled = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.EDIT_IMAGE_INTER).isOn();
+
+        if (isHighEnabled) {
+            interAds.add(getString(R.string.edit_image_inter_high)); // Ad cao cấp
+        }
+        if (!isHighEnabled && isLowEnabled) {
+            interAds.add(getString(R.string.edit_image_inter)); // Ad bình thường
+        }
+
         runOnUiThread(() -> {
 
-            if (!FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.EDIT_IMAGE_INTER).isOn() || clickEdit > 0) {
+            if (!isHighEnabled || !isLowEnabled || clickEdit > 0) {
                 ArrayList<String> arrayList = new ArrayList<String>();
                 for (int i = 0; i < SelectedPhotoActivity.this.prewedding_listPhoto.size(); i++) {
                     arrayList.add(SelectedPhotoActivity.this.prewedding_listPhoto.get(i).paths);
@@ -530,9 +540,9 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
 
 
             //interads1
-            if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.EDIT_IMAGE_INTER).isOn()) {
-                InterAdManager_preloadLiveData.INSTANCE.loadAndShow(
-                        this, getString(R.string.edit_image_inter), new AdShow_InterstitialCallback() {
+            if (!interAds.isEmpty()) {
+                InterAdManager_preloadLiveData.INSTANCE.loadAndShowHighLow(
+                        this, interAds, new AdShow_InterstitialCallback() {
                             @Override
                             public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
                                 }

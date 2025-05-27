@@ -227,7 +227,9 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
         RewardNormalAdManager_preloadLiveData.showPreloadedAd(
             this,
             getString(R.string.save_video_reward_final),
+            true,
             object : AdShow_RewardCallback {
+
                 override fun onAdClicked(adId: String, logClick: AdData.LogAdClick) {
                     VideoMakerApp.getRoasManager().addAdClick("reward")
 
@@ -267,7 +269,6 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
                     VideoMakerApp.getUserSegmentationManager().trackAdInteraction("conversion")
                 }
             },
-            true
         )
     }
 
@@ -494,9 +495,9 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
         if (!remoteConfig.isNativeResult) {
             binding.banner.removeAllViews()
         }
-        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.SAVE_VIDEO_REWARD).isOn) {
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.SAVE_VIDEO_REWARD_FINAL).isOn) {
             RewardManage.getInstance().onReset()
-            RewardManage.getInstance().loadVideoAds(this, getString(R.string.save_video_reward))
+            RewardManage.getInstance().loadVideoAds(this, getString(R.string.save_video_reward_final))
         }
     }
 

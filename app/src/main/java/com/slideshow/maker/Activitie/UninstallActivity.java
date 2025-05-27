@@ -4,6 +4,8 @@ package com.slideshow.maker.Activitie;
 
 //import static com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.configData;
 
+import static com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.find_remoteConfig_ad;
+
 import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
@@ -58,49 +60,46 @@ public class UninstallActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_uninstall);
 
-//        interAds.add(getString(R.string.AM_uninstall_inter));
         adUnitIdsPre.add(getString(R.string.AM_uninstall_native));
         preloadNativeAds();
 
+        // Luôn thêm cả hai loại ad, không cần check Remote Config
+        interAds.add(getString(R.string.AM_uninstall_inter_high)); // Ad cao cấp
+        interAds.add(getString(R.string.AM_uninstall_inter));      // Ad thường
 
-
-
-        if (find_remoteConfig_ad(AdConfig.INTER_UNINSTALL).isOn()) {
-            InterAdManager_preloadLiveData.INSTANCE.loadAndShow(this,
-                    getString(R.string.AM_uninstall_inter),
+        if (!interAds.isEmpty()) {
+            InterAdManager_preloadLiveData.INSTANCE.loadAndShowHighLow(
+                    this,
+                    interAds,
                     new AdShow_InterstitialCallback() {
                         @Override
-                        public void onAdClicked(String s, AdData.LogAdClick logAdClick) {
-                            // tracking
-                        }
+                        public void onAdShowed(@NonNull String s) {}
 
                         @Override
-                        public void onAdDismissed(String s, AdData.LogAdClosed logAdClosed) {
-                            // QUAN TRỌNG: Chỉ thiết lập UI sau khi quảng cáo đóng
+                        public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {}
+
+                        @Override
+                        public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
                             setupUI();
                             loadNativeAd();
                         }
 
                         @Override
-                        public void onAdFailedToShow(String s, AdError adError, AdData.LogAdShowFailure logAdShowFailure) {
-                            // Nếu không hiển thị được quảng cáo, thiết lập UI
+                        public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
                             setupUI();
                             loadNativeAd();
                         }
 
                         @Override
-                        public void onAdImpression(String s, AdData.LogAdImpression logAdImpression, AdData.LogBidderPerformance logBidderPerformance) {}
-
-                        @Override
-                        public void onAdShowed(String s) {}
+                        public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {}
                     }
             );
         } else {
-            // Nếu quảng cáo không được bật, thiết lập UI ngay lập tức
             setupUI();
             loadNativeAd();
         }
     }
+
 
     private void preloadNativeAds() {
 
@@ -160,7 +159,7 @@ public class UninstallActivity extends AppCompatActivity {
                 false,
                 "native",
                 "#000000",
-                NativeAdManager.NativeAdType.NORMAL,
+                NativeAdManager.NativeAdType.MEDIUM_CTA_RIGHT,
                 "#FFFFFF",
                 "#000000",
                 "#FF00FF",
@@ -212,7 +211,7 @@ public class UninstallActivity extends AppCompatActivity {
 
 
     private void loadNativeAd() {
-        Config_ad adconfig = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVE_UNINSTALL);
+        Config_ad adconfig = find_remoteConfig_ad(AdConfig.NATIVE_UNINSTALL);
 
         NativeAdManager.NativeAdProperties nativeAdProperties =
                 new NativeAdManager.NativeAdProperties(
@@ -222,17 +221,14 @@ public class UninstallActivity extends AppCompatActivity {
                         adconfig.getTextCTAColor()
                 );
 
-        List<String> adUnitIdsNative = new ArrayList<>();
+        adRequestTime = SystemClock.elapsedRealtime();
 
-        if (adconfig.isOn()) {
-            adRequestTime = SystemClock.elapsedRealtime();
-
-            NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(
-                    this,
-                    findViewById(R.id.bannerAds),
-                    adconfig.getLayoutTemplate(),
-                    nativeAdProperties,
-                    getString(R.string.AM_uninstall_native),
+        NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(
+                this,
+                findViewById(R.id.bannerAds),
+                adconfig.getLayoutTemplate(),
+                nativeAdProperties,
+                getString(R.string.AM_uninstall_native),
                     new AdLoad_NativeCallback() {
                         @Override
                         public void onPaidEvent(
@@ -279,4 +275,3 @@ public class UninstallActivity extends AppCompatActivity {
             );
         }
     }
-}

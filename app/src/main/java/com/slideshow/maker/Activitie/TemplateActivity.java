@@ -908,6 +908,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
         RewardNormalAdManager_preloadLiveData.INSTANCE.showPreloadedAd(
                 this,
                 getString(R.string.save_video_reward),
+                true,
                 new AdShow_RewardCallback() {
                     @Override
                     public void onAdClicked(@NonNull String adId, @NonNull AdData.LogAdClick logClick) {
@@ -939,8 +940,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                     @Override
                     public void onUserEarnedReward(@NonNull RewardItem rewardItem, @NonNull AdData.LogRewardEarned logUserEarned) {
                     }
-                },
-                true
+                }
         );
     }
     public void saveCreateVideo(String nameVideo) {
