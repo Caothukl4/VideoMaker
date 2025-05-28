@@ -43,8 +43,13 @@ public class LoadingDialogAppV2 extends Dialog {
     public static LiveData<Boolean> getEvent() {
         return events;
     }
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private boolean adLoaded = false;
+    private boolean progressDone = false;
+    private boolean hasCompleted = false;
+    private boolean forceCompleteAfterTimeout = false;
 
-    private String currentScreen="LoadingDialog";
+
     private int dpToPx(int dp) {
         return (int) (dp * getContext().getResources().getDisplayMetrics().density);
     }
@@ -55,9 +60,9 @@ public class LoadingDialogAppV2 extends Dialog {
         setContentView(R.layout.loading_dialogapp_v2);
         getWindow().setLayout(dpToPx(350), ViewGroup.LayoutParams.WRAP_CONTENT);
         getWindow().setBackgroundDrawableResource(R.drawable.bg_loading);
-        adUnitIdsPre.add("ca-app-pub-9407055650066012/8241169285");
+        adUnitIdsPre.add(getContext().getString(R.string.pop_up_loading));
 
-        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen);
+
         // Tìm ViewGroup để hiển thị quảng cáo
         ViewGroup adContainer = findViewById(R.id.bannerAdsExit);
 
@@ -71,69 +76,81 @@ public class LoadingDialogAppV2 extends Dialog {
         );
         if(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.POP_UP_LOADING).isOn())
         {
-            NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getContext(), adContainer,
+            NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(activity, adContainer,
                     config_ad.getLayoutTemplate(), config, getContext().getString(R.string.pop_up_loading), new AdLoad_NativeCallback() {
                         @Override
                         public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-                            VideoMakerApp.getAdEventTracker().logAdRequested(logAdRequested.getAdUnitId(),"native",logAdRequested.getAdType(),currentScreen);
                         }
-
                         @Override
                         public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
                             VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
-                            VideoMakerApp.getAdEventTracker().logAdImpression(logAdImpression.getAdUnitId(),"native", logAdImpression.getRevenue(), logAdImpression.getCurrency(),logAdImpression.getAdType(),currentScreen);
                             VideoMakerApp.getRoasManager().addAdImpression("native");
                         }
-
                         @Override
                         public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
                             VideoMakerApp.getRoasManager().addAdRevenue("native",logAdRevenue.getRevenue());
-
-                            VideoMakerApp.getAdEventTracker().logOnPaidEvent(logAdRevenue.getAdUnitId(),"native",logAdRevenue.getRevenue(),logAdRevenue.getCurrency(),logAdRevenue.getAdType(),currentScreen);
                         }
                         @Override
                         public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-                            VideoMakerApp.getAdEventTracker().logAdLoaded(logAdLoaded.getAdUnitId(),"native",logAdLoaded.getAdType(),currentScreen);
+                            adLoaded = true;
+                            tryComplete(onComplete);
                         }
 
                         @Override
                         public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-                            VideoMakerApp.getAdEventTracker().logAdFailed(logAdLoadFailure.getAdUnitId(),"native",logAdLoadFailure.getAdType(),currentScreen, logAdLoadFailure.getErrorCode(), logAdLoadFailure.getErrorMessage());
-                        }
 
+                        }
                         @Override
                         public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
                             VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
                             VideoMakerApp.getRoasManager().addAdClick("native");
-                            VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"native",logAdClick.getAdType(),currentScreen);
-
                         }
-
-
                     });
         }
         runProgress(() -> {
             dismiss();
             onComplete.run();
         });
+        handler.postDelayed(() -> {
+            if (!adLoaded && !hasCompleted) {
+                Log.d("LoadingDialog", "Ad not shown after 4s, forcing complete");
+                forceCompleteAfterTimeout = true;
+                tryComplete(onComplete);
+            }
+        }, 4000);
+
     }
 
-    public void runProgress(Runnable onComplete) {
+    private void runProgress(Runnable onComplete) {
         ProgressBar progressBar = findViewById(R.id.loading_progress);
-        Handler handler = new Handler(Looper.getMainLooper());
         new Thread(() -> {
             int progress = 0;
             while (progress <= 100) {
                 int finalProgress = progress;
                 handler.post(() -> progressBar.setProgress(finalProgress));
-
                 try {
-                    Thread.sleep(40);
+                    Thread.sleep(40); // ~2s total
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 }
                 progress += 2;
             }
+            progressDone = true;
+            handler.post(() -> tryComplete(onComplete));
         }).start();
+    }
+
+    private void tryComplete(Runnable onComplete) {
+        if (hasCompleted) return;
+
+        if ((adLoaded && progressDone) || (forceCompleteAfterTimeout && progressDone)) {
+            complete(onComplete);
+        }
+    }
+
+    private void complete(Runnable onComplete) {
+        hasCompleted = true;
+        dismiss();
+        onComplete.run();
     }
 }

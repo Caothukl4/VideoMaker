@@ -57,7 +57,7 @@ public class DefaultMusicActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_default_music);
-        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen);
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -120,13 +120,11 @@ public class DefaultMusicActivity extends AppCompatActivity {
                             @Override
                             public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
 
-                                VideoMakerApp.getAdEventTracker().logAdRequested(logAdRequested.getAdUnitId(),"native",logAdRequested.getAdType(),currentScreen);
                             }
 
                             @Override
                             public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
                                 VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
-                                VideoMakerApp.getAdEventTracker().logAdImpression(logAdImpression.getAdUnitId(),"native", logAdImpression.getRevenue(), logAdImpression.getCurrency(),logAdImpression.getAdType(),currentScreen);
                                 VideoMakerApp.getRoasManager().addAdImpression("native");
 
                             }
@@ -135,20 +133,16 @@ public class DefaultMusicActivity extends AppCompatActivity {
                             public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
                                 VideoMakerApp.getRoasManager().addAdRevenue("native",logAdRevenue.getRevenue());
 
-                                VideoMakerApp.getAdEventTracker().logOnPaidEvent(logAdRevenue.getAdUnitId(),"native",logAdRevenue.getRevenue(),logAdRevenue.getCurrency(),logAdRevenue.getAdType(),currentScreen);
 
                             }
 
                             @Override
                             public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-                                VideoMakerApp.getAdEventTracker().logAdLoaded(logAdLoaded.getAdUnitId(),"native",logAdLoaded.getAdType(),currentScreen);
-
 
                             }
 
                             @Override
                             public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-                                VideoMakerApp.getAdEventTracker().logAdFailed(logAdLoadFailure.getAdUnitId(),"native",logAdLoadFailure.getAdType(),currentScreen, logAdLoadFailure.getErrorCode(), logAdLoadFailure.getErrorMessage());
 
 
                             }
@@ -157,7 +151,6 @@ public class DefaultMusicActivity extends AppCompatActivity {
                             public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
                                 VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
                                 VideoMakerApp.getRoasManager().addAdClick("native");
-                                VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"native",logAdClick.getAdType(),currentScreen);
 
                             }
 

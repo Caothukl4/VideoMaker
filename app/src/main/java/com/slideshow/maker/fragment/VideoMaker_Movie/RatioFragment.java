@@ -15,10 +15,15 @@ import androidx.fragment.app.Fragment;
 //import com.ads.control.ads.InterAdCallback;
 //import com.ads.control.ads.InterAdManager_preloadLiveData;
 import com.google.android.gms.ads.AdError;
+import com.google.android.gms.ads.AdValue;
+import com.google.android.gms.ads.LoadAdError;
+import com.google.android.gms.ads.ResponseInfo;
 import com.google.android.gms.ads.rewarded.RewardItem;
+import com.google.android.gms.ads.rewarded.RewardedAd;
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
 import com.library.ads.code.admanager.AdData;
+import com.library.ads.code.admanager.AdLoad_RewardCallback;
 import com.library.ads.code.admanager.AdShow_InterstitialCallback;
 import com.library.ads.code.admanager.AdShow_RewardCallback;
 import com.library.ads.code.admanager_v1_9.RewardNormalAdManager_preloadLiveData;
@@ -29,11 +34,13 @@ import com.triple.photo.video.maker.R;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 public class RatioFragment extends Fragment implements View.OnClickListener {
     private String currentScreen="Ratio Screen";
     private long  adRequestTime = 0;
+    List<String> rewaAds = new ArrayList<>();
 
     private ImageView prewedding_border1;
     private ImageView prewedding_border2;
@@ -194,19 +201,46 @@ public class RatioFragment extends Fragment implements View.OnClickListener {
 //        ArrayList<String> list = new ArrayList<>();
 //        list.add(getString(R.string.save_video_reward)); // Sử dụng lại ID quảng cáo hoặc thay thế bằng ID reward riêng
         adRequestTime = SystemClock.elapsedRealtime();
-        boolean isAdEnabled = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.FILTER_SELECTED_INTER).isOn();
+        boolean isAdEnabled = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.RATIO_SELECTED_REWARD).isOn();
         Log.d("RatioFragment", "Remote config ad enabled: " + isAdEnabled);
+        rewaAds.add(getString(R.string.AM_ratio_reward));
+        if(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.RATIO_SELECTED_REWARD).isOn()) {
+            RewardNormalAdManager_preloadLiveData.INSTANCE.preloadAd(
+                    getContext(),
+                    rewaAds,
+                    new AdLoad_RewardCallback() {
+                        @Override
+                        public void onAdFailedToLoad(@NonNull String adId, @NonNull LoadAdError adError, @NonNull AdData.LogAdLoadFailure logAdClosed) {
 
-        if(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.FILTER_SELECTED_INTER).isOn()) {
+                        }
+
+                        @Override
+                        public void onAdLoaded(@NonNull String adId, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logSuccess) {
+
+                            Log.d("SplashActivity", "RewardId:" + adId);
+                        }
+
+                        @Override
+                        public void onPaidEvent(@NonNull AdValue adValue, @NonNull String adUnitId, @NonNull RewardedAd ad, @NonNull AdData.LogAdRevenue logPaid, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+                            VideoMakerApp.getRoasManager().addAdRevenue("reward",logPaid.getRevenue());
+
+                        }
+
+                        @Override
+                        public void onRequest(@NonNull String adUnitId, @NonNull AdData.LogAdRequested logger) {
+
+                        }
+                    }
+            );
             RewardNormalAdManager_preloadLiveData.INSTANCE.showPreloadedAd(
                     getActivity(),
-                    getString(R.string.AM_ratio_reward), // Sử dụng ID reward thích hợp
+                    getString(R.string.AM_ratio_reward),
+                    true,// Sử dụng ID reward thích hợp
                     new AdShow_RewardCallback() {
                         @Override
                         public void onAdClicked(@NonNull String adId, @NonNull AdData.LogAdClick logClick) {
                             VideoMakerApp.getRoasManager().addAdClick("reward");
                             VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
-                            VideoMakerApp.getAdEventTracker().logAdClick(logClick.getAdUnitId(),"reward",logClick.getAdType(),currentScreen);
                         }
 
                         @Override
@@ -219,7 +253,6 @@ public class RatioFragment extends Fragment implements View.OnClickListener {
                         @Override
                         public void onAdFailedToShow(@NonNull String adId, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
                             Log.d("RatioFragment","onAdFailedToShow");
-                            VideoMakerApp.getAdEventTracker().logAdShowFailure(logAdShowFailure.getAdUnitId(),"reward",logAdShowFailure.getAdType(),currentScreen,logAdShowFailure.getErrorCode(),logAdShowFailure.getErrorMessage());
                             viewedAdRatios.add(type);
                             hideAdLabel(type);
                             onAdDismissed.run();
@@ -229,7 +262,6 @@ public class RatioFragment extends Fragment implements View.OnClickListener {
                         public void onAdImpression(@NonNull String adId, @NonNull AdData.LogBidderPerformance logBiddingAuction, @NonNull AdData.LogAdImpression logAdImpression) {
                             VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
                             VideoMakerApp.getRoasManager().addAdImpression("reward");
-                            VideoMakerApp.getAdEventTracker().logAdImpression(logAdImpression.getAdUnitId(),"reward",logAdImpression.getRevenue(),logAdImpression.getCurrency(),logAdImpression.getAdType(),currentScreen);
                         }
 
                         @Override
@@ -241,8 +273,7 @@ public class RatioFragment extends Fragment implements View.OnClickListener {
                         public void onUserEarnedReward(@NonNull RewardItem rewardItem, @NonNull AdData.LogRewardEarned logUserEarned) {
                             VideoMakerApp.getUserSegmentationManager().trackAdInteraction("conversion");
                         }
-                    },
-                    true
+                    }
             );
         } else {
             viewedAdRatios.add(type);

@@ -72,7 +72,7 @@ public class FrameFragment extends Fragment {
         // Ánh xạ RecyclerView
         this.prewedding_recyclerFrame = inflate.findViewById(R.id.frameRecyclerView);
         prewedding_setRecyclerFrame(dataSet1); // Hiển thị bộ dữ liệu mặc định (dataSet1)
-        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen);
+
         // Ánh xạ các button
         btn1 = inflate.findViewById(R.id.btn1);
         btn2 = inflate.findViewById(R.id.btn2);
@@ -471,15 +471,12 @@ public class FrameFragment extends Fragment {
         adRequestTime = SystemClock.elapsedRealtime();
         if(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.FRAME_SELECTED_INTER).isOn())
         {
-            InterAdManager_preloadLiveData.INSTANCE.showPreloadedAd(
+            InterAdManager_preloadLiveData.INSTANCE.loadAndShow(
                     getActivity(), getString(R.string.AM_frame_selected_inter), new AdShow_InterstitialCallback() {
                         @Override
                         public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
                             VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
                             VideoMakerApp.getRoasManager().addAdClick("interstitial");
-
-                            VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"interstitial",logAdClick.getAdType(),currentScreen);
-
                         }
 
                         @Override
@@ -491,24 +488,20 @@ public class FrameFragment extends Fragment {
 
                         @Override
                         public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
-                            VideoMakerApp.getAdEventTracker().logAdShowFailure(logAdShowFailure.getAdUnitId(),"interstitial",logAdShowFailure.getAdType(),currentScreen, logAdShowFailure.getErrorCode(), logAdShowFailure.getErrorMessage());
                             onAdDismissed.run();
                         }
 
                         @Override
                         public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
                             VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
-                            VideoMakerApp.getAdEventTracker().logAdImpression(logAdImpression.getAdUnitId(),"interstitial", logAdImpression.getRevenue(), logAdImpression.getCurrency(),logAdImpression.getAdType(),currentScreen);
                             VideoMakerApp.getRoasManager().addAdImpression("interstitial");
-
-
                         }
 
                         @Override
                         public void onAdShowed(@NonNull String s) {
 
                         }
-                    },true
+                    }
             );
         }else
         {

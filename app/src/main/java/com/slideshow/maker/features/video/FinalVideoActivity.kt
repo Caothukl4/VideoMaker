@@ -17,12 +17,24 @@ import android.widget.Toast
 import androidx.core.content.FileProvider
 import androidx.lifecycle.ViewModelProvider
 import com.google.android.gms.ads.AdError
+import com.google.android.gms.ads.AdValue
+import com.google.android.gms.ads.LoadAdError
+import com.google.android.gms.ads.ResponseInfo
 import com.google.android.gms.ads.rewarded.RewardItem
+import com.google.android.gms.ads.rewarded.RewardedAd
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.library.ads.code.admanager.AdData
+import com.library.ads.code.admanager.AdData.LogAdLoadFailure
+import com.library.ads.code.admanager.AdData.LogAdLoaded
+import com.library.ads.code.admanager.AdData.LogAdRequested
+import com.library.ads.code.admanager.AdData.LogAdRevenue
+import com.library.ads.code.admanager.AdData.LogBiddingAuction
+import com.library.ads.code.admanager.AdLoad_RewardCallback
 import com.library.ads.code.admanager.AdShow_RewardCallback
 import com.library.ads.code.admanager_v1_9.RewardNormalAdManager_preloadLiveData
+import com.library.ads.code.admanager_v1_9.RewardNormalAdManager_preloadLiveData.preloadAd
+import com.slideshow.maker.Activitie.SelectTemplateActivity
 import com.slideshow.maker.VideoMakerApp
 import com.slideshow.maker.ads.reward.RewardManage
 import com.slideshow.maker.base.BaseActivity
@@ -33,12 +45,13 @@ import com.slideshow.maker.ex.getParcelable
 import com.slideshow.maker.features.project.MyProjectActivity
 import com.slideshow.maker.features.project.MyProjectViewModel
 import com.slideshow.maker.features.project.MyTemplateViewModel
-import com.slideshow.maker.Activitie.SelectTemplateActivity
+import com.slideshow.maker.features.project.ProjectItem
 import com.slideshow.maker.features.widget.cropvideoview.MediaPlayerListener
 import com.slideshow.maker.model.TemplateModel
 import com.slideshow.maker.model.VideoModel
 import com.slideshow.maker.remote.FbRemoteConfig.remoteConfig
 import com.slideshow.maker.utils.FileUtils
+import com.slideshow.maker.utils.StringUtils
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ActivityFinalVideoBinding
 import io.reactivex.Observable
@@ -69,7 +82,6 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
     }
 
     override fun initListener() {
-        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen)
         binding.back.setOnClickListener {
             val photoDiscardDialog = PhotoDiscardDialogV2(this)
             photoDiscardDialog.window?.setBackgroundDrawable(ColorDrawable(0))
@@ -106,20 +118,15 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
     }
 
     private fun deleteCurrentMedia() {
-        when (mediaType) {
-            MediaType.VIDEO -> {
-                video?.let { videoModel ->
-                    projectViewModel.deleteProject(videoModel) {
-                        navigateToMyProjectActivity()
-                    }
-                }
-            }
-            MediaType.TEMPLATE -> {
-                template?.let { templateModel ->
-                    templateViewModel.deleteTemplate(templateModel) {
-                        navigateToSelectedTemplateActivity()
-                    }
-                }
+        val item: ProjectItem = when (mediaType) {
+            MediaType.VIDEO -> video?.let { ProjectItem.Video(it) }
+            MediaType.TEMPLATE -> template?.let { ProjectItem.Template(it) }
+        } ?: return
+
+        projectViewModel.deleteProject(item) {
+            when (mediaType) {
+                MediaType.VIDEO -> navigateToMyProjectActivity()
+                MediaType.TEMPLATE -> navigateToSelectedTemplateActivity()
             }
         }
     }
@@ -182,18 +189,50 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
 
     @SuppressLint("CheckResult")
     private fun downloadVideo() {
+        val list = ArrayList<String>()
+        list.add(getString(R.string.save_video_reward_final))
+        preloadAd(
+            this,
+            list,
+            object : AdLoad_RewardCallback {
+                override fun onAdFailedToLoad(
+                    adId: String,
+                    adError: LoadAdError,
+                    logAdClosed: LogAdLoadFailure
+                ) {
+                }
+
+                override fun onAdLoaded(
+                    adId: String,
+                    responseInfo: ResponseInfo,
+                    logSuccess: LogAdLoaded
+                ) {
+                    Log.d("FinalVideoActivity", "RewardId:$adId")
+                }
+
+                override fun onPaidEvent(
+                    adValue: AdValue,
+                    adUnitId: String,
+                    ad: RewardedAd,
+                    logPaid: LogAdRevenue,
+                    logBiddingAuction: LogBiddingAuction
+                ) {
+                    VideoMakerApp.getRoasManager().addAdRevenue("reward", logPaid.revenue)
+                }
+
+                override fun onRequest(adUnitId: String, logger: LogAdRequested) {
+                }
+            }
+        )
         RewardNormalAdManager_preloadLiveData.showPreloadedAd(
             this,
             getString(R.string.save_video_reward_final),
+            true,
             object : AdShow_RewardCallback {
+
                 override fun onAdClicked(adId: String, logClick: AdData.LogAdClick) {
                     VideoMakerApp.getRoasManager().addAdClick("reward")
-                    VideoMakerApp.getAdEventTracker().logAdClick(
-                        logClick.adUnitId,
-                        "reward",
-                        logClick.adType,
-                        currentScreen
-                    )
+
                     VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
                 }
 
@@ -206,14 +245,6 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
                     adError: AdError,
                     logFailedToShow: AdData.LogAdShowFailure
                 ) {
-                    VideoMakerApp.getAdEventTracker().logAdShowFailure(
-                        logFailedToShow.adUnitId,
-                        "reward",
-                        logFailedToShow.adType,
-                        currentScreen,
-                        logFailedToShow.errorCode,
-                        logFailedToShow.errorMessage
-                    )
                     Log.d("RewardActivity", "onAdFailedToShow")
                     initToLoad()
                 }
@@ -225,14 +256,6 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
                 ) {
                     VideoMakerApp.getRoasManager().addAdImpression("reward")
                     VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression")
-                    VideoMakerApp.getAdEventTracker().logAdImpression(
-                        logAdImpression.adUnitId,
-                        "reward",
-                        logAdImpression.revenue,
-                        logAdImpression.currency,
-                        logAdImpression.adType,
-                        currentScreen
-                    )
                 }
 
                 override fun onAdShowed(adId: String) {
@@ -246,7 +269,6 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
                     VideoMakerApp.getUserSegmentationManager().trackAdInteraction("conversion")
                 }
             },
-            true
         )
     }
 
@@ -273,7 +295,7 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
         if (video != null) {
             mediaType = MediaType.VIDEO
             videoUri = Uri.parse(video?.pathVideo)
-            binding.title.text = video?.nameVideo
+            binding.title.text = StringUtils.decodeName( video?.nameVideo)
             return
         }
 
@@ -282,7 +304,7 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
         if (template != null) {
             mediaType = MediaType.TEMPLATE
             videoUri = Uri.parse(template?.templatePath)
-            binding.title.text = template?.title
+            binding.title.text =StringUtils.decodeName( template?.title)
             return
         }
 
@@ -473,9 +495,9 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
         if (!remoteConfig.isNativeResult) {
             binding.banner.removeAllViews()
         }
-        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.SAVE_VIDEO_REWARD).isOn) {
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.SAVE_VIDEO_REWARD_FINAL).isOn) {
             RewardManage.getInstance().onReset()
-            RewardManage.getInstance().loadVideoAds(this, getString(R.string.save_video_reward))
+            RewardManage.getInstance().loadVideoAds(this, getString(R.string.save_video_reward_final))
         }
     }
 

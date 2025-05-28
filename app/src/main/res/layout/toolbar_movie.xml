@@ -30,7 +30,7 @@
                 android:id="@+id/selected_album"
                 style="@style/text_wrap_content"
                 android:layout_gravity="center"
-                android:layout_marginTop="0dp"
+                android:layout_marginTop="3dp"
                 android:layout_marginStart="?actionBarSize"
                 android:gravity="center"
                 android:text="@string/label_video_preview"

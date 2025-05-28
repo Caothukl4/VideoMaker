@@ -54,7 +54,7 @@ public class TransferFragment extends Fragment {
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         View inflate = layoutInflater.inflate(R.layout.fragment_movie_transfer, viewGroup, false);
         this.prewedding_recyclerTransfer = (RecyclerView) inflate.findViewById(R.id.recyclerTransfer);
-        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen);
+
 
         prewedding_setRecyclerTransfer();
         return inflate;
@@ -98,12 +98,11 @@ public class TransferFragment extends Fragment {
         adRequestTime = SystemClock.elapsedRealtime();
         if(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.TRANSITION_SELECTED_INTER).isOn())
         {
-        InterAdManager_preloadLiveData.INSTANCE.showPreloadedAd(
+        InterAdManager_preloadLiveData.INSTANCE.loadAndShow(
                 getActivity(), getString(R.string.AM_transition_selected_inter), new AdShow_InterstitialCallback() {
                     @Override
                     public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
                         VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
-                        VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"interstitial",logAdClick.getAdType(),currentScreen);
 
                     }
 
@@ -116,7 +115,6 @@ public class TransferFragment extends Fragment {
 
                     @Override
                     public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
-                        VideoMakerApp.getAdEventTracker().logAdShowFailure(logAdShowFailure.getAdUnitId(),"interstitial",logAdShowFailure.getAdType(),currentScreen, logAdShowFailure.getErrorCode(), logAdShowFailure.getErrorMessage());
                         onAdDismissed.run();
 
                     }
@@ -124,7 +122,6 @@ public class TransferFragment extends Fragment {
                     @Override
                     public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
                         VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
-                        VideoMakerApp.getAdEventTracker().logAdImpression(logAdImpression.getAdUnitId(),"interstitial", logAdImpression.getRevenue(), logAdImpression.getCurrency(),logAdImpression.getAdType(),currentScreen);
                         VideoMakerApp.getRoasManager().addAdImpression("interstitial");
 
                     }
@@ -133,7 +130,7 @@ public class TransferFragment extends Fragment {
                     public void onAdShowed(@NonNull String s) {
 
                     }
-                },true);
+                });
         }else
         {
 //            viewedAdPositions.add(name);

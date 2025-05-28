@@ -33,7 +33,7 @@
             <com.slideshow.maker.features.widget.TextViewApp
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Video not saved yet!"
+                android:text="@string/hooray_title"
                 android:textColor="@color/black"
                 android:textSize="22.0sp"
                 android:layout_margin="5dp"
@@ -46,7 +46,7 @@
                 android:layout_margin="5dp"
                 android:padding="5dp"
                 android:gravity="center"
-                android:text="Are you sure you want to go back without saving this video? Any unsaved changes will be lost."
+                android:text="@string/hooray_content"
                 android:maxLines="3"
                 android:textColor="@color/black"
                 android:textSize="18.0sp" />

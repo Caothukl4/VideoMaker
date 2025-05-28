@@ -71,7 +71,7 @@
             tools:listitem="@layout/item_language" />
 
 
-        <LinearLayout
+        <FrameLayout
             android:id="@+id/bannerAds"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

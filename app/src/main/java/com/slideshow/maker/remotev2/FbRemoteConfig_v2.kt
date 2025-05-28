@@ -1,9 +1,7 @@
 package com.ichime.photo.editor.collage.maker.remote_v2
 
-import android.content.SharedPreferences
 import android.util.Log
 import com.google.android.gms.tasks.Task
-import com.google.common.reflect.TypeToken
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
 import com.google.gson.Gson
@@ -14,7 +12,6 @@ import com.slideshow.maker.remotev2.Config_ad
 import com.slideshow.maker.remotev2.Config_data_ad
 import com.slideshow.maker.remotev2.KeyAd
 import com.slideshow.maker.storage.data.StorageLocal
-import com.triple.photo.video.maker.R
 
 enum class AdConfig(val configName: String) {
     APPOPENSPLASH("splash_app_open"),
@@ -29,10 +26,12 @@ enum class AdConfig(val configName: String) {
     FULL_SCREEN_ONBOARDING("native_onboard_full_screen"),
     HOME_BANNER("home_banner"),
     ALL_MEDIA_BANNER_COLLAB("all_media_banner_collab"),
+    EDIT_IMAGE_INTER_HIGH("edit_image_inter_high"),
     EDIT_IMAGE_INTER("edit_image_inter"),
     SELECT_IMAGE_INTER("selected_image_inter"),
     IMAGE_EDIT_BANNER("image_edit_banner"),
     VIDEO_EDIT_BANNER("video_edit_banner"),
+    SAVE_VIDEO_REWARD_HIGH("save_video_reward_high"),
     SAVE_VIDEO_REWARD("save_video_reward"),
     STUIO_NATIVE("studio_native"),
     APP_RESUME_APP_OPEN("app_resume_app_open"),
@@ -51,10 +50,18 @@ enum class AdConfig(val configName: String) {
     POP_UP_HOORAY("Popup_hooray"),
     SAVE_VIDEO_REWARD_FINAL("save_video_reward_final"),
     SAVE_NATIVE("Popup_Save_native"),
+    INTER_UNINSTALL_HIGH("uninstall_inter_high"),
     INTER_UNINSTALL("uninstall_inter"),
     NATIVE_UNINSTALL("uninstall_native"),
+    INTER_CREATE_HIGH("create_inter_high"),
     INTER_CREATE("create_inter"),
-    RATIO_SELECTED_REWARD("ratio_selected_reward");
+    RATIO_SELECTED_REWARD("ratio_selected_reward"),
+    SETTING_BANNER("setting_banner"),
+    BANNER_TEMPLATE_MYPROJECT("template_my_project_banner"),
+    BANNER_DETAIL("detail_template_banner"),
+    INTER_DETAIL("detail_template_inter"),
+    TEMPLATE_VIEW("template_view_banner"),
+    BANNER_TEMPLATE("template_banner");
 
 
     // Constructor to get the configName

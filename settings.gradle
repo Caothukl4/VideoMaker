@@ -2,12 +2,8 @@ pluginManagement {
     repositories {
         gradlePluginPortal()
         google()
-        mavenCentral()
-//        maven { url "https://artifactory.appodeal.com/appodeal" }
-        flatDir {
-            dirs 'lib'
-        }
         jcenter()
+        mavenCentral()
     }
 }
 dependencyResolutionManagement {
@@ -15,12 +11,11 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        flatDir {
-            dirs 'lib'
-        }
         jcenter()
         maven { url 'https://jitpack.io' }
         maven { url 'https://maven.google.com' }
+        maven { url =uri("https://maven.aliyun.com/repository/jcenter") }
+
         maven {
             url = uri("https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea")
         }
@@ -36,4 +31,3 @@ rootProject.name = "Photo Video Maker With Music"
 include ':app'
 include ':matisse'
 //include ':imagepicker'
-include ':mp4compose'

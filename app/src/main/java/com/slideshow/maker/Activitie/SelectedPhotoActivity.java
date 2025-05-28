@@ -138,7 +138,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
     private ArrayList<String> prewedding_selectedPhotos = new ArrayList<>();
     private final ArrayList<String> prewedding_sendPhotos = new ArrayList<>();
     private Uri prewedding_uriSelected = null;
-    List<String> rewaAds = new ArrayList<>();
+    List<String> interAds = new ArrayList<>();
     ArrayList<String> adIds = new ArrayList<>();
 
 
@@ -146,7 +146,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
         super.onCreate(bundle);
         setContentView(getBinding().getRoot());
         clickEdit = 0;
-        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen);
+
         Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
             public void uncaughtException(Thread thread, Throwable th) {
                 Log.e("EXCEPTION_IN_THREAD", thread.getName() + " : " + th.getMessage());
@@ -168,67 +168,31 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
             showRatioFragment();
             //
         });
-        rewaAds.add(getString(R.string.AM_ratio_reward));
-        RewardNormalAdManager_preloadLiveData.INSTANCE.preloadAd(
-                this,
-                rewaAds,
-                new AdLoad_RewardCallback() {
-                    @Override
-                    public void onAdFailedToLoad(@NonNull String adId, @NonNull LoadAdError adError, @NonNull AdData.LogAdLoadFailure logAdClosed) {
-                        VideoMakerApp.getAdEventTracker().logAdFailed(logAdClosed.getAdUnitId(),"reward",logAdClosed.getAdType(),currentScreen,logAdClosed.getErrorCode(),logAdClosed.getErrorMessage());
-
-                    }
-
-                    @Override
-                    public void onAdLoaded(@NonNull String adId, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logSuccess) {
-                        VideoMakerApp.getAdEventTracker().logAdLoaded(logSuccess.getAdUnitId(),"reward",logSuccess.getAdType(),currentScreen);
-
-                        Log.d("SplashActivity", "RewardId:" + adId);
-                    }
-
-                    @Override
-                    public void onPaidEvent(@NonNull AdValue adValue, @NonNull String adUnitId, @NonNull RewardedAd ad, @NonNull AdData.LogAdRevenue logPaid, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                        VideoMakerApp.getAdEventTracker().logOnPaidEvent(logPaid.getAdUnitId(),"reward",logPaid.getRevenue(),logPaid.getCurrency(),logPaid.getAdType(),currentScreen);
-                        VideoMakerApp.getRoasManager().addAdRevenue("reward",logPaid.getRevenue());
-
-                    }
-
-                    @Override
-                    public void onRequest(@NonNull String adUnitId, @NonNull AdData.LogAdRequested logger) {
-                        VideoMakerApp.getAdEventTracker().logAdRequested(logger.getAdUnitId(),"reward",logger.getAdType(),currentScreen);
-
-                    }
-                }
-        );
-        adIds.add(getString(R.string.edit_image_inter));
-        InterAdManager_preloadLiveData.INSTANCE.preloadAd(
-                this,
-                adIds,
-                new AdLoad_InterstitialCallback() {
-                    @Override
-                    public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-                        VideoMakerApp.getAdEventTracker().logAdRequested(logAdRequested.getAdUnitId(),"interstitial",logAdRequested.getAdType(),currentScreen);
-                    }
-
-                    @Override
-                    public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                        VideoMakerApp.getAdEventTracker().logOnPaidEvent(logAdRevenue.getAdUnitId(),"interstitial",logAdRevenue.getRevenue(),logAdRevenue.getCurrency(),logAdRevenue.getAdType(),currentScreen);
-                        VideoMakerApp.getRoasManager().addAdRevenue("interstitial",logAdRevenue.getRevenue());
-                    }
-
-                    @Override
-                    public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-                        VideoMakerApp.getAdEventTracker().logAdLoaded(logAdLoaded.getAdUnitId(),"interstitial",logAdLoaded.getAdType(),currentScreen);
-
-                        Log.d("MovieActivity", "RewardId:" + s);
-                    }
-
-                    @Override
-                    public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-                        VideoMakerApp.getAdEventTracker().logAdFailed(logAdLoadFailure.getAdUnitId(),"interstitial",logAdLoadFailure.getAdType(),currentScreen,logAdLoadFailure.getErrorCode(),logAdLoadFailure.getErrorMessage());
-                    }
-                }
-        );
+//        adIds.add(getString(R.string.edit_image_inter));
+//        InterAdManager_preloadLiveData.INSTANCE.preloadAd(
+//                this,
+//                adIds,
+//                new AdLoad_InterstitialCallback() {
+//                    @Override
+//                    public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
+//                    }
+//
+//                    @Override
+//                    public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+//                        VideoMakerApp.getRoasManager().addAdRevenue("interstitial",logAdRevenue.getRevenue());
+//                    }
+//
+//                    @Override
+//                    public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
+//
+//                        Log.d("MovieActivity", "RewardId:" + s);
+//                    }
+//
+//                    @Override
+//                    public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
+//                    }
+//                }
+//        );
 
     }
 
@@ -542,9 +506,19 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
     private int clickEdit = 0;
 
     public void prewedding_gotoPhotoEditor() {
+        boolean isHighEnabled = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.EDIT_IMAGE_INTER_HIGH).isOn();
+        boolean isLowEnabled = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.EDIT_IMAGE_INTER).isOn();
+
+        if (isHighEnabled) {
+            interAds.add(getString(R.string.edit_image_inter_high)); // Ad cao cấp
+        }
+        if (!isHighEnabled && isLowEnabled) {
+            interAds.add(getString(R.string.edit_image_inter)); // Ad bình thường
+        }
+
         runOnUiThread(() -> {
 
-            if (!FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.EDIT_IMAGE_INTER).isOn() || clickEdit > 0) {
+            if (!isHighEnabled || !isLowEnabled || clickEdit > 0) {
                 ArrayList<String> arrayList = new ArrayList<String>();
                 for (int i = 0; i < SelectedPhotoActivity.this.prewedding_listPhoto.size(); i++) {
                     arrayList.add(SelectedPhotoActivity.this.prewedding_listPhoto.get(i).paths);
@@ -566,15 +540,12 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
 
 
             //interads1
-            if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.EDIT_IMAGE_INTER).isOn()) {
-                InterAdManager_preloadLiveData.INSTANCE.showPreloadedAd(
-                        this, getString(R.string.edit_image_inter), new AdShow_InterstitialCallback() {
+            if (!interAds.isEmpty()) {
+                InterAdManager_preloadLiveData.INSTANCE.loadAndShowHighLow(
+                        this, interAds, new AdShow_InterstitialCallback() {
                             @Override
                             public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
-                                VideoMakerApp.getRoasManager().addAdClick("interstitial");
-                                VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"interstitial",logAdClick.getAdType(),currentScreen);
-                            }
+                                }
 
                             @Override
                             public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
@@ -597,7 +568,6 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
 
                             @Override
                             public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
-                                VideoMakerApp.getAdEventTracker().logAdShowFailure(logAdShowFailure.getAdUnitId(),"interstitial",logAdShowFailure.getAdType(),currentScreen,logAdShowFailure.getErrorCode(),logAdShowFailure.getErrorMessage());
                                 ArrayList<String> arrayList = new ArrayList<String>();
                                 for (int i = 0; i < SelectedPhotoActivity.this.prewedding_listPhoto.size(); i++) {
                                     arrayList.add(SelectedPhotoActivity.this.prewedding_listPhoto.get(i).paths);
@@ -615,10 +585,6 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
 
                             @Override
                             public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-                                VideoMakerApp.getRoasManager().addAdImpression("impression");
-                                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
-                                VideoMakerApp.getAdEventTracker().logAdImpression(logAdImpression.getAdUnitId(),"interstitial",logAdImpression.getRevenue(),logAdImpression.getCurrency(),logAdImpression.getAdType(),currentScreen);
-
 
                             }
 
@@ -626,7 +592,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
                             public void onAdShowed(@NonNull String s) {
 
                             }
-                        }, true
+                        }
                 );
             } else {
                 ArrayList<String> arrayList = new ArrayList<String>();

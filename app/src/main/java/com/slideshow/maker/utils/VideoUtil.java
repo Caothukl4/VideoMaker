@@ -1,4 +1,6 @@
 package com.slideshow.maker.utils;
+import static com.applovin.sdk.AppLovinSdkUtils.runOnUiThread;
+
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -7,11 +9,23 @@ import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import android.widget.TextView;
 import android.widget.Toast;
+
+import androidx.fragment.app.FragmentContainer;
+import androidx.fragment.app.FragmentContainerView;
 
 import com.arthenica.ffmpegkit.FFmpegKit;
 import com.arthenica.ffmpegkit.FFmpegKitConfig;
+import com.arthenica.ffmpegkit.FFprobeKit;
+import com.arthenica.ffmpegkit.MediaInformation;
+import com.arthenica.ffmpegkit.MediaInformationSession;
 import com.arthenica.ffmpegkit.ReturnCode;
+import com.slideshow.maker.Activitie.MovieActivity;
+import com.triple.photo.video.maker.R;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -19,14 +33,18 @@ import java.io.IOException;
 import java.io.InputStream;
 
 public class VideoUtil {
-    public static void addOverlayImage(Context context, File inputVideo, int resourceId,float width,float height, VideoProcessorListener listener) {
+    public static void addOverlayImage(Context context, File inputVideo, int resourceId, float width, float height, VideoProcessorListener listener, FragmentContainerView fragmentProcessing) {
 
         File outputVideo = new File(context.getExternalFilesDir(Environment.DIRECTORY_MOVIES), "output_video" + System.currentTimeMillis() + ".mp4");
 
         String inputVideoPath = inputVideo.getAbsolutePath();
         String inputImagePath = createTempImageFile(context, resourceId);
         String outputVideoPath = outputVideo.getAbsolutePath();
-
+        long totalDurationMS=getVideoDuration(inputVideo.getPath());
+        View fragmentRoot = fragmentProcessing.getRootView();
+        ProgressBar progressBar = fragmentRoot.findViewById(R.id.progressBar);
+//        progressBar.setProgress(0);
+        TextView textViewPercentage = fragmentRoot.findViewById(R.id.tvProgress);
         if(inputImagePath == null) {
             listener.onVideoProcessingFailed();
 //            Log.e("VideoProcessor", "Video processing failed Image Path null");
@@ -60,8 +78,29 @@ public class VideoUtil {
                 Toast.makeText(context,"Video processing VideoProcessingFailed",Toast.LENGTH_SHORT);
                 new Handler(Looper.getMainLooper()).post(listener::onVideoProcessingFailed);
             }
+        },log -> {},statistics -> {
+            double timeMii=statistics.getTime();
+            if(totalDurationMS>0)
+            {  runOnUiThread(() -> {
+                int progress = 51 + (int)((timeMii * 49) / totalDurationMS);
+                if(progress>100) progress=100;
+                textViewPercentage.setText(String.valueOf(progress)+" %");
+                progressBar.setProgress(progress);
+            });
+            }
         });
 
+    }
+    public static long getVideoDuration(String videoPath)
+    {
+        MediaInformationSession informationSession= FFprobeKit.getMediaInformation(videoPath);
+        MediaInformation information=informationSession.getMediaInformation();
+        if(information!=null&&information.getDuration()!=null)
+        {
+            float duratioSeconds=Float.parseFloat(information.getDuration());
+            return (long) duratioSeconds*1000;
+        }
+        return 0;
     }
     /**
      * Resize the image to a specific width and height before overlay.

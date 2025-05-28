@@ -15,6 +15,14 @@
     <string name="app_not_install" translatable="false">Tidak dapat menemukan aplikasi ini, silakan unduh dan coba lagi</string>
     <string name="appbar_scrolling_view_behavior" translatable="false">com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior</string>
     <string name="bottom_sheet_behavior" translatable="false">com.google.android.material.bottomsheet.BottomSheetBehavior</string>
+    <string name="see_more" translatable="false">Lihat lebih banyak</string>
+    <string name="hot_template" translatable="false">Template Populer</string>
+    <string name="hooray_title">Apakah kamu yakin?</string>
+    <string name="hooray_content">Apakah kamu yakin ingin kembali tanpa menyimpan video ini? Perubahan yang belum disimpan akan hilang.</string>
+    <string name="loading_title">Memuat...</string>
+    <string name="loading_content">Kami sedang menyiapkan semuanya untukmu. Ini mungkin memakan waktu beberapa saat...</string>
+    <string name="discard_title">Apakah kamu yakin?</string>
+    <string name="discard_content">Apakah kamu yakin ingin meninggalkan halaman ini? Perubahanmu mungkin tidak akan tersimpan.</string>
 
     <string name="com_facebook_loading" translatable="false">Memuat...</string>
     <string name="discard" translatable="false">Buang</string>
@@ -32,6 +40,9 @@
     <string name="rating_dialog_experience" translatable="false">Kami adalah tim yang bekerja sangat keras untuk memberi Anda aplikasi terbaik secara gratis.
         Bintang 5 Anda lebih berharga daripada apa pun di dunia!
     </string>
+    <string name="template_a">Templat</string>
+    <string name="Pertitle" translatable="false">Izinkan aplikasi mengakses foto, media, dan file di perangkat Anda?</string>
+    <string name="Per">Izin</string>
 
     <string name="rating_dialog_feedback_title" translatable="false">Umpan Balik</string>
     <string name="rating_dialog_maybe_later" translatable="false">Mungkin nanti</string>

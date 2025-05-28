@@ -53,7 +53,7 @@ public class FilterFragment extends Fragment {
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         View inflate = layoutInflater.inflate(R.layout.fragment_movie_filter, viewGroup, false);
         this.prewedding_recyclerFilter = (RecyclerView) inflate.findViewById(R.id.recyclerFilter);
-        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen);
+
         prewedding_setRecyclerFilter();
         return inflate;
     }
@@ -98,12 +98,11 @@ public class FilterFragment extends Fragment {
         //interads3
         if(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.FILTER_SELECTED_INTER).isOn())
         {
-            InterAdManager_preloadLiveData.INSTANCE.showPreloadedAd(getActivity(), getString(R.string.AM_frame_selected_inter), new AdShow_InterstitialCallback() {
+            InterAdManager_preloadLiveData.INSTANCE.loadAndShow(getActivity(), getString(R.string.AM_frame_selected_inter), new AdShow_InterstitialCallback() {
                 @Override
                 public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
                     VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
                     VideoMakerApp.getRoasManager().addAdClick("interstitial");
-                    VideoMakerApp.getAdEventTracker().logAdClick(logAdClick.getAdUnitId(),"interstitial",logAdClick.getAdType(),currentScreen);
 
 
                 }
@@ -116,16 +115,12 @@ public class FilterFragment extends Fragment {
 
                 @Override
                 public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
-                    VideoMakerApp.getAdEventTracker().logAdShowFailure(logAdShowFailure.getAdUnitId(),"interstitial",logAdShowFailure.getAdType(),currentScreen, logAdShowFailure.getErrorCode(), logAdShowFailure.getErrorMessage());
                     onAdDismissed.run();
                     Log.d("onAdFailedToShow","false");
                 }
 
                 @Override
                 public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
-                    VideoMakerApp.getAdEventTracker().logAdImpression(logAdImpression.getAdUnitId(),"interstitial", logAdImpression.getRevenue(), logAdImpression.getCurrency(),logAdImpression.getAdType(),currentScreen);
-                    VideoMakerApp.getRoasManager().addAdImpression("interstitial");
 
                 }
 
@@ -133,7 +128,7 @@ public class FilterFragment extends Fragment {
                 public void onAdShowed(@NonNull String s) {
 
                 }
-            },true);
+            });
 
         }else
         {

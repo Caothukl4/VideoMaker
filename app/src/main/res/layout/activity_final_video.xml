@@ -64,7 +64,7 @@
                     android:layout_gravity="center"
                     android:foregroundGravity="center_horizontal"
                     android:paddingRight="@dimen/_6sdp"
-                    android:src="@drawable/deletestudio" />
+                    android:src="@drawable/trashe" />
             </LinearLayout>
 
         </RelativeLayout>

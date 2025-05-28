@@ -80,6 +80,9 @@
         tools:replace="android:allowBackup"
         tools:targetApi="31">
         <activity
+            android:name="com.slideshow.maker.Activitie.PermissionActivity"
+            android:exported="false" />
+        <activity
             android:name="com.slideshow.maker.Activitie.TemplatePreviewActivity"
             android:exported="false" />
         <activity

@@ -69,13 +69,23 @@
 
             </LinearLayout>
             <TextView
+                android:id="@+id/textLabel"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/label_processing"
+                android:text="@string/label_saving"
                 android:textColor="@color/black"
                 android:textAlignment="center"
                 android:textSize="@dimen/_16sdp"
                 android:textStyle="bold" />
+            <TextView
+                android:id="@+id/estimateTime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:visibility="gone"
+                android:textColor="@color/black"
+                android:textAlignment="center"
+                android:textSize="@dimen/_16sdp" />
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

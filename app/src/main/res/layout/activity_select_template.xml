@@ -12,53 +12,60 @@
         android:layout_margin="10dp"
         android:background="#FFFFFF">
 
-        <ImageView
-            android:id="@+id/btn_back"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_centerVertical="true"
-            android:layout_marginStart="4dp"
-            android:padding="12dp"
-            android:src="@drawable/ic_back"
-            android:background="@drawable/back_studio" />
+        <RelativeLayout
+            android:id="@+id/backMyProjectBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+           android:layout_centerVertical="true"
+            android:orientation="horizontal">
+
+            <ImageView
+
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:background="@drawable/back_studio"
+                android:paddingEnd="@dimen/_15sdp" />
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginLeft="4dp"
+                android:layout_marginTop="5dp"
+                android:src="@drawable/backig" />
+        </RelativeLayout>
 
         <TextView
             android:id="@+id/title_text"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
-            android:layout_toEndOf="@id/btn_back"
+            android:layout_toEndOf="@id/backMyProjectBtn"
             android:layout_marginStart="10dp"
-            android:text="Template"
+            android:text="@string/template_a"
             android:textColor="#000000"
             android:textSize="25sp"
             android:textStyle="bold" />
 
         <ImageView
             android:id="@+id/btn_delete"
-            android:layout_width="39dp"
-            android:layout_height="39dp"
+            android:layout_width="56dp"
+            android:layout_height="42dp"
             android:layout_alignParentBottom="true"
-            android:layout_marginStart="186dp"
+            android:layout_marginStart="175dp"
             android:layout_marginEnd="10dp"
             android:layout_marginBottom="9dp"
             android:layout_toEndOf="@+id/title_text"
-            android:src="@drawable/deletestudio" />
+            android:src="@drawable/trashe" />
     </RelativeLayout>
 
     <!-- Bottom Navigation -->
-    <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@+id/bottom_navigation"
+
+<!--        android:elevation="8dp"-->
+    <FrameLayout
+        android:id="@+id/bannerAds"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
-        android:background="@drawable/bottom_nav_background"
-        app:menu="@menu/bottom_nav_menu"
-        app:itemIconTint="@color/bottom_nav_item_color"
-        app:itemTextColor="@color/bottom_nav_item_color"
-        app:labelVisibilityMode="labeled"    />
-<!--        android:elevation="8dp"-->
-
+        android:visibility="visible"/>
 
 
     <!-- Container to hold Fragment -->
@@ -67,6 +74,6 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@id/top_bar"
-        android:layout_above="@id/bottom_navigation" />
+        android:layout_above="@id/bannerAds" />
 
 </RelativeLayout>

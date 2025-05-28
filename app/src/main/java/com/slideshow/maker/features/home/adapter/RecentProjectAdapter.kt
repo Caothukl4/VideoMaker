@@ -5,18 +5,19 @@ import android.content.Intent
 import android.media.MediaMetadataRetriever
 import android.view.View
 import android.widget.Button
-import android.widget.ImageButton
-import androidx.activity.result.ActivityResultLauncher
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.slideshow.maker.base.adapter.BaseRecyclerViewAdapter
 import com.slideshow.maker.ex.pushBundle
 import com.slideshow.maker.features.project.MyProjectViewModel
+import com.slideshow.maker.features.project.ProjectItem
 import com.slideshow.maker.features.video.FinalVideoActivity
 import com.slideshow.maker.imagepickerlib.listener.OnDeleteMode
-import com.slideshow.maker.model.BindingModel.Bindings
+
+import com.slideshow.maker.model.TemplateModel
 import com.slideshow.maker.model.VideoModel
 import com.slideshow.maker.utils.GlideUtil
+import com.slideshow.maker.utils.StringUtils
 import com.slideshow.maker.utils.TimeUtils
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ItemRecentProjectBinding
@@ -25,101 +26,22 @@ import java.util.Date
 import java.util.Locale
 import java.util.concurrent.TimeUnit
 
-class  RecentProjectAdapter : BaseRecyclerViewAdapter<VideoModel, ItemRecentProjectBinding>(), OnDeleteMode {
+class RecentProjectAdapter : BaseRecyclerViewAdapter<ProjectItem, ItemRecentProjectBinding>(),
+    OnDeleteMode {
 
     private val events = MutableLiveData<Boolean>()
     val event: LiveData<Boolean> get() = events
     private var isDeleteMode = false
-    private lateinit var activityResultLauncher: ActivityResultLauncher<Intent>
 
-    override fun bindData(binding: ItemRecentProjectBinding, item: VideoModel, position: Int) {
-        // Load ảnh cho video từ đường dẫn item.pathImage
-        GlideUtil.loadImage(context, binding.avatar, item.pathImage)
+    override fun bindData(binding: ItemRecentProjectBinding, item: ProjectItem, position: Int) {
+        when (item) {
+            is ProjectItem.Video -> bindVideo(binding, item.data)
+            is ProjectItem.Template -> bindTemplate(binding, item.data)
+        }
 
-        // Hiển thị tên video
-        binding.nameVideo.text = item.nameVideo
-
-        // Lấy thời gian video
-        val duration: Long = getVideoDuration(item.pathVideo)
-
-        // Hiển thị thời gian video đã chuyển đổi
-        binding.duration.text = context.getString(R.string.label_duration, formatDuration(duration))
-
-        // Hiển thị ngày tạo video
-        binding.createOnVideo.text = context.getString(
-            R.string.label_created_on_video, TimeUtils.convertTime(item.timeCreated)
-        )
-
-        // Thực hiện hành động khi nhấn vào item
-        itemListener(item, binding)
-
-        // Hiển thị hoặc ẩn nút xóa
         binding.toolTipDeleteBtn.visibility = if (isDeleteMode) View.VISIBLE else View.GONE
 
-    }
-    private fun getVideoDuration(videoPath: String): Long {
-        val retriever = MediaMetadataRetriever()
-        return try {
-            retriever.setDataSource(videoPath)  // Đặt đường dẫn của video
-            val time = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)
-            time?.toLong() ?: 0L  // Trả về thời gian, hoặc 0 nếu không có dữ liệu
-        } catch (e: Exception) {
-            0L  // Nếu có lỗi, trả về 0
-        } finally {
-            retriever.release()
-        }
-    }
-
-    // Chuyển đổi thời gian từ mili giây sang định dạng phút:giây
-    private fun formatDuration(duration: Int): String {
-        // Kiểm tra giá trị duration để đảm bảo không phải số âm
-        if (duration < 0) {
-            return "00.00" // Trả về giá trị mặc định nếu duration không hợp lệ
-        }
-
-        // Chuyển đổi thời gian từ mili giây sang phút và giây
-        val minutes = (duration / 1000) / 60
-        val seconds = (duration / 1000) % 60
-
-        // Trả về chuỗi định dạng MM:SS
-        return String.format("%02d.%02d", minutes, seconds)
-    }
-
-
-
-    // Hàm chuyển đổi milliseconds thành định dạng giờ:phút:giây
-    private fun formatDuration(durationMillis: Long): String {
-        val seconds = (durationMillis / 1000) % 60
-        val minutes = (durationMillis / (1000 * 60)) % 60
-        val hours = (durationMillis / (1000 * 60 * 60))
-
-        return String.format("%02d.%02d.%02d", hours, minutes, seconds)
-
-    }
-
-
-
-    object TimeUtils {
-        fun convertTime(timeCreated: Long): String {
-            // Đảm bảo rằng định dạng bao gồm năm đầy đủ (yyyy)
-            val sdf = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()) // Hoặc bạn có thể tùy chỉnh định dạng
-            return sdf.format(Date(timeCreated))
-        }
-        fun formatDuration(duration: Long): String {
-            val hours = TimeUnit.MILLISECONDS.toHours(duration)
-            val minutes = TimeUnit.MILLISECONDS.toMinutes(duration) - TimeUnit.HOURS.toMinutes(hours)
-            val seconds = TimeUnit.MILLISECONDS.toSeconds(duration) - TimeUnit.MINUTES.toSeconds(TimeUnit.MILLISECONDS.toMinutes(duration))
-
-            return String.format("%02d.%02d.%02d", hours, minutes, seconds) // "hh:mm:ss"
-        }
-    }
-
-
-
-    private fun itemListener(item: VideoModel, binding: ItemRecentProjectBinding) {
-
         val viewModel = MyProjectViewModel()
-
         binding.toolTipDeleteBtn.setOnClickListener {
             val dialog = Dialog(context, R.style.AppDialogTheme)
             dialog.setContentView(R.layout.dialog_delete_project)
@@ -127,38 +49,75 @@ class  RecentProjectAdapter : BaseRecyclerViewAdapter<VideoModel, ItemRecentProj
             val confirmBtn = dialog.findViewById<Button>(R.id.dialogConfirmBtn)
             val cancelBtn = dialog.findViewById<Button>(R.id.dialogCancelBtn)
 
-            cancelBtn.setOnClickListener {
-                dialog.dismiss()
-            }
+            cancelBtn.setOnClickListener { dialog.dismiss() }
 
             confirmBtn.setOnClickListener {
                 dialog.dismiss()
                 viewModel.deleteProject(item) { updatedList ->
                     setList(updatedList)
                     if (updatedList.isEmpty()) {
-                        onEmptyListProject()
+                        events.value = true
                     }
                 }
             }
         }
 
         binding.root.setOnClickListener {
-            openVideo(item)
+            when (item) {
+                is ProjectItem.Video -> openVideo(item.data)
+                is ProjectItem.Template -> openTemplate(item.data)
+            }
         }
+    }
+
+    private fun bindVideo(binding: ItemRecentProjectBinding, item: VideoModel) {
+        GlideUtil.loadImage(context, binding.avatar, item.pathImage)
+        binding.nameVideo.text = StringUtils.decodeName(item.nameVideo)
+        val duration = getVideoDuration(item.pathVideo)
+        binding.duration.text = context.getString(R.string.label_duration, formatDuration(duration))
+        binding.createOnVideo.text = context.getString(R.string.label_created_on_video, TimeUtils.convertTime(item.timeCreated))
+    }
+
+    private fun bindTemplate(binding: ItemRecentProjectBinding, item: TemplateModel) {
+        GlideUtil.loadImage(context, binding.avatar, item.thumbnailPath)
+        binding.nameVideo.text = StringUtils.decodeName(item.title)
+        val duration = getVideoDuration(item.templatePath)
+        binding.duration.text = context.getString(R.string.label_duration, formatDuration(duration))
+        binding.createOnVideo.text = context.getString(R.string.label_created_on_video, TimeUtils.convertTime(item.createdAt))
     }
 
     private fun openVideo(item: VideoModel) {
         val intent = Intent(context, FinalVideoActivity::class.java)
         intent.putExtras(pushBundle(item))
         context.startActivity(intent)
-
     }
 
-    private fun onEmptyListProject() {
-        events.value = true
+    private fun openTemplate(item: TemplateModel) {
+        val intent = Intent(context, FinalVideoActivity::class.java)
+        intent.putExtras(pushBundle(item))
+        context.startActivity(intent)
     }
 
-    // Hàm chuyển đổi chế độ xóa
+    private fun getVideoDuration(videoPath: String): Long {
+        val retriever = MediaMetadataRetriever()
+        return try {
+            retriever.setDataSource(videoPath)
+            val time = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)
+            time?.toLong() ?: 0L
+        } catch (e: Exception) {
+            0L
+        } finally {
+            retriever.release()
+        }
+    }
+
+    private fun formatDuration(durationMillis: Long): String {
+        val seconds = (durationMillis / 1000) % 60
+        val minutes = (durationMillis / (1000 * 60)) % 60
+        val hours = (durationMillis / (1000 * 60 * 60))
+        return String.format("%02d.%02d.%02d", hours, minutes, seconds)
+    }
+
     override fun toogleDeleteMode(isDelete: Boolean) {
         isDeleteMode = isDelete
         notifyDataSetChanged()

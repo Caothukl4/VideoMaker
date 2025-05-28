@@ -53,7 +53,7 @@ import java.util.List;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 
-public class MyProjectFragment extends Fragment {
+public class MyProjectFragment extends Fragment implements OnDeleteMode {
 
     private FragmentMyProjectBinding binding;
     private ImagePickerConfig imagePickerConfig;
@@ -90,7 +90,7 @@ public class MyProjectFragment extends Fragment {
 
         initAdapter();
         initListener();
-        VideoMakerApp.getAdEventTracker().logScreenView(currentScreen);
+
     }
 
     private void initAdapter() {
@@ -143,5 +143,13 @@ public class MyProjectFragment extends Fragment {
         bundle.putParcelable("template_key", video);
         intent.putExtras(bundle);
         startActivity(intent);
+    }
+
+    @Override
+    public void toogleDeleteMode(boolean isDelete) {
+        this.isDeleteMode = isDelete;
+        if (recentTemplateAdapter != null) {
+            recentTemplateAdapter.toogleDeleteMode(isDelete);
+        }
     }
 }
