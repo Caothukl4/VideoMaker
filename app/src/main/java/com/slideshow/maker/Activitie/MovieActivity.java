@@ -6,6 +6,7 @@ import android.annotation.SuppressLint;
 import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.Intent;
+import android.database.Cursor;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
@@ -20,6 +21,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.PersistableBundle;
 import android.os.SystemClock;
+import android.provider.OpenableColumns;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -143,6 +145,8 @@ import io.reactivex.schedulers.Schedulers;
 
 public class MovieActivity extends BaseSplitActivity implements View.OnClickListener, IMovieTimer.MovieListener, FilterFragment.FilterFragmentListener, FrameFragment.FrameFragmentListener, TransferFragment.TransferFragmentListener, MusicFragment.MusicFragmentListener, DurationFragment.DurationFragmentListener, RatioFragment.RatioFragmentListener {
     private static final int REQUEST_MUSIC = 234;
+
+    private int selectedDuration = DurationFragment.DEFAULT_DURATION;
     private GLMovieRecorder gLMovieRecorder;
     private File initVideoFile;
     private ArrayList<String> stringArrayList;
@@ -668,6 +672,33 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         viewPagerAdapter.addFrag(musicFragment, getString(R.string.str_music));
         musicFragment.prewedding_setMusicFragmentListener(this);
 
+        viewPager.addOnPageChangeListener(new ViewPager.OnPageChangeListener() {
+            @Override
+            public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
+                // Không cần xử lý
+            }
+
+            @Override
+            public void onPageSelected(int position) {
+                // Khi tab được chọn (position 0 là Music tab)
+                if (position == 0) {
+                    // Tạm dừng phát nhạc khi chuyển đến tab Music
+                    if (prewedding_mPhotoMoviePlayer != null && prewedding_mPhotoMoviePlayer.isPlaying()) {
+                        onPauseVideo();
+                        // Cập nhật trạng thái của nút play/pause
+                        if (prewedding_btnPlayPause != null) {
+                            prewedding_btnPlayPause.setprewedding_isPlaying(false);
+                        }
+                    }
+                }
+            }
+
+            @Override
+            public void onPageScrollStateChanged(int state) {
+                // Không cần xử lý
+            }
+        });
+
         DurationFragment durationFragment = new DurationFragment();
         viewPagerAdapter.addFrag(durationFragment, getString(R.string.str_duration));
         durationFragment.prewedding_setDurationFragmentListener(this);
@@ -752,11 +783,40 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     }
 
     public void onPauseVideo() {
-        this.prewedding_mPhotoMoviePlayer.prewedding_pause();
+        if (prewedding_mPhotoMoviePlayer != null) {
+            // Tạm dừng video
+            prewedding_mPhotoMoviePlayer.prewedding_pause();
+
+            // Đảm bảo âm thanh cũng tạm dừng
+            if (prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer != null &&
+                    prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer.isPlaying()) {
+                prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer.pause();
+            }
+
+            // Cập nhật trạng thái UI
+            if (prewedding_btnPlayPause != null) {
+                prewedding_btnPlayPause.setprewedding_isPlaying(false);
+            }
+        }
     }
 
+
     public void onResumeVideo() {
-        this.prewedding_mPhotoMoviePlayer.prewedding_start();
+        if (prewedding_mPhotoMoviePlayer != null) {
+            // Tiếp tục phát video
+            prewedding_mPhotoMoviePlayer.prewedding_start();
+
+            // Đảm bảo âm thanh cũng được phát lại
+            if (prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer != null) {
+                // Tiếp tục phát nhạc từ vị trí hiện tại của video
+                prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer.start();
+            }
+
+            // Cập nhật trạng thái UI
+            if (prewedding_btnPlayPause != null) {
+                prewedding_btnPlayPause.setprewedding_isPlaying(true);
+            }
+        }
     }
 
     private void startPlay(PhotoSource photoSource) {
@@ -988,15 +1048,41 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         gLSurfaceMovieRenderer.prewedding_setPhotoMovie(generatePhotoMovie);
 
         // Set audio if available
-        if (this.prewedding_mMusicUri != null) {
-            this.prewedding_audioPath = this.prewedding_musicPath;
-        }
-        if (!TextUtils.isEmpty(this.prewedding_audioPath)) {
-            if (Build.VERSION.SDK_INT < 18) {
-                Toast.makeText(getApplicationContext(), "Mix audio needs api18!", Toast.LENGTH_LONG).show();
+        if (prewedding_mMusicUri != null) {
+            String scheme = prewedding_mMusicUri.getScheme();
+            Log.d("MusicCopy", "URI scheme: " + scheme + ", URI: " + prewedding_mMusicUri);
+
+            if ("content".equals(scheme)) {
+                prewedding_audioPath = copyMusicFromUri(prewedding_mMusicUri);
+            } else if ("file".equals(scheme)) {
+                String path = prewedding_mMusicUri.getPath();
+                if (path != null) {
+                    File musicFile = new File(path);
+                    if (musicFile.exists() && musicFile.canRead()) {
+                        prewedding_audioPath = musicFile.getAbsolutePath();
+                    } else {
+                        Log.e("MusicCopy", "File không tồn tại hoặc không thể đọc: " + path);
+                    }
+                }
             } else {
-                gLMovieRecorder.setMusic(this.prewedding_audioPath);
+                Log.e("MusicCopy", "Scheme không hỗ trợ: " + scheme);
             }
+        }
+
+        // Kiểm tra file âm thanh trước khi sử dụng
+        if (!TextUtils.isEmpty(prewedding_audioPath)) {
+            File audioFile = new File(prewedding_audioPath);
+            if (!audioFile.exists() || audioFile.length() == 0) {
+                Log.e("MusicCopy", "File âm thanh không hợp lệ: " + prewedding_audioPath);
+                prewedding_audioPath = null;
+            }
+        }
+
+        if (!TextUtils.isEmpty(prewedding_audioPath) && Build.VERSION.SDK_INT >= 18) {
+            Log.d("MusicCopy", "Thiết lập nhạc cho recorder: " + prewedding_audioPath);
+            gLMovieRecorder.setMusic(prewedding_audioPath);
+        } else {
+            Log.d("MusicCopy", "Không có nhạc hoặc Android version < 18");
         }
 
         // Set data source and start recording
@@ -1012,6 +1098,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 if (currentFrameId == -1) {
                     Log.d("MovieActivity","OnFinishRecord");
                         finishRecordVideo(gLMovieRecorder2, initVideoFile, nameVideo, true);
+                    cleanupTempFiles(prewedding_audioPath);
                     return;
                 }
                 VideoUtil.addOverlayImage(MovieActivity.this, initVideoFile, currentFrameId, prewedding_mGLTextureView.getWidth(), prewedding_mGLTextureView.getHeight(), new VideoUtil.VideoProcessorListener() {
@@ -1019,6 +1106,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                     public void onVideoProcessed(File outputVideo) {
                         Log.d("MovieActivity","OnFinishRecord OnVideoProcessed");
                             finishRecordVideo(gLMovieRecorder2, outputVideo, nameVideo, true);
+                            cleanupTempFiles(prewedding_audioPath);
 
                     }
                     @Override
@@ -1026,6 +1114,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                         updateProgress(100);
                         Log.d("MovieActivity","OnFinishRecord onVideoProcessingFailed");
                         ThreadUtils.runOnMainThread(() -> finishRecordVideo(gLMovieRecorder2, initVideoFile, nameVideo, false));
+                        cleanupTempFiles(prewedding_audioPath);
                     }
                 },binding.frVideoProcessing);
             }
@@ -1070,6 +1159,16 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 GlideUtil.INSTANCE.loadImage(MovieActivity.this, videoThumbnail, stringArrayList.get(0));
             }
         });
+    }
+
+    private void cleanupTempFiles(String audioPath) {
+        if (!TextUtils.isEmpty(audioPath)) {
+            File tempMusicFile = new File(audioPath);
+            if (tempMusicFile.exists()) {
+                boolean deleted = tempMusicFile.delete();
+                Log.d("MusicCopy", "Xóa file nhạc tạm: " + deleted + " - " + audioPath);
+            }
+        }
     }
 
     @SuppressLint("CheckResult")
@@ -1475,52 +1574,112 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 //        }
 //    }
     private void setMusicFromAssets(String assetPath) {
-        String fileName = assetPath.substring(assetPath.lastIndexOf("/") + 1) + ".mp3";
-        String newFilePath = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
-                .getAbsolutePath() + "/StoryMaker/" + fileName;
-        prewedding_musicPath = newFilePath;
         prewedding_mMusicUri = Uri.parse(assetPath);
 
-        // Copy file từ raw ra newFilePath
+        // Nếu là file từ nội bộ app (res/raw), xử lý như cũ
+        if (!assetPath.startsWith("content://") && !assetPath.startsWith("file://") && !assetPath.startsWith("/storage")) {
+            String fileName = assetPath.substring(assetPath.lastIndexOf("/") + 1).replace(".mp3", "");
+            String newFilePath = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
+                    .getAbsolutePath() + "/StoryMaker/" + fileName + ".mp3";
+
+            prewedding_musicPath = newFilePath;
+
+            try {
+                int resId = getResources().getIdentifier(fileName, "raw", getPackageName());
+                if (resId == 0) {
+                    Log.e("MusicError", "Không tìm thấy resource: " + assetPath);
+                    return;
+                }
+
+                InputStream in = getResources().openRawResource(resId);
+                File outFile = new File(newFilePath);
+                outFile.getParentFile().mkdirs();
+
+                OutputStream out = new FileOutputStream(outFile);
+
+                byte[] buffer = new byte[1024];
+                int read;
+                while ((read = in.read(buffer)) != -1) {
+                    out.write(buffer, 0, read);
+                }
+                in.close();
+                out.flush();
+                out.close();
+
+                Log.d("MusicCopy", "Copy thành công từ raw ra: " + newFilePath);
+                createVideo(prewedding_mPhotoMovie.getPhotoSource(), prewedding_mMovieType);
+            } catch (IOException e) {
+                e.printStackTrace();
+                Log.e("MusicError", "Lỗi khi sao chép file nhạc từ raw: " + e.getMessage());
+            }
+        } else {
+            // Trường hợp chọn file từ máy người dùng
+            Log.d("MusicCopy", "Dùng nhạc từ bên ngoài: " + assetPath);
+            prewedding_musicPath = assetPath; // Không cần copy, dùng luôn
+
+            // Gọi hàm tạo video
+            createVideo(prewedding_mPhotoMovie.getPhotoSource(), prewedding_mMovieType);
+        }
+    }
+    private String copyMusicFromUri(Uri musicUri) {
+        if (musicUri == null) {
+            Log.e("MusicCopy", "Uri âm thanh là null");
+            return null;
+        }
+
+        // Lấy tên file và extension từ Uri
+        String fileName = "temp_music";
+        String fileExtension = ".mp3"; // default
+
         try {
-            // Xác định resource ID từ assetPath
-            Uri uri = Uri.parse(assetPath);
-            int resId = getResources().getIdentifier(
-                    uri.getLastPathSegment(), "raw", getPackageName()
-            );
+            // Cố gắng lấy tên file thực từ Uri
+            Cursor cursor = getContentResolver().query(musicUri, null, null, null, null);
+            if (cursor != null && cursor.moveToFirst()) {
+                int nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
+                if (nameIndex != -1) {
+                    String displayName = cursor.getString(nameIndex);
+                    if (displayName != null) {
+                        fileName = displayName.substring(0, displayName.lastIndexOf('.'));
+                        fileExtension = displayName.substring(displayName.lastIndexOf('.'));
+                    }
+                }
+                cursor.close();
+            }
+        } catch (Exception e) {
+            Log.w("MusicCopy", "Không thể lấy tên file, sử dụng tên mặc định", e);
+        }
 
-            if (resId == 0) {
-                Log.e("MusicError", "Không tìm thấy resource: " + assetPath);
-                return;
+        File outFile = new File(getExternalFilesDir(null), fileName + fileExtension);
+
+        try (InputStream in = getContentResolver().openInputStream(musicUri)) {
+            if (in == null) {
+                Log.e("MusicCopy", "Không thể mở InputStream từ Uri: " + musicUri);
+                return null;
             }
 
-            InputStream in = getResources().openRawResource(resId);
-            File outFile = new File(newFilePath);
-
-            // Đảm bảo thư mục tồn tại
-            outFile.getParentFile().mkdirs();
-
-            OutputStream out = new FileOutputStream(outFile);
-
-            byte[] buffer = new byte[1024];
-            int read;
-            while ((read = in.read(buffer)) != -1) {
-                out.write(buffer, 0, read);
+            try (OutputStream out = new FileOutputStream(outFile)) {
+                byte[] buffer = new byte[8192]; // Tăng buffer size để tối ưu
+                int len;
+                while ((len = in.read(buffer)) > 0) {
+                    out.write(buffer, 0, len);
+                }
+                out.flush();
             }
-            in.close();
-            out.flush();
-            out.close();
 
-            Log.d("MusicCopy", "Copy thành công ra: " + newFilePath);
+            Log.d("MusicCopy", "Sao chép nhạc thành công: " + outFile.getAbsolutePath() +
+                    " (Size: " + outFile.length() + " bytes)");
+            return outFile.getAbsolutePath();
 
-            if (prewedding_musicPath != null) {
-                createVideo(this.prewedding_mPhotoMovie.getPhotoSource(), this.prewedding_mMovieType);
-            } else {
-                Log.e("MusicError", "Không thể sao chép file nhạc từ raw");
-            }
         } catch (IOException e) {
-            e.printStackTrace();
-            Log.e("MusicError", "Lỗi khi sao chép file nhạc từ raw: " + e.getMessage());
+            Log.e("MusicCopy", "Lỗi sao chép nhạc: " + e.getMessage(), e);
+            // Xóa file không hoàn chỉnh
+            if (outFile.exists()) {
+                outFile.delete();
+            }
+            return null;
+        } catch (SecurityException e) {
+            Log.e("MusicCopy", "Không có quyền truy cập file: " + e.getMessage(), e);
+            return null;
         }
     }
 
@@ -1539,6 +1698,17 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             }
         }
     }
+
+    @Override
+    public void onMusicInteractionCompleted() {
+        if (prewedding_mPhotoMoviePlayer != null && !prewedding_mPhotoMoviePlayer.isPlaying()) {
+            onResumeVideo();
+            if (prewedding_btnPlayPause != null) {
+                prewedding_btnPlayPause.setprewedding_isPlaying(true);
+            }
+        }
+    }
+
 
 
     private void getMusicData(int i) {
@@ -1818,30 +1988,49 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         super.onPostResume();
     }
 
+    private boolean wasPlayingBeforeLeaving = false;
 
-    public void onPause() {
+
+    @Override
+    protected void onPause() {
         super.onPause();
         VideoMakerApp.getRoasManager().sendSessionReport();
-
+        // Không làm gì ở đây để tránh tắt khi chuyển Activity
     }
 
-
-    public void onStop() {
+    @Override
+    protected void onStop() {
         super.onStop();
-        PhotoMoviePlayer photoMoviePlayer = this.prewedding_mPhotoMoviePlayer;
-        if (photoMoviePlayer != null) {
-            photoMoviePlayer.prewedding_pause();
+        // Lưu trạng thái hiện tại trước khi tắt
+        if (prewedding_mPhotoMoviePlayer != null &&
+                prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer != null &&
+                prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer.isPlaying()) {
+            wasPlayingBeforeLeaving = true;
+        } else {
+            wasPlayingBeforeLeaving = false;
+        }
+
+        // Tắt video và nhạc khi về Home
+        onPauseVideo();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Chỉ phát lại nếu trước đó đang phát
+        if (wasPlayingBeforeLeaving) {
+            onResumeVideo();
+            wasPlayingBeforeLeaving = false; // Reset flag
         }
     }
 
-
-    public void onStart() {
-        super.onStart();
-        PhotoMoviePlayer photoMoviePlayer = this.prewedding_mPhotoMoviePlayer;
-        if (photoMoviePlayer != null) {
-            photoMoviePlayer.prewedding_start();
-        }
-    }
+//    public void onStart() {
+//        super.onStart();
+//        PhotoMoviePlayer photoMoviePlayer = this.prewedding_mPhotoMoviePlayer;
+//        if (photoMoviePlayer != null) {
+//            photoMoviePlayer.prewedding_start();
+//        }
+//    }
 
 
     @SuppressLint("MissingSuperCall")
@@ -1913,11 +2102,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
     }
 
-    @Override
-    protected void onResume() {
-        super.onResume();
 
-    }
 
 
 }

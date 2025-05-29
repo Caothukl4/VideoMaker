@@ -569,8 +569,13 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
         }
 
         // Kiểm tra nếu người dùng không chọn ảnh nào
-        if (imageList == null || imageList.isEmpty()) {
-            Toast.makeText(this, "Vui lòng chọn ít nhất một ảnh", Toast.LENGTH_SHORT).show();
+//        if (imageList == null || imageList.isEmpty()) {
+//            Toast.makeText(this, "Vui lòng chọn ít nhất một ảnh", Toast.LENGTH_SHORT).show();
+//            return;
+//        }
+
+        if (imageList != null && imageList.size() < 3) {
+            Toast.makeText(this, "Vui lòng chọn ít nhất 3 ảnh",Toast.LENGTH_SHORT).show();
             return;
         }
 

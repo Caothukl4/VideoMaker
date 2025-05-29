@@ -330,10 +330,18 @@ public class AddMusicActivity extends AppCompatActivity {
                     setResult(Activity.RESULT_OK, resultIntent);
                     finish();
                 }
+
             } else if (requestCode == REQUEST_MUSIC_SYSTEM) {
                 // Nhận nhạc từ trình chọn nhạc hệ thống
                 Uri selectedMusicUri = data.getData();
                 if (selectedMusicUri != null) {
+
+                    // ⚠️ Xin quyền truy cập vĩnh viễn vào Uri
+                    final int takeFlags = data.getFlags()
+                            & (Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+                    getContentResolver().takePersistableUriPermission(selectedMusicUri, takeFlags);
+
+
                     resultIntent.putExtra("SELECTED_MUSIC_NAME", "Custom Music");
                     resultIntent.putExtra("SELECTED_MUSIC_PATH", selectedMusicUri.toString());
                     setResult(Activity.RESULT_OK, resultIntent);
@@ -342,6 +350,7 @@ public class AddMusicActivity extends AppCompatActivity {
             }
         }
     }
+
     private void openRecordings() {
         Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
         intent.setType("audio/*");
@@ -350,10 +359,12 @@ public class AddMusicActivity extends AppCompatActivity {
     }
 
     private void openMusicPicker() {
-        Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
         intent.setType("audio/*");
         startActivityForResult(intent, REQUEST_MUSIC_SYSTEM);
     }
+
     private void openDefaultMusicActivity(String category) {
         Intent intent = new Intent(AddMusicActivity.this, DefaultMusicActivity.class);
         intent.putExtra("SELECTED_COUNTRY", selectedCountry);

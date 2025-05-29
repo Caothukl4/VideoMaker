@@ -2,6 +2,7 @@ package com.slideshow.maker.fragment.VideoMaker_Movie;
 
 import android.os.Bundle;
 import android.os.SystemClock;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -96,7 +97,9 @@ public class TransferFragment extends Fragment {
         ArrayList<String> adIds = new ArrayList<>();
         adIds.add(getString(R.string.AM_transition_selected_inter));
         adRequestTime = SystemClock.elapsedRealtime();
-        if(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.TRANSITION_SELECTED_INTER).isOn())
+        boolean isAdEnabled = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.TRANSITION_SELECTED_INTER).isOn();
+        Log.d("TransferFragment", "Remote config ad enabled: " + isAdEnabled);
+        if(FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.TRANSITION_SELECTED_INTER).isOn())
         {
         InterAdManager_preloadLiveData.INSTANCE.loadAndShow(
                 getActivity(), getString(R.string.AM_transition_selected_inter), new AdShow_InterstitialCallback() {
