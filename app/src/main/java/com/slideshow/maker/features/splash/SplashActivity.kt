@@ -1,19 +1,12 @@
 package com.slideshow.maker.features.splash
 
-import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Context
-import android.content.pm.PackageManager
-import android.os.Build
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.os.SystemClock
 import android.provider.Settings
 import android.util.Log
 import android.widget.Toast
-import androidx.core.app.ActivityCompat
-import androidx.core.content.ContextCompat
 import com.bumptech.glide.Glide
 import com.facebook.appevents.AppEventsLogger
 import com.google.android.gms.ads.AdSize
@@ -21,9 +14,7 @@ import com.google.android.gms.ads.AdValue
 import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.ResponseInfo
-import com.google.android.gms.ads.interstitial.InterstitialAd
-import com.google.android.gms.ads.nativead.NativeAd
-import com.google.android.gms.ads.rewarded.RewardedAd
+import com.google.android.gms.ads.appopen.AppOpenAd
 import com.google.firebase.ktx.Firebase
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
 import com.google.firebase.remoteconfig.ktx.remoteConfig
@@ -31,15 +22,11 @@ import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.find_remoteConfig_ad
 import com.library.ads.code.admanager.AdData
+import com.library.ads.code.admanager.AdLoad_AppOpenCallback
 import com.library.ads.code.admanager.AdLoad_BannerCallback
-import com.library.ads.code.admanager.AdLoad_InterstitialCallback
-import com.library.ads.code.admanager.AdLoad_NativeCallback
-import com.library.ads.code.admanager.AdLoad_RewardCallback
 import com.library.ads.code.admanager.BannerAdManager
+import com.library.ads.code.admanager.OpenAdManager
 import com.library.ads.code.admanager_v1_9.BannerAdManager_preloadLiveData
-import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData
-import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData
-import com.library.ads.code.admanager_v1_9.RewardNormalAdManager_preloadLiveData
 import com.slideshow.maker.AudienceNetworkInitializeHelper
 import com.slideshow.maker.VideoMakerApp
 import com.slideshow.maker.ads.AdMobManage
@@ -53,6 +40,7 @@ import com.slideshow.maker.features.intro.IntroActivity
 import com.slideshow.maker.features.language.LanguageActivity
 import com.slideshow.maker.storage.data.StorageLocal
 import com.slideshow.maker.utils.KeyUtils
+import com.slideshow.maker.utils.NetworkUtils
 import com.triple.photo.video.maker.BuildConfig
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ActivitySplashBinding
@@ -62,19 +50,19 @@ import com.triple.photo.video.maker.databinding.ActivitySplashBinding
 class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
     private var isAlive = true
     private var adRequestTime: Long = 0
-    private var currentScreen= "SplashScreen"
+    private lateinit var openAdManager: OpenAdManager
     private val remoteConfig = Firebase.remoteConfig
     override fun initData() {
         AdsConsentManager.getInstance()
-                .init(this@SplashActivity, object : AdsConsentManager.OnReloadAds {
-                    override fun reloadAds(canRequestAds: Boolean) {
-                        initDataX()
-                    }
+            .init(this@SplashActivity, object : AdsConsentManager.OnReloadAds {
+                override fun reloadAds(canRequestAds: Boolean) {
+                    initDataX()
+                }
 
-                    override fun onDismiss() {
-                        initDataX()
-                    }
-                })
+                override fun onDismiss() {
+                    initDataX()
+                }
+            })
 
     }
 
@@ -89,13 +77,14 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
         VideoMakerApp.getRoasManager().sendSessionReport()
     }
 
+
     @SuppressLint("Range")
     fun initDataX() {
         KeyUtils.printHashKey(this)
         AdMobManage.getInstance().onDestroy()
         AudienceNetworkInitializeHelper.initialize(applicationContext, BuildConfig.DEBUG)
         val configSettings = FirebaseRemoteConfigSettings.Builder()
-            .setMinimumFetchIntervalInSeconds(0) // Fetch mỗi lần mở app
+            .setMinimumFetchIntervalInSeconds(0)
             .build()
         remoteConfig.setConfigSettingsAsync(configSettings)
         remoteConfig.fetchAndActivate().addOnCompleteListener { task ->
@@ -111,106 +100,99 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
             Log.d("RemoteIntro", "Fail2");
 
         }
-        FbRemoteConfig_v2.requestRemoteConfig {
-            AppOpenController.getInstance().init(VideoMakerApp.getInstance())
-            AppOpenController.getInstance().SetAdsListener { gotoMain() }
+        if(!NetworkUtils.isNetworkAvailable(this)){gotoMain()}else{
+            FbRemoteConfig_v2.requestRemoteConfig {
+                this@SplashActivity.runOnUiThread {
+                    if (find_remoteConfig_ad(AdConfig.SPLASHBANNER).isOn) {
+                        var bannerids = getString(R.string.key_ads_banner_splash)
+                        adRequestTime = SystemClock.elapsedRealtime();
+                        BannerAdManager().loadBannerAds(this, this, binding.banner, bannerids,
+                            object : AdLoad_BannerCallback {
+                                override fun onAdFailedToLoad(
+                                    adId: String,
+                                    adError: LoadAdError,
+                                    logger: AdData.LogAdLoadFailure
+                                ) {
+                                    showOpenAds()
+                                }
 
-            this@SplashActivity.runOnUiThread {
-                if (find_remoteConfig_ad(AdConfig.SPLASHBANNER).isOn) {
-                    var bannerids = getString(R.string.key_ads_banner_splash)
-                    adRequestTime = SystemClock.elapsedRealtime();
-                    BannerAdManager().loadBannerAds(this, this, binding.banner, bannerids,
-                        object : AdLoad_BannerCallback {
-                            override fun onAdFailedToLoad(
-                                adId: String,
-                                adError: LoadAdError,
-                                logger: AdData.LogAdLoadFailure
-                            ) {
-                                AppOpenController.getInstance().fetchAdWithId(
-                                    "ca-app-pub-9407055650066012/4412421719",
-                                )
-                            }
+                                override fun onAdLoaded(
+                                    adId: String,
+                                    responseInfo: ResponseInfo,
+                                    logger: AdData.LogAdLoaded
+                                ) {
+                                }
 
-                            override fun onAdLoaded(
-                                adId: String,
-                                responseInfo: ResponseInfo,
-                                logger: AdData.LogAdLoaded
-                            ) {
+                                override fun onClick(
+                                    adUnitId: String,
+                                    ad: AdView,
+                                    logger: AdData.LogAdClick
+                                ) {
 
-                            }
+                                }
 
-                            override fun onClick(
-                                adUnitId: String,
-                                ad: AdView,
-                                logger: AdData.LogAdClick
-                            ) {
+                                override fun onImpression(
+                                    adUnitId: String,
+                                    ad: AdView,
+                                    logger: AdData.LogAdImpression,
+                                    logger2: AdData.LogBidderPerformance
+                                ) {}
 
-                            }
+                                override fun onPaidEvent(
+                                    adValue: AdValue,
+                                    adUnitId: String,
+                                    ad: AdView,
+                                    logger: AdData.LogAdRevenue,
+                                    logger2: AdData.LogBiddingAuction
+                                ) {
+                                    showOpenAds()
+                                }
 
-                            override fun onImpression(
-                                adUnitId: String,
-                                ad: AdView,
-                                logger: AdData.LogAdImpression,
-                                logger2: AdData.LogBidderPerformance
-                            ) {}
+                                override fun onRequest(
+                                    adUnitId: String,
+                                    logger: AdData.LogAdRequested
+                                ) {}
 
-                            override fun onPaidEvent(
-                                adValue: AdValue,
-                                adUnitId: String,
-                                ad: AdView,
-                                logger: AdData.LogAdRevenue,
-                                logger2: AdData.LogBiddingAuction
-                            ) {
-                                AppOpenController.getInstance().fetchAdWithId(
-                                    "ca-app-pub-9407055650066012/4412421719",
-                                )
-                            }
+                            })
+                    }
+                    val isIntro: Boolean? =
+                        StorageLocal.get(IntroActivity::class.java.simpleName, false)
+                    var nativeads = mutableListOf<String>()
+                    if (isIntro != true) {
+                        if (find_remoteConfig_ad(AdConfig.NATIVELANGUAGE).isOn) {
+                            nativeads.add(getString(R.string.key_ads_banner_language))
+                        }
+                        if (find_remoteConfig_ad(AdConfig.NATIVELANGUAGE_SELECT).isOn) {
+                            nativeads.add(getString(R.string.key_ads_banner_language_dup))
+                        }
+                        if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_1).isOn) {
+                            nativeads.add(getString(R.string.key_ads_banner_onboard_1))
+                        }
+                        if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_2).isOn) {
+                            nativeads.add(getString(R.string.key_ads_banner_onboard_2))
+                        }
+                        if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_3).isOn) {
+                            nativeads.add(getString(R.string.key_ads_banner_onboard_3))
+                        }
+                        if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_4).isOn) {
+                            nativeads.add(getString(R.string.key_ads_banner_onboard_4))
+                        }
+                        if (find_remoteConfig_ad(AdConfig.FULL_SCREEN_ONBOARDING).isOn) {
+                            AdsIntroUtils.instance.loadAll()
+                        }
+                        if (find_remoteConfig_ad(AdConfig.HOME_BANNER).isOn) {
+                            nativeads.add(getString(R.string.key_ads_home_banner))
+                        }
+                    }else{
+                        if (find_remoteConfig_ad(AdConfig.HOME_BANNER).isOn) {
+                            nativeads.add(getString(R.string.key_ads_home_banner))
+                        }
+                    }
+                    loadIntroImagesAndPreloadBanner(nativeads);
 
-                            override fun onRequest(
-                                adUnitId: String,
-                                logger: AdData.LogAdRequested
-                            ) {}
-
-                        })
                 }
-                val isIntro: Boolean? =
-                    StorageLocal.get(IntroActivity::class.java.simpleName, false)
-                var nativeads = mutableListOf<String>()
-                Log.d("isIntro", isIntro.toString())
-                if (isIntro != true) {
-                    if (find_remoteConfig_ad(AdConfig.NATIVELANGUAGE).isOn) {
-                        nativeads.add(getString(R.string.key_ads_banner_language))
-                    }
-                    if (find_remoteConfig_ad(AdConfig.NATIVELANGUAGE_SELECT).isOn) {
-                        nativeads.add(getString(R.string.key_ads_banner_language_dup))
-                    }
-                    if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_1).isOn) {
-                        nativeads.add(getString(R.string.key_ads_banner_onboard_1))
-                    }
-                    if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_2).isOn) {
-                        nativeads.add(getString(R.string.key_ads_banner_onboard_2))
-                    }
-                    if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_3).isOn) {
-                        nativeads.add(getString(R.string.key_ads_banner_onboard_3))
-                    }
-                    if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_4).isOn) {
-                        nativeads.add(getString(R.string.key_ads_banner_onboard_4))
-                    }
-                    if (find_remoteConfig_ad(AdConfig.FULL_SCREEN_ONBOARDING).isOn) {
-                        AdsIntroUtils.instance.loadAll()
-                    }
-                    if (find_remoteConfig_ad(AdConfig.HOME_BANNER).isOn) {
-                        nativeads.add(getString(R.string.key_ads_home_banner))
-                    }
-                }else{
-                    if (find_remoteConfig_ad(AdConfig.HOME_BANNER).isOn) {
-                        nativeads.add(getString(R.string.key_ads_home_banner))
-                    }
-                }
-                loadIntroImagesAndPreloadBanner(nativeads);
 
             }
-
         }
     }
     private fun loadIntroImagesAndPreloadBanner(nativeads: List<String>) {
@@ -247,10 +229,8 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                 putString("SPLASH", "DONE")
             }
             facebookLogger.logEvent("SPLASH", params)
-            Toast.makeText(this, getString(R.string.show_inter_ad), Toast.LENGTH_SHORT).show()
         } catch (e: Exception) {
             Toast.makeText(this, getString(R.string.show_inter_ad_error), Toast.LENGTH_SHORT).show()
-            Log.e("InitView", "Error logging Facebook event", e) // Ghi log lỗi
         }
     }
 
@@ -278,6 +258,30 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
         super.onPause()
         isAlive = false
         VideoMakerApp.getRoasManager().sendSessionReport();
+    }
+
+    fun showOpenAds(){
+        val adUnitIds = listOf("ca-app-pub-9407055650066012/4412421719")
+        val callback = object : AdLoad_AppOpenCallback {
+            override fun onAdFailedToLoad(adError: LoadAdError) {
+                gotoMain()
+            }
+
+            override fun onAdLoaded() {
+                openAdManager.showAdIfAvailable {
+                    gotoMain()
+                }
+            }
+
+            override fun onPaidEvent(adValue: AdValue, adUnitId: String, ad: AppOpenAd) {
+
+            }
+        }
+
+        openAdManager = OpenAdManager(this, adUnitIds, callback)
+
+        openAdManager.loadAd {
+        }
     }
 
     override fun onDestroy() {

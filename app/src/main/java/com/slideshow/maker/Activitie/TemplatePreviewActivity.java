@@ -320,7 +320,7 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
     }
 
     private void createNewProject() {
-        if (!PermissionActivity.isAudioPermissionGranted(this)) {
+        if (!PermissionActivity.areMediaPermissionsGranted(this)) {
             SettingDialog.prewedding_showSettingDialog(this);
             return;
         }
@@ -589,10 +589,7 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
 //            return;
 //        }
 
-        if (imageList != null && imageList.size() < 3) {
-            Toast.makeText(this, "Vui lòng chọn ít nhất 3 ảnh",Toast.LENGTH_SHORT).show();
-            return;
-        }
+
 
         // Lấy đường dẫn của các ảnh đã chọn
         ArrayList<String> selectedPaths = new ArrayList<>();
