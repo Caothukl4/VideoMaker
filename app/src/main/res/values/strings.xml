@@ -353,8 +353,8 @@
     <string name="input">Input video name:</string>
     <string name="savevideo">Save Video</string>
 
-    <string name="template_daily_neon">Daily Neon</string>
-    <string name="template_daily_party_lights">Daily Party Lights</string>
+    <string name="template_daily_neon" translatable="false">Daily Neon</string>
+    <string name="template_daily_party_lights" translatable="false">Daily Party Lights</string>
     <string name="template_daily_vibes">Daily Vibes</string>
     <string name="template_chill_mode">Chill Mode</string>
     <string name="template_urban_glow">Urban Glow</string>
@@ -382,29 +382,27 @@
     <string name="animation_love_5">Romantic Lights</string>
     <string name="animation_love_6">Neon Heartbeat</string>
     <string name="animation_love_7">Radiant Affection</string>
-    <string name="animation_love_8">Love's Journey</string>
+    <string name="animation_love_8">Love\'s Journey</string>
     <string name="animation_love_9">Heartbeat Romance</string>
     <string name="animation_love_10">Enchanting Lights</string>
     <string name="animation_love_11">Enchanting</string>
     <string name="animation_love_12">Niranda Lights</string>
-    <!-- dataSet4 - Christmas -->
     <string name="animation_christmas_1">Santa’s Journey</string>
     <string name="animation_christmas_2">Snowfall Magic</string>
     <string name="animation_christmas_3">Christmas Lights</string>
     <string name="animation_christmas_4">Jingle Bells</string>
     <string name="animation_christmas_5">Holiday Cheer</string>
-    <string name="animation_christmas_6">Santa's Adventure</string>
+    <string name="animation_christmas_6">Santa\'s Adventure</string>
     <string name="animation_christmas_7">Magical Snowfall</string>
     <string name="animation_christmas_8">Twinkling Christmas Lights</string>
     <string name="animation_christmas_9">Jingle Bell Fest</string>
     <string name="animation_christmas_10">Holiday Spirit</string>
 
-    <!-- dataSet5 - New Year -->
     <string name="animation_newyear_1">New Year Party</string>
     <string name="animation_newyear_2">Firework Blast</string>
     <string name="animation_newyear_3">Countdown Vibes</string>
     <string name="animation_newyear_4">Midnight Sparkle</string>
-    <string name="animation_newyear_5">New Year's Bash</string>
+    <string name="animation_newyear_5">New Year\'s Bash</string>
     <string name="animation_newyear_6">Celebration Fireworks</string>
     <string name="animation_newyear_7">Countdown Celebration</string>
     <string name="animation_newyear_8">Midnight Sparkle</string>

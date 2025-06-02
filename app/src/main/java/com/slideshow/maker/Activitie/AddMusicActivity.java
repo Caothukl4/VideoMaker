@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.provider.DocumentsContract;
 import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
@@ -320,7 +321,6 @@ public class AddMusicActivity extends AppCompatActivity {
             Intent resultIntent = new Intent();
 
             if (requestCode == REQUEST_MUSIC_DEFAULT) {
-                // Nhận nhạc từ DefaultMusicActivity
                 String selectedMusicName = data.getStringExtra("SELECTED_MUSIC_NAME");
                 String selectedMusicPath = data.getStringExtra("SELECTED_MUSIC_PATH");
 
@@ -332,24 +332,15 @@ public class AddMusicActivity extends AppCompatActivity {
                 }
 
             } else if (requestCode == REQUEST_MUSIC_SYSTEM) {
-                // Nhận nhạc từ trình chọn nhạc hệ thống
                 Uri selectedMusicUri = data.getData();
-//                if (selectedMusicUri != null) {
-//
-//                    // ⚠️ Xin quyền truy cập vĩnh viễn vào Uri
-//                    final int takeFlags = data.getFlags()
-//                            & (Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
-//                    getContentResolver().takePersistableUriPermission(selectedMusicUri, takeFlags);
-//
-//
-//                    resultIntent.putExtra("SELECTED_MUSIC_NAME", "Custom Music");
-//                    resultIntent.putExtra("SELECTED_MUSIC_PATH", selectedMusicUri.toString());
-//                    setResult(Activity.RESULT_OK, resultIntent);
-//                    finish();
-//                }
 
                 if (selectedMusicUri != null) {
-                    if (canTakePersistablePermission(data)) {
+                    // Truy cập tạm thời: luôn cần cấp quyền đọc
+                    getContentResolver().takePersistableUriPermission(selectedMusicUri,
+                            Intent.FLAG_GRANT_READ_URI_PERMISSION);
+
+                    // Nếu là từ DocumentProvider -> có thể xin quyền persistable
+                    if (canTakePersistablePermission(data) && isFromDocumentProvider(selectedMusicUri)) {
                         int takeFlags = data.getFlags()
                                 & (Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
                         try {
@@ -358,7 +349,7 @@ public class AddMusicActivity extends AppCompatActivity {
                             Log.w("AddMusic", "Không thể xin quyền persistable cho URI: " + selectedMusicUri, e);
                         }
                     } else {
-                        Log.w("AddMusic", "URI không có quyền persistable – bỏ qua.");
+                        Log.w("AddMusic", "URI không phải từ DocumentProvider hoặc không có quyền persistable.");
                     }
 
                     resultIntent.putExtra("SELECTED_MUSIC_NAME", "Custom Music");
@@ -369,7 +360,6 @@ public class AddMusicActivity extends AppCompatActivity {
             }
         }
     }
-
     private boolean canTakePersistablePermission(Intent data) {
         if (data == null) return false;
 
@@ -379,6 +369,11 @@ public class AddMusicActivity extends AppCompatActivity {
 
         return hasReadPermission && hasPersistablePermission;
     }
+
+    private boolean isFromDocumentProvider(Uri uri) {
+        return DocumentsContract.isDocumentUri(this, uri);
+    }
+
 
 
     private void openRecordings() {
