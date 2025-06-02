@@ -89,7 +89,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="🌟 Almost there! Just a moment while we finalize everythin. Thank you for your patience! 🙏"
+                android:text="@string/text_for_popup_check"
                 android:textColor="@color/black"
                 android:textAlignment="center"
                 android:textSize="@dimen/_13sdp"

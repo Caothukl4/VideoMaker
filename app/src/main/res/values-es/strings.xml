@@ -43,6 +43,12 @@
     <string name="rating_dialog_experience" translatable="false">Somos un equipo que trabaja extremadamente duro para ofrecerte las mejores aplicaciones de forma gratuita. ¡Tus 5 estrellas son mejor que cualquier cosa en el mundo!</string>
 
     <string name="rating_dialog_feedback_title" translatable="false">Comentarios</string>
+    <string name="add_music">+ Agregar Música</string>
+    <string name="vec_edit_add_music">Agregar Música</string>
+    <string name="default_musics">Músicas Predeterminadas</string>
+    <string name="record">Grabar</string>
+    <string name="general">General</string>
+
     <string name="rating_dialog_maybe_later" translatable="false">Tal vez más tarde</string>
     <string name="rating_dialog_submit" translatable="false">Enviar</string>
     <string name="s1" translatable="false">Guardar imagen</string>
@@ -299,6 +305,85 @@
     <string name="text_7" translatable="false">Extra Negrita</string>
     <string name="text_8" translatable="false">Negro</string>
     <string name="text_10">¡Por favor, ingrese el texto!</string>
+
+    <string name="trend">Tendencias</string>
+    <string name="track1">22 Pistas</string>
+    <string name="love">Amor</string>
+    <string name="track2">17 Pistas</string>
+    <string name="birthday">Cumpleaños</string>
+    <string name="track3">8 Pistas</string>
+    <string name="newyear">Año Nuevo</string>
+    <string name="track4">3 Pistas</string>
+    <string name="chill">Relajarse</string>
+    <string name="track5">11 Pistas</string>
+    <string name="cera">Ceremonia</string>
+    <string name="track6">9 Pistas</string>
+    <string name="text_for_popup_check">🌟 ¡Casi está listo! Solo un momento mientras finalizamos todo. ¡Gracias por tu paciencia! 🙏</string>
+    <string name="input">Nombre del video:</string>
+    <string name="savevideo">Guardar video</string>
+    <string name="label_saving">Guardando tu video...</string>
+    <string name="label_for_saving_successfully">¡Hurra!\nTu video se ha guardado con éxito</string>
+    <string name="text_for_saving_successfully">Puedes encontrarlo en tu estudio cuando estés listo para editar, compartir o añadirlo a tus colecciones. ¡Sigue creando! 🎬✨</string>
+    <string name="label_go_to_home">Ir a Inicio</string>
+    <string name="text_explore_now">Explorar ahora</string>
+    <string name="create_video">Crear video</string>
+
+    <string name="template_daily_neon">Neón Diario</string>
+    <string name="template_daily_party_lights">Luces de Fiesta Diarias</string>
+    <string name="template_daily_vibes">Vibraciones Diarias</string>
+    <string name="template_chill_mode">Modo Relajado</string>
+    <string name="template_urban_glow">Brillo Urbano</string>
+    <string name="template_everyday_motion">Movimiento Diario</string>
+    <string name="template_daily_calm">Calma Diaria</string>
+    <string name="template_gentle_breeze">Brisa Suave</string>
+    <string name="template_tranquil_moments">Momentos Tranquilos</string>
+    <string name="template_peaceful_reflections">Reflexiones Pacíficas</string>
+    <string name="template_soothing_lights">Luces Calmantes</string>
+    <string name="template_dreamy_evening">Noche de Ensueño</string>
+        <string name="template_birthday_rainbow">Cumpleaños Arcoíris</string>
+        <string name="template_birthday_sunset">Cumpleaños Atardecer</string>
+        <string name="template_ocean_birthday">Cumpleaños Oceánico</string>
+        <string name="template_birthday_fireworks">Cumpleaños Fuegos Artificiales</string>
+        <string name="template_galaxy_birthday">Cumpleaños Galaxia</string>
+        <string name="template_rainbow_celebration">Celebración Arcoíris</string>
+        <string name="template_sunset_party">Fiesta Atardecer</string>
+        <string name="template_ocean_bliss">Felicidad Oceánica</string>
+        <string name="template_fireworks_extravaganza">Espectáculo de Fuegos Artificiales</string>
+        <string name="template_galactic_celebration">Celebración Galáctica</string>
+    <string name="animation_love_1">Amor Neón</string>
+    <string name="animation_love_2">Brillo del Amor</string>
+    <string name="animation_love_3">Senderos de Amor</string>
+    <string name="animation_love_4">Latido del Amor</string>
+    <string name="animation_love_5">Luces Románticas</string>
+    <string name="animation_love_6">Latido Neón</string>
+    <string name="animation_love_7">Afecto Radiante</string>
+    <string name="animation_love_8">Viaje del Amor</string>
+    <string name="animation_love_9">Romance del Latido</string>
+    <string name="animation_love_10">Luces Encantadoras</string>
+    <string name="animation_love_11">Encantador</string>
+    <string name="animation_love_12">Luces Niranda</string>
+    <!-- dataSet4 - Christmas -->
+    <string name="animation_christmas_1">Viaje de Santa</string>
+    <string name="animation_christmas_2">Magia de la Nieve</string>
+    <string name="animation_christmas_3">Luces Navideñas</string>
+    <string name="animation_christmas_4">Cascabeles</string>
+    <string name="animation_christmas_5">Alegría Navideña</string>
+    <string name="animation_christmas_6">Aventura de Santa</string>
+    <string name="animation_christmas_7">Nevada Mágica</string>
+    <string name="animation_christmas_8">Luces Navideñas Parpadeantes</string>
+    <string name="animation_christmas_9">Festival de Cascabeles</string>
+    <string name="animation_christmas_10">Espíritu Navideño</string>
+
+    <!-- dataSet5 - New Year -->
+    <string name="animation_newyear_1">Fiesta de Año Nuevo</string>
+    <string name="animation_newyear_2">Explosión de Fuegos</string>
+    <string name="animation_newyear_3">Vibras de Cuenta Regresiva</string>
+    <string name="animation_newyear_4">Brillo de Medianoche</string>
+    <string name="animation_newyear_5">Celebración de Año Nuevo</string>
+    <string name="animation_newyear_6">Fuegos Artificiales de Celebración</string>
+    <string name="animation_newyear_7">Celebración de Cuenta Regresiva</string>
+    <string name="animation_newyear_8">Brillo de Medianoche</string>
+
 
 
 

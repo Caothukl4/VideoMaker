@@ -1189,9 +1189,8 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
             thumbnail = TemplateUtil.createThumbnailWithOverlay(TemplateActivity.this, file.getAbsolutePath(), framePath);
 
             //load ad native refix
-            View fragmentRoot = fragmentSuccess.getView();
-            ViewGroup adContainer = fragmentRoot.findViewById(R.id.bannerAdsExitSaved);
-            load_adNative(getString(R.string.pop_up_hooray), AdConfig.POP_UP_HOORAY, adContainer);
+//            View fragmentRoot = fragmentSuccess.getView();
+//            ViewGroup adContainer = fragmentRoot.findViewById(R.id.bannerAdsExitSaved);
             TemplateModel templateModel = new TemplateModel(
                     nameVideo,
                     System.currentTimeMillis(),
@@ -1206,7 +1205,29 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
             Log.d("TemplateModel", videoDurationStr);
             Log.d("TemplateModel", thumbnail);
 
+//            if (fragmentSuccess != null && fragmentSuccess.getView() != null) {
+//                Button btnGoHome = fragmentRoot.findViewById(R.id.btn_go_to_home);
+//                btnGoHome.setOnClickListener(v -> {
+//                    Log.d("TemplateActivity", "Go to home button clicked");
+//                    Log.d("TemplateActivity", "Saving template...");
+//                    TemplateManager.saveTemplate(templateModel);
+//                    Log.d("TemplateActivity", "Template saved");
+//
+//                    Log.d("TemplateActivity", "Navigating back to home...");
+//
+//                    Intent intent = new Intent(TemplateActivity.this, HomeActivityV2.class);
+//                    finish();
+//                    startActivity(intent);
+//                });
+//            }
+//        } else {
+//            Toast.makeText(TemplateActivity.this.getApplicationContext(), "Record error!", Toast.LENGTH_LONG).show();
+//        }
             if (fragmentSuccess != null && fragmentSuccess.getView() != null) {
+                View fragmentRoot = fragmentSuccess.getView();
+                ViewGroup adContainer = fragmentRoot.findViewById(R.id.bannerAdsExitSaved);
+                load_adNative(getString(R.string.pop_up_hooray), AdConfig.POP_UP_HOORAY, adContainer);
+
                 Button btnGoHome = fragmentRoot.findViewById(R.id.btn_go_to_home);
                 btnGoHome.setOnClickListener(v -> {
                     Log.d("TemplateActivity", "Go to home button clicked");
@@ -1215,23 +1236,23 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                     Log.d("TemplateActivity", "Template saved");
 
                     Log.d("TemplateActivity", "Navigating back to home...");
-
                     Intent intent = new Intent(TemplateActivity.this, HomeActivityV2.class);
                     finish();
                     startActivity(intent);
                 });
+            } else {
+                Toast.makeText(TemplateActivity.this.getApplicationContext(), "Record error!", Toast.LENGTH_LONG).show();
             }
-        } else {
-            Toast.makeText(TemplateActivity.this.getApplicationContext(), "Record error!", Toast.LENGTH_LONG).show();
-        }
 
-        if (gLMovieRecorder2.getAudioRecordException() != null) {
+
+            if (gLMovieRecorder2.getAudioRecordException() != null) {
             Log.e("XXXXXXXX", Objects.requireNonNull(gLMovieRecorder2.getAudioRecordException().getMessage()));
             Context applicationContext = TemplateActivity.this.getApplicationContext();
             Toast.makeText(applicationContext, "record audio failed:" + gLMovieRecorder2.getAudioRecordException().toString(), Toast.LENGTH_LONG).show();
         }
 
         TemplateActivity.this.binding.frVideoProcessing.setVisibility(GONE);
+    }
     }
 //    private void simulateFakeProgressFrom80To100(Runnable onComplete) {
 //        final Handler handler = new Handler(Looper.getMainLooper());

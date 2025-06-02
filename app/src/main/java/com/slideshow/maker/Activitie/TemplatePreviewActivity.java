@@ -52,6 +52,7 @@ import com.slideshow.maker.helper.JvmImagePickerCallback;
 import com.slideshow.maker.imagepickerlib.model.Image;
 import com.slideshow.maker.imagepickerlib.model.ImagePickerConfig;
 import com.slideshow.maker.imagepickerlib.ui.imagepicker.ImagePickerLauncher;
+import com.slideshow.maker.storage.data.StorageLocal;
 import com.slideshow.maker.viewsvideo.VideoMaker_radioview.VideoMaker_RatioFrameLayout;
 import com.slideshow.video.PhotoMovie;
 import com.slideshow.video.PhotoMovieFactory;
@@ -125,6 +126,7 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
     private ArrayList<String> prewedding_selectedPhotos = new ArrayList<>();
     List<String> adId;
     Boolean isOn = true;
+    String keyCount = "create_project_count_" + currentScreen;
 
 
     private final ImagePickerLauncher launcher = ImagePicker.registerImagePicker(
@@ -134,7 +136,12 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
 
                 @Override
                 public void onImagePickerResult(ArrayList<Image> imageList) {
-                    handleOnActivityResult(imageList);
+                    if (imageList == null || imageList.isEmpty()) {
+                        onResumeVideo();
+                    } else {
+                        onPauseVideo();
+                        handleOnActivityResult(imageList);
+                    }
                 }
 
                 @Override
@@ -177,6 +184,7 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
         initMoviePlayer();
         onPhotoPick(stringArrayList);
         setupSynchronizedMusic();
+        prelad();
 
     }
 
@@ -232,29 +240,9 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
         run_Banner();
 
         button.setOnClickListener(v -> {
-            if (prewedding_mPhotoMoviePlayer != null && prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer != null) {
-                prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer.pause();
-            }
-
-            // Dừng photo movie player nếu đang chạy
-            if (prewedding_mPhotoMoviePlayer != null) {
-                prewedding_mPhotoMoviePlayer.prewedding_stop();
-            }
+            onPauseVideo();
             duration = getMusicDurationInSeconds(musicPathFinal);
-            showInterstitialAd(() -> {
-                if(PermissionActivity.isAudioPermissionGranted(this))
-                {
-                    this.imagePickerConfig = ImagePickerHelper.pick(
-                            TemplatePreviewActivity.this,
-                            launcher
-                    );
-                }else
-                {
-                    SettingDialog.prewedding_showSettingDialog(this);
-                }
-
-            });
-            // Lưu config được trả về từ pickT
+            createNewProject();
         });
 
         this.prewedding_controlContainer = (ViewGroup) findViewById(R.id.control_container);
@@ -330,7 +318,32 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
         View view = window.getDecorView();
         view.setSystemUiVisibility(view.getSystemUiVisibility() | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
     }
-    private void showInterstitialAd(Runnable onAdDismissed) {
+
+    private void createNewProject() {
+        int threshold = FbRemoteConfig_v2.getCreateProjectAdThreshold();
+        int currentCount = StorageLocal.get(keyCount, 0) + 1;
+        StorageLocal.put(keyCount, currentCount);
+
+        if (currentCount > threshold) {
+            showInterstitialAd();
+        } else {
+            checkPermission();
+        }
+    }
+
+    private void checkPermission(){
+        if(PermissionActivity.isAudioPermissionGranted(this))
+        {
+            this.imagePickerConfig = ImagePickerHelper.pick(
+                    TemplatePreviewActivity.this,
+                    launcher
+            );
+        }else
+        {
+            SettingDialog.prewedding_showSettingDialog(this);
+        }
+    }
+    private void showInterstitialAd() {
         if(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.INTER_DETAIL).isOn()) {
             InterAdManager_preloadLiveData.INSTANCE.loadAndShow(TemplatePreviewActivity.this, getString(R.string.am_detail_template_inter), new AdShow_InterstitialCallback() {
                 @Override
@@ -340,13 +353,13 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
 
                 @Override
                 public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
-                onAdDismissed.run();
+                    checkPermission();
                 }
 
                 @Override
                 public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
                     Log.d("AdDebug", "Ad failed to show, running onAdDismissed Runnable");
-                onAdDismissed.run();
+                    checkPermission();
                 }
 
                 @Override
@@ -361,7 +374,7 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
                 }
             });
         }else {
-          onAdDismissed.run();
+            checkPermission();
         }
 
 
@@ -661,6 +674,63 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
         } catch (IOException e) {
             Log.e("TemplateActivity", "Failed to save music file", e);
             return null;
+        }
+    }
+    private boolean wasPlayingBeforeLeaving = false;
+    @Override
+    protected void onPause() {
+        super.onPause();
+        VideoMakerApp.getRoasManager().sendSessionReport();
+        // Không làm gì ở đây để tránh tắt khi chuyển Activity
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        // Lưu trạng thái hiện tại trước khi tắt
+        if (prewedding_mPhotoMoviePlayer != null &&
+                prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer != null &&
+                prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer.isPlaying()) {
+            wasPlayingBeforeLeaving = true;
+        } else {
+            wasPlayingBeforeLeaving = false;
+        }
+        onPauseVideo();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (wasPlayingBeforeLeaving) {
+            onResumeVideo();
+            wasPlayingBeforeLeaving = false; // Reset flag
+        }
+    }
+
+    public void onPauseVideo() {
+        if (prewedding_mPhotoMoviePlayer != null) {
+            // Tạm dừng video
+            prewedding_mPhotoMoviePlayer.prewedding_pause();
+
+            // Đảm bảo âm thanh cũng tạm dừng
+            if (prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer != null &&
+                    prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer.isPlaying()) {
+                prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer.pause();
+            }
+
+        }
+    }
+
+    public void onResumeVideo() {
+        if (prewedding_mPhotoMoviePlayer != null) {
+            prewedding_mPhotoMoviePlayer.prewedding_start();
+
+            // Đảm bảo âm thanh cũng được phát lại
+            if (prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer != null) {
+                // Tiếp tục phát nhạc từ vị trí hiện tại của video
+                prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer.start();
+            }
+
         }
     }
 }

@@ -8,6 +8,11 @@
     <string name="Admob" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
 
     <string name="share_app_text" translatable="false">Hai! Saya menggunakan</string>
+    <string name="add_music">+ Tambah Musik</string>
+    <string name="vec_edit_add_music">Tambah Musik</string>
+    <string name="default_musics">Musik Default</string>
+    <string name="record">Rekam</string>
+    <string name="general">Umum</string>
     <string name="share_firends" translatable="false">Bagikan dengan Teman</string>
     <string name="app_name_string" translatable="false">Pembuat Cerita</string>
     <string name="if_you_go_back_you_will_lose_your_photo" translatable="false">Jika Anda kembali, Anda akan kehilangan foto Anda.</string>
@@ -297,6 +302,86 @@
     <string name="text_7" translatable="false">Sangat Tebal</string>
     <string name="text_8" translatable="false">Hitam</string>
     <string name="text_10">Silakan masukkan teks!</string>
+
+    <string name="trend">Sedang Tren</string>
+    <string name="track1">22 Trek</string>
+    <string name="love">Cinta</string>
+    <string name="track2">17 Trek</string>
+    <string name="birthday">Ulang Tahun</string>
+    <string name="track3">8 Trek</string>
+    <string name="newyear">Tahun Baru</string>
+    <string name="track4">3 Trek</string>
+    <string name="chill">Santai</string>
+    <string name="track5">11 Trek</string>
+    <string name="cera">Upacara</string>
+    <string name="track6">9 Trek</string>
+    <string name="text_for_popup_check">🌟 Hampir selesai! Tunggu sebentar saat kami menyelesaikan semuanya. Terima kasih atas kesabaran Anda! 🙏</string>
+    <string name="input">Masukkan nama video:</string>
+    <string name="savevideo">Simpan video</string>
+    <string name="label_saving">Menyimpan video Anda...</string>
+    <string name="label_for_saving_successfully">Hore!\nVideo Anda berhasil disimpan</string>
+    <string name="text_for_saving_successfully">Anda dapat menemukannya di studio kapan saja untuk mengedit, berbagi, atau menambahkannya ke koleksi Anda. Terus berkarya! 🎬✨</string>
+    <string name="label_go_to_home">Kembali ke Beranda</string>
+    <string name="text_explore_now">Jelajahi sekarang</string>
+    <string name="create_video">Buat video</string>
+
+    <string name="template_daily_neon">Neon Harian</string>
+    <string name="template_daily_party_lights">Lampu Pesta Harian</string>
+    <string name="template_daily_vibes">Suasana Harian</string>
+    <string name="template_chill_mode">Mode Santai</string>
+    <string name="template_urban_glow">Cahaya Perkotaan</string>
+    <string name="template_everyday_motion">Gerakan Harian</string>
+    <string name="template_daily_calm">Ketentraman Harian</string>
+    <string name="template_gentle_breeze">Angin Sepoi-sepoi</string>
+    <string name="template_tranquil_moments">Momen Tenang</string>
+    <string name="template_peaceful_reflections">Refleksi Damai</string>
+    <string name="template_soothing_lights">Cahaya Menenangkan</string>
+    <string name="template_dreamy_evening">Malam Impian</string>
+
+        <string name="template_birthday_rainbow">Ulang Tahun Pelangi</string>
+        <string name="template_birthday_sunset">Ulang Tahun Matahari Terbenam</string>
+        <string name="template_ocean_birthday">Ulang Tahun Laut</string>
+        <string name="template_birthday_fireworks">Ulang Tahun Kembang Api</string>
+        <string name="template_galaxy_birthday">Ulang Tahun Galaksi</string>
+        <string name="template_rainbow_celebration">Perayaan Pelangi</string>
+        <string name="template_sunset_party">Pesta Matahari Terbenam</string>
+        <string name="template_ocean_bliss">Kebahagiaan Laut</string>
+        <string name="template_fireworks_extravaganza">Pertunjukan Kembang Api</string>
+        <string name="template_galactic_celebration">Perayaan Galaksi</string>
+    <string name="animation_love_1">Cinta Neon</string>
+    <string name="animation_love_2">Cahaya Cinta</string>
+    <string name="animation_love_3">Jejak Cinta</string>
+    <string name="animation_love_4">Detak Jantung Cinta</string>
+    <string name="animation_love_5">Lampu Romantis</string>
+    <string name="animation_love_6">Detak Jantung Neon</string>
+    <string name="animation_love_7">Kasih yang Bersinar</string>
+    <string name="animation_love_8">Perjalanan Cinta</string>
+    <string name="animation_love_9">Romansa Detak Jantung</string>
+    <string name="animation_love_10">Lampu Menawan</string>
+    <string name="animation_love_11">Menawan</string>
+    <string name="animation_love_12">Lampu Niranda</string>
+    <!-- dataSet4 - Christmas -->
+    <string name="animation_christmas_1">Perjalanan Santa</string>
+    <string name="animation_christmas_2">Keajaiban Salju</string>
+    <string name="animation_christmas_3">Lampu Natal</string>
+    <string name="animation_christmas_4">Lonceng Natal</string>
+    <string name="animation_christmas_5">Keceriaan Liburan</string>
+    <string name="animation_christmas_6">Petualangan Santa</string>
+    <string name="animation_christmas_7">Salju Ajaib</string>
+    <string name="animation_christmas_8">Lampu Natal Berkelap-kelip</string>
+    <string name="animation_christmas_9">Festival Lonceng</string>
+    <string name="animation_christmas_10">Semangat Liburan</string>
+
+    <!-- dataSet5 - New Year -->
+    <string name="animation_newyear_1">Pesta Tahun Baru</string>
+    <string name="animation_newyear_2">Ledakan Kembang Api</string>
+    <string name="animation_newyear_3">Vibes Hitung Mundur</string>
+    <string name="animation_newyear_4">Kilauan Tengah Malam</string>
+    <string name="animation_newyear_5">Perayaan Tahun Baru</string>
+    <string name="animation_newyear_6">Kembang Api Perayaan</string>
+    <string name="animation_newyear_7">Perayaan Hitung Mundur</string>
+    <string name="animation_newyear_8">Kilauan Tengah Malam</string>
+
 
 
 

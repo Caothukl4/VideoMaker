@@ -8,6 +8,12 @@
     <string name="Admob" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
 
     <string name="share_app_text" translatable="false">안녕하세요! 저는</string>
+    <string name="add_music">+ 음악 추가</string>
+    <string name="vec_edit_add_music">음악 추가</string>
+    <string name="default_musics">기본 음악</string>
+    <string name="record">녹음</string>
+    <string name="general">일반</string>
+
     <string name="share_firends" translatable="false">친구와 공유하기</string>
     <string name="app_name_string" translatable="false">스토리 메이커</string>
     <string name="if_you_go_back_you_will_lose_your_photo" translatable="false">뒤로 가면 사진이 사라집니다.</string>
@@ -298,6 +304,84 @@
     <string name="text_7" translatable="false">엑스트라 볼드</string>
     <string name="text_8" translatable="false">블랙</string>
     <string name="text_10">텍스트를 입력해 주세요!</string>
+
+    <string name="trend">인기</string>
+    <string name="track1">22개 트랙</string>
+    <string name="love">사랑</string>
+    <string name="track2">17개 트랙</string>
+    <string name="birthday">생일</string>
+    <string name="track3">8개 트랙</string>
+    <string name="newyear">새해</string>
+    <string name="track4">3개 트랙</string>
+    <string name="chill">편안함</string>
+    <string name="track5">11개 트랙</string>
+    <string name="cera">세리머니</string>
+    <string name="track6">9개 트랙</string>
+    <string name="text_for_popup_check">🌟 거의 다 됐어요! 마무리 중이니 잠시만 기다려 주세요. 인내해 주셔서 감사합니다! 🙏</string>
+    <string name="input">비디오 이름 입력:</string>
+    <string name="savevideo">비디오 저장</string>
+    <string name="label_saving">동영상을 저장 중입니다...</string>
+    <string name="label_for_saving_successfully">축하합니다!\n동영상이 안전하게 저장되었습니다</string>
+    <string name="text_for_saving_successfully">편집, 공유 또는 컬렉션에 추가할 준비가 되면 언제든지 스튜디오에서 확인할 수 있어요. 창의력을 계속 발휘하세요! 🎬✨</string>
+    <string name="label_go_to_home">홈으로 가기</string>
+    <string name="text_explore_now">지금 탐색하기</string>
+    <string name="create_video">영상 만들기</string>
+
+    <string name="template_daily_neon">데일리 네온</string>
+    <string name="template_daily_party_lights">데일리 파티 라이트</string>
+    <string name="template_daily_vibes">데일리 바이브</string>
+    <string name="template_chill_mode">칠 모드</string>
+    <string name="template_urban_glow">어반 글로우</string>
+    <string name="template_everyday_motion">매일 모션</string>
+    <string name="template_daily_calm">데일리 캄</string>
+    <string name="template_gentle_breeze">부드러운 바람</string>
+    <string name="template_tranquil_moments">평온한 순간</string>
+    <string name="template_peaceful_reflections">평화로운 반사</string>
+    <string name="template_soothing_lights">진정하는 빛</string>
+    <string name="template_dreamy_evening">몽환적인 저녁</string>
+        <string name="template_birthday_rainbow">생일 무지개</string>
+        <string name="template_birthday_sunset">생일 일몰</string>
+        <string name="template_ocean_birthday">바다 생일</string>
+        <string name="template_birthday_fireworks">생일 불꽃놀이</string>
+        <string name="template_galaxy_birthday">은하 생일</string>
+        <string name="template_rainbow_celebration">무지개 축하</string>
+        <string name="template_sunset_party">일몰 파티</string>
+        <string name="template_ocean_bliss">바다 행복</string>
+        <string name="template_fireworks_extravaganza">불꽃놀이 축제</string>
+        <string name="template_galactic_celebration">은하 축하</string>
+    <string name="animation_love_1">네온 러브</string>
+    <string name="animation_love_2">사랑의 빛</string>
+    <string name="animation_love_3">사랑의 흔적</string>
+    <string name="animation_love_4">심장 박동 사랑</string>
+    <string name="animation_love_5">낭만적인 빛</string>
+    <string name="animation_love_6">네온 심장 박동</string>
+    <string name="animation_love_7">빛나는 애정</string>
+    <string name="animation_love_8">사랑의 여정</string>
+    <string name="animation_love_9">심장 박동 로맨스</string>
+    <string name="animation_love_10">매혹적인 빛</string>
+    <string name="animation_love_11">매혹적</string>
+    <string name="animation_love_12">니란다 빛</string>
+    <!-- dataSet4 - Christmas -->
+    <string name="animation_christmas_1">산타의 여행</string>
+    <string name="animation_christmas_2">눈 내리는 마법</string>
+    <string name="animation_christmas_3">크리스마스 조명</string>
+    <string name="animation_christmas_4">징글벨</string>
+    <string name="animation_christmas_5">휴일의 기쁨</string>
+    <string name="animation_christmas_6">산타의 모험</string>
+    <string name="animation_christmas_7">마법의 눈</string>
+    <string name="animation_christmas_8">반짝이는 크리스마스 조명</string>
+    <string name="animation_christmas_9">징글벨 축제</string>
+    <string name="animation_christmas_10">휴일 정신</string>
+
+    <!-- dataSet5 - New Year -->
+    <string name="animation_newyear_1">신년 파티</string>
+    <string name="animation_newyear_2">폭죽 터트리기</string>
+    <string name="animation_newyear_3">카운트다운 분위기</string>
+    <string name="animation_newyear_4">자정의 반짝임</string>
+    <string name="animation_newyear_5">신년 축하</string>
+    <string name="animation_newyear_6">축하 폭죽</string>
+    <string name="animation_newyear_7">카운트다운 축제</string>
+    <string name="animation_newyear_8">자정의 반짝임</string>
 
 
 

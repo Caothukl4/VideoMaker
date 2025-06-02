@@ -10,7 +10,6 @@ import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import android.util.Log
-import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
@@ -24,24 +23,17 @@ import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdValue
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.ResponseInfo
-import com.google.android.gms.ads.interstitial.InterstitialAd
 import com.google.android.gms.ads.nativead.NativeAd
 import com.google.android.play.core.review.ReviewManagerFactory
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.find_remoteConfig_ad
-import com.karumi.dexter.Dexter
-import com.karumi.dexter.MultiplePermissionsReport
-import com.karumi.dexter.PermissionToken
-import com.karumi.dexter.listener.PermissionRequest
-import com.karumi.dexter.listener.multi.MultiplePermissionsListener
 import com.library.ads.code.admanager.AdData
 import com.library.ads.code.admanager.AdData.LogAdClick
 import com.library.ads.code.admanager.AdData.LogAdClosed
 import com.library.ads.code.admanager.AdData.LogAdImpression
 import com.library.ads.code.admanager.AdData.LogAdShowFailure
 import com.library.ads.code.admanager.AdData.LogBidderPerformance
-import com.library.ads.code.admanager.AdLoad_InterstitialCallback
 import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.AdShow_InterstitialCallback
 import com.library.ads.code.admanager.NativeAdManager
@@ -53,7 +45,6 @@ import com.slideshow.maker.Activitie.SelectTemplateActivity
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
 import com.slideshow.maker.VideoMakerApp
 import com.slideshow.maker.ads.natip.NativeVideoCreationView
-import com.slideshow.maker.ads.popup.PopupManage
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.dialog.LoadingDialogAppV2
 import com.slideshow.maker.dialog.PhotoDiscardDialog
@@ -74,6 +65,7 @@ import com.slideshow.maker.model.AppFeatureModel
 import com.slideshow.maker.model.VideoModel
 import com.slideshow.maker.remotev2.Config_ad
 import com.slideshow.maker.storage.VideoStoreManager
+import com.slideshow.maker.storage.data.StorageLocal
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ActivityHomeV2Binding
 import java.util.concurrent.TimeUnit
@@ -88,6 +80,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
     val NOTIFICATION_PERMISSION_CODE: Int = 1001
     private lateinit var nativeCreateSuccess: NativeVideoCreationView
     private var currentScreen="HomeScreen"
+    var keyCount: String = "create_project_count_$currentScreen"
     private val recentProjectImageAdapter: RecentProjectImageAdapter by lazy {
         RecentProjectImageAdapter(
             this,
@@ -371,17 +364,30 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
 
 
 
-    private fun createNewProject() {
-        val isHighEnabled = find_remoteConfig_ad(AdConfig.INTER_CREATE_HIGH).isOn
+    fun createNewProject() {
+        val threshold = FbRemoteConfig_v2.getCreateProjectAdThreshold()
 
+        val currentCount = StorageLocal.get(keyCount, 0) + 1
+        StorageLocal.put(keyCount, currentCount)
+
+        if (currentCount > threshold) {
+            showInterstitialAd()
+        } else {
+            checkPermission()
+        }
+    }
+
+    private fun showInterstitialAd() {
+        interAds.clear()  // Clear list trước khi thêm
+        val isHighEnabled = find_remoteConfig_ad(AdConfig.INTER_CREATE_HIGH).isOn
         val isNormalEnabled = find_remoteConfig_ad(AdConfig.INTER_CREATE).isOn
+
 
         if (isHighEnabled) {
             interAds.add(getString(R.string.AM_home_inter_high)) // ID quảng cáo High
         }
 
         if (!isHighEnabled && isNormalEnabled) {
-            // Nếu không dùng HIGH hoặc HIGH bị tắt từ đầu thì dùng NORMAL luôn
             interAds.add(getString(R.string.AM_home_inter))
         }
 
@@ -390,13 +396,10 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                 this,
                 interAds,
                 object : AdShow_InterstitialCallback {
-                    override fun onAdClicked(id: String, logClick: LogAdClick) {
-                    }
-
+                    override fun onAdClicked(id: String, logClick: LogAdClick) {}
                     override fun onAdDismissed(id: String, logDissmiss: LogAdClosed) {
                         checkPermission()
                     }
-
                     override fun onAdFailedToShow(
                         id: String,
                         adError: AdError,
@@ -404,32 +407,25 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                     ) {
                         checkPermission()
                     }
-
                     override fun onAdImpression(
                         id: String,
                         logAdImpression: LogAdImpression,
                         logBiddingAuction: LogBidderPerformance
-                    ) {
-                    }
-
-                    override fun onAdShowed(id: String) {
-                    }
+                    ) {}
+                    override fun onAdShowed(id: String) {}
                 }
             )
         } else {
-            // Không có quảng cáo nào bật từ Remote Config
             checkPermission()
         }
     }
+
     fun checkPermission(){
         if (PermissionActivity.isAudioPermissionGranted(this)) {
-            // Quyền đã được cấp
             gotoListPhoto()
         } else {
-            // Quyền chưa được cấp
             SettingDialog.prewedding_showSettingDialog(this)
         }
-
     }
 
     // Hàm xử lý xin quyền
