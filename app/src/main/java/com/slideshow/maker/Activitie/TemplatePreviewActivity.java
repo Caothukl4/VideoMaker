@@ -320,65 +320,67 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
     }
 
     private void createNewProject() {
+        if (!PermissionActivity.isAudioPermissionGranted(this)) {
+            SettingDialog.prewedding_showSettingDialog(this);
+            return;
+        }
         int threshold = FbRemoteConfig_v2.getCreateProjectAdThreshold();
         int currentCount = StorageLocal.get(keyCount, 0) + 1;
         StorageLocal.put(keyCount, currentCount);
 
+        // Bước 3: Hiển thị quảng cáo nếu đủ ngưỡng, không thì vào picker luôn
         if (currentCount > threshold) {
             showInterstitialAd();
         } else {
-            checkPermission();
+            launchImagePicker();
         }
     }
 
-    private void checkPermission(){
-        if(PermissionActivity.isAudioPermissionGranted(this))
-        {
-            this.imagePickerConfig = ImagePickerHelper.pick(
-                    TemplatePreviewActivity.this,
-                    launcher
-            );
-        }else
-        {
-            SettingDialog.prewedding_showSettingDialog(this);
-        }
+    private void launchImagePicker() {
+        this.imagePickerConfig = ImagePickerHelper.pick(
+                TemplatePreviewActivity.this,
+                launcher
+        );
     }
+
     private void showInterstitialAd() {
-        if(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.INTER_DETAIL).isOn()) {
-            InterAdManager_preloadLiveData.INSTANCE.loadAndShow(TemplatePreviewActivity.this, getString(R.string.am_detail_template_inter), new AdShow_InterstitialCallback() {
-                @Override
-                public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.INTER_DETAIL).isOn()) {
+            InterAdManager_preloadLiveData.INSTANCE.loadAndShow(
+                    TemplatePreviewActivity.this,
+                    getString(R.string.am_detail_template_inter),
+                    new AdShow_InterstitialCallback() {
+                        @Override
+                        public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+                            // No-op
+                        }
 
-                }
+                        @Override
+                        public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
+                            launchImagePicker();
+                        }
 
-                @Override
-                public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
-                    checkPermission();
-                }
+                        @Override
+                        public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
+                            Log.d("AdDebug", "Ad failed to show, running fallback to picker");
+                            launchImagePicker();
+                        }
 
-                @Override
-                public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
-                    Log.d("AdDebug", "Ad failed to show, running onAdDismissed Runnable");
-                    checkPermission();
-                }
+                        @Override
+                        public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
+                            // No-op
+                        }
 
-                @Override
-                public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-
-
-                }
-
-                @Override
-                public void onAdShowed(@NonNull String s) {
-                    Log.d("log", "onAdShowed");
-                }
-            });
-        }else {
-            checkPermission();
+                        @Override
+                        public void onAdShowed(@NonNull String s) {
+                            Log.d("log", "onAdShowed");
+                        }
+                    }
+            );
+        } else {
+            launchImagePicker();
         }
-
-
     }
+
 
     private void hideNavigationBar() {
         View decorView = getWindow().getDecorView();

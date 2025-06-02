@@ -365,30 +365,35 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
 
 
     fun createNewProject() {
-        val threshold = FbRemoteConfig_v2.getCreateProjectAdThreshold()
+        // Bước 1: Kiểm tra quyền
+        if (!PermissionActivity.isAudioPermissionGranted(this)) {
+            SettingDialog.prewedding_showSettingDialog(this)
+            return
+        }
 
+        // Bước 2: Đếm số lần tạo project và xử lý quảng cáo
+        val threshold = FbRemoteConfig_v2.getCreateProjectAdThreshold()
         val currentCount = StorageLocal.get(keyCount, 0) + 1
         StorageLocal.put(keyCount, currentCount)
 
         if (currentCount > threshold) {
             showInterstitialAd()
         } else {
-            checkPermission()
+            gotoListPhoto()
         }
     }
 
     private fun showInterstitialAd() {
-        interAds.clear()  // Clear list trước khi thêm
+
         val isHighEnabled = find_remoteConfig_ad(AdConfig.INTER_CREATE_HIGH).isOn
         val isNormalEnabled = find_remoteConfig_ad(AdConfig.INTER_CREATE).isOn
-
 
         if (isHighEnabled) {
             interAds.add(getString(R.string.AM_home_inter_high)) // ID quảng cáo High
         }
 
         if (!isHighEnabled && isNormalEnabled) {
-            interAds.add(getString(R.string.AM_home_inter))
+            interAds.add(getString(R.string.AM_home_inter)) // ID quảng cáo Normal
         }
 
         if (interAds.isNotEmpty()) {
@@ -397,36 +402,34 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                 interAds,
                 object : AdShow_InterstitialCallback {
                     override fun onAdClicked(id: String, logClick: LogAdClick) {}
+
                     override fun onAdDismissed(id: String, logDissmiss: LogAdClosed) {
-                        checkPermission()
+                        gotoListPhoto()
                     }
+
                     override fun onAdFailedToShow(
                         id: String,
                         adError: AdError,
                         logFailedToShow: LogAdShowFailure
                     ) {
-                        checkPermission()
+                        gotoListPhoto()
                     }
+
                     override fun onAdImpression(
                         id: String,
                         logAdImpression: LogAdImpression,
                         logBiddingAuction: LogBidderPerformance
                     ) {}
+
                     override fun onAdShowed(id: String) {}
                 }
             )
         } else {
-            checkPermission()
+            // Không có quảng cáo để hiển thị, đi tiếp luôn
+            gotoListPhoto()
         }
     }
 
-    fun checkPermission(){
-        if (PermissionActivity.isAudioPermissionGranted(this)) {
-            gotoListPhoto()
-        } else {
-            SettingDialog.prewedding_showSettingDialog(this)
-        }
-    }
 
     // Hàm xử lý xin quyền
 
