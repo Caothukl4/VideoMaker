@@ -365,13 +365,11 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
 
 
     fun createNewProject() {
-        // Bước 1: Kiểm tra quyền
-        if (!PermissionActivity.isAudioPermissionGranted(this)) {
+        if (!PermissionActivity.areMediaPermissionsGranted(this)) {
             SettingDialog.prewedding_showSettingDialog(this)
             return
         }
 
-        // Bước 2: Đếm số lần tạo project và xử lý quảng cáo
         val threshold = FbRemoteConfig_v2.getCreateProjectAdThreshold()
         val currentCount = StorageLocal.get(keyCount, 0) + 1
         StorageLocal.put(keyCount, currentCount)
