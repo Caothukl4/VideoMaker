@@ -5,6 +5,7 @@ import com.google.android.gms.tasks.Task
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
 import com.google.gson.Gson
+import com.slideshow.maker.model.ConfigRemote
 import com.library.ads.code.admanager.NativeAdManager
 import com.slideshow.maker.callback.RemoteConfigListener
 import com.slideshow.maker.features.intro.IntroActivity
@@ -92,12 +93,15 @@ object FbRemoteConfig_v2 {
     private const val AD_CONFIG = "config_ads"
     private const val COUNTRY_LIST = "country_allow_home_ver_1"
     private const val isOnboardingEnable = "isOnboardingEnable"
+    private const val NUMBERSHOWINTER = "number_show_inter"
     private var configData: Config_data_ad? = null
     private var CountryCode: Array<String>? = null
 
+
     fun requestRemoteConfig(listener: RemoteConfigListener) {
         val remoteConfig = FirebaseRemoteConfig.getInstance()
-        val configSettings = FirebaseRemoteConfigSettings.Builder().setMinimumFetchIntervalInSeconds(0).build()
+        val configSettings =
+            FirebaseRemoteConfigSettings.Builder().setMinimumFetchIntervalInSeconds(0).build()
         remoteConfig.setConfigSettingsAsync(configSettings)
         remoteConfig.fetchAndActivate().addOnCanceledListener {}
             .addOnCompleteListener { task: Task<Boolean?> ->
@@ -106,16 +110,20 @@ object FbRemoteConfig_v2 {
                     val configRemote = ConfigRemote_V2()
 
                     configRemote.AD_CONFIG = remoteConfig.getString(AD_CONFIG)
-                    Log.d("Json",configRemote.AD_CONFIG)
+                    Log.d("Json", configRemote.AD_CONFIG)
                     configRemote.COUNTRY_LIST = remoteConfig.getString(COUNTRY_LIST)
                     configRemote.isOnboardingEnable = remoteConfig.getBoolean(isOnboardingEnable)
+                    val numberInterShow = remoteConfig.getString(NUMBERSHOWINTER).toIntOrNull() ?: 0
+                    configRemote.NUMBERINTERSHOW = numberInterShow
+                    StorageLocal.put("create_project_threshold", numberInterShow)
 
                     // Parse JSON thành đối tượng Java
                     val gson = Gson()
                     configData = gson.fromJson(configRemote.AD_CONFIG, Config_data_ad::class.java)
-                    CountryCode = gson.fromJson(configRemote.COUNTRY_LIST, Array<String>::class.java)
+                    CountryCode =
+                        gson.fromJson(configRemote.COUNTRY_LIST, Array<String>::class.java)
                     StorageLocal.put("CountryCode", CountryCode)
-                    if(configRemote.isOnboardingEnable){
+                    if (configRemote.isOnboardingEnable) {
                         StorageLocal.put(IntroActivity::class.java.simpleName, false)
                     }
 //                    else
@@ -138,7 +146,7 @@ object FbRemoteConfig_v2 {
                 false,
                 "native",
                 "#000000",
-                NativeAdManager.NativeAdType.NORMAL ,
+                NativeAdManager.NativeAdType.NORMAL,
                 "#FFFFFF",
                 "#000000",
                 "#FF00FF",
@@ -153,16 +161,18 @@ object FbRemoteConfig_v2 {
             val configRemote = StorageLocal.get<Array<String>>("CountryCode")
             return configRemote ?: emptyArray()
         }
+
     @JvmStatic
-    fun findKeyConfig(adId: String):Boolean {
+    fun findKeyConfig(adId: String): Boolean {
         val keyIsOn = configData?.listConfig?.stream()
             ?.flatMap { config ->
-                config.keyAds?.stream() ?: java.util.stream.Stream.empty() // Nếu keyAds là null, trả về stream rỗng
+                config.keyAds?.stream()
+                    ?: java.util.stream.Stream.empty() // Nếu keyAds là null, trả về stream rỗng
             } // Duyệt qua tất cả keyAds trong từng AppConfig
             ?.filter { keyAd -> keyAd.key.equals(adId) } // Lọc theo key cần tìm
             ?.map(KeyAd::isOn) // Lấy giá trị isOn
             ?.findFirst() // Lấy phần tử đầu tiên tìm được (nếu có)
-            ?.orElse(false)?: false; // Trả về false nếu không tìm thấy
+            ?.orElse(false) ?: false; // Trả về false nếu không tìm thấy
 
         return true;
     }
@@ -170,5 +180,9 @@ object FbRemoteConfig_v2 {
     @JvmStatic
     fun getAdConfigData(): Config_data_ad? {
         return configData
+    }
+    @JvmStatic
+    fun getCreateProjectAdThreshold(): Int {
+        return StorageLocal.get("create_project_threshold") as? Int ?: 0
     }
 }

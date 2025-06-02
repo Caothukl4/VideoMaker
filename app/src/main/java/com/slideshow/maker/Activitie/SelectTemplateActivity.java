@@ -90,7 +90,7 @@ public class SelectTemplateActivity extends AppCompatActivity {
         }
     private void prelad()
     {
-        adId.add(getString(R.string.am_template_view_banner));
+        adId.add(getString(R.string.am_detail_template_banner));
         if(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.BANNER_TEMPLATE).isOn()) {
             BannerAdManager_preloadLiveData.INSTANCE.preloadBannerAdaptive(this, adId, true, new AdLoad_BannerCallback() {
                 @Override

@@ -8,6 +8,12 @@
     <string name="Admob" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
 
     <string name="share_app_text" translatable="false">Olá! Estou usando</string>
+    <string name="add_music">+ Adicionar Música</string>
+    <string name="vec_edit_add_music">Adicionar Música</string>
+    <string name="default_musics">Músicas Padrão</string>
+    <string name="record">Gravar</string>
+    <string name="general">Geral</string>
+
     <string name="share_firends" translatable="false">Compartilhar com Amigos</string>
     <string name="app_name_string" translatable="false">Criador de Histórias</string>
     <string name="if_you_go_back_you_will_lose_your_photo" translatable="false">Se você voltar, perderá sua foto.</string>
@@ -301,6 +307,85 @@
     <string name="text_7" translatable="false">Extra Negrito</string>
     <string name="text_8" translatable="false">Preto</string>
     <string name="text_10">Por favor, insira o texto!</string>
+
+    <string name="trend">Tendências</string>
+    <string name="track1">22 Faixas</string>
+    <string name="love">Amor</string>
+    <string name="track2">17 Faixas</string>
+    <string name="birthday">Aniversário</string>
+    <string name="track3">8 Faixas</string>
+    <string name="newyear">Ano Novo</string>
+    <string name="track4">3 Faixas</string>
+    <string name="chill">Relaxar</string>
+    <string name="track5">11 Faixas</string>
+    <string name="cera">Cerimônia</string>
+    <string name="track6">9 Faixas</string>
+    <string name="text_for_popup_check">🌟 Quase lá! Só um momento enquanto finalizamos tudo. Obrigado pela sua paciência! 🙏</string>
+    <string name="input">Nome do vídeo:</string>
+    <string name="savevideo">Salvar vídeo</string>
+    <string name="label_saving">Salvando seu vídeo...</string>
+    <string name="label_for_saving_successfully">Oba!\nSeu vídeo foi salvo com segurança</string>
+    <string name="text_for_saving_successfully">Você pode encontrá-lo no seu estúdio quando estiver pronto para editar, compartilhar ou adicioná-lo às suas coleções. Continue criando! 🎬✨</string>
+    <string name="label_go_to_home">Ir para Início</string>
+    <string name="text_explore_now">Explore agora</string>
+    <string name="create_video">Criar vídeo</string>
+
+    <string name="template_daily_neon">Neon Diário</string>
+    <string name="template_daily_party_lights">Luzes de Festa Diárias</string>
+    <string name="template_daily_vibes">Vibrações Diárias</string>
+    <string name="template_chill_mode">Modo Relax</string>
+    <string name="template_urban_glow">Brilho Urbano</string>
+    <string name="template_everyday_motion">Movimento Diário</string>
+    <string name="template_daily_calm">Calma Diária</string>
+    <string name="template_gentle_breeze">Brisa Suave</string>
+    <string name="template_tranquil_moments">Momentos Tranquilos</string>
+    <string name="template_peaceful_reflections">Reflexões Pacíficas</string>
+    <string name="template_soothing_lights">Luzes Calmantes</string>
+    <string name="template_dreamy_evening">Noite Sonhadora</string>
+        <string name="template_birthday_rainbow">Aniversário Arco-Íris</string>
+        <string name="template_birthday_sunset">Aniversário Pôr do Sol</string>
+        <string name="template_ocean_birthday">Aniversário Oceano</string>
+        <string name="template_birthday_fireworks">Aniversário Fogos de Artifício</string>
+        <string name="template_galaxy_birthday">Aniversário Galáxia</string>
+        <string name="template_rainbow_celebration">Celebração do Arco-Íris</string>
+        <string name="template_sunset_party">Festa do Pôr do Sol</string>
+        <string name="template_ocean_bliss">Felicidade Oceânica</string>
+        <string name="template_fireworks_extravaganza">Espetáculo de Fogos de Artifício</string>
+        <string name="template_galactic_celebration">Celebração Galáctica</string>
+    <string name="animation_love_1">Amor Neon</string>
+    <string name="animation_love_2">Brilho do Amor</string>
+    <string name="animation_love_3">Trilhas do Amor</string>
+    <string name="animation_love_4">Batida do Coração do Amor</string>
+    <string name="animation_love_5">Luzes Românticas</string>
+    <string name="animation_love_6">Batida Neon</string>
+    <string name="animation_love_7">Afeto Radiante</string>
+    <string name="animation_love_8">Jornada do Amor</string>
+    <string name="animation_love_9">Romance ao Ritmo do Coração</string>
+    <string name="animation_love_10">Luzes Encantadoras</string>
+    <string name="animation_love_11">Encantador</string>
+    <string name="animation_love_12">Luzes Niranda</string>
+    <!-- dataSet4 - Christmas -->
+    <string name="animation_christmas_1">Jornada do Papai Noel</string>
+    <string name="animation_christmas_2">Magia da Neve</string>
+    <string name="animation_christmas_3">Luzes de Natal</string>
+    <string name="animation_christmas_4">Sinos de Natal</string>
+    <string name="animation_christmas_5">Alegria Natalina</string>
+    <string name="animation_christmas_6">Aventura do Papai Noel</string>
+    <string name="animation_christmas_7">Nevada Mágica</string>
+    <string name="animation_christmas_8">Luzes Piscantes de Natal</string>
+    <string name="animation_christmas_9">Festival dos Sinos</string>
+    <string name="animation_christmas_10">Espírito Natalino</string>
+
+    <!-- dataSet5 - New Year -->
+    <string name="animation_newyear_1">Festa de Ano Novo</string>
+    <string name="animation_newyear_2">Explosão de Fogos</string>
+    <string name="animation_newyear_3">Vibes da Contagem</string>
+    <string name="animation_newyear_4">Brilho da Meia-Noite</string>
+    <string name="animation_newyear_5">Festa de Ano Novo</string>
+    <string name="animation_newyear_6">Fogos de Celebração</string>
+    <string name="animation_newyear_7">Celebração da Contagem</string>
+    <string name="animation_newyear_8">Brilho da Meia-Noite</string>
+
 
 
 

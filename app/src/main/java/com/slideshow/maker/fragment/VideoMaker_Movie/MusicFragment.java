@@ -49,6 +49,8 @@ public class MusicFragment extends Fragment {
         void onMusicSelected(String name, String path);
         void onTypeMusic(int i);
         void onMusicFragmentInteraction();
+        void onMusicInteractionCompleted();
+
     }
 
     public void prewedding_setMusicFragmentListener(MusicFragmentListener musicFragmentListener) {
@@ -96,15 +98,23 @@ public class MusicFragment extends Fragment {
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
-        if (requestCode == 101 && resultCode == Activity.RESULT_OK) {
-            String selectedMusicName = data.getStringExtra("SELECTED_MUSIC_NAME");
-            String selectedMusicPath = data.getStringExtra("SELECTED_MUSIC_PATH");
+        if (requestCode == 101) {
+            if (resultCode == Activity.RESULT_OK) {
+                String selectedMusicName = data.getStringExtra("SELECTED_MUSIC_NAME");
+                String selectedMusicPath = data.getStringExtra("SELECTED_MUSIC_PATH");
 
-            if (selectedMusicName != null && selectedMusicPath != null && prewedding_listener != null) {
-                prewedding_listener.onMusicSelected(selectedMusicName, selectedMusicPath);
+                if (selectedMusicName != null && selectedMusicPath != null && prewedding_listener != null) {
+                    prewedding_listener.onMusicSelected(selectedMusicName, selectedMusicPath);
+                }
+            }
+
+            // ✅ Dù có chọn hay không, đều phải gọi tiếp tục nhạc:
+            if (prewedding_listener != null) {
+                prewedding_listener.onMusicInteractionCompleted();
             }
         }
     }
+
 
     ArrayList prewedding_arrayList = new ArrayList();
 
@@ -193,6 +203,7 @@ public class MusicFragment extends Fragment {
                     MusicFragment.this.prewedding_btnMyMusicCheck.setImageResource(0);
                     var selectedMusic = (MusicType) prewedding_arrayList.get(i);
                     MusicFragment.this.prewedding_listener.onTypeMusic(selectedMusic.getPos());
+                    MusicFragment.this.prewedding_listener.onMusicInteractionCompleted(); // <-- thêm dòng này
                     MusicFragment.this.prewedding_currentMusicName.setText(selectedMusic.getNameMusic());
                     MusicFragment.this.prewedding_select_music_dialog.dismiss();
                     return;

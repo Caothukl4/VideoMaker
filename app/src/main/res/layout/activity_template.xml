@@ -57,7 +57,7 @@
                         android:layout_weight="1"
                         android:paddingTop="10dp"
                         app:datumRatio="datumWidth"
-                        app:heightRatio="14"
+                        app:heightRatio="12"
                         app:widthRatio="9">
 
                         <com.slideshow.video.render.GLTextureView
@@ -164,7 +164,7 @@
                 <LinearLayout
                     android:id="@+id/rl2"
                     android:layout_width="match_parent"
-                    android:layout_height="130dp"
+                    android:layout_height="@dimen/_85sdp"
                     android:layout_above="@+id/itemAds"
                     android:background="@color/white"
                     android:orientation="vertical">

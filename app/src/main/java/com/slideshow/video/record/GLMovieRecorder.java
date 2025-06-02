@@ -272,29 +272,59 @@ public class GLMovieRecorder {
         if (VERBOSE) {
             Log.d(TAG, "releasing encoder objects");
         }
+
         isDestroy = true;
+
         if (prewedding_mEncoder != null) {
-            prewedding_mEncoder.stop();
-            prewedding_mEncoder.release();
+            try {
+                prewedding_mEncoder.stop();
+            } catch (IllegalStateException e) {
+                Log.w(TAG, "MediaCodec stop failed: " + e.getMessage());
+            } catch (Exception e) {
+                Log.w(TAG, "Unexpected error while stopping encoder: " + e.getMessage());
+            }
+
+            try {
+                prewedding_mEncoder.release();
+            } catch (Exception e) {
+                Log.w(TAG, "MediaCodec release failed: " + e.getMessage());
+            }
+
             prewedding_mEncoder = null;
         }
+
         if (prewedding_mInputSurface != null) {
-            prewedding_mInputSurface.prewedding_release();
+            try {
+                prewedding_mInputSurface.prewedding_release();
+            } catch (Exception e) {
+                Log.w(TAG, "InputSurface release failed: " + e.getMessage());
+            }
             prewedding_mInputSurface = null;
         }
+
         if (prewedding_mMuxer != null) {
             try {
                 prewedding_mCyclicBarrier.await();
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            } catch (BrokenBarrierException e) {
-                e.printStackTrace();
+            } catch (InterruptedException | BrokenBarrierException e) {
+                Log.w(TAG, "CyclicBarrier await failed: " + e.getMessage());
             }
-            prewedding_mMuxer.stop();
-            prewedding_mMuxer.release();
+
+            try {
+                prewedding_mMuxer.stop();
+            } catch (IllegalStateException e) {
+                Log.w(TAG, "Muxer stop failed: " + e.getMessage());
+            }
+
+            try {
+                prewedding_mMuxer.release();
+            } catch (Exception e) {
+                Log.w(TAG, "Muxer release failed: " + e.getMessage());
+            }
+
             prewedding_mMuxer = null;
         }
     }
+
 
     private void drainEncoder(boolean endOfStream) {
         if (Build.VERSION.SDK_INT < 21) {

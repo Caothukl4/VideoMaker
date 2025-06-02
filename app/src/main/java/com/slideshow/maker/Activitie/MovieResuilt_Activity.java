@@ -919,6 +919,11 @@ public class MovieResuilt_Activity extends BaseSplitActivity implements View.OnC
 
     }
 
+    @Override
+    public void onMusicInteractionCompleted() {
+
+    }
+
 
     private void getMusicData(int i) {
         Log.d("PackageName", getPackageName());

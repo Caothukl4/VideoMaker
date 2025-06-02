@@ -9,6 +9,11 @@
     <string name="Admob" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
 
     <string name="share_app_text" translatable="false">नमस्ते! मैं उपयोग कर रहा हूँ</string>
+    <string name="add_music">+ संगीत जोड़ें</string>
+    <string name="vec_edit_add_music">संगीत जोड़ें</string>
+    <string name="default_musics">डिफ़ॉल्ट संगीत</string>
+    <string name="record">रिकॉर्ड</string>
+    <string name="general">सामान्य</string>
     <string name="share_firends" translatable="false">मित्रों के साथ साझा करें</string>
     <string name="app_name_string" translatable="false">स्टोरी मेकर</string>
     <string name="if_you_go_back_you_will_lose_your_photo" translatable="false">यदि आप वापस जाते हैं, तो आप अपनी फोटो खो देंगे।</string>
@@ -302,6 +307,86 @@
     <string name="text_7" translatable="false">अतिरिक्त बोल्ड</string>
     <string name="text_8" translatable="false">काला</string>
     <string name="text_10">कृपया पाठ दर्ज करें!</string>
+
+    <string name="trend">रुझान</string>
+    <string name="track1">22 ट्रैक</string>
+    <string name="love">प्यार</string>
+    <string name="track2">17 ट्रैक</string>
+    <string name="birthday">जन्मदिन</string>
+    <string name="track3">8 ट्रैक</string>
+    <string name="newyear">नव वर्ष</string>
+    <string name="track4">3 ट्रैक</string>
+    <string name="chill">शांति</string>
+    <string name="track5">11 ट्रैक</string>
+    <string name="cera">समारोह</string>
+    <string name="track6">9 ट्रैक</string>
+    <string name="text_for_popup_check">🌟 लगभग हो गया! हम सब कुछ अंतिम रूप दे रहे हैं। आपकी धैर्य के लिए धन्यवाद! 🙏</string>
+    <string name="input">वीडियो का नाम दर्ज करें:</string>
+    <string name="savevideo">वीडियो सहेजें</string>
+    <string name="label_saving">आपका वीडियो सहेजा जा रहा है...</string>
+    <string name="label_for_saving_successfully">बधाई हो!\nआपका वीडियो सुरक्षित रूप से सहेज लिया गया है</string>
+    <string name="text_for_saving_successfully">आप इसे स्टूडियो में कभी भी संपादित, साझा, या अपने संग्रह में जोड़ने के लिए पा सकते हैं। अपनी रचनात्मकता को बहने दें! 🎬✨</string>
+    <string name="label_go_to_home">मुखपृष्ठ पर जाएं</string>
+    <string name="text_explore_now">अब एक्सप्लोर करें</string>
+    <string name="create_video">वीडियो बनाएं</string>
+
+    <string name="template_daily_neon">दैनिक नीयन</string>
+    <string name="template_daily_party_lights">दैनिक पार्टी लाइट्स</string>
+    <string name="template_daily_vibes">दैनिक वाइब्स</string>
+    <string name="template_chill_mode">शांति मोड</string>
+    <string name="template_urban_glow">शहरी चमक</string>
+    <string name="template_everyday_motion">रोज़ाना गति</string>
+    <string name="template_daily_calm">दैनिक शांति</string>
+    <string name="template_gentle_breeze">कोमल हवा</string>
+    <string name="template_tranquil_moments">शांतिपूर्ण पल</string>
+    <string name="template_peaceful_reflections">शांतिपूर्ण प्रतिबिंब</string>
+    <string name="template_soothing_lights">सुकून देने वाली रोशनी</string>
+    <string name="template_dreamy_evening">सपनों जैसा शाम</string>
+        <string name="template_birthday_rainbow">जन्मदिन इंद्रधनुष</string>
+        <string name="template_birthday_sunset">जन्मदिन सूर्यास्त</string>
+        <string name="template_ocean_birthday">समुद्री जन्मदिन</string>
+        <string name="template_birthday_fireworks">जन्मदिन आतिशबाजी</string>
+        <string name="template_galaxy_birthday">गैलेक्सी जन्मदिन</string>
+        <string name="template_rainbow_celebration">इंद्रधनुष उत्सव</string>
+        <string name="template_sunset_party">सूर्यास्त पार्टी</string>
+        <string name="template_ocean_bliss">समुद्र आनंद</string>
+        <string name="template_fireworks_extravaganza">आतिशबाजी का जश्न</string>
+        <string name="template_galactic_celebration">गैलेक्टिक उत्सव</string>
+    <string name="animation_love_1">नियोन प्यार</string>
+    <string name="animation_love_2">प्रेम की चमक</string>
+    <string name="animation_love_3">प्यार के निशान</string>
+    <string name="animation_love_4">दिल की धड़कन प्यार</string>
+    <string name="animation_love_5">रोमांटिक रोशनी</string>
+    <string name="animation_love_6">नियोन दिल की धड़कन</string>
+    <string name="animation_love_7">चमकदार स्नेह</string>
+    <string name="animation_love_8">प्यार की यात्रा</string>
+    <string name="animation_love_9">दिल की धड़कन रोमांस</string>
+    <string name="animation_love_10">मोहक रोशनी</string>
+    <string name="animation_love_11">मोहक</string>
+    <string name="animation_love_12">निरांडा रोशनी</string>
+    <!-- dataSet4 - Christmas -->
+    <string name="animation_christmas_1">सांता की यात्रा</string>
+    <string name="animation_christmas_2">बर्फबारी का जादू</string>
+    <string name="animation_christmas_3">क्रिसमस लाइट्स</string>
+    <string name="animation_christmas_4">जिंगल बेल्स</string>
+    <string name="animation_christmas_5">छुट्टियों की खुशी</string>
+    <string name="animation_christmas_6">सांता का रोमांच</string>
+    <string name="animation_christmas_7">जादुई बर्फबारी</string>
+    <string name="animation_christmas_8">टिमटिमाती क्रिसमस लाइट्स</string>
+    <string name="animation_christmas_9">जिंगल बेल उत्सव</string>
+    <string name="animation_christmas_10">छुट्टियों की भावना</string>
+
+    <!-- dataSet5 - New Year -->
+    <string name="animation_newyear_1">नए साल की पार्टी</string>
+    <string name="animation_newyear_2">आतिशबाजी का धमाका</string>
+    <string name="animation_newyear_3">काउंटडाउन वाइब्स</string>
+    <string name="animation_newyear_4">आधी रात की चमक</string>
+    <string name="animation_newyear_5">नए साल का जश्न</string>
+    <string name="animation_newyear_6">उत्सव की आतिशबाजी</string>
+    <string name="animation_newyear_7">काउंटडाउन समारोह</string>
+    <string name="animation_newyear_8">आधी रात की चमक</string>
+
+
 
 
 

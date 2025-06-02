@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.provider.DocumentsContract;
 import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
@@ -320,7 +321,6 @@ public class AddMusicActivity extends AppCompatActivity {
             Intent resultIntent = new Intent();
 
             if (requestCode == REQUEST_MUSIC_DEFAULT) {
-                // Nhận nhạc từ DefaultMusicActivity
                 String selectedMusicName = data.getStringExtra("SELECTED_MUSIC_NAME");
                 String selectedMusicPath = data.getStringExtra("SELECTED_MUSIC_PATH");
 
@@ -330,10 +330,28 @@ public class AddMusicActivity extends AppCompatActivity {
                     setResult(Activity.RESULT_OK, resultIntent);
                     finish();
                 }
+
             } else if (requestCode == REQUEST_MUSIC_SYSTEM) {
-                // Nhận nhạc từ trình chọn nhạc hệ thống
                 Uri selectedMusicUri = data.getData();
+
                 if (selectedMusicUri != null) {
+                    // Truy cập tạm thời: luôn cần cấp quyền đọc
+                    getContentResolver().takePersistableUriPermission(selectedMusicUri,
+                            Intent.FLAG_GRANT_READ_URI_PERMISSION);
+
+                    // Nếu là từ DocumentProvider -> có thể xin quyền persistable
+                    if (canTakePersistablePermission(data) && isFromDocumentProvider(selectedMusicUri)) {
+                        int takeFlags = data.getFlags()
+                                & (Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+                        try {
+                            getContentResolver().takePersistableUriPermission(selectedMusicUri, takeFlags);
+                        } catch (SecurityException e) {
+                            Log.w("AddMusic", "Không thể xin quyền persistable cho URI: " + selectedMusicUri, e);
+                        }
+                    } else {
+                        Log.w("AddMusic", "URI không phải từ DocumentProvider hoặc không có quyền persistable.");
+                    }
+
                     resultIntent.putExtra("SELECTED_MUSIC_NAME", "Custom Music");
                     resultIntent.putExtra("SELECTED_MUSIC_PATH", selectedMusicUri.toString());
                     setResult(Activity.RESULT_OK, resultIntent);
@@ -342,18 +360,52 @@ public class AddMusicActivity extends AppCompatActivity {
             }
         }
     }
+    private boolean canTakePersistablePermission(Intent data) {
+        if (data == null) return false;
+
+        int flags = data.getFlags();
+        boolean hasReadPermission = (flags & Intent.FLAG_GRANT_READ_URI_PERMISSION) != 0;
+        boolean hasPersistablePermission = (flags & Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION) != 0;
+
+        return hasReadPermission && hasPersistablePermission;
+    }
+
+    private boolean isFromDocumentProvider(Uri uri) {
+        return DocumentsContract.isDocumentUri(this, uri);
+    }
+
+
+
     private void openRecordings() {
-        Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT); // <-- Quan trọng
         intent.setType("audio/*");
-        intent.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"audio/amr", "audio/wav", "audio/mp3", "audio/m4a"});
+        intent.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{
+                "audio/amr", "audio/wav", "audio/mp3", "audio/m4a"
+        });
+        intent.addCategory(Intent.CATEGORY_OPENABLE); // <-- Quan trọng
+        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        intent.addFlags(Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
         startActivityForResult(intent, REQUEST_MUSIC_SYSTEM);
     }
 
+
+//    private void openRecordings() {
+//        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+//        intent.setType("audio/*");
+//        intent.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"audio/amr", "audio/wav", "audio/mp3", "audio/m4a"});
+//        intent.addCategory(Intent.CATEGORY_OPENABLE);
+//        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+//        startActivityForResult(intent, REQUEST_MUSIC_SYSTEM);
+//    }
+
+
     private void openMusicPicker() {
-        Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
         intent.setType("audio/*");
         startActivityForResult(intent, REQUEST_MUSIC_SYSTEM);
     }
+
     private void openDefaultMusicActivity(String category) {
         Intent intent = new Intent(AddMusicActivity.this, DefaultMusicActivity.class);
         intent.putExtra("SELECTED_COUNTRY", selectedCountry);
