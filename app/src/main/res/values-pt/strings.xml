@@ -29,7 +29,7 @@
     <string name="loading_content">Estamos preparando tudo para você. Isso pode levar alguns instantes...</string>
     <string name="discard_title">Tem certeza?</string>
     <string name="discard_content">Tem certeza de que deseja sair desta página? Suas alterações podem não ser salvas.</string>
-    <string name="template_a">Modelo</string>
+    <string name="template_a" translatable="false">Visualizar Modelo</string>
     <string name="Pertitle" translatable="false">Permitir que o aplicativo acesse fotos, mídia e arquivos no seu dispositivo?</string>
     <string name="Per">Permissão</string>
 

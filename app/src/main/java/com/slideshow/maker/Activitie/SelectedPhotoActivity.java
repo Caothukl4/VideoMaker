@@ -1,6 +1,8 @@
 package com.slideshow.maker.Activitie;
 
 
+import static com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.find_remoteConfig_ad;
+
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.graphics.drawable.ColorDrawable;
@@ -53,6 +55,7 @@ import com.slideshow.maker.helper.JvmImagePickerCallback;
 import com.slideshow.maker.listener.itemClickListener;
 import com.slideshow.maker.model.VideoMaker_Photo;
 import com.slideshow.maker.remote.FbRemoteConfig;
+import com.slideshow.maker.storage.data.StorageLocal;
 import com.slideshow.maker.utils.Contants;
 import com.slideshow.maker.viewsvideo.VideoMaker_RoundRectView;
 import com.slideshow.videomaker.activity.VideoMaker_PreWedding_EditPhotoActivity;
@@ -138,6 +141,8 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
     private ArrayList<String> prewedding_selectedPhotos = new ArrayList<>();
     private final ArrayList<String> prewedding_sendPhotos = new ArrayList<>();
     private Uri prewedding_uriSelected = null;
+
+    private String keyCount = "create_project_count_$currentScreen";
     List<String> interAds = new ArrayList<>();
     ArrayList<String> adIds = new ArrayList<>();
 
@@ -168,6 +173,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
             showRatioFragment();
             //
         });
+        check();
 //        adIds.add(getString(R.string.edit_image_inter));
 //        InterAdManager_preloadLiveData.INSTANCE.preloadAd(
 //                this,
@@ -195,6 +201,64 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
 //        );
 
     }
+
+    private void check(){
+         int threshold = FbRemoteConfig_v2.getCreateProjectAdThreshold();
+         int currentCount = StorageLocal.get(keyCount, 0) + 1;
+        StorageLocal.put(keyCount, currentCount);
+
+        if (currentCount > threshold) {
+            showInterstitialAd();
+        }
+    }
+
+    private void showInterstitialAd() {
+        boolean isHighEnabled = find_remoteConfig_ad(AdConfig.INTER_CREATE_HIGH).isOn();
+        boolean isNormalEnabled = find_remoteConfig_ad(AdConfig.INTER_CREATE).isOn();
+
+        interAds.clear();
+
+        if (isHighEnabled) {
+            interAds.add(getString(R.string.AM_home_inter_high)); // ID quảng cáo High
+        }
+
+        if (!isHighEnabled && isNormalEnabled) {
+            interAds.add(getString(R.string.AM_home_inter)); // ID quảng cáo Normal
+        }
+
+        if (!interAds.isEmpty()) {
+            InterAdManager_preloadLiveData.INSTANCE.loadAndShowHighLow(
+                    this,
+                    interAds,
+                    new AdShow_InterstitialCallback() {
+                        @Override
+                        public void onAdShowed(@NonNull String s) {
+
+                        }
+                        @Override
+                        public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
+
+                        }
+
+                        @Override
+                        public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
+
+                        }
+
+                        @Override
+                        public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
+
+                        }
+
+                        @Override
+                        public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+
+                        }
+                    }
+            );
+        }
+    }
+
 
     private void showRatioFragment() {
         RatioBottomSheetDialogFragment dialog = new RatioBottomSheetDialogFragment();
@@ -506,8 +570,8 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
     private int clickEdit = 0;
 
     public void prewedding_gotoPhotoEditor() {
-        boolean isHighEnabled = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.EDIT_IMAGE_INTER_HIGH).isOn();
-        boolean isLowEnabled = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.EDIT_IMAGE_INTER).isOn();
+        boolean isHighEnabled = find_remoteConfig_ad(AdConfig.EDIT_IMAGE_INTER_HIGH).isOn();
+        boolean isLowEnabled = find_remoteConfig_ad(AdConfig.EDIT_IMAGE_INTER).isOn();
 
         if (isHighEnabled) {
             interAds.add(getString(R.string.edit_image_inter_high)); // Ad cao cấp

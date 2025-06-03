@@ -46,7 +46,7 @@
     <string name="rating_dialog_experience" translatable="false">Kami adalah tim yang bekerja sangat keras untuk memberi Anda aplikasi terbaik secara gratis.
         Bintang 5 Anda lebih berharga daripada apa pun di dunia!
     </string>
-    <string name="template_a">Templat</string>
+    <string name="template_a" translatable="false">Tampilan Template</string>
     <string name="Pertitle" translatable="false">Izinkan aplikasi mengakses foto, media, dan file di perangkat Anda?</string>
     <string name="Per">Izin</string>
 

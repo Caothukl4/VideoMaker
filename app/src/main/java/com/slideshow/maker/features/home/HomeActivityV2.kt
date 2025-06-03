@@ -314,63 +314,62 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             SettingDialog.prewedding_showSettingDialog(this)
             return
         }
+        gotoListPhoto()
 
-        val threshold = FbRemoteConfig_v2.getCreateProjectAdThreshold()
-        val currentCount = StorageLocal.get(keyCount, 0) + 1
-        StorageLocal.put(keyCount, currentCount)
-
-        if (currentCount > threshold) {
-            showInterstitialAd()
-        } else {
-            gotoListPhoto()
-        }
+//        val threshold = FbRemoteConfig_v2.getCreateProjectAdThreshold()
+//        val currentCount = StorageLocal.get(keyCount, 0) + 1
+//        StorageLocal.put(keyCount, currentCount)
+//
+//        if (currentCount > threshold) {
+//            showInterstitialAd()
+//        }
     }
 
-    private fun showInterstitialAd() {
-
-        val isHighEnabled = find_remoteConfig_ad(AdConfig.INTER_CREATE_HIGH).isOn
-        val isNormalEnabled = find_remoteConfig_ad(AdConfig.INTER_CREATE).isOn
-
-        if (isHighEnabled) {
-            interAds.add(getString(R.string.AM_home_inter_high)) // ID quảng cáo High
-        }
-
-        if (!isHighEnabled && isNormalEnabled) {
-            interAds.add(getString(R.string.AM_home_inter)) // ID quảng cáo Normal
-        }
-
-        if (interAds.isNotEmpty()) {
-            InterAdManager_preloadLiveData.loadAndShowHighLow(
-                this,
-                interAds,
-                object : AdShow_InterstitialCallback {
-                    override fun onAdClicked(id: String, logClick: LogAdClick) {}
-
-                    override fun onAdDismissed(id: String, logDissmiss: LogAdClosed) {
-                        gotoListPhoto()
-                    }
-
-                    override fun onAdFailedToShow(
-                        id: String,
-                        adError: AdError,
-                        logFailedToShow: LogAdShowFailure
-                    ) {
-                        gotoListPhoto()
-                    }
-
-                    override fun onAdImpression(
-                        id: String,
-                        logAdImpression: LogAdImpression,
-                        logBiddingAuction: LogBidderPerformance
-                    ) {}
-
-                    override fun onAdShowed(id: String) {}
-                }
-            )
-        } else {
-            gotoListPhoto()
-        }
-    }
+//    private fun showInterstitialAd() {
+//
+//        val isHighEnabled = find_remoteConfig_ad(AdConfig.INTER_CREATE_HIGH).isOn
+//        val isNormalEnabled = find_remoteConfig_ad(AdConfig.INTER_CREATE).isOn
+//
+//        if (isHighEnabled) {
+//            interAds.add(getString(R.string.AM_home_inter_high)) // ID quảng cáo High
+//        }
+//
+//        if (!isHighEnabled && isNormalEnabled) {
+//            interAds.add(getString(R.string.AM_home_inter)) // ID quảng cáo Normal
+//        }
+//
+//        if (interAds.isNotEmpty()) {
+//            InterAdManager_preloadLiveData.loadAndShowHighLow(
+//                this,
+//                interAds,
+//                object : AdShow_InterstitialCallback {
+//                    override fun onAdClicked(id: String, logClick: LogAdClick) {}
+//
+//                    override fun onAdDismissed(id: String, logDissmiss: LogAdClosed) {
+////                        gotoListPhoto()
+//                    }
+//
+//                    override fun onAdFailedToShow(
+//                        id: String,
+//                        adError: AdError,
+//                        logFailedToShow: LogAdShowFailure
+//                    ) {
+////                        gotoListPhoto()
+//                    }
+//
+//                    override fun onAdImpression(
+//                        id: String,
+//                        logAdImpression: LogAdImpression,
+//                        logBiddingAuction: LogBidderPerformance
+//                    ) {}
+//
+//                    override fun onAdShowed(id: String) {}
+//                }
+//            )
+//        } else {
+////            gotoListPhoto()
+//        }
+//    }
 
 
 

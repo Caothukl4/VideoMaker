@@ -76,11 +76,14 @@ public class TransferFragment extends Fragment {
         prewedding_arrayList.add(new VideoMaker_TransferItem(R.drawable.vb_thaw_transfer_new, getString(R.string.str_thaw), PhotoMovieFactory.PhotoMovieType.THAW));
         prewedding_arrayList.add(new VideoMaker_TransferItem(R.drawable.vb_scale_transfer_new, getString(R.string.str_scale), PhotoMovieFactory.PhotoMovieType.SCALE));
         TransferAdapter transferAdapter = new TransferAdapter(prewedding_arrayList, getActivity(), transferItem -> {
-            if (shouldShowAd(transferItem.getName())) {
-                showInterstitialAd(transferItem.getName(),() -> apply(transferItem));
-            } else {
-                apply(transferItem);
-            }
+            requireView().post(() -> {
+                if (shouldShowAd(transferItem.getName())) {
+                    showInterstitialAd(transferItem.getName(), () -> apply(transferItem));
+                } else {
+                    apply(transferItem);
+                }
+            });
+
         });
         this.prewedding_adapter = transferAdapter;
         this.prewedding_recyclerTransfer.setAdapter(transferAdapter);
@@ -100,10 +103,10 @@ public class TransferFragment extends Fragment {
         adRequestTime = SystemClock.elapsedRealtime();
         boolean isAdEnabled = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.TRANSITION_SELECTED_INTER).isOn();
         Log.d("TransferFragment", "Remote config ad enabled: " + isAdEnabled);
-        if(FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.TRANSITION_SELECTED_INTER).isOn())
+        if(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.TRANSITION_SELECTED_INTER).isOn())
         {
         InterAdManager_preloadLiveData.INSTANCE.loadAndShow(
-                new Activity(), getString(R.string.AM_transition_selected_inter), new AdShow_InterstitialCallback() {
+                getActivity(), getString(R.string.AM_transition_selected_inter), new AdShow_InterstitialCallback() {
                     @Override
                     public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
                         VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");

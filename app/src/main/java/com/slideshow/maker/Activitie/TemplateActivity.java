@@ -75,9 +75,11 @@ import com.library.ads.code.admanager.AdData;
 import com.library.ads.code.admanager.AdLoad_BannerCallback;
 import com.library.ads.code.admanager.AdLoad_NativeCallback;
 import com.library.ads.code.admanager.AdLoad_RewardCallback;
+import com.library.ads.code.admanager.AdShow_InterstitialCallback;
 import com.library.ads.code.admanager.AdShow_RewardCallback;
 import com.library.ads.code.admanager.NativeAdManager;
 import com.library.ads.code.admanager_v1_9.BannerAdManager_preloadLiveData;
+import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData;
 import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData;
 import com.library.ads.code.admanager_v1_9.RewardNormalAdManager_preloadLiveData;
 import com.slideshow.maker.VideoMakerApp;
@@ -107,6 +109,7 @@ import com.slideshow.maker.model.VideoModel;
 import com.slideshow.maker.remotev2.Config_ad;
 import com.slideshow.maker.storage.TemplateManager;
 import com.slideshow.maker.storage.VideoStoreManager;
+import com.slideshow.maker.storage.data.StorageLocal;
 import com.slideshow.maker.utils.Contants;
 import com.slideshow.maker.utils.EmptyUtils;
 import com.slideshow.maker.utils.FileUtils;
@@ -217,6 +220,8 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
     FrameLayout frameLayout;
 
+    String keyCount = "create_project_count_" + currentScreen;
+
     List<String> adId = new ArrayList<>();
     private final boolean prewedding_isSeekBarTracking = false;
 
@@ -323,12 +328,60 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                 e.printStackTrace();
             }
         }
-
+        check();
         getMusicData(i);
         initMoviePlayer();
-        onPhotoPick(stringArrayList);
+//        onPhotoPick(stringArrayList);
         preload();
         run_Banner(frameLayout);
+    }
+
+    private void check(){
+        int threshold = FbRemoteConfig_v2.getCreateProjectAdThreshold();
+        int currentCount = StorageLocal.get(keyCount, 0) + 1;
+        StorageLocal.put(keyCount, currentCount);
+
+        if (currentCount > threshold) {
+            showInterstitialAd();
+        }
+    }
+
+    private void showInterstitialAd() {
+        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.INTER_DETAIL).isOn()) {
+            InterAdManager_preloadLiveData.INSTANCE.loadAndShow(
+                    this,
+                    getString(R.string.am_detail_template_inter),
+                    new AdShow_InterstitialCallback() {
+                        @Override
+                        public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+                            // No-op
+                        }
+
+                        @Override
+                        public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
+                            onPhotoPick(stringArrayList);
+                        }
+
+                        @Override
+                        public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
+                            onPhotoPick(stringArrayList);
+                            Log.d("AdDebug", "Ad failed to show, running fallback to picker");
+                        }
+
+                        @Override
+                        public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
+                            // No-op
+                        }
+
+                        @Override
+                        public void onAdShowed(@NonNull String s) {
+                            Log.d("log", "onAdShowed");
+                        }
+                    }
+            );
+        }else {
+            onPhotoPick(stringArrayList);
+        }
     }
 
     @Override
@@ -436,7 +489,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
         imageView2.setOnClickListener(this);
         TextView textView = (TextView) findViewById(R.id.selected_album);
         this.prewedding_tittletxt = textView;
-        textView.setText("Template View");
+        textView.setText(getString(R.string.template_a));
 
         this.prewedding_btnPlayPause.setprewedding_isPlaying(true);
         this.prewedding_controlContainer = (ViewGroup) findViewById(R.id.control_container);

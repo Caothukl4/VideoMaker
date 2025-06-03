@@ -371,33 +371,6 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             });
         }
 
-//        RewardNormalAdManager_preloadLiveData.INSTANCE.preloadAd(
-//                this,
-//                rewaAds,
-//                new AdLoad_RewardCallback() {
-//                    @Override
-//                    public void onAdFailedToLoad(@NonNull String adId, @NonNull LoadAdError adError, @NonNull AdData.LogAdLoadFailure logAdClosed) {
-//
-//                    }
-//
-//                    @Override
-//                    public void onAdLoaded(@NonNull String adId, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logSuccess) {
-//
-//                        Log.d("MovieActivity", "RewardId:" + adId);
-//                    }
-//
-//                    @Override
-//                    public void onPaidEvent(@NonNull AdValue adValue, @NonNull String adUnitId, @NonNull RewardedAd ad, @NonNull AdData.LogAdRevenue logPaid, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-//                        VideoMakerApp.getRoasManager().addAdRevenue("reward",logPaid.getRevenue());
-//
-//                    }
-//
-//                    @Override
-//                    public void onRequest(@NonNull String adUnitId, @NonNull AdData.LogAdRequested logger) {
-//
-//                    }
-//                }
-//        );
 
 
 

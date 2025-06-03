@@ -126,7 +126,7 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
     private ArrayList<String> prewedding_selectedPhotos = new ArrayList<>();
     List<String> adId;
     Boolean isOn = true;
-    String keyCount = "create_project_count_" + currentScreen;
+
 
 
     private final ImagePickerLauncher launcher = ImagePicker.registerImagePicker(
@@ -324,15 +324,7 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
             SettingDialog.prewedding_showSettingDialog(this);
             return;
         }
-        int threshold = FbRemoteConfig_v2.getCreateProjectAdThreshold();
-        int currentCount = StorageLocal.get(keyCount, 0) + 1;
-        StorageLocal.put(keyCount, currentCount);
-
-        if (currentCount > threshold) {
-            showInterstitialAd();
-        } else {
-            launchImagePicker();
-        }
+        launchImagePicker();
     }
 
     private void launchImagePicker() {
@@ -341,43 +333,6 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
         );
     }
 
-    private void showInterstitialAd() {
-        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.INTER_DETAIL).isOn()) {
-            InterAdManager_preloadLiveData.INSTANCE.loadAndShow(
-                    TemplatePreviewActivity.this,
-                    getString(R.string.am_detail_template_inter),
-                    new AdShow_InterstitialCallback() {
-                        @Override
-                        public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                            // No-op
-                        }
-
-                        @Override
-                        public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
-                            launchImagePicker();
-                        }
-
-                        @Override
-                        public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
-                            Log.d("AdDebug", "Ad failed to show, running fallback to picker");
-                            launchImagePicker();
-                        }
-
-                        @Override
-                        public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-                            // No-op
-                        }
-
-                        @Override
-                        public void onAdShowed(@NonNull String s) {
-                            Log.d("log", "onAdShowed");
-                        }
-                    }
-            );
-        } else {
-            launchImagePicker();
-        }
-    }
 
 
     private void hideNavigationBar() {
