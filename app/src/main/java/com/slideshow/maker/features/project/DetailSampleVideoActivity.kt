@@ -354,10 +354,8 @@ class DetailSampleVideoActivity :
 
     private fun gotoListPhoto() {
         ImagePickerHelper.pick(
-            this@DetailSampleVideoActivity,
             launcher
         )
-//        recentProjectAdapter.notifyDataSetChanged()
     }
 
     private val launcher = registerImagePicker { imageList ->

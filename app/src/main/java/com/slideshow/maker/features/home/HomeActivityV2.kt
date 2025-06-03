@@ -40,6 +40,7 @@ import com.library.ads.code.admanager.NativeAdManager
 import com.library.ads.code.admanager_v1_9.BannerAdManager_preloadLiveData
 import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData
 import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData
+import com.slideshow.maker.Activitie.MovieActivity
 import com.slideshow.maker.Activitie.PermissionActivity
 import com.slideshow.maker.Activitie.SelectTemplateActivity
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
@@ -102,29 +103,6 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
         }
     }
 
-    fun hasStoragePermission(): Boolean {
-        return when {
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> {
-                ContextCompat.checkSelfPermission(this, Manifest.permission.READ_MEDIA_IMAGES) == PackageManager.PERMISSION_GRANTED &&
-                        ContextCompat.checkSelfPermission(this, Manifest.permission.READ_MEDIA_VIDEO) == PackageManager.PERMISSION_GRANTED &&
-                        ContextCompat.checkSelfPermission(this, Manifest.permission.READ_MEDIA_AUDIO) == PackageManager.PERMISSION_GRANTED
-            }
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q -> {
-                ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED
-            }
-            else -> {
-                ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED &&
-                        ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED
-            }
-        }
-    }
-
-    private val permission = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) arrayOf(
-        "android.permission.READ_MEDIA_AUDIO",
-    ) else arrayOf(
-        "android.permission.READ_EXTERNAL_STORAGE", "android.permission.WRITE_EXTERNAL_STORAGE"
-    )
-
     private fun initReminder(data:Data) {
         val reminderWork: PeriodicWorkRequest = PeriodicWorkRequestBuilder<ReminderWorker>(3, TimeUnit.HOURS)
             .setInputData(data)
@@ -165,39 +143,6 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             adRequestTime = SystemClock.elapsedRealtime();
 
         }
-//        if (find_remoteConfig_ad(AdConfig.HOME_INTER).isOn) {
-//            interAds.add(getString(R.string.AM_home_inter))
-//           InterAdManager_preloadLiveData.preloadAd(this,interAds,object:
-//               AdLoad_InterstitialCallback {
-//               override fun onAdFailedToLoad(
-//                   id: String,
-//                   adError: LoadAdError,
-//                   logFalse: AdData.LogAdLoadFailure
-//               ) {
-//
-//               }
-//
-//               override fun onAdLoaded(
-//                   id: String,
-//                   responseInfo: ResponseInfo,
-//                   logSuccess: AdData.LogAdLoaded
-//               ) {
-//               }
-//
-//               override fun onPaidEvent(
-//                   adValue: AdValue,
-//                   adUnitId: String,
-//                   ad: InterstitialAd,
-//                   logPaid: AdData.LogAdRevenue,
-//                   logBiddingAuction: AdData.LogBiddingAuction
-//               ) {
-//               }
-//
-//               override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
-//               }
-//           })
-//
-//        }
         var nativeads = mutableListOf<String>()
         if (find_remoteConfig_ad(AdConfig.POP_UP_DISCARD).isOn) {
             nativeads.add(getString(R.string.pop_up_discard))
@@ -356,8 +301,8 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
     }
 
     private fun gotoListPhoto() {
+        Log.d("test-navigate", "gotoListPhoto")
         ImagePickerHelper.pick(
-            this@HomeActivityV2,
             launcher,
         )
     }
@@ -423,13 +368,9 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                 }
             )
         } else {
-            // Không có quảng cáo để hiển thị, đi tiếp luôn
             gotoListPhoto()
         }
     }
-
-
-    // Hàm xử lý xin quyền
 
 
 

@@ -328,7 +328,6 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
         int currentCount = StorageLocal.get(keyCount, 0) + 1;
         StorageLocal.put(keyCount, currentCount);
 
-        // Bước 3: Hiển thị quảng cáo nếu đủ ngưỡng, không thì vào picker luôn
         if (currentCount > threshold) {
             showInterstitialAd();
         } else {
@@ -338,7 +337,6 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
 
     private void launchImagePicker() {
         this.imagePickerConfig = ImagePickerHelper.pick(
-                TemplatePreviewActivity.this,
                 launcher
         );
     }
@@ -680,13 +678,11 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
     protected void onPause() {
         super.onPause();
         VideoMakerApp.getRoasManager().sendSessionReport();
-        // Không làm gì ở đây để tránh tắt khi chuyển Activity
     }
 
     @Override
     protected void onStop() {
         super.onStop();
-        // Lưu trạng thái hiện tại trước khi tắt
         if (prewedding_mPhotoMoviePlayer != null &&
                 prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer != null &&
                 prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer.isPlaying()) {
