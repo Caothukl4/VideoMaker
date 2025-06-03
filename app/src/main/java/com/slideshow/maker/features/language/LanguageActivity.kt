@@ -15,6 +15,7 @@ import com.google.android.gms.ads.nativead.NativeAd
 import com.google.android.material.snackbar.Snackbar
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.find_remoteConfig_ad
 import com.library.ads.code.admanager.AdData
 import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.NativeAdManager
@@ -23,6 +24,7 @@ import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData
 import com.slideshow.maker.VideoMakerApp
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.features.home.HomeActivityV2
+import com.slideshow.maker.features.intro.AdsIntroUtils
 import com.slideshow.maker.features.setting.SettingActivity
 import com.slideshow.maker.model.Lang
 import com.slideshow.maker.remotev2.Config_ad
@@ -35,6 +37,7 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
     private val languageAdapter by lazy { LanguageAdapter() }
     private var reloadAds = false
     private var currentScreen = "LanguageScreen"
+    var bannerOBD = mutableListOf<String>()
     override fun initView() {
         intent?.extras?.let {
             if (it.containsKey(SettingActivity::class.java.name)) {
@@ -43,18 +46,6 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
 
             }
         }
-    }
-
-    override fun onDestroy() {
-        super.onDestroy()
-
-    }
-    override fun onResume() {
-        super.onResume()
-    }
-
-
-    override fun initData() {
         RecyclerUtils.setLinearLayoutManager(this, binding.rcvLang, languageAdapter)
 
         languageAdapter.setOnClickItemRecyclerView { lang, pos ->
@@ -73,18 +64,7 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
         viewModel.getLang { languageAdapter.addData(it) }
 
 
-        val adconfig: Config_ad =
-            FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVELANGUAGE)
-
-        val nativeAdProperties =
-            NativeAdManager.NativeAdProperties(
-                adconfig.ctaColor,
-                adconfig.backGroundColor,
-                adconfig.textContentColor,
-                adconfig.textCTAColor
-            )
-
-        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVELANGUAGE).isOn()) {
+        if (find_remoteConfig_ad(AdConfig.NATIVELANGUAGE).isOn()) {
             BannerAdManager_preloadLiveData.showPreload(
                 this,
                 getString(R.string.key_ads_banner_language),
@@ -92,6 +72,40 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
                 findViewById(R.id.bannerAds),true
             )
         }
+
+        if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_1).isOn) {
+            bannerOBD.add(getString(R.string.key_ads_banner_onboard_1))
+        }
+        if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_2).isOn) {
+            bannerOBD.add(getString(R.string.key_ads_banner_onboard_2))
+        }
+        if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_3).isOn) {
+            bannerOBD.add(getString(R.string.key_ads_banner_onboard_3))
+        }
+        if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_4).isOn) {
+            bannerOBD.add(getString(R.string.key_ads_banner_onboard_4))
+        }
+        if (find_remoteConfig_ad(AdConfig.FULL_SCREEN_ONBOARDING).isOn) {
+            AdsIntroUtils.instance.loadAll()
+        }
+        BannerAdManager_preloadLiveData.preloadBanner(
+            this,
+            AdSize.MEDIUM_RECTANGLE,
+            bannerOBD
+        )
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+
+    }
+    override fun onResume() {
+        super.onResume()
+    }
+
+
+    override fun initData() {
+
     }
 
 

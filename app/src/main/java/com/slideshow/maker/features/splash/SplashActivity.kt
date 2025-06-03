@@ -165,21 +165,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                         if (find_remoteConfig_ad(AdConfig.NATIVELANGUAGE_SELECT).isOn) {
                             nativeads.add(getString(R.string.key_ads_banner_language_dup))
                         }
-                        if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_1).isOn) {
-                            nativeads.add(getString(R.string.key_ads_banner_onboard_1))
-                        }
-                        if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_2).isOn) {
-                            nativeads.add(getString(R.string.key_ads_banner_onboard_2))
-                        }
-                        if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_3).isOn) {
-                            nativeads.add(getString(R.string.key_ads_banner_onboard_3))
-                        }
-                        if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_4).isOn) {
-                            nativeads.add(getString(R.string.key_ads_banner_onboard_4))
-                        }
-                        if (find_remoteConfig_ad(AdConfig.FULL_SCREEN_ONBOARDING).isOn) {
-                            AdsIntroUtils.instance.loadAll()
-                        }
                         if (find_remoteConfig_ad(AdConfig.HOME_BANNER).isOn) {
                             nativeads.add(getString(R.string.key_ads_home_banner))
                         }
@@ -266,20 +251,16 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
             override fun onAdFailedToLoad(adError: LoadAdError) {
                 gotoMain()
             }
-
             override fun onAdLoaded() {
                 openAdManager.showAdIfAvailable {
                     gotoMain()
                 }
             }
-
             override fun onPaidEvent(adValue: AdValue, adUnitId: String, ad: AppOpenAd) {
-
             }
         }
 
         openAdManager = OpenAdManager(this, adUnitIds, callback)
-
         openAdManager.loadAd {
         }
     }

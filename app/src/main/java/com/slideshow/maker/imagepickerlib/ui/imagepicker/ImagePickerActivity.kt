@@ -64,6 +64,7 @@ import com.slideshow.maker.imagepickerlib.ui.camera.OnImageReadyListener
 import com.slideshow.maker.remotev2.Config_ad
 import com.slideshow.maker.utils.Contants
 import com.triple.photo.video.maker.R
+import com.triple.photo.video.maker.R.string.AM_all_media_native
 import com.triple.photo.video.maker.databinding.ImagepickerActivityImagepickerBinding
 
 
@@ -189,7 +190,7 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
                     binding.bannerCollapView,
                     adconfig.layoutTemplate,
                     nativeAdProperties,
-                    getString(R.string.AM_all_media_native), object: AdLoad_NativeCallback {
+                    getString(AM_all_media_native), object: AdLoad_NativeCallback {
 
                         override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
                             VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")

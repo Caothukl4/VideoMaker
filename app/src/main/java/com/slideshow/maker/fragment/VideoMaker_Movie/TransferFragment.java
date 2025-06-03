@@ -1,5 +1,6 @@
 package com.slideshow.maker.fragment.VideoMaker_Movie;
 
+import android.app.Activity;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.util.Log;
@@ -102,7 +103,7 @@ public class TransferFragment extends Fragment {
         if(FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.TRANSITION_SELECTED_INTER).isOn())
         {
         InterAdManager_preloadLiveData.INSTANCE.loadAndShow(
-                getActivity(), getString(R.string.AM_transition_selected_inter), new AdShow_InterstitialCallback() {
+                new Activity(), getString(R.string.AM_transition_selected_inter), new AdShow_InterstitialCallback() {
                     @Override
                     public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
                         VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
@@ -118,6 +119,7 @@ public class TransferFragment extends Fragment {
 
                     @Override
                     public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
+                        viewedAdPositions.add(name);
                         onAdDismissed.run();
 
                     }
@@ -136,7 +138,7 @@ public class TransferFragment extends Fragment {
                 });
         }else
         {
-//            viewedAdPositions.add(name);
+            viewedAdPositions.add(name);
             onAdDismissed.run();
         }
 

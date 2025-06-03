@@ -45,10 +45,8 @@ public class ImagePickerHelper {
     static public void handleReceiveImage(@NonNull Class<?> cls, ArrayList<Image> imageList, @NonNull ComponentActivity sender) {
         Intent result = new Intent();
         ArrayList<Uri> selectedUris = new ArrayList<>(asListOfUri(imageList));
-//        ArrayList<Uri> selectedUris = (ArrayList<Uri>) mSelectedCollection.asListOfUri();
         result.putParcelableArrayListExtra(EXTRA_RESULT_SELECTION, selectedUris);
         ArrayList<String> selectedPaths = new ArrayList<>(asListOfString(sender, imageList));
-//        ArrayList<String> selectedPaths = (ArrayList<String>) mSelectedCollection.asListOfString();
         result.putStringArrayListExtra(EXTRA_RESULT_SELECTION_PATH, selectedPaths);
         result.putExtra(EXTRA_RESULT_ORIGINAL_ENABLE, true); // result.putExtra(EXTRA_RESULT_ORIGINAL_ENABLE, mOriginalEnable);
         ArrayList<String> arrayList = (ArrayList) Matisse.obtainPathResult(result);
@@ -64,13 +62,12 @@ public class ImagePickerHelper {
         }
     }
 
-    static public ImagePickerConfig pick(@NonNull ComponentActivity activity, ImagePickerLauncher launcher) {
+    static public ImagePickerConfig pick(ImagePickerLauncher launcher) {
         ImagePickerConfig config = new ImagePickerConfig();
         config.setFolderMode(false);
         config.setShowCamera(false);
         config.setLimitSize(30);
         launcher.launch(config);
-
         return config;
     }
     static public ImagePickerConfig pickTp(@NonNull ComponentActivity activity, ImagePickerLauncher launcher, int musicDurationInSec) {

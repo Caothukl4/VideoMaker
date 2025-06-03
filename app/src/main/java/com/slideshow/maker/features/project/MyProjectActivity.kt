@@ -323,7 +323,6 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
 
     private fun gotoListPhoto() {
         ImagePickerHelper.pick(
-            this@MyProjectActivity,
             launcher
         )
         recentProjectAdapter.notifyDataSetChanged()
