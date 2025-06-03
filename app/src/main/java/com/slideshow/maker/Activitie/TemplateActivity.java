@@ -1066,6 +1066,9 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                         Log.e("MusicCopy", "File không tồn tại hoặc không thể đọc: " + path);
                     }
                 }
+            } else if ("android.resource".equals(scheme)) {
+                // Handle android.resource URIs
+                prewedding_audioPath = copyMusicFromUri(prewedding_mMusicUri);
             } else {
                 Log.e("MusicCopy", "Scheme không hỗ trợ: " + scheme);
             }
@@ -1414,15 +1417,15 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
         }
     }
 
-    @Override
-    public void onMusicInteractionCompleted() {
-        if (prewedding_mPhotoMoviePlayer != null && !prewedding_mPhotoMoviePlayer.isPlaying()) {
-            onResumeVideo();
-            if (prewedding_btnPlayPause != null) {
-                prewedding_btnPlayPause.setprewedding_isPlaying(true);
-            }
-        }
-    }
+//    @Override
+//    public void onMusicInteractionCompleted() {
+//        if (prewedding_mPhotoMoviePlayer != null && !prewedding_mPhotoMoviePlayer.isPlaying()) {
+//            onResumeVideo();
+//            if (prewedding_btnPlayPause != null) {
+//                prewedding_btnPlayPause.setprewedding_isPlaying(true);
+//            }
+//        }
+//    }
 
     private void setMusicFromAssets(String assetPath) {
         prewedding_mMusicUri = Uri.parse(assetPath);
@@ -1616,38 +1619,42 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
             return null;
         }
 
-        // Lấy tên file và extension từ Uri
+        Log.d("MusicCopy", "URI scheme: " + musicUri.getScheme() + ", URI: " + musicUri.toString());
+
         String fileName = "temp_music";
         String fileExtension = ".mp3"; // default
+        File outFile = new File(getExternalFilesDir(null), fileName + fileExtension);
+        InputStream in = null;
 
         try {
-            // Cố gắng lấy tên file thực từ Uri
-            Cursor cursor = getContentResolver().query(musicUri, null, null, null, null);
-            if (cursor != null && cursor.moveToFirst()) {
-                int nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
-                if (nameIndex != -1) {
-                    String displayName = cursor.getString(nameIndex);
-                    if (displayName != null) {
-                        fileName = displayName.substring(0, displayName.lastIndexOf('.'));
-                        fileExtension = displayName.substring(displayName.lastIndexOf('.'));
+            if ("android.resource".equals(musicUri.getScheme())) {
+                List<String> segments = musicUri.getPathSegments(); // ["raw", "file_name"]
+                if (segments.size() >= 2) {
+                    String type = segments.get(0); // "raw"
+                    String name = segments.get(1); // "us_chills_go_slow"
+
+                    int resId = getResources().getIdentifier(name, type, getPackageName());
+                    if (resId == 0) {
+                        Log.e("MusicCopy", "Không tìm thấy resource ID từ URI: " + musicUri);
+                        return null;
                     }
+
+                    in = getResources().openRawResource(resId);
+                } else {
+                    Log.e("MusicCopy", "URI không hợp lệ: " + musicUri);
+                    return null;
                 }
-                cursor.close();
+            } else {
+                in = getContentResolver().openInputStream(musicUri);
             }
-        } catch (Exception e) {
-            Log.w("MusicCopy", "Không thể lấy tên file, sử dụng tên mặc định", e);
-        }
 
-        File outFile = new File(getExternalFilesDir(null), fileName + fileExtension);
-
-        try (InputStream in = getContentResolver().openInputStream(musicUri)) {
             if (in == null) {
-                Log.e("MusicCopy", "Không thể mở InputStream từ Uri: " + musicUri);
+                Log.e("MusicCopy", "Không thể mở InputStream từ URI: " + musicUri);
                 return null;
             }
 
             try (OutputStream out = new FileOutputStream(outFile)) {
-                byte[] buffer = new byte[8192]; // Tăng buffer size để tối ưu
+                byte[] buffer = new byte[8192];
                 int len;
                 while ((len = in.read(buffer)) > 0) {
                     out.write(buffer, 0, len);
@@ -1655,20 +1662,17 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                 out.flush();
             }
 
-            Log.d("MusicCopy", "Sao chép nhạc thành công: " + outFile.getAbsolutePath() +
-                    " (Size: " + outFile.length() + " bytes)");
+            Log.d("MusicCopy", "Copy thành công từ URI ra: " + outFile.getAbsolutePath());
             return outFile.getAbsolutePath();
 
         } catch (IOException e) {
             Log.e("MusicCopy", "Lỗi sao chép nhạc: " + e.getMessage(), e);
-            // Xóa file không hoàn chỉnh
-            if (outFile.exists()) {
-                outFile.delete();
-            }
+            if (outFile.exists()) outFile.delete();
             return null;
-        } catch (SecurityException e) {
-            Log.e("MusicCopy", "Không có quyền truy cập file: " + e.getMessage(), e);
-            return null;
+        } finally {
+            try {
+                if (in != null) in.close();
+            } catch (IOException ignored) {}
         }
     }
 

@@ -49,7 +49,6 @@ public class MusicFragment extends Fragment {
         void onMusicSelected(String name, String path);
         void onTypeMusic(int i);
         void onMusicFragmentInteraction();
-        void onMusicInteractionCompleted();
 
     }
 
@@ -108,10 +107,10 @@ public class MusicFragment extends Fragment {
                 }
             }
 
-            // ✅ Dù có chọn hay không, đều phải gọi tiếp tục nhạc:
-            if (prewedding_listener != null) {
-                prewedding_listener.onMusicInteractionCompleted();
-            }
+//            // ✅ Dù có chọn hay không, đều phải gọi tiếp tục nhạc:
+//            if (prewedding_listener != null) {
+//                prewedding_listener.onMusicInteractionCompleted();
+//            }
         }
     }
 
@@ -203,7 +202,6 @@ public class MusicFragment extends Fragment {
                     MusicFragment.this.prewedding_btnMyMusicCheck.setImageResource(0);
                     var selectedMusic = (MusicType) prewedding_arrayList.get(i);
                     MusicFragment.this.prewedding_listener.onTypeMusic(selectedMusic.getPos());
-                    MusicFragment.this.prewedding_listener.onMusicInteractionCompleted(); // <-- thêm dòng này
                     MusicFragment.this.prewedding_currentMusicName.setText(selectedMusic.getNameMusic());
                     MusicFragment.this.prewedding_select_music_dialog.dismiss();
                     return;
