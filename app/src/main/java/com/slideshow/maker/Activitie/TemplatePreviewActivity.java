@@ -173,10 +173,6 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
         // Optional: Hiện status bar hoặc ẩn navigation
         showStatusBar();
         hideNavigationBar();
-        ProgressDialog progressDialog2 = new ProgressDialog(this);
-        this.prewedding_progressDialog = progressDialog2;
-        progressDialog2.setMessage("Loading...");
-        this.prewedding_progressDialog.setCanceledOnTouchOutside(false);
         initView();
 
         // Removed PlayPauseView listener setup
@@ -192,9 +188,6 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
     private void setupSynchronizedMusic() {
         if (this.musicPath != null) {
             // Show progress dialog while setting up music
-            if (this.prewedding_progressDialog != null) {
-                this.prewedding_progressDialog.show();
-            }
 
             // Update music URI from the intent
             String prewedding_mMusicUri = musicPath;
@@ -210,10 +203,6 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
                                     Log.e("TemplatePreview", "prewedding_mPhotoMoviePlayer is null in onMusicOK()");
                                 }
 
-                                if (TemplatePreviewActivity.this.prewedding_progressDialog != null &&
-                                        TemplatePreviewActivity.this.prewedding_progressDialog.isShowing()) {
-                                    TemplatePreviewActivity.this.prewedding_progressDialog.dismiss();
-                                }
                             }, 1000);
 
                             Log.d("onPrepare", "Music OK");
@@ -475,7 +464,7 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
         // No need to check for pause anymore - we just start fresh
 
         // Hiển thị dialog và vô hiệu hóa các thao tác hủy
-        this.prewedding_progressDialog.show();
+      //  this.prewedding_progressDialog.show();
 
         this.prewedding_mPhotoMoviePlayer.prewedding_stop();
         PhotoMovie generatePhotoMovie = PhotoMovieFactory.generatePhotoMovie(photoSource, photoMovieType, this.prewedding_duration);
@@ -491,22 +480,10 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
                 Log.d("onPrepare", "onPrepared " + i2);
                 TemplatePreviewActivity.this.runOnUiThread(() -> {
                     TemplatePreviewActivity.this.startVideo();
-                    new Handler().postDelayed(new Runnable() {
-                        @Override
-                        public void run() {
-                            // Đóng progress dialog nếu đang hiển thị
-                            if (TemplatePreviewActivity.this.prewedding_progressDialog.isShowing()) {
-                                TemplatePreviewActivity.this.prewedding_progressDialog.dismiss();
-                            }
-                        }
-                    }, 1000);
                 });
             }
 
             public void onError(PhotoMoviePlayer photoMoviePlayer) {
-                if (TemplatePreviewActivity.this.prewedding_progressDialog != null) {
-                    TemplatePreviewActivity.this.prewedding_progressDialog.dismiss();
-                }
                 Log.d("onPrepare", "onPrepare onError");
             }
         });
@@ -678,11 +655,13 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
     protected void onPause() {
         super.onPause();
         VideoMakerApp.getRoasManager().sendSessionReport();
+        // Không làm gì ở đây để tránh tắt khi chuyển Activity
     }
 
     @Override
     protected void onStop() {
         super.onStop();
+        // Lưu trạng thái hiện tại trước khi tắt
         if (prewedding_mPhotoMoviePlayer != null &&
                 prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer != null &&
                 prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer.isPlaying()) {
