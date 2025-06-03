@@ -27,6 +27,7 @@ import com.library.ads.code.admanager.AdLoad_BannerCallback
 import com.library.ads.code.admanager.BannerAdManager
 import com.library.ads.code.admanager.OpenAdManager
 import com.library.ads.code.admanager_v1_9.BannerAdManager_preloadLiveData
+import com.library.ads.code.admanager_v1_9.BannerAdManager_preloadLiveData.preloadBanner
 import com.slideshow.maker.AudienceNetworkInitializeHelper
 import com.slideshow.maker.VideoMakerApp
 import com.slideshow.maker.ads.AdMobManage
@@ -35,7 +36,6 @@ import com.slideshow.maker.ads.AppOpenController
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.base.viewmodel.NoneViewModel
 import com.slideshow.maker.features.home.HomeActivityV2
-import com.slideshow.maker.features.intro.AdsIntroUtils
 import com.slideshow.maker.features.intro.IntroActivity
 import com.slideshow.maker.features.language.LanguageActivity
 import com.slideshow.maker.storage.data.StorageLocal
@@ -167,6 +167,9 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                         }
                         if (find_remoteConfig_ad(AdConfig.HOME_BANNER).isOn) {
                             nativeads.add(getString(R.string.key_ads_home_banner))
+                        }
+                        if (find_remoteConfig_ad(AdConfig.SETTING_BANNER).isOn) {
+                            nativeads.add(getString(R.string.AM_setting_banner))
                         }
                     }else{
                         if (find_remoteConfig_ad(AdConfig.HOME_BANNER).isOn) {

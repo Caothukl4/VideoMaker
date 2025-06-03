@@ -87,11 +87,7 @@ public class PermissionActivity extends AppCompatActivity {
             Intent intent = new Intent(this, HomeActivityV2.class);
             startActivity(intent);
         });
-        ads.add(getString(R.string.AM_setting_banner));
-        if (find_remoteConfig_ad(AdConfig.SETTING_BANNER).isOn()) {
-            BannerAdManager_preloadLiveData.INSTANCE.preloadBanner(this, AdSize.MEDIUM_RECTANGLE,ads);
 
-        }
         if (find_remoteConfig_ad(AdConfig.SETTING_BANNER).isOn()) {
             BannerAdManager_preloadLiveData.INSTANCE.showPreload(
                     this,
