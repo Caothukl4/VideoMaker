@@ -16,7 +16,7 @@ android {
         applicationId "com.fotoapps.videoeditor.videomaker.slideshow.shortvideo"
         minSdk 24
         targetSdk 34
-        versionCode 31
+        versionCode 32
         versionName "1.1.6"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
