@@ -18,7 +18,7 @@
             android:layout_gravity="top|end"
             android:padding="9dp"
             android:src="@drawable/ic_mingcute_setting"
-            android:tint="@color/colorPrimary"
+            android:tint="@color/black"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
@@ -38,7 +38,7 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/lato_bold"
                 android:text="Photo Video"
-                android:textColor="@color/colorPrimary"
+                android:textColor="@color/black"
                 android:textSize="@dimen/_25sdp"
                 android:textStyle="bold" />
 
@@ -48,7 +48,7 @@
                 android:layout_below="@+id/hedtext"
                 android:fontFamily="@font/lato_bold"
                 android:text="Maker With Music"
-                android:textColor="@color/colorPrimary"
+                android:textColor="@color/black"
                 android:textSize="@dimen/_15sdp" />
         </RelativeLayout>
 
@@ -318,7 +318,7 @@
                         android:layout_toEndOf="@+id/top"
                         android:text="@string/hot_template"
                         android:layout_weight="1"
-                        android:textColor="@color/colorPrimary"
+                        android:textColor="@color/black"
                         android:textSize="@dimen/_15sdp"
                         android:textStyle="bold" />
 
@@ -327,7 +327,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/see_more"
-                        android:textColor="@color/colorPrimary"
+                        android:textColor="@color/black"
                         android:textSize="14sp" />
                 </LinearLayout>
                 <FrameLayout

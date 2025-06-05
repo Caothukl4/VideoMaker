@@ -72,21 +72,6 @@ enum class AdConfig(val configName: String) {
         }
     }
 }
-//enum class AdNetwork(val networkName: String) {
-//    INMOBI("inmobi"),
-//    APPLOVIN("applovin"),
-//    FACEBOOK("facebook"),
-//    IRONSOURCE("ironsource"),
-//    MINTEGRAL("mintegral"),
-//    VUNGLE("vungle"),
-//    PANGLE("pangle");
-//    // Constructor to get the configName
-//    companion object {
-//        fun fromConfigName(configName: String): AdNetwork? {
-//            return AdNetwork.values().find { it.networkName == configName }
-//        }
-//    }
-//}
 
 
 object FbRemoteConfig_v2 {

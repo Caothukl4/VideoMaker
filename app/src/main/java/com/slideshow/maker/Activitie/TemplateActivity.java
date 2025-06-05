@@ -1023,7 +1023,6 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                 adUnitList.add(getString(R.string.save_video_reward_high));
             }
 
-            // Nếu không có ad cao cấp, và ad thường được bật thì thêm
             if (!isHighEnabled && isLowEnabled) {
                 adUnitList.add(getString(R.string.save_video_reward));
             }
@@ -1068,7 +1067,6 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
             }
     }
     public void saveCreateVideo(String nameVideo) {
-        // 1. Tạm dừng trình phát & hiển thị UI xử lý
         prewedding_mPhotoMoviePlayer.prewedding_pause();
         binding.createNameVideoParent.setVisibility(GONE);
         binding.frVideoProcessing.setVisibility(View.VISIBLE);

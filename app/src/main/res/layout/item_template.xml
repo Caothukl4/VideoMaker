@@ -51,7 +51,7 @@
                 android:layout_height="wrap_content"
                 android:text="Template Name"
                 android:textColor="#FFFFFF"
-                android:textSize="18sp"
+                android:textSize="0dp"
                 android:textStyle="bold"
                 android:shadowColor="#80000000"
                 android:shadowDx="1"

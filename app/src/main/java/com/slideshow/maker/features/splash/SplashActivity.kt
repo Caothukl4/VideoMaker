@@ -35,6 +35,7 @@ import com.slideshow.maker.ads.AdsConsentManager
 import com.slideshow.maker.ads.AppOpenController
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.base.viewmodel.NoneViewModel
+import com.slideshow.maker.callback.RemoteConfigListener
 import com.slideshow.maker.features.home.HomeActivityV2
 import com.slideshow.maker.features.intro.IntroActivity
 import com.slideshow.maker.features.language.LanguageActivity
@@ -51,7 +52,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
     private var isAlive = true
     private var adRequestTime: Long = 0
     private lateinit var openAdManager: OpenAdManager
-    private val remoteConfig = Firebase.remoteConfig
     override fun initData() {
         AdsConsentManager.getInstance()
             .init(this@SplashActivity, object : AdsConsentManager.OnReloadAds {
@@ -60,15 +60,9 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                 }
 
                 override fun onDismiss() {
-                    initDataX()
                 }
             })
 
-    }
-
-    @SuppressLint("HardwareIds")
-    fun getAndroidID(context: Context): String {
-        return Settings.Secure.getString(context.contentResolver, Settings.Secure.ANDROID_ID)
     }
 
 
@@ -80,29 +74,74 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
 
     @SuppressLint("Range")
     fun initDataX() {
+        val isIntro: Boolean? = StorageLocal.get(IntroActivity::class.java.simpleName, false)
         KeyUtils.printHashKey(this)
         AdMobManage.getInstance().onDestroy()
         AudienceNetworkInitializeHelper.initialize(applicationContext, BuildConfig.DEBUG)
-        val configSettings = FirebaseRemoteConfigSettings.Builder()
-            .setMinimumFetchIntervalInSeconds(0)
-            .build()
-        remoteConfig.setConfigSettingsAsync(configSettings)
-        remoteConfig.fetchAndActivate().addOnCompleteListener { task ->
-            if (task.isSuccessful) {
-                Log.d("RemoteIntro", "Success");
-                AppConfig.countdownTime = remoteConfig.getLong("countdown_btn")
 
-            } else {
-                Log.d("RemoteIntro", "Fail1");
+        if(!NetworkUtils.isNetworkAvailable(this)){
+            gotoMain()
+        }else if(isIntro!=true){
+            FbRemoteConfig_v2.requestRemoteConfig {}
+            var bannerids = getString(R.string.key_ads_banner_splash)
+            BannerAdManager().loadBannerAds(this, this, binding.banner, bannerids,
+                object : AdLoad_BannerCallback {
+                    override fun onAdFailedToLoad(
+                        adId: String,
+                        adError: LoadAdError,
+                        logger: AdData.LogAdLoadFailure
+                    ) {
+                        showOpenAds()
+                    }
 
-            }
-        }.addOnFailureListener { exception ->
-            Log.d("RemoteIntro", "Fail2");
+                    override fun onAdLoaded(
+                        adId: String,
+                        responseInfo: ResponseInfo,
+                        logger: AdData.LogAdLoaded
+                    ) {
+                    }
 
-        }
-        if(!NetworkUtils.isNetworkAvailable(this)){gotoMain()}else{
+                    override fun onClick(
+                        adUnitId: String,
+                        ad: AdView,
+                        logger: AdData.LogAdClick
+                    ) {
+
+                    }
+
+                    override fun onImpression(
+                        adUnitId: String,
+                        ad: AdView,
+                        logger: AdData.LogAdImpression,
+                        logger2: AdData.LogBidderPerformance
+                    ) {}
+
+                    override fun onPaidEvent(
+                        adValue: AdValue,
+                        adUnitId: String,
+                        ad: AdView,
+                        logger: AdData.LogAdRevenue,
+                        logger2: AdData.LogBiddingAuction
+                    ) {
+                        showOpenAds()
+                    }
+
+                    override fun onRequest(
+                        adUnitId: String,
+                        logger: AdData.LogAdRequested
+                    ) {}
+
+
+                })
+
+            val nativeAds = mutableListOf<String>()
+                    nativeAds.add(getString(R.string.key_ads_banner_language))
+                    nativeAds.add(getString(R.string.key_ads_banner_language_dup))
+                    nativeAds.add(getString(R.string.key_ads_home_banner))
+                    nativeAds.add(getString(R.string.AM_setting_banner))
+            loadIntroImagesAndPreloadBanner(nativeAds);
+        }else{
             FbRemoteConfig_v2.requestRemoteConfig {
-                this@SplashActivity.runOnUiThread {
                     if (find_remoteConfig_ad(AdConfig.SPLASHBANNER).isOn) {
                         var bannerids = getString(R.string.key_ads_banner_splash)
                         adRequestTime = SystemClock.elapsedRealtime();
@@ -178,32 +217,15 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                     }
                     loadIntroImagesAndPreloadBanner(nativeads);
 
-                }
-
             }
         }
     }
     private fun loadIntroImagesAndPreloadBanner(nativeads: List<String>) {
-        if (!isFinishing && !isDestroyed) {
-            val introImageResIds = listOf(
-                R.drawable.cici,
-                R.drawable.onb2,
-                R.drawable.onb3,
-                R.drawable.onb4
-            )
-
-            for (resId in introImageResIds) {
-                Glide.with(this)
-                    .load(resId)
-                    .preload()
-            }
-
             BannerAdManager_preloadLiveData.preloadBanner(
                 this,
                 AdSize.MEDIUM_RECTANGLE,
                 nativeads
             )
-        }
     }
 
     override fun initListener() {
@@ -223,9 +245,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
     }
 
     private fun gotoMain() {
-        AppOpenController.getInstance().DeleteAdsListener()
         val isIntro: Boolean? = StorageLocal.get(IntroActivity::class.java.simpleName, false)
-        val isIntrNew: Boolean? = StorageLocal.get("Key", false)
         if (isIntro == true) {
             openActivity(
                 HomeActivityV2::class.java, true

@@ -75,13 +75,9 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
         // Load datasets
         loadAllDataSets();
 
-        List<AnimationTemplate> initialList = getLimitedList(dataSet1);
+        List<AnimationTemplate> initialList = getLimitedList(dataSet2);
         adapter = new TemplateAdapter(requireContext(), initialList, this);
         recyclerView.setAdapter(adapter);
-//        // Setup adapter with default data
-//        adapter = new TemplateAdapter(requireContext(), dataSet1, this);
-//        recyclerView.setAdapter(adapter);
-        // Set listeners cho các button
         setupButtonListeners();
 
         return view;
@@ -89,41 +85,51 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
 
     private void setupButtonListeners() {
         btn1.setOnClickListener(v -> {
-            updateTemplateList(dataSet1);
+            updateTemplateList(dataSet2);
             resetButtonBackgrounds();
+            btn1.setTextColor(getResources().getColor(R.color.white));
             btn1.setBackgroundResource(R.drawable.uninstall_background);
         });
 
         btn2.setOnClickListener(v -> {
-            updateTemplateList(dataSet2);
+            updateTemplateList(dataSet1);
             resetButtonBackgrounds();
+            btn2.setTextColor(getResources().getColor(R.color.white));
             btn2.setBackgroundResource(R.drawable.uninstall_background);
         });
 
         btn3.setOnClickListener(v -> {
             updateTemplateList(dataSet3);
             resetButtonBackgrounds();
+            btn3.setTextColor(getResources().getColor(R.color.white));
             btn3.setBackgroundResource(R.drawable.uninstall_background);
         });
 
         btn4.setOnClickListener(v -> {
             updateTemplateList(dataSet4);
             resetButtonBackgrounds();
+            btn4.setTextColor(getResources().getColor(R.color.white));
             btn4.setBackgroundResource(R.drawable.uninstall_background);
         });
 
         btn5.setOnClickListener(v -> {
             updateTemplateList(dataSet5);
             resetButtonBackgrounds();
+            btn5.setTextColor(getResources().getColor(R.color.white));
             btn5.setBackgroundResource(R.drawable.uninstall_background);
         });
     }
 
     private void resetButtonBackgrounds() {
+        btn1.setTextColor(getResources().getColor(R.color.black));
         btn1.setBackgroundResource(R.drawable.cancel_background);
+        btn2.setTextColor(getResources().getColor(R.color.black));
         btn2.setBackgroundResource(R.drawable.cancel_background);
+        btn3.setTextColor(getResources().getColor(R.color.black));
         btn3.setBackgroundResource(R.drawable.cancel_background);
+        btn4.setTextColor(getResources().getColor(R.color.black));
         btn4.setBackgroundResource(R.drawable.cancel_background);
+        btn5.setTextColor(getResources().getColor(R.color.black));
         btn5.setBackgroundResource(R.drawable.cancel_background);
     }
 
@@ -133,8 +139,6 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
     }
 
     private void loadAllDataSets() {
-        // Dữ liệu mẫu dataset1
-// dataSet1 - Daily
         dataSet1.add(new AnimationTemplate(
                 1,
                 getString(R.string.template_daily_neon),
