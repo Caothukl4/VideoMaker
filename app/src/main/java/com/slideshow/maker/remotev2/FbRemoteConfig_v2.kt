@@ -111,10 +111,6 @@ object FbRemoteConfig_v2 {
                     if (configRemote.isOnboardingEnable) {
                         StorageLocal.put(IntroActivity::class.java.simpleName, false)
                     }
-//                    else
-//                    {
-//                        StorageLocal.put(IntroActivity::class.java.simpleName, true)
-//                    }
                     StorageLocal.put("isOnboardingEnable", configRemote.isOnboardingEnable)
                     println("WorkingController" + "runTimeSplash" + Gson().toJson(configRemote))
                 } else {

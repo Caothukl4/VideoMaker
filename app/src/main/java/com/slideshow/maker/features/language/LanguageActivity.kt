@@ -35,8 +35,6 @@ import com.triple.photo.video.maker.databinding.ActivityLanguageBinding
 
 class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewModel>() {
     private val languageAdapter by lazy { LanguageAdapter() }
-    private var reloadAds = false
-    private var currentScreen = "LanguageScreen"
     var bannerOBD = mutableListOf<String>()
     override fun initView() {
         intent?.extras?.let {
@@ -62,32 +60,17 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
             }
         }
         viewModel.getLang { languageAdapter.addData(it) }
-
-
-        if (find_remoteConfig_ad(AdConfig.NATIVELANGUAGE).isOn()) {
             BannerAdManager_preloadLiveData.showPreload(
                 this,
                 getString(R.string.key_ads_banner_language),
                 AdSize.MEDIUM_RECTANGLE,
                 findViewById(R.id.bannerAds),true
             )
-        }
-
-        if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_1).isOn) {
             bannerOBD.add(getString(R.string.key_ads_banner_onboard_1))
-        }
-        if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_2).isOn) {
             bannerOBD.add(getString(R.string.key_ads_banner_onboard_2))
-        }
-        if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_3).isOn) {
             bannerOBD.add(getString(R.string.key_ads_banner_onboard_3))
-        }
-        if (find_remoteConfig_ad(AdConfig.NATIVE_ONBOARDING_4).isOn) {
             bannerOBD.add(getString(R.string.key_ads_banner_onboard_4))
-        }
-        if (find_remoteConfig_ad(AdConfig.FULL_SCREEN_ONBOARDING).isOn) {
-            AdsIntroUtils.instance.loadAll()
-        }
+
         BannerAdManager_preloadLiveData.preloadBanner(
             this,
             AdSize.MEDIUM_RECTANGLE,

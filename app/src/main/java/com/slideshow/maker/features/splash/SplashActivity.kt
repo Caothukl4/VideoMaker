@@ -72,7 +72,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
     }
 
 
-    @SuppressLint("Range")
+    @SuppressLint("Range", "SuspiciousIndentation")
     fun initDataX() {
         val isIntro: Boolean? = StorageLocal.get(IntroActivity::class.java.simpleName, false)
         KeyUtils.printHashKey(this)
@@ -82,7 +82,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
         if(!NetworkUtils.isNetworkAvailable(this)){
             gotoMain()
         }else if(isIntro!=true){
-            FbRemoteConfig_v2.requestRemoteConfig {}
             var bannerids = getString(R.string.key_ads_banner_splash)
             BannerAdManager().loadBannerAds(this, this, binding.banner, bannerids,
                 object : AdLoad_BannerCallback {
@@ -135,10 +134,10 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                 })
 
             val nativeAds = mutableListOf<String>()
-                    nativeAds.add(getString(R.string.key_ads_banner_language))
-                    nativeAds.add(getString(R.string.key_ads_banner_language_dup))
-                    nativeAds.add(getString(R.string.key_ads_home_banner))
-                    nativeAds.add(getString(R.string.AM_setting_banner))
+            nativeAds.add(getString(R.string.key_ads_banner_language))
+            nativeAds.add(getString(R.string.key_ads_banner_language_dup))
+            nativeAds.add(getString(R.string.key_ads_home_banner))
+            nativeAds.add(getString(R.string.AM_setting_banner))
             loadIntroImagesAndPreloadBanner(nativeAds);
         }else{
             FbRemoteConfig_v2.requestRemoteConfig {
@@ -197,24 +196,9 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                     val isIntro: Boolean? =
                         StorageLocal.get(IntroActivity::class.java.simpleName, false)
                     var nativeads = mutableListOf<String>()
-                    if (isIntro != true) {
-                        if (find_remoteConfig_ad(AdConfig.NATIVELANGUAGE).isOn) {
-                            nativeads.add(getString(R.string.key_ads_banner_language))
-                        }
-                        if (find_remoteConfig_ad(AdConfig.NATIVELANGUAGE_SELECT).isOn) {
-                            nativeads.add(getString(R.string.key_ads_banner_language_dup))
-                        }
                         if (find_remoteConfig_ad(AdConfig.HOME_BANNER).isOn) {
                             nativeads.add(getString(R.string.key_ads_home_banner))
                         }
-                        if (find_remoteConfig_ad(AdConfig.SETTING_BANNER).isOn) {
-                            nativeads.add(getString(R.string.AM_setting_banner))
-                        }
-                    }else{
-                        if (find_remoteConfig_ad(AdConfig.HOME_BANNER).isOn) {
-                            nativeads.add(getString(R.string.key_ads_home_banner))
-                        }
-                    }
                     loadIntroImagesAndPreloadBanner(nativeads);
 
             }

@@ -26,7 +26,6 @@ import com.slideshow.maker.features.intro.IntroActivity;
 import com.slideshow.maker.storage.data.StorageLocal;
 import com.facebook.LoggingBehavior;
 import com.slideshow.maker.utils.LanguageUtils;
-import com.tiktok.TikTokBusinessSdk;
 import com.triple.photo.video.maker.BuildConfig;
 import com.triple.photo.video.maker.R;
 

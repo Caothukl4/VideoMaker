@@ -27,10 +27,7 @@ import com.triple.photo.video.maker.databinding.ActivityLanguageDupBinding
 
 class LanguageDupActivity : BaseActivity<ActivityLanguageDupBinding, LanguageViewModel>() {
     private val languageAdapter by lazy { LanguageAdapter() }
-    private var reloadAds = false
     private var selectedLang: Int = -1
-private var currentScreen="LangDupScreen"
-    private var adRequestTime: Long = 0
     override fun initView() {
         binding.back.visibility = View.GONE
         binding.btnChecked.visibility = View.VISIBLE
@@ -53,16 +50,8 @@ private var currentScreen="LangDupScreen"
     }
 
 
-
-    private fun isNetworkAvailable(): Boolean {
-        val connectivityManager = getSystemService(CONNECTIVITY_SERVICE) as ConnectivityManager
-        val activeNetwork = connectivityManager.activeNetworkInfo
-        return activeNetwork?.isConnected == true
-    }
-
-
     override fun initData() {
-
+        FbRemoteConfig_v2.requestRemoteConfig {}
         RecyclerUtils.setLinearLayoutManager(this, binding.rcvLang, languageAdapter)
         languageAdapter.setOnClickItemRecyclerView { lang, _ ->
             languageAdapter.setSelectLang(lang)
@@ -76,25 +65,13 @@ private var currentScreen="LangDupScreen"
             }
         }
 
-        val adconfig: Config_ad =
-            FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVELANGUAGE_SELECT)
-
-        val nativeAdProperties =
-            NativeAdManager.NativeAdProperties(
-                adconfig.ctaColor,
-                adconfig.backGroundColor,
-                adconfig.textContentColor,
-                adconfig.textCTAColor
-            )
-
-        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.NATIVELANGUAGE_SELECT).isOn) {
-            BannerAdManager_preloadLiveData.showPreload(
+        BannerAdManager_preloadLiveData.showPreload(
                 this,
                 getString(R.string.key_ads_banner_language_dup),
                 AdSize.MEDIUM_RECTANGLE,
                 findViewById(R.id.bannerAds),true
             )
-        }
+
     }
 
 
