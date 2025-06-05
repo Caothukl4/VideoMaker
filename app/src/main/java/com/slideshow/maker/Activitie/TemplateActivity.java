@@ -328,9 +328,9 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                 e.printStackTrace();
             }
         }
-        check();
         getMusicData(i);
         initMoviePlayer();
+        check();
         preload();
         run_Banner(frameLayout);
     }

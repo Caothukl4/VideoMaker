@@ -52,6 +52,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
     private var isAlive = true
     private var adRequestTime: Long = 0
     private lateinit var openAdManager: OpenAdManager
+    private val remoteConfig = Firebase.remoteConfig
     override fun initData() {
         AdsConsentManager.getInstance()
             .init(this@SplashActivity, object : AdsConsentManager.OnReloadAds {
@@ -60,6 +61,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                 }
 
                 override fun onDismiss() {
+                    initDataX()
                 }
             })
 
@@ -78,7 +80,23 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
         KeyUtils.printHashKey(this)
         AdMobManage.getInstance().onDestroy()
         AudienceNetworkInitializeHelper.initialize(applicationContext, BuildConfig.DEBUG)
+        val configSettings = FirebaseRemoteConfigSettings.Builder()
+            .setMinimumFetchIntervalInSeconds(0)
+            .build()
+        remoteConfig.setConfigSettingsAsync(configSettings)
+        remoteConfig.fetchAndActivate().addOnCompleteListener { task ->
+            if (task.isSuccessful) {
+                Log.d("RemoteIntro", "Success");
+                AppConfig.countdownTime = remoteConfig.getLong("countdown_btn")
 
+            } else {
+                Log.d("RemoteIntro", "Fail1");
+
+            }
+        }.addOnFailureListener { exception ->
+            Log.d("RemoteIntro", "Fail2");
+
+        }
         if(!NetworkUtils.isNetworkAvailable(this)){
             gotoMain()
         }else if(isIntro!=true){
