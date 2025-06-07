@@ -385,6 +385,95 @@
 
 
 
+    <string name="reminder">사진을 최소 3장 선택하세요</string>
+    <string name="reminder_again">다시 시도해 주세요</string>
+    <string name="dialog_permission_title">%1$s 권한을 철회합니다</string>
+    <string name="dialog_permission_message">이 권한을 철회하려면 설정으로 이동해야 합니다. 계속하시겠습니까?</string>
+    <string name="dialog_go_to_settings">설정으로 이동</string>
+    <string name="dialog_cancel">취소</string>
+
+    <string name="permission_granted_audio">오디오 및 음악 권한이 허용되었습니다!</string>
+    <string name="permission_denied_audio">오디오 및 음악 권한이 거부되었습니다!</string>
+
+    <string name="permission_granted_notification">알림 권한이 허용되었습니다!</string>
+    <string name="permission_denied_notification">알림 권한이 거부되었습니다!</string>
+    <string name="reminder_title_24">당신의 마법은 어디에? 🎉</string>
+    <string name="reminder_desc_24">슈퍼스타님! 마지막으로 창작한 지 하루가 지났어요. 사진과 동영상에 마법을 뿌려보세요!</string>
+
+    <string name="reminder_title_36">당신이 빛날 시간! ✨</string>
+    <string name="reminder_desc_36">안녕하세요, 창의력 천재님! 36시간이 지났어요! 아이디어를 묵히지 말고 PhotoVideoMaker를 열어 생명을 불어넣어보세요!</string>
+
+    <string name="reminder_title_60">당신의 반짝임이 그리워요! 🌈</string>
+    <string name="reminder_desc_60">안녕하세요! 당신의 창의력이 그리워요! 마지막 방문 후 60시간이 지났어요. 다시 돌아와서 함께 멋진 작품을 만들어봐요!</string>
+    <string name="download_success">비디오 다운로드 완료</string>
+    <string name="download_error">비디오 다운로드 오류</string>
+    <string name="file_null">파일이 비어 있습니다</string>
+    <string name="record_error">녹화 오류!</string>
+    <string name="record_audio_failed">오디오 녹음 실패:</string>
+    <string name="overlay_image_error">오버레이 이미지 생성 오류</string>
+    <string name="video_process_failed">비디오 처리 실패</string>
+    <string name="audioandmusic">오디오 및 음악</string>
+    <string name="notification">알림</string>
+    <string name="Continue">계속하기</string>
+
+    <string name="animation_animal_1">동물 퍼레이드</string>
+    <string name="animation_animal_2">카피바라 재미</string>
+    <string name="animation_animal_3">심해 생물</string>
+    <string name="animation_animal_4">해파리 춤</string>
+    <string name="animation_animal_5">작은 사자</string>
+    <string name="animation_animal_6">원숭이 장난</string>
+    <string name="animation_animal_7">바다 거품</string>
+    <string name="animation_animal_8">미끄러지는 뱀</string>
+    <string name="animation_animal_9">야옹 파티</string>
+    <string name="animation_romantic_1">달콤한 순간</string>
+    <string name="animation_romantic_2">꿈같은 빛</string>
+    <string name="animation_romantic_3">마법의 숲</string>
+    <string name="animation_romantic_4">꽃피는 정원</string>
+    <string name="animation_romantic_5">등불 추억</string>
+    <string name="animation_romantic_6">핑크 소원</string>
+    <string name="animation_romantic_7">딸기 기쁨</string>
+    <string name="animation_romantic_8">수박 분위기</string>
+    <string name="animation_food_1">너무 맛있어</string>
+    <string name="animation_food_2">음식 퍼레이드</string>
+    <string name="animation_food_3">맛있는 일기</string>
+    <string name="animation_food_4">음식의 힘</string>
+    <string name="animation_food_5">과일 분위기</string>
+    <string name="animation_food_6">좋은 음식 기분</string>
+    <string name="animation_food_7">스시 기쁨</string>
+    <string name="animation_food_8">맛 모험</string>
+    <string name="animation_food_9">얌얌 재미</string>
+    <string name="animation_event_1">어린 시절 기쁨</string>
+    <string name="animation_event_2">부활절 달걀</string>
+    <string name="animation_event_3">부활절 전통</string>
+    <string name="animation_event_4">행복한 부활절</string>
+    <string name="animation_event_5">엄마를 사랑해</string>
+    <string name="animation_event_6">사랑스러운 순간</string>
+    <string name="animation_event_7">엄마의 사랑</string>
+    <string name="animation_event_8">봄 튤립</string>
+    <string name="animation_sport_1">농구 열기</string>
+    <string name="animation_sport_2">축하 시간</string>
+    <string name="animation_sport_3">챔피언이 되어라</string>
+    <string name="animation_sport_4">아이스 스케이팅 우아함</string>
+    <string name="animation_sport_5">스포츠 재미</string>
+    <string name="animation_sport_6">스포티 스타일</string>
+    <string name="animation_sport_7">황금 승리</string>
+    <string name="animation_sport_8">매일 운동</string>
+    <string name="animation_travel_1">세계 탐험</string>
+    <string name="animation_travel_2">여행을 떠나자</string>
+    <string name="animation_travel_3">휴가 분위기</string>
+    <string name="animation_travel_4">여행을 사랑해</string>
+    <string name="animation_travel_5">여행할 시간</string>
+    <string name="animation_travel_6">여행 모험</string>
+    <string name="animation_travel_7">휴가 모드</string>
+
+    <string name="fr_image_8">동물</string>
+    <string name="fr_image_9">귀여운</string>
+    <string name="fr_image_10">음식</string>
+    <string name="fr_image_11">휴일</string>
+    <string name="fr_image_12">스포츠</string>
+    <string name="fr_image_13">여행</string>
+    <string name="uset" translatable="true">템플릿 사용</string>
+
 
 
 

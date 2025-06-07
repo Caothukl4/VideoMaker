@@ -1028,25 +1028,22 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
             if ("content".equals(scheme)) {
                 prewedding_audioPath = copyMusicFromUri(prewedding_mMusicUri);
-            } else if ("file".equals(scheme)) {
-                String path = prewedding_mMusicUri.getPath();
+            } else if ("file".equals(scheme) || scheme == null) {
+                String path = (scheme == null) ? prewedding_mMusicUri.toString() : prewedding_mMusicUri.getPath();
                 if (path != null) {
                     File musicFile = new File(path);
                     if (musicFile.exists() && musicFile.canRead()) {
                         prewedding_audioPath = musicFile.getAbsolutePath();
-                    } else {
-                        Log.e("MusicCopy", "File không tồn tại hoặc không thể đọc: " + path);
+
                     }
                 }
             } else if ("android.resource".equals(scheme)) {
-                // Handle android.resource URIs
                 prewedding_audioPath = copyMusicFromUri(prewedding_mMusicUri);
             } else {
                 Log.e("MusicCopy", "Scheme không hỗ trợ: " + scheme);
             }
         }
 
-// Kiểm tra file âm thanh trước khi sử dụng
         if (!TextUtils.isEmpty(prewedding_audioPath)) {
             File audioFile = new File(prewedding_audioPath);
             if (!audioFile.exists() || audioFile.length() == 0) {
@@ -1061,8 +1058,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         } else {
             Log.d("MusicCopy", "Không có nhạc hoặc Android version < 18");
         }
-
-        // Set data source and start recording
+        
         gLMovieRecorder.setDataSource(gLSurfaceMovieRenderer);
         _MLog.i(TAG, "saveVideo setDataSource");
         perce=50;
@@ -1106,7 +1102,6 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     private void setMusicFromAssets(String assetPath) {
         prewedding_mMusicUri = Uri.parse(assetPath);
 
-        // Nếu là file từ nội bộ app (res/raw), xử lý như cũ
         if (!assetPath.startsWith("content://") && !assetPath.startsWith("file://") && !assetPath.startsWith("/storage")) {
             String fileName = assetPath.substring(assetPath.lastIndexOf("/") + 1).replace(".mp3", "");
             String newFilePath = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
@@ -1143,11 +1138,9 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 Log.e("MusicError", "Lỗi khi sao chép file nhạc từ raw: " + e.getMessage());
             }
         } else {
-            // Trường hợp chọn file từ máy người dùng
             Log.d("MusicCopy", "Dùng nhạc từ bên ngoài: " + assetPath);
-            prewedding_musicPath = assetPath; // Không cần copy, dùng luôn
+            prewedding_musicPath = assetPath;
 
-            // Gọi hàm tạo video
             createVideo(prewedding_mPhotoMovie.getPhotoSource(), prewedding_mMovieType);
         }
     }

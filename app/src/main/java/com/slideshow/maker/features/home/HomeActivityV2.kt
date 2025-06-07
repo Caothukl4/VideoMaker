@@ -13,8 +13,13 @@ import android.util.Log
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
+import androidx.preference.PreferenceManager
+import androidx.work.Constraints
 import androidx.work.Data
 import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.ExistingWorkPolicy
+import androidx.work.NetworkType
+import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequest
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
@@ -103,15 +108,54 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
         }
     }
 
-    private fun initReminder(data:Data) {
-        val reminderWork: PeriodicWorkRequest = PeriodicWorkRequestBuilder<ReminderWorker>(3, TimeUnit.HOURS)
-            .setInputData(data)
-            .setInitialDelay(15,TimeUnit.MINUTES)
-            .addTag("case1")
+    private fun schedulePeriodicReminderCheck() {
+        val constraints = Constraints.Builder()
+            .setRequiredNetworkType(NetworkType.NOT_REQUIRED)
             .build()
-        Log.d("SplashActivity", "ReminderWorker has been scheduled!")
-        WorkManager.getInstance(this).enqueueUniquePeriodicWork("video_edit_reminder",ExistingPeriodicWorkPolicy.REPLACE,reminderWork)
+
+        val periodicRequest = PeriodicWorkRequestBuilder<ReminderWorker>(
+            15, TimeUnit.MINUTES,
+            5, TimeUnit.MINUTES
+        )
+            .setConstraints(constraints)
+            .addTag("reminder_periodic")
+            .build()
+
+        WorkManager.getInstance(this).enqueueUniquePeriodicWork(
+            "reminder_periodic_work",
+            ExistingPeriodicWorkPolicy.KEEP,
+            periodicRequest
+        )
     }
+
+    private fun scheduleImmediateReminderCheck() {
+        val immediateRequest = OneTimeWorkRequestBuilder<ReminderWorker>()
+            .setInputData(Data.Builder().putString("reminder_type", "immediate").build())
+            .addTag("reminder_immediate")
+            .build()
+
+        WorkManager.getInstance(this).enqueue(immediateRequest)
+
+        schedulePeriodicReminderCheck()
+    }
+
+    private fun resetNotificationFlags() {
+        val sharedPreferences = PreferenceManager.getDefaultSharedPreferences(this)
+        val editor = sharedPreferences.edit()
+
+        // Reset all notification flags
+        editor.putBoolean("notification_sent_24", false)
+        editor.putBoolean("notification_sent_36", false)
+        editor.putBoolean("notification_sent_60", false)
+
+        // Update last open time
+        editor.putLong("last_open_time", System.currentTimeMillis())
+        editor.apply()
+
+        Log.d("MainActivity", "Notification flags reset and last open time updated")
+    }
+
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState);
         if (find_remoteConfig_ad(AdConfig.HOME_NATIVE).isOn) {
@@ -203,16 +247,12 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
 
         Log.d("AdsDebug", "Loading ads in HomeActivity")
 
-        // Các logic khởi tạo khác nếu có
-//        initData()
+        initData()
     }
 
 
     override fun initData() {
-        var data: Data = Data.Builder()
-            .putString("reminder_type", "open_app")
-            .build()
-        initReminder(data)
+        scheduleImmediateReminderCheck()
         initAdapter()
     }
 

@@ -13,6 +13,7 @@ import android.provider.Settings;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
+import android.widget.CompoundButton;
 import android.widget.Switch;
 import android.widget.Toast;
 
@@ -61,26 +62,56 @@ public class PermissionActivity extends AppCompatActivity {
         ads=new ArrayList<>();
         updateSwitchState();
 
-        binding.switchFileMedia.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            if (isChecked) {
-                Log.d(TAG, "onCreate: Audio switch checked");
-                requestAudioPermission();
-            } else {
-                if (isAudioPermissionGranted(this)) {
-                    showSettingsDialog("Audio & Music");
+        binding.switchFileMedia.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                binding.switchFileMedia.setOnCheckedChangeListener(null);
+
+                if (isChecked) {
+                    if (!isAudioPermissionGranted(PermissionActivity.this)) {
+                        requestAudioPermission();
+                        binding.switchFileMedia.setChecked(false);
+                    } else {
+                        binding.switchFileMedia.setChecked(true);
+                    }
+                } else {
+                    if (isAudioPermissionGranted(PermissionActivity.this)) {
+                        showSettingsDialog("Audio & Music");
+                        binding.switchFileMedia.setChecked(true);
+                    } else {
+                        binding.switchFileMedia.setChecked(false);
+                    }
                 }
+                binding.switchFileMedia.setOnCheckedChangeListener(this);
             }
         });
 
-        binding.switchNotification.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            if (isChecked) {
-                requestNotificationPermission();
-            } else {
-                if (isNotificationPermissionGranted()) {
-                    showSettingsDialog("Notification");
+
+        binding.switchNotification.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                binding.switchNotification.setOnCheckedChangeListener(null);
+
+                if (isChecked) {
+                    if (!isNotificationPermissionGranted()) {
+                        requestNotificationPermission();
+                        binding.switchNotification.setChecked(false);
+                    } else {
+                        binding.switchNotification.setChecked(true);
+                    }
+                } else {
+                    if (isNotificationPermissionGranted()) {
+                        showSettingsDialog("Notification");
+                        binding.switchNotification.setChecked(true);
+                    } else {
+                        binding.switchNotification.setChecked(false);
+                    }
                 }
+
+                binding.switchNotification.setOnCheckedChangeListener(this);
             }
         });
+
 
         binding.btnContinue.setOnClickListener(v -> {
             StorageLocal.put(PermissionActivity.class.getName(), true);
@@ -110,9 +141,9 @@ public class PermissionActivity extends AppCompatActivity {
             return ContextCompat.checkSelfPermission(context, Manifest.permission.READ_MEDIA_AUDIO)
                     == PackageManager.PERMISSION_GRANTED;
         } else {
-                return ContextCompat.checkSelfPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE)
-                        == PackageManager.PERMISSION_GRANTED&&ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_EXTERNAL_STORAGE)
-                        == PackageManager.PERMISSION_GRANTED;
+            return ContextCompat.checkSelfPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE)
+                    == PackageManager.PERMISSION_GRANTED&&ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                    == PackageManager.PERMISSION_GRANTED;
         }
     }
 
@@ -160,10 +191,10 @@ public class PermissionActivity extends AppCompatActivity {
 
     private void showSettingsDialog(String permissionName) {
         new AlertDialog.Builder(this)
-                .setTitle("Thu hồi quyền " + permissionName)
-                .setMessage("Bạn cần vào Cài đặt để thu hồi quyền này. Bạn có muốn tiếp tục không?")
-                .setPositiveButton("Đi đến Cài đặt", (dialog, which) -> openAppSettings())
-                .setNegativeButton("Hủy", (dialog, which) -> {
+                .setTitle(getString(R.string.dialog_permission_title, permissionName))
+                .setMessage(getString(R.string.dialog_permission_message))
+                .setPositiveButton(getString(R.string.dialog_go_to_settings), (dialog, which) -> openAppSettings())
+                .setNegativeButton(getString(R.string.dialog_cancel), (dialog, which) -> {
                     if (permissionName.equals("Audio & Music")) {
                         binding.switchFileMedia.setChecked(true);
                     } else {
@@ -195,19 +226,19 @@ public class PermissionActivity extends AppCompatActivity {
 
         if (requestCode == REQUEST_CODE_STORAGE) {
             if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                Toast.makeText(this, "Quyền Audio & Music đã được cấp!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.permission_granted_audio), Toast.LENGTH_SHORT).show();
                 binding.switchFileMedia.setChecked(true);
             } else {
                 binding.switchFileMedia.setChecked(false);
-                Toast.makeText(this, "Bạn đã từ chối quyền Audio & Music!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.permission_denied_audio), Toast.LENGTH_SHORT).show();
             }
         } else if (requestCode == REQUEST_CODE_NOTIFICATION) {
             if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                Toast.makeText(this, "Quyền Thông báo đã được cấp!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.permission_granted_notification), Toast.LENGTH_SHORT).show();
                 binding.switchNotification.setChecked(true);
             } else {
                 binding.switchNotification.setChecked(false);
-                Toast.makeText(this, "Bạn đã từ chối quyền Thông báo!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.permission_granted_audio), Toast.LENGTH_SHORT).show();
             }
         }
     }

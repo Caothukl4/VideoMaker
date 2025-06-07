@@ -386,6 +386,97 @@
     <string name="animation_newyear_7">काउंटडाउन समारोह</string>
     <string name="animation_newyear_8">आधी रात की चमक</string>
 
+    <string name="reminder_title_24">तुम्हारी जादू कहाँ है? 🎉</string>
+    <string name="reminder_desc_24">हे, सुपरस्टार! तुम्हारी आखिरी रचना के बाद एक दिन हो गया है। वापस आओ और अपनी तस्वीरों और वीडियो पर थोड़ा जादू छिड़को!</string>
+
+    <string name="reminder_title_36">चमकने का समय! ✨</string>
+    <string name="reminder_desc_36">नमस्ते, रचनात्मक जीनियस! 36 घंटे हो गए हैं! अपने विचारों को धूल जमा न करने दो—PhotoVideoMaker खोलो और उन्हें जीवन में लाओ!</string>
+
+    <string name="reminder_title_60">तुम्हारी चमक की याद आ रही है! 🌈</string>
+    <string name="reminder_desc_60">हे वहाँ! हमें तुम्हारी रचनात्मकता की याद आ रही है! तुम्हारी आखिरी यात्रा के बाद 60 घंटे हो गए हैं। वापस आओ और मिलकर कुछ शानदार बनाते हैं!</string>
+
+    <string name="animation_animal_1">पशु परेड</string>
+    <string name="animation_animal_2">कैपिबारा मज़ा</string>
+    <string name="animation_animal_3">गहरे समुद्र का जीवन</string>
+    <string name="animation_animal_4">जेलीफिश नृत्य</string>
+    <string name="animation_animal_5">छोटा शेर</string>
+    <string name="animation_animal_6">बंदर की शरारत</string>
+    <string name="animation_animal_7">समुद्री बुलबुले</string>
+    <string name="animation_animal_8">सरकता सांप</string>
+    <string name="animation_animal_9">म्याऊं पार्टी</string>
+    <string name="animation_romantic_1">मधुर पल</string>
+    <string name="animation_romantic_2">सपनीली चमक</string>
+    <string name="animation_romantic_3">मंत्रमुग्ध वन</string>
+    <string name="animation_romantic_4">खिलता बगीचा</string>
+    <string name="animation_romantic_5">लालटेन यादें</string>
+    <string name="animation_romantic_6">गुलाबी इच्छाएं</string>
+    <string name="animation_romantic_7">स्ट्रॉबेरी खुशी</string>
+    <string name="animation_romantic_8">तरबूज़ का मज़ा</string>
+    <string name="animation_food_1">बहुत स्वादिष्ट</string>
+    <string name="animation_food_2">खाना परेड</string>
+    <string name="animation_food_3">स्वादिष्ट डायरी</string>
+    <string name="animation_food_4">खाने की शक्ति</string>
+    <string name="animation_food_5">फलों का मज़ा</string>
+    <string name="animation_food_6">अच्छे खाने का मूड</string>
+    <string name="animation_food_7">सुशी खुशी</string>
+    <string name="animation_food_8">स्वाद का रोमांच</string>
+    <string name="animation_food_9">यम यम मज़ा</string>
+    <string name="animation_event_1">बचपन की खुशी</string>
+    <string name="animation_event_2">ईस्टर अंडे</string>
+    <string name="animation_event_3">ईस्टर परंपरा</string>
+    <string name="animation_event_4">खुश ईस्टर</string>
+    <string name="animation_event_5">मैं मां से प्यार करता हूं</string>
+    <string name="animation_event_6">प्यारे पल</string>
+    <string name="animation_event_7">मां का प्यार</string>
+    <string name="animation_event_8">वसंत ट्यूलिप</string>
+    <string name="animation_sport_1">बास्केटबॉल बुखार</string>
+    <string name="animation_sport_2">जश्न का समय</string>
+    <string name="animation_sport_3">चैंपियन बनो</string>
+    <string name="animation_sport_4">आइस स्केटिंग शान</string>
+    <string name="animation_sport_5">खेल मज़ा</string>
+    <string name="animation_sport_6">खेल की शैली</string>
+    <string name="animation_sport_7">स्वर्ण विजय</string>
+    <string name="animation_sport_8">दैनिक कसरत</string>
+    <string name="animation_travel_1">दुनिया घूमो</string>
+    <string name="animation_travel_2">चलो यात्रा करें</string>
+    <string name="animation_travel_3">छुट्टी का मज़ा</string>
+    <string name="animation_travel_4">यात्रा से प्यार</string>
+    <string name="animation_travel_5">यात्रा का समय</string>
+    <string name="animation_travel_6">यात्रा रोमांच</string>
+    <string name="animation_travel_7">छुट्टी मोड</string>
+
+    <string name="reminder">कृपया कम से कम 3 फ़ोटो चुनें</string>
+    <string name="reminder_again">कृपया पुनः प्रयास करें</string>
+    <string name="dialog_permission_title">%1$s अनुमति रद्द करें</string>
+    <string name="dialog_permission_message">इस अनुमति को रद्द करने के लिए आपको सेटिंग्स में जाना होगा। क्या आप जारी रखना चाहते हैं?</string>
+    <string name="dialog_go_to_settings">सेटिंग्स पर जाएं</string>
+    <string name="dialog_cancel">रद्द करें</string>
+
+    <string name="permission_granted_audio">ऑडियो और म्यूज़िक की अनुमति दी गई!</string>
+    <string name="permission_denied_audio">आपने ऑडियो और म्यूज़िक की अनुमति अस्वीकार कर दी!</string>
+
+    <string name="permission_granted_notification">सूचना की अनुमति दी गई!</string>
+    <string name="permission_denied_notification">आपने सूचना की अनुमति अस्वीकार कर दी!</string>
+
+    <string name="download_success">वीडियो सफलतापूर्वक डाउनलोड हो गया</string>
+    <string name="download_error">वीडियो डाउनलोड करने में त्रुटि</string>
+    <string name="file_null">फ़ाइल शून्य है</string>
+    <string name="record_error">रिकॉर्डिंग त्रुटि!</string>
+    <string name="record_audio_failed">ऑडियो रिकॉर्डिंग विफल:</string>
+    <string name="overlay_image_error">ओवरले छवि बनाने में त्रुटि</string>
+    <string name="video_process_failed">वीडियो प्रोसेस करने में विफल</string>
+    <string name="audioandmusic">ऑडियो और म्यूजिक</string>
+    <string name="notification">सूचना</string>
+    <string name="Continue">जारी रखें</string>
+
+    <string name="fr_image_8">जानवर</string>
+    <string name="fr_image_9">प्यारा</string>
+    <string name="fr_image_10">खाना</string>
+    <string name="fr_image_11">छुट्टी</string>
+    <string name="fr_image_12">खेल</string>
+    <string name="fr_image_13">यात्रा</string>
+    <string name="uset" translatable="true">टेम्पलेट का उपयोग करें</string>
+
 
 
 

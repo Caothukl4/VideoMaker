@@ -94,6 +94,84 @@
                     android:textSize="16sp"
                     android:textColor="#000000"/>
 
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/btn6"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/fr_image_8"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="5dp"
+                    android:layout_marginLeft="@dimen/_6sdp"
+                    android:background="@drawable/cancel_background"
+                    android:clickable="true"
+                    android:textSize="16sp"
+                    android:textColor="#000000"/>
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/btn7"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/fr_image_9"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="5dp"
+                    android:layout_marginLeft="@dimen/_6sdp"
+                    android:background="@drawable/cancel_background"
+                    android:clickable="true"
+                    android:textSize="16sp"
+                    android:textColor="#000000"/>
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/btn8"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/fr_image_10"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="5dp"
+                    android:layout_marginLeft="@dimen/_6sdp"
+                    android:background="@drawable/cancel_background"
+                    android:clickable="true"
+                    android:textSize="16sp"
+                    android:textColor="#000000"/>
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/btn9"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/fr_image_11"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="5dp"
+                    android:layout_marginLeft="@dimen/_6sdp"
+                    android:background="@drawable/cancel_background"
+                    android:clickable="true"
+                    android:textSize="16sp"
+                    android:textColor="#000000"/>
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/btn10"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/fr_image_12"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="5dp"
+                    android:layout_marginLeft="@dimen/_6sdp"
+                    android:background="@drawable/cancel_background"
+                    android:clickable="true"
+                    android:textSize="16sp"
+                    android:textColor="#000000"/>
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/btn11"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/fr_image_13"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="5dp"
+                    android:layout_marginLeft="@dimen/_6sdp"
+                    android:background="@drawable/cancel_background"
+                    android:clickable="true"
+                    android:textSize="16sp"
+                    android:textColor="#000000"/>
+
             </LinearLayout>
         </HorizontalScrollView>
 

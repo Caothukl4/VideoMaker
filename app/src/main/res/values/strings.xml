@@ -203,6 +203,12 @@
     <string name="fr_image_5" translatable="false">Christmas</string>
     <string name="fr_image_6" translatable="false">New year</string>
     <string name="fr_image_7" translatable="false">Happy Birthday</string>
+    <string name="fr_image_8" translatable="false">Animal</string>
+    <string name="fr_image_9" translatable="false">Cute</string>
+    <string name="fr_image_10" translatable="false">Food</string>
+    <string name="fr_image_11" translatable="false">Holiday</string>
+    <string name="fr_image_12" translatable="false">Sport</string>
+    <string name="fr_image_13" translatable="false">Travel</string>
     <string name="template_a" translatable="false">Template View</string>
     <string name="see_more" translatable="false">See More</string>
     <string name="edit_photo" translatable="false">Done</string>
@@ -214,7 +220,7 @@
     <string name="text_stroke" translatable="false">Width</string>
     <string name="text_editor" translatable="false">ADD</string>
     <string name="item_music" translatable="false">Happy</string>
-    <string name="uset" translatable="false">Use</string>
+    <string name="uset" translatable="false">Use Template</string>
     <string name="template_preview" translatable="false">Template Preview</string>
     <string name="Per">Permission</string>
     <string name="Pertitle" translatable="false">Allow app to access photos, media, and files on your device?</string>
@@ -406,6 +412,93 @@
     <string name="animation_newyear_6">Celebration Fireworks</string>
     <string name="animation_newyear_7">Countdown Celebration</string>
     <string name="animation_newyear_8">Midnight Sparkle</string>
+
+    <string name="animation_animal_1">Animal Parade</string>
+    <string name="animation_animal_2">Capybara Fun</string>
+    <string name="animation_animal_3">Deep Sea Life</string>
+    <string name="animation_animal_4">Jellyfish Dance</string>
+    <string name="animation_animal_5">Little Lion</string>
+    <string name="animation_animal_6">Monkey Mischief</string>
+    <string name="animation_animal_7">Ocean Bubbles</string>
+    <string name="animation_animal_8">Slithery Snake</string>
+    <string name="animation_animal_9">Meow Party</string>
+
+    <string name="animation_romantic_1">Sweet Moments</string>
+    <string name="animation_romantic_2">Dreamy Glow</string>
+    <string name="animation_romantic_3">Enchanted Forest</string>
+    <string name="animation_romantic_4">Blooming Garden</string>
+    <string name="animation_romantic_5">Lantern Memories</string>
+    <string name="animation_romantic_6">Pink Wishes</string>
+    <string name="animation_romantic_7">Strawberry Delight</string>
+    <string name="animation_romantic_8">Watermelon Vibes</string>
+
+    <string name="animation_food_1">So Delicious</string>
+    <string name="animation_food_2">Food Parade</string>
+    <string name="animation_food_3">Tasty Journal</string>
+    <string name="animation_food_4">Power of Food</string>
+    <string name="animation_food_5">Fruity Vibes</string>
+    <string name="animation_food_6">Good Food Mood</string>
+    <string name="animation_food_7">Sushi Delight</string>
+    <string name="animation_food_8">Taste Adventure</string>
+    <string name="animation_food_9">Yum Yum Fun</string>
+
+    <string name="animation_event_1">Childhood Joy</string>
+    <string name="animation_event_2">Easter Eggs</string>
+    <string name="animation_event_3">Easter Tradition</string>
+    <string name="animation_event_4">Happy Easter</string>
+    <string name="animation_event_5">I Love Mom</string>
+    <string name="animation_event_6">Lovely Moments</string>
+    <string name="animation_event_7">Mom\'s Love</string>
+    <string name="animation_event_8">Spring Tulips</string>
+
+    <string name="animation_sport_1">Basketball Fever</string>
+    <string name="animation_sport_2">Celebration Time</string>
+    <string name="animation_sport_3">Be the Champion</string>
+    <string name="animation_sport_4">Ice Skating Grace</string>
+    <string name="animation_sport_5">Sports Fun</string>
+    <string name="animation_sport_6">Sporty Style</string>
+    <string name="animation_sport_7">Golden Victory</string>
+    <string name="animation_sport_8">Daily Workout</string>
+
+    <string name="animation_travel_1">Explore the World</string>
+    <string name="animation_travel_2">Let’s Go Travel</string>
+    <string name="animation_travel_3">Holiday Vibes</string>
+    <string name="animation_travel_4">Love to Travel</string>
+    <string name="animation_travel_5">Time to Travel</string>
+    <string name="animation_travel_6">Travel Adventure</string>
+    <string name="animation_travel_7">Vacation Mode</string>
+
+    <string name="reminder_title_24">Where\'s Your Magic? 🎉</string>
+    <string name="reminder_desc_24">Hey, superstar! It’s been a day since you last created. Dive back in and sprinkle some magic on your photos and videos!</string>
+
+    <string name="reminder_title_36">Time to Shine! ✨</string>
+    <string name="reminder_desc_36">Hello, creative genius! It’s been 36 hours! Don’t let your ideas gather dust—open PhotoVideoMaker and bring them to life!</string>
+
+    <string name="reminder_title_60">Miss Your Spark! 🌈</string>
+    <string name="reminder_desc_60">Hey there! We miss your creativity! It’s been 60 hours since you last visited. Come back and let’s make something spectacular together!</string>
+
+    <string name="reminder">Please select at least 3 photos</string>
+    <string name="reminder_again">Please try again</string>
+        <string name="dialog_permission_title">Revoke %1$s Permission</string>
+        <string name="dialog_permission_message">You need to go to Settings to revoke this permission. Do you want to continue?</string>
+        <string name="dialog_go_to_settings">Go to Settings</string>
+        <string name="dialog_cancel">Cancel</string>
+
+        <string name="permission_granted_audio">Audio &amp; Music permission granted!</string>
+        <string name="permission_denied_audio">You denied the Audio &amp; Music permission!</string>
+
+        <string name="permission_granted_notification">Notification permission granted!</string>
+        <string name="permission_denied_notification">You denied the Notification permission!</string>
+    <string name="download_success">Download video successfully</string>
+    <string name="download_error">Download video error</string>
+    <string name="file_null">File is null</string>
+    <string name="record_error">Record error!</string>
+    <string name="record_audio_failed">Record audio failed:</string>
+    <string name="overlay_image_error">Error creating overlay image</string>
+    <string name="video_process_failed">Failed to process video</string>
+    <string name="audioandmusic">Audio and music</string>
+    <string name="notification">Notification</string>
+    <string name="Continue">Continue</string>
 
 
 

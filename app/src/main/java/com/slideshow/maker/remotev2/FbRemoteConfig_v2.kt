@@ -100,7 +100,7 @@ object FbRemoteConfig_v2 {
                     configRemote.isOnboardingEnable = remoteConfig.getBoolean(isOnboardingEnable)
                     val numberInterShow = remoteConfig.getString(NUMBERSHOWINTER).toIntOrNull() ?: 0
                     configRemote.NUMBERINTERSHOW = numberInterShow
-                    StorageLocal.put("create_project_threshold", numberInterShow)
+                    StorageLocal.put("number_inter_show", numberInterShow)
 
                     // Parse JSON thành đối tượng Java
                     val gson = Gson()
@@ -164,6 +164,6 @@ object FbRemoteConfig_v2 {
     }
     @JvmStatic
     fun getCreateProjectAdThreshold(): Int {
-        return StorageLocal.get("create_project_threshold") as? Int ?: 0
+        return StorageLocal.get("number_inter_show") as? Int ?: 0
     }
 }

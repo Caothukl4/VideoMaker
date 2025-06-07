@@ -209,7 +209,7 @@ public class AddMusicActivity extends AppCompatActivity {
 
                 @Override
                 public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-                  }
+                }
 
                 @Override
                 public void onAdShowed(@NonNull String s) {
@@ -244,7 +244,7 @@ public class AddMusicActivity extends AppCompatActivity {
 //
 //                Log.d("AdDebug", "Ad failed to show, running onAdDismissed Runnable");
 //
-////                onAdDismissed.run();
+    ////                onAdDismissed.run();
 //            }
 //
 //            @Override

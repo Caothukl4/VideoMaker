@@ -382,6 +382,96 @@
     <string name="animation_newyear_7">Perayaan Hitung Mundur</string>
     <string name="animation_newyear_8">Kilauan Tengah Malam</string>
 
+    <string name="reminder_title_24">Di Mana Sih Sihirmu? 🎉</string>
+    <string name="reminder_desc_24">Hai, bintang! Sudah satu hari sejak terakhir kali kamu berkreasi. Kembali dan taburkan sedikit sihir pada foto dan videomu!</string>
+
+    <string name="reminder_title_36">Saatnya Bersinar! ✨</string>
+    <string name="reminder_desc_36">Halo, jenius kreatif! Sudah 36 jam! Jangan biarkan ide-idemu berdebu—buka PhotoVideoMaker dan wujudkan mereka!</string>
+
+    <string name="reminder_title_60">Kami Merindukan Kreativitasmu! 🌈</string>
+    <string name="reminder_desc_60">Hai! Kami merindukan kreativitasmu! Sudah 60 jam sejak kunjungan terakhirmu. Kembali dan mari kita buat sesuatu yang spektakuler bersama!</string>
+
+    <string name="animation_animal_1">Parade Hewan</string>
+    <string name="animation_animal_2">Kesenangan Kapibara</string>
+    <string name="animation_animal_3">Kehidupan Laut Dalam</string>
+    <string name="animation_animal_4">Tarian Ubur-ubur</string>
+    <string name="animation_animal_5">Singa Kecil</string>
+    <string name="animation_animal_6">Kenakalan Monyet</string>
+    <string name="animation_animal_7">Gelembung Laut</string>
+    <string name="animation_animal_8">Ular Meliuk</string>
+    <string name="animation_animal_9">Pesta Meong</string>
+    <string name="animation_romantic_1">Momen Manis</string>
+    <string name="animation_romantic_2">Cahaya Impian</string>
+    <string name="animation_romantic_3">Hutan Terpesona</string>
+    <string name="animation_romantic_4">Taman Mekar</string>
+    <string name="animation_romantic_5">Kenangan Lentera</string>
+    <string name="animation_romantic_6">Harapan Pink</string>
+    <string name="animation_romantic_7">Kelezatan Stroberi</string>
+    <string name="animation_romantic_8">Vibe Semangka</string>
+    <string name="animation_food_1">Sangat Lezat</string>
+    <string name="animation_food_2">Parade Makanan</string>
+    <string name="animation_food_3">Jurnal Lezat</string>
+    <string name="animation_food_4">Kekuatan Makanan</string>
+    <string name="animation_food_5">Vibe Buah</string>
+    <string name="animation_food_6">Mood Makanan Enak</string>
+    <string name="animation_food_7">Kelezatan Sushi</string>
+    <string name="animation_food_8">Petualangan Rasa</string>
+    <string name="animation_food_9">Kesenangan Yum Yum</string>
+    <string name="animation_event_1">Kegembiraan Masa Kecil</string>
+    <string name="animation_event_2">Telur Paskah</string>
+    <string name="animation_event_3">Tradisi Paskah</string>
+    <string name="animation_event_4">Paskah Bahagia</string>
+    <string name="animation_event_5">Aku Sayang Mama</string>
+    <string name="animation_event_6">Momen Indah</string>
+    <string name="animation_event_7">Cinta Mama</string>
+    <string name="animation_event_8">Tulip Musim Semi</string>
+    <string name="animation_sport_1">Demam Basket</string>
+    <string name="animation_sport_2">Waktu Perayaan</string>
+    <string name="animation_sport_3">Jadilah Juara</string>
+    <string name="animation_sport_4">Keanggunan Ice Skating</string>
+    <string name="animation_sport_5">Kesenangan Olahraga</string>
+    <string name="animation_sport_6">Gaya Sporty</string>
+    <string name="animation_sport_7">Kemenangan Emas</string>
+    <string name="animation_sport_8">Latihan Harian</string>
+    <string name="animation_travel_1">Jelajahi Dunia</string>
+    <string name="animation_travel_2">Ayo Bepergian</string>
+    <string name="animation_travel_3">Vibe Liburan</string>
+    <string name="animation_travel_4">Cinta Bepergian</string>
+    <string name="animation_travel_5">Waktunya Bepergian</string>
+    <string name="animation_travel_6">Petualangan Perjalanan</string>
+    <string name="animation_travel_7">Mode Liburan</string>
+
+    <string name="reminder">Silakan pilih setidaknya 3 foto</string>
+    <string name="reminder_again">Silakan coba lagi</string>
+    <string name="dialog_permission_title">Cabut izin %1$s</string>
+    <string name="dialog_permission_message">Anda harus pergi ke Pengaturan untuk mencabut izin ini. Ingin melanjutkan?</string>
+    <string name="dialog_go_to_settings">Pergi ke Pengaturan</string>
+    <string name="dialog_cancel">Batal</string>
+
+    <string name="permission_granted_audio">Izin Audio &amp; Musik diberikan!</string>
+    <string name="permission_denied_audio">Anda menolak izin Audio &amp; Musik!</string>
+
+    <string name="permission_granted_notification">Izin Notifikasi diberikan!</string>
+    <string name="permission_denied_notification">Anda menolak izin Notifikasi!</string>
+    <string name="download_success">Berhasil mengunduh video</string>
+    <string name="download_error">Gagal mengunduh video</string>
+    <string name="file_null">File kosong</string>
+    <string name="record_error">Kesalahan saat merekam!</string>
+    <string name="record_audio_failed">Gagal merekam audio:</string>
+    <string name="overlay_image_error">Kesalahan membuat gambar overlay</string>
+    <string name="video_process_failed">Gagal memproses video</string>
+    <string name="audioandmusic">Audio dan musik</string>
+    <string name="notification">Notifikasi</string>
+    <string name="Continue">Lanjutkan</string>
+
+    <string name="fr_image_8">Hewan</string>
+    <string name="fr_image_9">Imut</string>
+    <string name="fr_image_10">Makanan</string>
+    <string name="fr_image_11">Liburan</string>
+    <string name="fr_image_12">Olahraga</string>
+    <string name="fr_image_13">Perjalanan</string>
+    <string name="uset" translatable="true">Gunakan Template</string>
+
 
 
 

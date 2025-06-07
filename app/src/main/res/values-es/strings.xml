@@ -384,6 +384,97 @@
     <string name="animation_newyear_7">Celebración de Cuenta Regresiva</string>
     <string name="animation_newyear_8">Brillo de Medianoche</string>
 
+    <string name="reminder_title_24">¿Dónde Está Tu Magia? 🎉</string>
+    <string name="reminder_desc_24">¡Hola, superestrella! Ha pasado un día desde tu última creación. ¡Vuelve y espolvorea un poco de magia en tus fotos y videos!</string>
+
+    <string name="reminder_title_36">¡Es Hora de Brillar! ✨</string>
+    <string name="reminder_desc_36">¡Hola, genio creativo! Han pasado 36 horas. No dejes que tus ideas acumulen polvo—abre PhotoVideoMaker y dales vida!</string>
+
+    <string name="reminder_title_60">¡Extrañamos Tu Creatividad! 🌈</string>
+    <string name="reminder_desc_60">¡Hola! ¡Extrañamos tu creatividad! Han pasado 60 horas desde tu última visita. Vuelve y hagamos algo espectacular juntos!</string>
+
+    <string name="animation_animal_1">Desfile de Animales</string>
+    <string name="animation_animal_2">Diversión Capibara</string>
+    <string name="animation_animal_3">Vida Marina Profunda</string>
+    <string name="animation_animal_4">Danza de Medusas</string>
+    <string name="animation_animal_5">Pequeño León</string>
+    <string name="animation_animal_6">Travesuras de Mono</string>
+    <string name="animation_animal_7">Burbujas del Océano</string>
+    <string name="animation_animal_8">Serpiente Serpenteante</string>
+    <string name="animation_animal_9">Fiesta Miau</string>
+    <string name="animation_romantic_1">Momentos Dulces</string>
+    <string name="animation_romantic_2">Resplandor Soñador</string>
+    <string name="animation_romantic_3">Bosque Encantado</string>
+    <string name="animation_romantic_4">Jardín Floreciente</string>
+    <string name="animation_romantic_5">Recuerdos de Farol</string>
+    <string name="animation_romantic_6">Deseos Rosa</string>
+    <string name="animation_romantic_7">Delicia de Fresa</string>
+    <string name="animation_romantic_8">Vibra Sandía</string>
+    <string name="animation_food_1">Tan Delicioso</string>
+    <string name="animation_food_2">Desfile de Comida</string>
+    <string name="animation_food_3">Diario Sabroso</string>
+    <string name="animation_food_4">Poder de la Comida</string>
+    <string name="animation_food_5">Vibra Frutal</string>
+    <string name="animation_food_6">Estado de Ánimo Buena Comida</string>
+    <string name="animation_food_7">Delicia Sushi</string>
+    <string name="animation_food_8">Aventura del Sabor</string>
+    <string name="animation_food_9">Diversión Ñam Ñam</string>
+    <string name="animation_event_1">Alegría de la Infancia</string>
+    <string name="animation_event_2">Huevos de Pascua</string>
+    <string name="animation_event_3">Tradición Pascual</string>
+    <string name="animation_event_4">Feliz Pascua</string>
+    <string name="animation_event_5">Amo a Mamá</string>
+    <string name="animation_event_6">Momentos Adorables</string>
+    <string name="animation_event_7">Amor de Mamá</string>
+    <string name="animation_event_8">Tulipanes de Primavera</string>
+    <string name="animation_sport_1">Fiebre del Baloncesto</string>
+    <string name="animation_sport_2">Tiempo de Celebración</string>
+    <string name="animation_sport_3">Sé el Campeón</string>
+    <string name="animation_sport_4">Gracia del Patinaje</string>
+    <string name="animation_sport_5">Diversión Deportiva</string>
+    <string name="animation_sport_6">Estilo Deportivo</string>
+    <string name="animation_sport_7">Victoria Dorada</string>
+    <string name="animation_sport_8">Entrenamiento Diario</string>
+    <string name="animation_travel_1">Explora el Mundo</string>
+    <string name="animation_travel_2">Vamos a Viajar</string>
+    <string name="animation_travel_3">Vibra de Vacaciones</string>
+    <string name="animation_travel_4">Amo Viajar</string>
+    <string name="animation_travel_5">Tiempo de Viajar</string>
+    <string name="animation_travel_6">Aventura de Viaje</string>
+    <string name="animation_travel_7">Modo Vacaciones</string>
+
+
+
+    <string name="reminder">Por favor, selecciona al menos 3 fotos</string>
+    <string name="reminder_again">Por favor, intenta de nuevo</string>
+    <string name="dialog_permission_title">Revocar permiso de %1$s</string>
+    <string name="dialog_permission_message">Necesitas ir a Configuración para revocar este permiso. ¿Deseas continuar?</string>
+    <string name="dialog_go_to_settings">Ir a Configuración</string>
+    <string name="dialog_cancel">Cancelar</string>
+
+    <string name="permission_granted_audio">¡Permiso de Audio y Música concedido!</string>
+    <string name="permission_denied_audio">¡Has denegado el permiso de Audio y Música!</string>
+
+    <string name="permission_granted_notification">¡Permiso de Notificaciones concedido!</string>
+    <string name="permission_denied_notification">¡Has denegado el permiso de Notificaciones!</string>
+    <string name="download_success">Video descargado con éxito</string>
+    <string name="download_error">Error al descargar el video</string>
+    <string name="file_null">El archivo es nulo</string>
+    <string name="record_error">¡Error de grabación!</string>
+    <string name="record_audio_failed">Error al grabar audio:</string>
+    <string name="overlay_image_error">Error al crear imagen superpuesta</string>
+    <string name="video_process_failed">Error al procesar el video</string>
+    <string name="audioandmusic">Audio y música</string>
+    <string name="notification">Notificación</string>
+    <string name="Continue">Continuar</string>
+
+    <string name="fr_image_8">Animal</string>
+    <string name="fr_image_9">Lindo</string>
+    <string name="fr_image_10">Comida</string>
+    <string name="fr_image_11">Vacaciones</string>
+    <string name="fr_image_12">Deporte</string>
+    <string name="fr_image_13">Viaje</string>
+    <string name="uset" translatable="true">Usar plantilla</string>
 
 
 

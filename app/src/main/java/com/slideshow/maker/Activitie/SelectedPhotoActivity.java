@@ -727,33 +727,6 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
 //        }
     }
 
-    // Method to collapse the banner with an animation
-//    private void collapseBanner() {
-//        // Kiểm tra xem banner đã hiển thị chưa
-//        if (getBinding().bannerCollapView.getVisibility() == View.VISIBLE) {
-//            getBinding().bannerCollapView.animate()
-//                    .translationY(getBinding().bannerCollapView.getHeight()) // Đưa banner lên trên
-//                    .setDuration(300) // Thời gian animation
-//                    .withEndAction(() -> {
-//                        getBinding().bannerCollapView.setVisibility(View.GONE); // Ẩn banner
-//                    })
-//                    .start();
-//        } else {
-//            Log.d("AdsDebug", "Banner is already hidden, skipping collapse.");
-//        }
-//    }
-
-    // Method to expand the banner with an animation
-//    private void expandBanner() {
-//        // Đặt banner xuất hiện và bắt đầu animation từ vị trí ngoài màn hình
-//        getBinding().bannerCollapView.setVisibility(View.VISIBLE);
-//        getBinding().bannerCollapView.setTranslationY(getBinding().bannerCollapView.getHeight()); // Đưa banner xuống ngoài màn hình
-//        getBinding().bannerCollapView.animate()
-//                .translationY(0) // Đưa về vị trí ban đầu
-//                .setDuration(300) // Thời gian animation
-//                .start();
-//    }
-    // Method to determine if the banner should collapse
     private boolean shouldCollapseBanner() {
         boolean isBannerEnabled = FbRemoteConfig.getRemoteConfig().isBanner();
         Log.d("AdsDebug", "Should collapse banner: " + !isBannerEnabled);

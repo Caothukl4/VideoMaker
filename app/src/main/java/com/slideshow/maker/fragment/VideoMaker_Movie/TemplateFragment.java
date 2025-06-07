@@ -30,7 +30,7 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
     private boolean isInMainScreen = false;
 
     private List<AnimationTemplate> templates;
-    private TextView btn1, btn2, btn3, btn4, btn5, btn6;
+    private TextView btn1, btn2, btn3, btn4, btn5, btn6, btn7, btn8, btn9, btn10, btn11;
 
     // Bộ dữ liệu mẫu cho từng button
     private ArrayList<AnimationTemplate> dataSet1 = new ArrayList<>();
@@ -38,6 +38,12 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
     private ArrayList<AnimationTemplate> dataSet3 = new ArrayList<>();
     private ArrayList<AnimationTemplate> dataSet4 = new ArrayList<>();
     private ArrayList<AnimationTemplate> dataSet5 = new ArrayList<>();
+    private ArrayList<AnimationTemplate> dataSet6 = new ArrayList<>();
+    private ArrayList<AnimationTemplate> dataSet7 = new ArrayList<>();
+    private ArrayList<AnimationTemplate> dataSet8 = new ArrayList<>();
+    private ArrayList<AnimationTemplate> dataSet9 = new ArrayList<>();
+    private ArrayList<AnimationTemplate> dataSet10 = new ArrayList<>();
+    private ArrayList<AnimationTemplate> dataSet11 = new ArrayList<>();
 
     public TemplateFragment() {
         // Required empty public constructor
@@ -67,6 +73,12 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
         btn3 = view.findViewById(R.id.btn3);
         btn4 = view.findViewById(R.id.btn4);
         btn5 = view.findViewById(R.id.btn5);
+        btn6 = view.findViewById(R.id.btn6);
+        btn7 = view.findViewById(R.id.btn7);
+        btn8 = view.findViewById(R.id.btn8);
+        btn9 = view.findViewById(R.id.btn9);
+        btn10 = view.findViewById(R.id.btn10);
+        btn11 = view.findViewById(R.id.btn11);
 
         // Set layout manager
         StaggeredGridLayoutManager layoutManager = new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL);
@@ -117,6 +129,48 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
             resetButtonBackgrounds();
             btn5.setTextColor(getResources().getColor(R.color.white));
             btn5.setBackgroundResource(R.drawable.uninstall_background);
+        });
+
+        btn6.setOnClickListener(v -> {
+            updateTemplateList(dataSet6);
+            resetButtonBackgrounds();
+            btn6.setTextColor(getResources().getColor(R.color.white));
+            btn6.setBackgroundResource(R.drawable.uninstall_background);
+        });
+
+        btn7.setOnClickListener(v -> {
+            updateTemplateList(dataSet7);
+            resetButtonBackgrounds();
+            btn7.setTextColor(getResources().getColor(R.color.white));
+            btn7.setBackgroundResource(R.drawable.uninstall_background);
+        });
+
+        btn8.setOnClickListener(v -> {
+            updateTemplateList(dataSet8);
+            resetButtonBackgrounds();
+            btn8.setTextColor(getResources().getColor(R.color.white));
+            btn8.setBackgroundResource(R.drawable.uninstall_background);
+        });
+
+        btn9.setOnClickListener(v -> {
+            updateTemplateList(dataSet9);
+            resetButtonBackgrounds();
+            btn9.setTextColor(getResources().getColor(R.color.white));
+            btn9.setBackgroundResource(R.drawable.uninstall_background);
+        });
+
+        btn10.setOnClickListener(v -> {
+            updateTemplateList(dataSet10);
+            resetButtonBackgrounds();
+            btn10.setTextColor(getResources().getColor(R.color.white));
+            btn10.setBackgroundResource(R.drawable.uninstall_background);
+        });
+
+        btn11.setOnClickListener(v -> {
+            updateTemplateList(dataSet11);
+            resetButtonBackgrounds();
+            btn11.setTextColor(getResources().getColor(R.color.white));
+            btn11.setBackgroundResource(R.drawable.uninstall_background);
         });
     }
 
@@ -484,6 +538,312 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
                 "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.ney10,
                 "android.resource://" + requireContext().getPackageName() + "/" + R.raw.new4,
                 R.drawable.ney10ex));
+
+        //Animal
+        dataSet6.add(new AnimationTemplate(
+                1,
+                getString(R.string.animation_animal_1),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.animal,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.us_love_us,
+                R.drawable.animalex));
+        dataSet6.add(new AnimationTemplate(
+                2,
+                getString(R.string.animation_animal_2),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.capy,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill8,
+                R.drawable.capybaraex));
+        dataSet6.add(new AnimationTemplate(
+                3,
+                getString(R.string.animation_animal_3),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.deepsea,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill7,
+                R.drawable.deepseaex));
+        dataSet6.add(new AnimationTemplate(
+                4,
+                getString(R.string.animation_animal_4),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.jelly,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill6,
+                R.drawable.jellyex));
+        dataSet6.add(new AnimationTemplate(
+                5,
+                getString(R.string.animation_animal_5),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.lion,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill5,
+                R.drawable.lionex));
+        dataSet6.add(new AnimationTemplate(
+                6,
+                getString(R.string.animation_animal_6),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.mokey,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill4,
+                R.drawable.monkeyex));
+        dataSet6.add(new AnimationTemplate(
+                7,
+                getString(R.string.animation_animal_7),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.ocean,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill3,
+                R.drawable.oceanex));
+        dataSet6.add(new AnimationTemplate(
+                8,
+                getString(R.string.animation_animal_8),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.snake,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill2,
+                R.drawable.snakeex));
+        dataSet6.add(new AnimationTemplate(
+                9,
+                getString(R.string.animation_animal_9),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.meow,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill1,
+                R.drawable.meowex));
+        //Cute
+        dataSet7.add(new AnimationTemplate(
+                1,
+                getString(R.string.animation_romantic_1),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.cute,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.love1,
+                R.drawable.cuteex));
+        dataSet7.add(new AnimationTemplate(
+                2,
+                getString(R.string.animation_romantic_2),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.dream,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.love2,
+                R.drawable.dreamex));
+        dataSet7.add(new AnimationTemplate(
+                3,
+                getString(R.string.animation_romantic_3),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.fairytale,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.love3,
+                R.drawable.fairytaleex));
+        dataSet7.add(new AnimationTemplate(
+                4,
+                getString(R.string.animation_romantic_4),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.flower,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.love4,
+                R.drawable.flowerex));
+        dataSet7.add(new AnimationTemplate(
+                5,
+                getString(R.string.animation_romantic_5),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.memory,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.love5,
+                R.drawable.memoryex));
+        dataSet7.add(new AnimationTemplate(
+                6,
+                getString(R.string.animation_romantic_6),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.pink,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.love5,
+                R.drawable.pinkex));
+        dataSet7.add(new AnimationTemplate(
+                7,
+                getString(R.string.animation_romantic_7),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.strawberry,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.love5,
+                R.drawable.strawberryex));
+        dataSet7.add(new AnimationTemplate(
+                8,
+                getString(R.string.animation_romantic_8),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.watermelon,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.love5,
+                R.drawable.watermelonex));
+
+        //Food
+        dataSet8.add(new AnimationTemplate(
+                1,
+                getString(R.string.animation_food_1),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.delicious,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.cere1,
+                R.drawable.deepseaex));
+        dataSet8.add(new AnimationTemplate(
+                2,
+                getString(R.string.animation_food_2),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.food,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.cere2,
+                R.drawable.foodex));
+        dataSet8.add(new AnimationTemplate(
+                3,
+                getString(R.string.animation_food_3),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.foodlog,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.cere3,
+                R.drawable.foodlogex));
+        dataSet8.add(new AnimationTemplate(
+                4,
+                getString(R.string.animation_food_4),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.foodpower,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.cere4,
+                R.drawable.foodpowerex));
+        dataSet8.add(new AnimationTemplate(
+                5,
+                getString(R.string.animation_food_5),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.fruit,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.cere5,
+                R.drawable.fruitex));
+        dataSet8.add(new AnimationTemplate(
+                6,
+                getString(R.string.animation_food_6),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.goodfood,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.cere6,
+                R.drawable.goodfoodex));
+        dataSet8.add(new AnimationTemplate(
+                7,
+                getString(R.string.animation_food_7),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.sushi,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.cere7,
+                R.drawable.sushiex));
+        dataSet8.add(new AnimationTemplate(
+                8,
+                getString(R.string.animation_food_8),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.taste,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.cere8,
+                R.drawable.tasteex));
+        dataSet8.add(new AnimationTemplate(
+                9,
+                getString(R.string.animation_food_9),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.yummm,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.cere8,
+                R.drawable.yummmex));
+
+        //Holiday
+
+        dataSet9.add(new AnimationTemplate(
+                1,
+                getString(R.string.animation_event_1),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.children,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill1,
+                R.drawable.childrenex));
+        dataSet9.add(new AnimationTemplate(
+                2,
+                getString(R.string.animation_event_2),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.easter,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill2,
+                R.drawable.easterex));
+        dataSet9.add(new AnimationTemplate(
+                3,
+                getString(R.string.animation_event_3),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.eastertradition,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill3,
+                R.drawable.eastertraditionex));
+        dataSet9.add(new AnimationTemplate(
+                4,
+                getString(R.string.animation_event_4),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.happyeaster,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill4,
+                R.drawable.happyeasterex));
+        dataSet9.add(new AnimationTemplate(
+                5,
+                getString(R.string.animation_event_5),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.ilovemom,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill5,
+                R.drawable.ilovemomex));
+        dataSet9.add(new AnimationTemplate(
+                6,
+                getString(R.string.animation_event_6),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.lovely,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill6,
+                R.drawable.lovelyex));
+        dataSet9.add(new AnimationTemplate(
+                7,
+                getString(R.string.animation_event_7),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.mother,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill7,
+                R.drawable.motherex));
+        dataSet9.add(new AnimationTemplate(
+                8,
+                getString(R.string.animation_event_8),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.tulip,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill8,
+                R.drawable.tulipex));
+
+        //Sport
+        dataSet10.add(new AnimationTemplate(
+                1,
+                getString(R.string.animation_sport_1),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.basketball,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.song1,
+                R.drawable.basketballex));
+        dataSet10.add(new AnimationTemplate(
+                2,
+                getString(R.string.animation_sport_2),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.celebration,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.song2,
+                R.drawable.celebrationex));
+        dataSet10.add(new AnimationTemplate(
+                3,
+                getString(R.string.animation_sport_3),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.champion,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.song3,
+                R.drawable.championex));
+        dataSet10.add(new AnimationTemplate(
+                4,
+                getString(R.string.animation_sport_4),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.skating,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill4,
+                R.drawable.skatingex));
+        dataSet10.add(new AnimationTemplate(
+                5,
+                getString(R.string.animation_sport_5),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.sport,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.song5,
+                R.drawable.sportex));
+        dataSet10.add(new AnimationTemplate(
+                6,
+                getString(R.string.animation_sport_6),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.sporty,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.song6,
+                R.drawable.sportyex));
+        dataSet10.add(new AnimationTemplate(
+                7,
+                getString(R.string.animation_sport_7),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.winning,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.song7,
+                R.drawable.winningex));
+        dataSet10.add(new AnimationTemplate(
+                8,
+                getString(R.string.animation_sport_8),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.workout,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.song8,
+                R.drawable.workoutex));
+
+        //Travel
+        dataSet11.add(new AnimationTemplate(
+                1,
+                getString(R.string.animation_travel_1),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.explore,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.trend1,
+                R.drawable.exploreex));
+        dataSet11.add(new AnimationTemplate(
+                2,
+                getString(R.string.animation_travel_2),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.gotravel,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.trend2,
+                R.drawable.gotravelex));
+        dataSet11.add(new AnimationTemplate(
+                3,
+                getString(R.string.animation_travel_3),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.holiday,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.trend3,
+                R.drawable.holidayex));
+        dataSet11.add(new AnimationTemplate(
+                4,
+                getString(R.string.animation_travel_4),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.lovetravel,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.trend4,
+                R.drawable.lovetravelex));
+        dataSet11.add(new AnimationTemplate(
+                5,
+                getString(R.string.animation_travel_5),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.timetravel,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.trend5,
+                R.drawable.timetravelex));
+        dataSet11.add(new AnimationTemplate(
+                6,
+                getString(R.string.animation_travel_6),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.travel,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.trend6,
+                R.drawable.travelex));
+        dataSet11.add(new AnimationTemplate(
+                7,
+                getString(R.string.animation_travel_7),
+                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.vacation,
+                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.trend7,
+                R.drawable.vacationex));
 
     }
     private void show_popUp_before_OnScreen(AnimationTemplate template) {

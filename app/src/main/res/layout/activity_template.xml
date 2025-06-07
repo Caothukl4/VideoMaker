@@ -15,7 +15,7 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:background="#24243E"
+            android:background="#ffffff"
             tools:ignore="Suspicious0dp">
 
             <RelativeLayout
@@ -167,6 +167,7 @@
                     android:layout_height="@dimen/_85sdp"
                     android:layout_above="@+id/itemAds"
                     android:background="@color/white"
+                    android:layout_marginBottom="10dp"
                     android:orientation="vertical">
 
                     <androidx.viewpager.widget.ViewPager

@@ -1,8 +1,8 @@
 package com.slideshow.maker.Activitie;
 
-import static android.view.View.GONE;
 
 import android.animation.Animator;
+import com.slideshow.maker.utils.NetworkUtils;
 import android.annotation.SuppressLint;
 import android.app.ActivityManager;
 import android.app.ProgressDialog;
@@ -220,7 +220,6 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
     FrameLayout frameLayout;
 
-    String keyCount = "create_project_count_" + currentScreen;
 
     List<String> adId = new ArrayList<>();
     private final boolean prewedding_isSeekBarTracking = false;
@@ -230,7 +229,6 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
         super.onCreate(savedInstanceState);
 
         stringArrayList = getIntent().getExtras().getStringArrayList("SELECTED_PHOTOS");
-        // Sử dụng ViewBinding
         binding = ActivityTemplateBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
@@ -243,7 +241,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
         Log.d("GIF", "Received framePath: " + framePath);
         Log.d("MUSIC", "Received musicPath: " + musicPath);
         if (musicPath != null) {
-            this.prewedding_mMusicUri = Uri.parse(musicPath);
+            this.prewedding_mMusicUri = Uri.fromFile(new File(musicPath));
         } else {
             Log.e("TemplateActivity", "musicPath is null!");
             this.prewedding_mMusicUri = null;
@@ -328,60 +326,13 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                 e.printStackTrace();
             }
         }
-        getMusicData(i);
         initMoviePlayer();
-        check();
+        onPhotoPick(stringArrayList);
+        getMusicData(i);
         preload();
         run_Banner(frameLayout);
     }
 
-    private void check(){
-        int threshold = FbRemoteConfig_v2.getCreateProjectAdThreshold();
-        int currentCount = StorageLocal.get(keyCount, 0) + 1;
-        StorageLocal.put(keyCount, currentCount);
-
-        if (currentCount > threshold) {
-            showInterstitialAd();
-        }
-    }
-
-    private void showInterstitialAd() {
-        if (FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.INTER_DETAIL).isOn()) {
-            InterAdManager_preloadLiveData.INSTANCE.loadAndShow(
-                    this,
-                    getString(R.string.am_detail_template_inter),
-                    new AdShow_InterstitialCallback() {
-                        @Override
-                        public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                            // No-op
-                        }
-
-                        @Override
-                        public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
-                            onPhotoPick(stringArrayList);
-                        }
-
-                        @Override
-                        public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
-                            onPhotoPick(stringArrayList);
-                            Log.d("AdDebug", "Ad failed to show, running fallback to picker");
-                        }
-
-                        @Override
-                        public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-                            // No-op
-                        }
-
-                        @Override
-                        public void onAdShowed(@NonNull String s) {
-                            Log.d("log", "onAdShowed");
-                        }
-                    }
-            );
-        }else {
-            onPhotoPick(stringArrayList);
-        }
-    }
 
     @Override
     protected void attachBaseContext(Context newBase) {
@@ -430,7 +381,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                 }
 
                 public void onAnimationEnd(Animator animator) {
-                    TemplateActivity.this.prewedding_controlContainer.setVisibility(GONE);
+                    TemplateActivity.this.prewedding_controlContainer.setVisibility(View.GONE);
                 }
             }).start();
         }
@@ -460,7 +411,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
         });
     }
     public void onPhotoPick(ArrayList<String> arrayList) {
-        ArrayList arrayList2 = new ArrayList(arrayList.size());
+        ArrayList<SimplePhotoData> arrayList2 = new ArrayList<SimplePhotoData>(arrayList.size());
         Iterator<String> it = arrayList.iterator();
         while (it.hasNext()) {
             arrayList2.add(new SimplePhotoData(this, it.next(), 2));
@@ -531,21 +482,17 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
         musicFragment.prewedding_setMusicFragmentListener(this);
         viewPager.setAdapter(viewPagerAdapter);
 
-        // Thêm listener để xử lý sự kiện chuyển tab
         viewPager.addOnPageChangeListener(new ViewPager.OnPageChangeListener() {
             @Override
             public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
-                // Không cần xử lý
+
             }
 
             @Override
             public void onPageSelected(int position) {
-                // Khi tab được chọn (position 0 là Music tab)
                 if (position == 0) {
-                    // Tạm dừng phát nhạc khi chuyển đến tab Music
                     if (prewedding_mPhotoMoviePlayer != null && prewedding_mPhotoMoviePlayer.isPlaying()) {
                         onPauseVideo();
-                        // Cập nhật trạng thái của nút play/pause
                         if (prewedding_btnPlayPause != null) {
                             prewedding_btnPlayPause.setprewedding_isPlaying(false);
                         }
@@ -555,7 +502,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
             @Override
             public void onPageScrollStateChanged(int state) {
-                // Không cần xử lý
+
             }
         });
     }
@@ -564,8 +511,14 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
     private void startPlay(PhotoSource photoSource) {
         PhotoMovie generatePhotoMovie = PhotoMovieFactory.generatePhotoMovie(photoSource, this.prewedding_mMovieType, this.prewedding_duration);
         this.prewedding_mPhotoMovie = generatePhotoMovie;
-        this.prewedding_mPhotoMoviePlayer.prewedding_setDataSource(generatePhotoMovie);
-        this.prewedding_mPhotoMoviePlayer.prewedding_prepare();
+        if (prewedding_mPhotoMoviePlayer != null) {
+            prewedding_mPhotoMoviePlayer.prewedding_setDataSource(generatePhotoMovie);
+            prewedding_mPhotoMoviePlayer.prewedding_prepare();
+        } else {
+            Log.e("TemplateActivity", "PhotoMoviePlayer is null");
+            Toast.makeText(this, "Lỗi khi phát video: chưa khởi tạo player", Toast.LENGTH_SHORT).show();
+        }
+
     }
     public void setMusic(Uri uri) {
         this.prewedding_mMusicUri = uri;
@@ -577,7 +530,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
         if (photoMoviePlayer != null) {
             photoMoviePlayer.prewedding_pause();
         }
-        // Hiển thị dialog và vô hiệu hóa các thao tác hủy
+
         this.prewedding_progressDialog.show();
 
         this.prewedding_mPhotoMoviePlayer.prewedding_stop();
@@ -597,7 +550,6 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                     new Handler().postDelayed(new Runnable() {
                         @Override
                         public void run() {
-                            // Đóng progress dialog nếu đang hiển thị
                             if (TemplateActivity.this.prewedding_progressDialog.isShowing()) {
                                 TemplateActivity.this.prewedding_progressDialog.dismiss();
                             }
@@ -625,7 +577,6 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                 new Handler().postDelayed(() -> {
                     prewedding_mPhotoMoviePlayer.seekTo(0);
                     prewedding_mPhotoMoviePlayer.onMovieStarted();
-                    // Đóng progress dialog nếu đang hiển thị
                     if (TemplateActivity.this.prewedding_progressDialog.isShowing()) {
                         TemplateActivity.this.prewedding_progressDialog.dismiss();
                     }
@@ -726,16 +677,13 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
     }
     public void onPauseVideo() {
         if (prewedding_mPhotoMoviePlayer != null) {
-            // Tạm dừng video
             prewedding_mPhotoMoviePlayer.prewedding_pause();
 
-            // Đảm bảo âm thanh cũng tạm dừng
             if (prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer != null &&
                     prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer.isPlaying()) {
                 prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer.pause();
             }
 
-            // Cập nhật trạng thái UI
             if (prewedding_btnPlayPause != null) {
                 prewedding_btnPlayPause.setprewedding_isPlaying(false);
             }
@@ -744,16 +692,15 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
     public void onResumeVideo() {
         if (prewedding_mPhotoMoviePlayer != null) {
-            // Tiếp tục phát video
+
             prewedding_mPhotoMoviePlayer.prewedding_start();
 
-            // Đảm bảo âm thanh cũng được phát lại
+
             if (prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer != null) {
-                // Tiếp tục phát nhạc từ vị trí hiện tại của video
+
                 prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer.start();
             }
 
-            // Cập nhật trạng thái UI
             if (prewedding_btnPlayPause != null) {
                 prewedding_btnPlayPause.setprewedding_isPlaying(true);
             }
@@ -839,16 +786,13 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
         EditTextApp edName = findViewById(R.id.edName);
         TextViewApp textViewApp = findViewById(R.id.textLoiUserNhapTen);
         findViewById(R.id.btnBack).setEnabled(true);
-        // Vô hiệu hóa tất cả các tab
-//        setTabsEnabled(false);
         findViewById(R.id.btnBack).setEnabled(true);
-//        setTabsEnabled(true);
         binding.bannerAds.setVisibility(View.VISIBLE);
         fix(edName, textViewApp);
     }
     void fix(EditTextApp edName, TextViewApp textViewApp) {
         if (createdNameVideoLayoutpa.getVisibility() != View.VISIBLE) {
-            binding.bannerAds.setVisibility(GONE);
+            binding.bannerAds.setVisibility(View.GONE);
             createdNameVideoLayoutpa.setVisibility(View.VISIBLE);
             binding.createNameVideo.exitName.setOnClickListener(v -> {
             });
@@ -856,7 +800,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
             binding.createNameVideo.saveVideoWithName.setOnClickListener(v -> {
                 VideoMakerApp.getAdEventTracker().logButtonClick(String.valueOf(R.id.saveVideoWithName), Contants.KEY_VIDEO_NAME_CLICK_SAVE_VIDEO, Contants.SAVE_VIDEO);
 
-                textViewApp.setVisibility(GONE);
+                textViewApp.setVisibility(View.GONE);
                 String nameVideo = Objects.requireNonNull(edName.getText()).toString();
                 String nameVideoCon= StringUtils.encodeName(nameVideo);
                 if (EmptyUtils.isNotEmpty(nameVideoCon)) {
@@ -864,21 +808,19 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                     TemplateActivity.this.onPauseVideo();
                     //dat qc o day
                     showRewaAds(nameVideoCon);
-                    // Kích hoạt lại các tab sau khi lưu xong
                     findViewById(R.id.btnBack).setEnabled(true);
 //
                     binding.bannerAds.setVisibility(View.VISIBLE);
                 } else {
                     edName.requestFocus();
                     textViewApp.setVisibility(View.VISIBLE);
-                    // Kích hoạt lại các tab nếu không có tên video
 //
                 }
             });
 
             binding.createNameVideo.cancelDialogSaveVideoBtn.setOnClickListener(v -> {
                 VideoMakerApp.getAdEventTracker().logButtonClick(String.valueOf(R.id.cancelDialogSaveVideoBtn), Contants.KEY_VIDEO_NAME_CLICK_DISCARD, Contants.SAVE_VIDEO);
-                createdNameVideoLayoutpa.setVisibility(GONE);
+                createdNameVideoLayoutpa.setVisibility(View.GONE);
                 binding.createNameVideo.edName.setText("");
                 findViewById(R.id.btnBack).setEnabled(true);
 //
@@ -942,13 +884,13 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                         .subscribe(success -> {
                             System.out.println("Download video successfully");
                             runOnUiThread(() -> {
-                                Toast.makeText(getApplicationContext(), "Download video successfully", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(getApplicationContext(), getString(R.string.download_success), Toast.LENGTH_SHORT).show();
                                 loadingDialogApp.dismissAllowingStateLoss();
                             });
                         }, error -> {
                             System.err.println("Download video error: " + error.getMessage());
                             runOnUiThread(() -> {
-                                Toast.makeText(getApplicationContext(), "Download video error", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(getApplicationContext(), getString(R.string.download_error), Toast.LENGTH_SHORT).show();
                                 loadingDialogApp.dismissAllowingStateLoss();
                             });
                         });
@@ -958,7 +900,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
             } else {
                 System.err.println("File is null or does not exist, unable to proceed.");
                 runOnUiThread(() -> {
-                    Toast.makeText(getApplicationContext(), "File is null or does not exist", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getApplicationContext(), getString(R.string.file_null), Toast.LENGTH_SHORT).show();
                     loadingDialogApp.dismissAllowingStateLoss();
                 });
             }
@@ -983,13 +925,11 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
     protected void onPause() {
         super.onPause();
         VideoMakerApp.getRoasManager().sendSessionReport();
-        // Không làm gì ở đây để tránh tắt khi chuyển Activity
     }
 
     @Override
     protected void onStop() {
         super.onStop();
-        // Lưu trạng thái hiện tại trước khi tắt
         if (prewedding_mPhotoMoviePlayer != null &&
                 prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer != null &&
                 prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer.isPlaying()) {
@@ -998,17 +938,15 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
             wasPlayingBeforeLeaving = false;
         }
 
-        // Tắt video và nhạc khi về Home
         onPauseVideo();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        // Chỉ phát lại nếu trước đó đang phát
         if (wasPlayingBeforeLeaving) {
             onResumeVideo();
-            wasPlayingBeforeLeaving = false; // Reset flag
+            wasPlayingBeforeLeaving = false;
         }
     }
 
@@ -1018,7 +956,6 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
             boolean isHighEnabled = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.SAVE_VIDEO_REWARD_HIGH).isOn();
             boolean isLowEnabled = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.SAVE_VIDEO_REWARD).isOn();
 
-            // Ưu tiên ad cao cấp nếu bật
             if (isHighEnabled) {
                 adUnitList.add(getString(R.string.save_video_reward_high));
             }
@@ -1044,7 +981,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                             public void onAdFailedToShow(@NonNull String adId, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
                                 Log.d("TemplateActivity","onAdFailedToShow");
                                 findViewById(R.id.btnBack).setEnabled(true);
-                                binding.bannerAds.setVisibility(GONE);
+                                binding.bannerAds.setVisibility(View.GONE);
                                 saveCreateVideo(name);
                             }
 
@@ -1067,18 +1004,16 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
             }
     }
     public void saveCreateVideo(String nameVideo) {
+        binding.frVideoProcessing.setVisibility(View.GONE);
         prewedding_mPhotoMoviePlayer.prewedding_pause();
-        binding.createNameVideoParent.setVisibility(GONE);
         binding.frVideoProcessing.setVisibility(View.VISIBLE);
 
-        // 2. Khởi tạo output path (cache và final)
         File finalOutputFile = new File(getExternalFilesDir(Environment.DIRECTORY_MOVIES),
                 nameVideo + "_" + System.currentTimeMillis() + ".mp4");
         File cachedVideoFile = initVideoCacheFile(nameVideo);
         Log.d("TemplateActivity", "Cached output: " + cachedVideoFile.getAbsolutePath());
         Log.d("TemplateActivity", "Final output: " + finalOutputFile.getAbsolutePath());
 
-        // 3. Khởi tạo GLMovieRecorder
         GLMovieRecorder gLMovieRecorder = new GLMovieRecorder(this);
         gLMovieRecorder.configOutput(
                 prewedding_mGLTextureView.getWidth(),
@@ -1089,7 +1024,6 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                 cachedVideoFile.getAbsolutePath()
         );
 
-        // 4. Tạo renderer & PhotoMovie
         PhotoMovie photoMovie = PhotoMovieFactory.generatePhotoMovie(
                 prewedding_mPhotoMovie.getPhotoSource(),
                 prewedding_mMovieType,
@@ -1099,32 +1033,29 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
         renderer.prewedding_setPhotoMovie(photoMovie);
         gLMovieRecorder.setDataSource(renderer);
 
-        // 5. Cài nhạc (nếu có)
         if (prewedding_mMusicUri != null) {
             String scheme = prewedding_mMusicUri.getScheme();
             Log.d("MusicCopy", "URI scheme: " + scheme + ", URI: " + prewedding_mMusicUri);
 
             if ("content".equals(scheme)) {
                 prewedding_audioPath = copyMusicFromUri(prewedding_mMusicUri);
-            } else if ("file".equals(scheme)) {
-                String path = prewedding_mMusicUri.getPath();
+            } else if ("file".equals(scheme) || scheme == null) {
+                String path = (scheme == null) ? prewedding_mMusicUri.toString() : prewedding_mMusicUri.getPath();
                 if (path != null) {
                     File musicFile = new File(path);
                     if (musicFile.exists() && musicFile.canRead()) {
                         prewedding_audioPath = musicFile.getAbsolutePath();
+
                     } else {
-                        Log.e("MusicCopy", "File không tồn tại hoặc không thể đọc: " + path);
                     }
                 }
             } else if ("android.resource".equals(scheme)) {
-                // Handle android.resource URIs
                 prewedding_audioPath = copyMusicFromUri(prewedding_mMusicUri);
             } else {
                 Log.e("MusicCopy", "Scheme không hỗ trợ: " + scheme);
             }
         }
 
-        // Kiểm tra file âm thanh trước khi sử dụng
         if (!TextUtils.isEmpty(prewedding_audioPath)) {
             File audioFile = new File(prewedding_audioPath);
             if (!audioFile.exists() || audioFile.length() == 0) {
@@ -1141,7 +1072,6 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
         }
 
         View fragmentRoot = fragmentProcessing.getView();
-        // 6. Bắt đầu ghi video
         gLMovieRecorder.prewedding_startRecord(new GLMovieRecorder.OnRecordListener() {
             @Override
             public void onRecordFinish(boolean success) {
@@ -1159,8 +1089,8 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                 } else {
                     updateProgress(100);
                     runOnUiThread(() -> {
-                        Toast.makeText(TemplateActivity.this, "Failed to record video", Toast.LENGTH_LONG).show();
-                        binding.frVideoProcessing.setVisibility(GONE);
+                        Toast.makeText(getApplicationContext(), getString(R.string.record_error), Toast.LENGTH_LONG).show();
+                        binding.frVideoProcessing.setVisibility(View.GONE);
                         finishRecordVideo(gLMovieRecorder, cachedVideoFile, nameVideo, false);
 
                         cleanupTempFiles(prewedding_audioPath);
@@ -1175,11 +1105,9 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
             }
         });
 
-        // Xoá file cache cũ (nếu có)
         deleteVideoCache(cachedVideoFile);
     }
 
-    // Helper method to update progress UI
     private void updateProgress(int progress) {
         if (fragmentProcessing != null && fragmentProcessing.getView() != null) {
             View fragmentRoot = fragmentProcessing.getView();
@@ -1231,7 +1159,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                 Log.e("TemplateActivity", "initVideoFile is null. Skipping media scan.");
             }
 
-            TemplateActivity.this.binding.frVideoProcessing.setVisibility(GONE);
+            TemplateActivity.this.binding.frVideoProcessing.setVisibility(View.GONE);
             TemplateActivity.this.binding.frVideoSuccess.setVisibility(View.VISIBLE);
 
             // Load success ad and set click listeners for buttons
@@ -1294,17 +1222,16 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                     startActivity(intent);
                 });
             } else {
-                Toast.makeText(TemplateActivity.this.getApplicationContext(), "Record error!", Toast.LENGTH_LONG).show();
+                Toast.makeText(TemplateActivity.this.getApplicationContext(), getString(R.string.record_error), Toast.LENGTH_LONG).show();
             }
 
 
             if (gLMovieRecorder2.getAudioRecordException() != null) {
             Log.e("XXXXXXXX", Objects.requireNonNull(gLMovieRecorder2.getAudioRecordException().getMessage()));
             Context applicationContext = TemplateActivity.this.getApplicationContext();
-            Toast.makeText(applicationContext, "record audio failed:" + gLMovieRecorder2.getAudioRecordException().toString(), Toast.LENGTH_LONG).show();
-        }
+                Toast.makeText(applicationContext, getString(R.string.record_audio_failed) + gLMovieRecorder2.getAudioRecordException().toString(), Toast.LENGTH_LONG).show();        }
 
-        TemplateActivity.this.binding.frVideoProcessing.setVisibility(GONE);
+        TemplateActivity.this.binding.frVideoProcessing.setVisibility(View.GONE);
     }
     }
 //    private void simulateFakeProgressFrom80To100(Runnable onComplete) {
@@ -1333,20 +1260,18 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                 if (!overlayFile.exists()) {
                     Log.e("FFmpeg", "Overlay file does not exist: " + overlayPath);
                     runOnUiThread(() ->
-                            Toast.makeText(TemplateActivity.this, "Overlay file not found", Toast.LENGTH_LONG).show()
-                    );
+                            Toast.makeText(this, getString(R.string.overlay_image_error), Toast.LENGTH_SHORT).show());
                     return;
                 }
             }
 
-            // Không cần xử lý nhạc vì đã có trong video khi render
             processVideoWithoutMusic(inputVideo, outputVideo, overlayPath, callback);
 
         } catch (Exception e) {
             Log.e("FFmpeg", "Error executing FFmpeg", e);
             runOnUiThread(() -> {
-                Toast.makeText(TemplateActivity.this, "Error: " + e.getMessage(), Toast.LENGTH_LONG).show();
-                binding.frVideoProcessing.setVisibility(GONE);
+                Toast.makeText(TemplateActivity.this, getString(R.string.record_error) + e.getMessage(), Toast.LENGTH_LONG).show();
+                binding.frVideoProcessing.setVisibility(View.GONE);
             });
         }
     }
@@ -1354,12 +1279,23 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
         String ffmpegCommand;
 
         if (overlayPath != null && !overlayPath.isEmpty()) {
-            // Có overlay (GIF)
-            ffmpegCommand = "-y -i " + inputVideo.getAbsolutePath() +
-                    " -ignore_loop 0 -i " + overlayPath +
-                    " -filter_complex \"[1:v][0:v]scale2ref=w=iw:h=ih[ol][base];[base][ol]overlay=0:0:shortest=1\" " +
-                    "-c:v libx264 -crf 23 -preset veryfast -c:a copy " +
-                    outputVideo.getAbsolutePath();
+            boolean isGif = overlayPath.toLowerCase().endsWith(".gif");
+            Log.d("FFmpeg", "isGif: " + isGif);
+
+            if (isGif) {
+                ffmpegCommand = "-y -i " + inputVideo.getAbsolutePath() +
+                        " -stream_loop -1 -i " + overlayPath +
+                        " -filter_complex \"[1:v][0:v]scale2ref=w=iw:h=ih[ol][base];[base][ol]overlay=0:0:shortest=1\" " +
+                        "-c:v libx264 -crf 23 -preset veryfast -c:a copy " +
+                        outputVideo.getAbsolutePath();
+            } else {
+                ffmpegCommand = "-y -i " + inputVideo.getAbsolutePath() +
+                        " -i " + overlayPath +
+                        " -filter_complex \"[1:v][0:v]scale2ref=w=iw:h=ih[ol][base];[base][ol]overlay=0:0\" " +
+                        "-c:v libx264 -crf 23 -preset veryfast -c:a copy " +
+                        outputVideo.getAbsolutePath();
+            }
+
         } else {
             // Không có overlay
             ffmpegCommand = "-y -i " + inputVideo.getAbsolutePath() +
@@ -1375,7 +1311,6 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
     private void executeFFmpegCommand(String ffmpegCommand, File inputVideo, File outputVideo, OnFFmpegComplete callback) {
         Log.d("FFmpeg", "Running command: " + ffmpegCommand);
 
-        // Cập nhật tiến trình khi bắt đầu xử lý FFmpeg
         long totalDurationMS=getVideoDuration(inputVideo.getPath());
         View fragmentRoot = fragmentProcessing.getView();
         ProgressBar progressBar = fragmentRoot.findViewById(R.id.progressBar);
@@ -1392,9 +1327,8 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                 inputVideo.delete();
                 saveToMediaStore(outputVideo);
 
-                // Thêm một độ trễ nhỏ để hiển thị 95% trước khi gọi callback
                 new Handler(Looper.getMainLooper()).postDelayed(() -> {
-                    callback.onComplete();  // Callback này giờ chạy trên Main Thread
+                    callback.onComplete();
                 }, 300);
             } else {
                 Log.e("FFmpeg", "Command execution failed with rc=" + returnCode);
@@ -1402,8 +1336,8 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
                 runOnUiThread(() -> {
                     Toast.makeText(TemplateActivity.this,
-                            "Failed to process video with FFmpeg", Toast.LENGTH_LONG).show();
-                    binding.frVideoProcessing.setVisibility(GONE);
+                            getString(R.string.video_process_failed), Toast.LENGTH_LONG).show();
+                    binding.frVideoProcessing.setVisibility(View.GONE);
                 });
             }
         },log -> {},statistics -> {
@@ -1429,7 +1363,6 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
         return 0;
     }
 
-    // Interface for FFmpeg completion callback
     interface OnFFmpegComplete {
         void onComplete();
     }
@@ -1457,10 +1390,9 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
     }
 
     public void onMusicFragmentInteraction() {
-        // Tạm dừng phát video khi người dùng tương tác với Music Fragment
+
         if (prewedding_mPhotoMoviePlayer != null && prewedding_mPhotoMoviePlayer.isPlaying()) {
             onPauseVideo();
-            // Cập nhật trạng thái của nút play/pause
             if (prewedding_btnPlayPause != null) {
                 prewedding_btnPlayPause.setprewedding_isPlaying(false);
             }
@@ -1480,7 +1412,6 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
     private void setMusicFromAssets(String assetPath) {
         prewedding_mMusicUri = Uri.parse(assetPath);
 
-        // Nếu là file từ nội bộ app (res/raw), xử lý như cũ
         if (!assetPath.startsWith("content://") && !assetPath.startsWith("file://") && !assetPath.startsWith("/storage")) {
             String fileName = assetPath.substring(assetPath.lastIndexOf("/") + 1).replace(".mp3", "");
             String newFilePath = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
@@ -1517,18 +1448,12 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                 Log.e("MusicError", "Lỗi khi sao chép file nhạc từ raw: " + e.getMessage());
             }
         } else {
-            // Trường hợp chọn file từ máy người dùng
             Log.d("MusicCopy", "Dùng nhạc từ bên ngoài: " + assetPath);
             prewedding_musicPath = assetPath; // Không cần copy, dùng luôn
 
-            // Gọi hàm tạo video
             createVideo(prewedding_mPhotoMovie.getPhotoSource(), prewedding_mMovieType);
         }
     }
-
-
-
-
 
     private final int[] musicResIds = {
             0, // placeholder cho case 0 (vì case 0 là lấy từ musicPath)
@@ -1559,17 +1484,14 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
 
     private File initVideoCacheFile(String nameVideo) {
-        // Tạo tệp trong thư mục cache của ứng dụng
         return new File(getCacheDir(this), nameVideo + ".mp4");
     }
 
     public File getCacheDir(@NonNull Context context) {
-        // Trả về thư mục cache của ứng dụng
         return context.getCacheDir();
     }
 
     private void deleteVideoCache(File videoFile) {
-        // Xóa tệp video sau khi xử lý xong
         if (videoFile.exists()) {
             boolean deleted = videoFile.delete();
             if (deleted) {
@@ -1581,7 +1503,6 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
     }
 
     private void load_adNative(String AdsId, AdConfig adConfig, ViewGroup adContainerf) {
-        // Load quảng cáo
         Config_ad config_ad = FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(adConfig);
         NativeAdManager.NativeAdProperties config = new NativeAdManager.NativeAdProperties(
                 config_ad.getCtaColor(),
@@ -1729,10 +1650,8 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
     private String saveGifToTempFile(String uriString, String fileName) throws IOException {
         Uri uri = Uri.parse(uriString);
 
-        // Lấy resourceId từ cuối URI
         int resId = Integer.parseInt(uri.getLastPathSegment());
 
-        // Tạo file tạm thời để lưu .gif
         File outFile = new File(getCacheDir(), fileName);
         InputStream inputStream = getResources().openRawResource(resId);
         FileOutputStream outputStream = new FileOutputStream(outFile);
@@ -1746,7 +1665,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
         inputStream.close();
         outputStream.close();
 
-        return outFile.getAbsolutePath(); // Dùng được với FFmpeg
+        return outFile.getAbsolutePath();
     }
     public void onActivityResult(int i, int i2, Intent intent) {
         super.onActivityResult(i, i2, intent);

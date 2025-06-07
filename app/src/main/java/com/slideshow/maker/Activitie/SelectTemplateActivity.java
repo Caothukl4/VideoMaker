@@ -59,27 +59,7 @@ public class SelectTemplateActivity extends AppCompatActivity {
         findViewById(R.id.backMyProjectBtn).setOnClickListener(v -> {
             onBackPressed();
         });
-        ImageView iconTrash = findViewById(R.id.btn_delete);
-
-        iconTrash.setOnClickListener(v -> {
-            // Cập nhật trạng thái delete mode
-            isDeleteMode = !isDeleteMode;
-
-            // Gọi callback để update adapter
-            if (listener != null) {
-                listener.toogleDeleteMode(isDeleteMode);
-            }
-
-            // Cập nhật icon dựa vào trạng thái mới
-            if (isDeleteMode) {
-                iconTrash.setImageResource(R.drawable.deletestudio2); // Icon khi đang ở chế độ xóa
-            } else {
-                iconTrash.setImageResource(R.drawable.trashe); // Icon mặc định
-            }
-        });
-        buttonDelete = findViewById(R.id.btn_delete);
         frameLayoutAds=findViewById(R.id.bannerAds);
-        buttonDelete.setVisibility(View.GONE);
 
         if (savedInstanceState == null) {
             loadFragment(new TemplateFragment());
