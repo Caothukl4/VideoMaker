@@ -144,7 +144,7 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
             override fun onPageSelected(position: Int) {
                 super.onPageSelected(position)
                 if (binding.viewPagerAds.currentItem != position) {
-                    binding.viewPagerAds.setCurrentItem(position, false)  // Không dùng animation để tránh loop
+                    binding.viewPagerAds.setCurrentItem(position, false)
                 }
             }
         })
@@ -249,46 +249,6 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
             gotoMain()
         }
     }
-//    private fun startCountdown() {
-//        if (countdownTime > 0) {
-////            binding.next.isEnabled = false
-//            object : CountDownTimer(countdownTime * 1000, 1000) {
-//                override fun onTick(millisUntilFinished: Long) {
-//                    binding.next.isEnabled = false
-//                    binding.next.setTextColor(ContextCompat.getColor(applicationContext, R.color.text_inactive))
-//                    binding.next.background=getDrawable(R.drawable.background_btn_intro)
-//                    binding.next.text = getString(R.string.label_next) + " (${millisUntilFinished / 1000})"
-//                }
-//
-//                override fun onFinish() {
-////                    binding.next.isEnabled = true
-////                    binding.next.background=getDrawable(R.drawable.background_btn_intro_active)
-////                    binding.next.setTextColor(ContextCompat.getColor(applicationContext, R.color.colorPrimary))
-////                    binding.next.text = if (binding.viewPager.currentItem == getLastPosition())
-////                        getString(R.string.label_get_started)
-////                    else getString(R.string.label_next)
-//                    val currentPosition = binding.viewPager.currentItem
-//                    val lastPosition = getLastPosition()
-//
-//                    if (currentPosition < lastPosition) {
-//                        val nextPosition = currentPosition + 1
-//                        binding.viewPager.setCurrentItem(nextPosition, true)
-//                        updateUI(nextPosition)
-////                        startCountdown() // Gọi lại countdown cho trang kế tiếp
-//                    } else {
-//                        gotoMain() // Tự chuyển sang màn Home nếu là trang cuối
-//                    }
-//                }
-//            }.start()
-//        } else {
-//            binding.next.background=getDrawable(R.drawable.background_btn_intro_active)
-//            binding.next.setTextColor(ContextCompat.getColor(applicationContext, R.color.colorPrimary))
-//            binding.next.isEnabled = true
-//            binding.next.text = if (binding.viewPager.currentItem == getLastPosition())
-//                getString(R.string.label_get_started)
-//            else getString(R.string.label_next)
-//        }
-//    }
 private fun startCountdown() {
     if (countdownTime > 0) {
         object : CountDownTimer(countdownTime * 1000, 1000) {

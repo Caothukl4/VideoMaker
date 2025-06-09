@@ -62,6 +62,7 @@ public class UninstallActivity extends AppCompatActivity {
 
         adUnitIdsPre.add(getString(R.string.AM_uninstall_native));
         preloadNativeAds();
+        loadNativeAd();
 
         // Luôn thêm cả hai loại ad, không cần check Remote Config
         interAds.add(getString(R.string.AM_uninstall_inter_high)); // Ad cao cấp
@@ -81,13 +82,11 @@ public class UninstallActivity extends AppCompatActivity {
                         @Override
                         public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
                             setupUI();
-                            loadNativeAd();
                         }
 
                         @Override
                         public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
                             setupUI();
-                            loadNativeAd();
                         }
 
                         @Override
@@ -96,7 +95,7 @@ public class UninstallActivity extends AppCompatActivity {
             );
         } else {
             setupUI();
-            loadNativeAd();
+
         }
     }
 

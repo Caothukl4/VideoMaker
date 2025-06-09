@@ -10,6 +10,7 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
@@ -401,9 +402,13 @@ public class AddMusicActivity extends AppCompatActivity {
 
     private void openMusicPicker() {
         Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
-        intent.addCategory(Intent.CATEGORY_OPENABLE);
         intent.setType("audio/*");
-        startActivityForResult(intent, REQUEST_MUSIC_SYSTEM);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        if (intent.resolveActivity(getPackageManager()) != null) {
+            startActivityForResult(Intent.createChooser(intent, "Select a music file"), REQUEST_MUSIC_SYSTEM);
+        } else {
+            Toast.makeText(this, "No app found that can pick audio files", Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void openDefaultMusicActivity(String category) {

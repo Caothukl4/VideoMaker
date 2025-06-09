@@ -241,7 +241,7 @@ public class GLMovieRecorder {
         format.setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface);
         format.setInteger(MediaFormat.KEY_BIT_RATE, prewedding_mBitRate);
         format.setInteger(MediaFormat.KEY_FRAME_RATE, prewedding_mFrameRate);
-        format.setInteger(MediaFormat.KEY_QUALITY, 100);
+//        format.setInteger(MediaFormat.KEY_QUALITY, 100);
         format.setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, prewedding_mIFrameInterval);
         if (VERBOSE) {
             Log.d(TAG, "format: " + format);
