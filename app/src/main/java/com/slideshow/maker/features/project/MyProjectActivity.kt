@@ -17,19 +17,13 @@ import com.google.android.gms.ads.ResponseInfo
 import com.google.android.gms.ads.nativead.NativeAd
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
-import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.findKeyConfig
-import com.karumi.dexter.Dexter
-import com.karumi.dexter.MultiplePermissionsReport
-import com.karumi.dexter.PermissionToken
-import com.karumi.dexter.listener.PermissionRequest
-import com.karumi.dexter.listener.multi.MultiplePermissionsListener
 import com.library.ads.code.admanager.AdData
 import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.NativeAdManager
 import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData
+import com.slideshow.maker.Activitie.PermissionActivity
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
 import com.slideshow.maker.VideoMakerApp
-import com.slideshow.maker.ads.popup.PopupManage
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.dialog.PhotoDiscardDialogV2
 import com.slideshow.maker.dialog.SettingDialog
@@ -103,14 +97,6 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
         }
     }
 
-    private val permission = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) arrayOf(
-        "android.permission.READ_MEDIA_IMAGES",
-        "android.permission.READ_MEDIA_VIDEO",
-        "android.permission.READ_MEDIA_AUDIO"
-    ) else arrayOf(
-        "android.permission.READ_EXTERNAL_STORAGE",
-        "android.permission.WRITE_EXTERNAL_STORAGE"
-    )
 
     private val recentProjectAdapter by lazy { RecentProjectAdapter() }
 
@@ -280,40 +266,13 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
     }
 
 
-    private fun createNewProject() {
-        Dexter.withContext(this).withPermissions(*permission)
-            .withListener(object : MultiplePermissionsListener {
-                override fun onPermissionsChecked(multiplePermissionsReport: MultiplePermissionsReport) {
-                    if (multiplePermissionsReport.areAllPermissionsGranted()) {
-                        // Increment the click count
-                        PopupManage.getInstance().countInterHomeClick += 1
-
-                        // Always show ads when this function is triggered
-//                        AdMobManage.getInstance().showAdsPopup(AdsManager.interstitialAdHome) {
-                        gotoListPhoto() // Proceed to the next screen after ad is closed
-//                        }
-                    }
-
-                    if (multiplePermissionsReport.isAnyPermissionPermanentlyDenied) {
-                        SettingDialog.prewedding_showSettingDialog(this@MyProjectActivity)
-                    }
-                }
-
-                override fun onPermissionRationaleShouldBeShown(
-                    list: List<PermissionRequest>, permissionToken: PermissionToken
-                ) {
-                    permissionToken.continuePermissionRequest()
-                }
-            }).withErrorListener {
-                Toast.makeText(
-                    this@MyProjectActivity.applicationContext,
-                    "Error occurred!",
-                    Toast.LENGTH_SHORT
-                ).show()
-            }.onSameThread().check()
-
-        recentProjectAdapter.notifyDataSetChanged()
-    }
+        private fun createNewProject() {
+            if (!PermissionActivity.areMediaPermissionsGranted(this)) {
+                SettingDialog.prewedding_showSettingDialog(this)
+                return
+            }
+            gotoListPhoto()
+        }
 
     override fun onPause() {
         super.onPause()

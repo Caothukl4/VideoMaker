@@ -134,12 +134,13 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
     private fun navigateToMyProjectActivity() {
         val intent = Intent(this, MyProjectActivity::class.java)
         intent.putExtra("videoDeleted", true)
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
         startActivity(intent)
         finish()
     }
 
     private fun navigateToSelectedTemplateActivity() {
-        val intent = Intent(this, SelectTemplateActivity::class.java)
+        val intent = Intent(this, MyProjectActivity::class.java)
         intent.putExtra("templateDeleted", true)
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP) // Clear activities on top to return to SelectedTemplateActivity
         startActivity(intent)
