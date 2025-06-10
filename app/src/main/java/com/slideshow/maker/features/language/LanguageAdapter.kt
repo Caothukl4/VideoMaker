@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import androidx.core.content.ContextCompat
 import com.slideshow.maker.base.adapter.BaseRecyclerViewAdapter
 import com.slideshow.maker.features.intro.IntroActivity
+import com.slideshow.maker.features.intro.OnboardingActivity
 import com.slideshow.maker.features.splash.SplashActivity
 import com.slideshow.maker.model.Lang
 import com.slideshow.maker.storage.data.StorageLocal
@@ -13,7 +14,7 @@ import com.triple.photo.video.maker.databinding.ItemLanguageBinding
 class LanguageAdapter : BaseRecyclerViewAdapter<Lang, ItemLanguageBinding>() {
 
     override fun bindData(binding: ItemLanguageBinding, item: Lang, position: Int) {
-        val isIntro: Boolean = StorageLocal.get(IntroActivity::class.java.simpleName, false)
+        val isIntro: Boolean = StorageLocal.get(OnboardingActivity::class.java.simpleName, false)
         val isLang1= context.javaClass.name == LanguageActivity::class.java.name
         if(!isIntro && isLang1){
             item.isChecked = false

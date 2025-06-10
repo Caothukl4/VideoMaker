@@ -18,6 +18,7 @@ import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData
 import com.slideshow.maker.VideoMakerApp
 import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.features.intro.IntroActivity
+import com.slideshow.maker.features.intro.OnboardingActivity
 import com.slideshow.maker.model.Lang
 import com.slideshow.maker.remotev2.Config_ad
 import com.slideshow.maker.utils.LanguageUtils
@@ -83,7 +84,7 @@ class LanguageDupActivity : BaseActivity<ActivityLanguageDupBinding, LanguageVie
     override fun initListener() {
         binding.btnChecked.setOnClickListener {
             LanguageUtils.saveLanguageModel(this, Lang::class.java.simpleName, viewModel.lang)
-            openActivity(IntroActivity::class.java, true)
+            openActivity(OnboardingActivity::class.java, true)
         }
     }
 

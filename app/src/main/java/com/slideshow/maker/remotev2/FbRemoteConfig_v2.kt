@@ -9,6 +9,7 @@ import com.slideshow.maker.model.ConfigRemote
 import com.library.ads.code.admanager.NativeAdManager
 import com.slideshow.maker.callback.RemoteConfigListener
 import com.slideshow.maker.features.intro.IntroActivity
+import com.slideshow.maker.features.intro.OnboardingActivity
 import com.slideshow.maker.remotev2.Config_ad
 import com.slideshow.maker.remotev2.Config_data_ad
 import com.slideshow.maker.remotev2.KeyAd
@@ -109,7 +110,7 @@ object FbRemoteConfig_v2 {
                         gson.fromJson(configRemote.COUNTRY_LIST, Array<String>::class.java)
                     StorageLocal.put("CountryCode", CountryCode)
                     if (configRemote.isOnboardingEnable) {
-                        StorageLocal.put(IntroActivity::class.java.simpleName, false)
+                        StorageLocal.put(OnboardingActivity::class.java.simpleName, false)
                     }
                     StorageLocal.put("isOnboardingEnable", configRemote.isOnboardingEnable)
                     println("WorkingController" + "runTimeSplash" + Gson().toJson(configRemote))

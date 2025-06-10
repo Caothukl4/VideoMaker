@@ -49,7 +49,6 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
                         or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
                 )
         window.statusBarColor = Color.TRANSPARENT
-
     }
 
     override fun initData() {
@@ -209,18 +208,15 @@ class IntroActivity : BaseActivity<ActivityIntroBinding, NoneViewModel>() {
             }
         }
 
-        // Cập nhật text của nút "Next"
         binding.next.text =
             if (position == getLastPosition()) getString(R.string.label_get_started)
             else getString(R.string.label_next)
 
-        // Cập nhật trạng thái quảng cáo nếu có
         updateUIAds(position)
         startCountdown()
 
-        // Đánh dấu lần đầu mở app là đã hoàn thành
         if (isFirstLaunch && position == 3) {
-            StorageLocal.put("isFirstLaunch", false) // Đánh dấu không phải lần đầu nữa
+            StorageLocal.put("isFirstLaunch", false)
         }
     }
 

@@ -38,6 +38,7 @@ import com.slideshow.maker.base.viewmodel.NoneViewModel
 import com.slideshow.maker.callback.RemoteConfigListener
 import com.slideshow.maker.features.home.HomeActivityV2
 import com.slideshow.maker.features.intro.IntroActivity
+import com.slideshow.maker.features.intro.OnboardingActivity
 import com.slideshow.maker.features.language.LanguageActivity
 import com.slideshow.maker.storage.data.StorageLocal
 import com.slideshow.maker.utils.KeyUtils
@@ -76,7 +77,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
 
     @SuppressLint("Range", "SuspiciousIndentation")
     fun initDataX() {
-        val isIntro: Boolean? = StorageLocal.get(IntroActivity::class.java.simpleName, false)
+        val isIntro: Boolean? = StorageLocal.get(OnboardingActivity::class.java.simpleName, false)
         KeyUtils.printHashKey(this)
         AdMobManage.getInstance().onDestroy()
         AudienceNetworkInitializeHelper.initialize(applicationContext, BuildConfig.DEBUG)
@@ -212,7 +213,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                             })
                     }
                     val isIntro: Boolean? =
-                        StorageLocal.get(IntroActivity::class.java.simpleName, false)
+                        StorageLocal.get(OnboardingActivity::class.java.simpleName, false)
                     var nativeads = mutableListOf<String>()
                         if (find_remoteConfig_ad(AdConfig.HOME_BANNER).isOn) {
                             nativeads.add(getString(R.string.key_ads_home_banner))
@@ -247,7 +248,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
     }
 
     private fun gotoMain() {
-        val isIntro: Boolean? = StorageLocal.get(IntroActivity::class.java.simpleName, false)
+        val isIntro: Boolean? = StorageLocal.get(OnboardingActivity::class.java.simpleName, false)
         if (isIntro == true) {
             openActivity(
                 HomeActivityV2::class.java, true

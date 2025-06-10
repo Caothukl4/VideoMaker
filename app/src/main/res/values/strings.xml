@@ -271,7 +271,6 @@
     <string name="only_selected_first_n_images">Giới hạn chỉ chọn %1$d ảnh, đã bỏ qua các ảnh khác.</string>
 
 
-
     <string name="text_tune_1" translatable="false">Saturation</string>
     <string name="text_tune_2" translatable="false">Hue</string>
     <string name="text_tune_3" translatable="false">Contrast</string>
@@ -371,16 +370,16 @@
     <string name="template_peaceful_reflections">Peaceful Reflections</string>
     <string name="template_soothing_lights">Soothing Lights</string>
     <string name="template_dreamy_evening">Dreamy Evening</string>
-        <string name="template_birthday_rainbow">Birthday Rainbow</string>
-        <string name="template_birthday_sunset">Birthday Sunset</string>
-        <string name="template_ocean_birthday">Ocean Birthday</string>
-        <string name="template_birthday_fireworks">Birthday Fireworks</string>
-        <string name="template_galaxy_birthday">Galaxy Birthday</string>
-        <string name="template_rainbow_celebration">Rainbow Celebration</string>
-        <string name="template_sunset_party">Sunset Party</string>
-        <string name="template_ocean_bliss">Ocean Bliss</string>
-        <string name="template_fireworks_extravaganza">Fireworks Extravaganza</string>
-        <string name="template_galactic_celebration">Galactic Celebration</string>
+    <string name="template_birthday_rainbow">Birthday Rainbow</string>
+    <string name="template_birthday_sunset">Birthday Sunset</string>
+    <string name="template_ocean_birthday">Ocean Birthday</string>
+    <string name="template_birthday_fireworks">Birthday Fireworks</string>
+    <string name="template_galaxy_birthday">Galaxy Birthday</string>
+    <string name="template_rainbow_celebration">Rainbow Celebration</string>
+    <string name="template_sunset_party">Sunset Party</string>
+    <string name="template_ocean_bliss">Ocean Bliss</string>
+    <string name="template_fireworks_extravaganza">Fireworks Extravaganza</string>
+    <string name="template_galactic_celebration">Galactic Celebration</string>
     <string name="animation_love_1">Neon Love</string>
     <string name="animation_love_2">Glow of Love</string>
     <string name="animation_love_3">Love Trails</string>
@@ -479,16 +478,16 @@
 
     <string name="reminder">Please select at least 3 photos</string>
     <string name="reminder_again">Please try again</string>
-        <string name="dialog_permission_title">Revoke %1$s Permission</string>
-        <string name="dialog_permission_message">You need to go to Settings to revoke this permission. Do you want to continue?</string>
-        <string name="dialog_go_to_settings">Go to Settings</string>
-        <string name="dialog_cancel">Cancel</string>
+    <string name="dialog_permission_title">Revoke %1$s Permission</string>
+    <string name="dialog_permission_message">You need to go to Settings to revoke this permission. Do you want to continue?</string>
+    <string name="dialog_go_to_settings">Go to Settings</string>
+    <string name="dialog_cancel">Cancel</string>
 
-        <string name="permission_granted_audio">Audio &amp; Music permission granted!</string>
-        <string name="permission_denied_audio">You denied the Audio &amp; Music permission!</string>
+    <string name="permission_granted_audio">Audio &amp; Music permission granted!</string>
+    <string name="permission_denied_audio">You denied the Audio &amp; Music permission!</string>
 
-        <string name="permission_granted_notification">Notification permission granted!</string>
-        <string name="permission_denied_notification">You denied the Notification permission!</string>
+    <string name="permission_granted_notification">Notification permission granted!</string>
+    <string name="permission_denied_notification">You denied the Notification permission!</string>
     <string name="download_success">Download video successfully</string>
     <string name="download_error">Download video error</string>
     <string name="file_null">File is null</string>
@@ -499,10 +498,6 @@
     <string name="audioandmusic">Audio and music</string>
     <string name="notification">Notification</string>
     <string name="Continue">Continue</string>
-
-
-
-
 
 
 </resources>
