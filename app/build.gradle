@@ -131,7 +131,7 @@ dependencies {
     implementation 'com.airbnb.android:lottie:6.3.0'
     implementation 'com.github.QuadFlask:colorpicker:0.0.13'
     implementation 'com.intuit.sdp:sdp-android:1.1.0'
-    implementation 'com.google.android.gms:play-services-ads:23.5.0'
+    implementation 'com.google.android.gms:play-services-ads:24.4.0'
 //    implementation 'net.premiumads.sdk:admob-adapter:2.2.5'
 
 
@@ -188,10 +188,10 @@ dependencies {
 
 
     implementation 'com.google.android.gms:play-services-ads-identifier:18.0.1'
-    implementation 'com.google.android.gms:play-services-location:21.0.1'
+    implementation 'com.google.android.gms:play-services-location:21.3.0'
     implementation 'androidx.browser:browser:1.4.0'
     implementation 'com.squareup.picasso:picasso:2.8'
-    implementation 'com.google.android.gms:play-services-appset:16.0.2'
+    implementation 'com.google.android.gms:play-services-appset:16.1.0'
     //optional dependency for better targeting
     implementation 'com.google.android.gms:play-services-tasks:18.0.2'
     implementation 'androidx.multidex:multidex:2.0.1'

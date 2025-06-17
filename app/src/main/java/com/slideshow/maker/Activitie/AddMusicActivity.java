@@ -336,11 +336,8 @@ public class AddMusicActivity extends AppCompatActivity {
                 Uri selectedMusicUri = data.getData();
 
                 if (selectedMusicUri != null) {
-                    // Truy cập tạm thời: luôn cần cấp quyền đọc
                     getContentResolver().takePersistableUriPermission(selectedMusicUri,
                             Intent.FLAG_GRANT_READ_URI_PERMISSION);
-
-                    // Nếu là từ DocumentProvider -> có thể xin quyền persistable
                     if (canTakePersistablePermission(data) && isFromDocumentProvider(selectedMusicUri)) {
                         int takeFlags = data.getFlags()
                                 & (Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
@@ -378,12 +375,12 @@ public class AddMusicActivity extends AppCompatActivity {
 
 
     private void openRecordings() {
-        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT); // <-- Quan trọng
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
         intent.setType("audio/*");
         intent.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{
                 "audio/amr", "audio/wav", "audio/mp3", "audio/m4a"
         });
-        intent.addCategory(Intent.CATEGORY_OPENABLE); // <-- Quan trọng
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
         intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         intent.addFlags(Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
         startActivityForResult(intent, REQUEST_MUSIC_SYSTEM);

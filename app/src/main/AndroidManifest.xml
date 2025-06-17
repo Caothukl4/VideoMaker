@@ -256,10 +256,10 @@
             android:screenOrientation="portrait"
             android:theme="@style/imagepicker_CameraTheme"
             tools:ignore="DiscouragedApi,LockedOrientationActivity" /> <!-- ImagePicker -->
-        <property
-            android:name="android.adservices.AD_SERVICES_CONFIG"
-            android:resource="@xml/gma_ad_services_config"
-            tools:replace="android:resource" /> <!-- Comment by Merged Manifest -->
+<!--        <property-->
+<!--            android:name="android.adservices.AD_SERVICES_CONFIG"-->
+<!--            android:resource="@xml/gma_ad_services_config"-->
+<!--            tools:replace="android:resource" /> &lt;!&ndash; Comment by Merged Manifest &ndash;&gt;-->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

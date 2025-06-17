@@ -1,29 +1,23 @@
 package com.slideshow.maker.features.home
 
-import android.Manifest
 import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.content.pm.PackageManager
-import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import android.util.Log
-import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
 import androidx.preference.PreferenceManager
 import androidx.work.Constraints
 import androidx.work.Data
 import androidx.work.ExistingPeriodicWorkPolicy
-import androidx.work.ExistingWorkPolicy
 import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequestBuilder
-import androidx.work.PeriodicWorkRequest
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
-import com.google.android.gms.ads.AdError
 import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdValue
 import com.google.android.gms.ads.LoadAdError
@@ -31,21 +25,15 @@ import com.google.android.gms.ads.ResponseInfo
 import com.google.android.gms.ads.nativead.NativeAd
 import com.google.android.play.core.review.ReviewManagerFactory
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
-import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.find_remoteConfig_ad
 import com.library.ads.code.admanager.AdData
 import com.library.ads.code.admanager.AdData.LogAdClick
-import com.library.ads.code.admanager.AdData.LogAdClosed
 import com.library.ads.code.admanager.AdData.LogAdImpression
-import com.library.ads.code.admanager.AdData.LogAdShowFailure
-import com.library.ads.code.admanager.AdData.LogBidderPerformance
 import com.library.ads.code.admanager.AdLoad_NativeCallback
-import com.library.ads.code.admanager.AdShow_InterstitialCallback
 import com.library.ads.code.admanager.NativeAdManager
 import com.library.ads.code.admanager_v1_9.BannerAdManager_preloadLiveData
-import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData
 import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData
-import com.slideshow.maker.Activitie.MovieActivity
+import com.library.ads.code.admanager_v1_9.analyticsManager.AdEventTracker
 import com.slideshow.maker.Activitie.PermissionActivity
 import com.slideshow.maker.Activitie.SelectTemplateActivity
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
@@ -71,7 +59,7 @@ import com.slideshow.maker.model.AppFeatureModel
 import com.slideshow.maker.model.VideoModel
 import com.slideshow.maker.remotev2.Config_ad
 import com.slideshow.maker.storage.VideoStoreManager
-import com.slideshow.maker.storage.data.StorageLocal
+import com.slideshow.maker.utils.Contants
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ActivityHomeV2Binding
 import java.util.concurrent.TimeUnit
@@ -282,13 +270,22 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
     }
 
     override fun initListener() {
-        binding.btnHome.setOnClickListener {
-            showLoadingPopUp {
-                createNewProject()
-            }
+//        binding.btnHome.setOnClickListener {
+//            showLoadingPopUp {
+//                createNewProject()
+//            }
+//
+//        }
 
-        }
         binding.myProject.setOnClickListener {
+            val params = Bundle()
+            val fullIdName = resources.getResourceName(binding.myProject.id)
+            params.putString("button_id", fullIdName)
+            params.putString("screen_name", Contants.HOME)
+            AdEventTracker.logCustomEvent(
+                Contants.KEY_HOME_CLICK_CREATE,
+                params
+            )
             showLoadingPopUp {
                 createNewProject()
             }
@@ -296,10 +293,25 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
         }
 
         binding.mystudio.setOnClickListener {
-
+            val studio = Bundle()
+            val idStudio = resources.getResourceName(binding.mystudio.id)
+            studio.putString("button_id", idStudio)
+            studio.putString("screen_name", Contants.HOME)
+            AdEventTracker.logCustomEvent(
+                Contants.KEY_HOME_CLICK_STUDIO,
+                studio
+            )
             openActivity(MyProjectActivity::class.java)
         }
         binding.ivSetting.setOnClickListener {
+            val setting = Bundle()
+            val idSetting = resources.getResourceName(binding.ivSetting.id)
+            setting.putString("button_id", idSetting)
+            setting.putString("screen_name", Contants.HOME)
+            AdEventTracker.logCustomEvent(
+                Contants.KEY_HOME_CLICK_SETTING,
+                setting
+            )
             finish()
             openActivity(SettingActivity::class.java)
         }

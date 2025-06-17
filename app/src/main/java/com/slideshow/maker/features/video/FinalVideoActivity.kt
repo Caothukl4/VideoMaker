@@ -55,6 +55,7 @@ import com.slideshow.maker.utils.StringUtils
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ActivityFinalVideoBinding
 import io.reactivex.Observable
+import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
 import java.io.File
 import java.io.IOException
@@ -162,30 +163,30 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
         }
     }
 
+    @SuppressLint("CheckResult")
     private fun initToLoad() {
+        if (supportFragmentManager.isStateSaved) {
+            return
+        }
         val loadingDialogApp = LoadingDialogApp()
-        loadingDialogApp.show(supportFragmentManager, LoadingDialogApp::class.java.name)
-        Thread.sleep(300L)
-        val file = getVideoPath()?.let { path -> File(path) }
-        moveFile(file).subscribe({ _: Boolean ->
-            println("Download video successfully")
-            runOnUiThread {
-                Toast.makeText(
-                    applicationContext,
-                    "Download video successfully",
-                    Toast.LENGTH_SHORT
-                ).show()
-                loadingDialogApp.dismissAllowingStateLoss()
-            }
+        val transaction = supportFragmentManager.beginTransaction()
+        transaction.add(loadingDialogApp, LoadingDialogApp::class.java.name)
+        transaction.commitAllowingStateLoss()
 
-        }, { error: Throwable ->
-            System.err.println("Download video error" + error.message)
-            runOnUiThread {
-                Toast.makeText(applicationContext, "Download video error", Toast.LENGTH_SHORT)
-                    .show()
-                loadingDialogApp.dismissAllowingStateLoss()
-            }
-        })
+        val file = getVideoPath()?.let { File(it) }
+
+        Handler(Looper.getMainLooper()).postDelayed({
+            moveFile(file)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe({ _: Boolean ->
+                    Toast.makeText(applicationContext, "Download video successfully", Toast.LENGTH_SHORT).show()
+                    loadingDialogApp.dismiss()
+                }, { error: Throwable ->
+                    Toast.makeText(applicationContext, "Download video error", Toast.LENGTH_SHORT).show()
+                    loadingDialogApp.dismiss()
+                })
+        }, 300)
     }
 
     @SuppressLint("CheckResult")
@@ -495,10 +496,6 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
         super.onAttachedToWindow()
         if (!remoteConfig.isNativeResult) {
             binding.banner.removeAllViews()
-        }
-        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.SAVE_VIDEO_REWARD_FINAL).isOn) {
-            RewardManage.getInstance().onReset()
-            RewardManage.getInstance().loadVideoAds(this, getString(R.string.save_video_reward_final))
         }
     }
 

@@ -19,6 +19,7 @@ public class Contants {
     public static final String KEY_HOME_CLICK_FRAME_TREND = "home_click_frame_trend";
     public static final String KEY_HOME_CLICK_SETTING = "home_click_setting";
 
+
     public static final String KEY_HOME_CLICK_TRIM = "home_click_trim";
 
     public static final String KEY_HOME_CLICK_COMPRESS = "home_click_compress";
@@ -54,5 +55,15 @@ public class Contants {
     public static final String SAVE_VIDEO = "SaveVideo";
     public static final String KEY_VIDEO_NAME_CLICK_SAVE_VIDEO = "video_name_click_save_video";
     public static final String KEY_VIDEO_NAME_CLICK_DISCARD = "video_name_click_discard";
+
+    // Save Template
+    public static final String SAVE_TEMPLATE = "SaveTemplate";
+    public static final String KEY_TEMPLATE_NAME_CLICK_SAVE_TEMPLATE = "template_name_click_save_template";
+    public static final String KEY_TEMPLATE_NAME_CLICK_DISCARD = "template_name_click_discard";
+
+    // Template Preview
+    public static final String TEMPLATE_PREVIEW = "TemplatePreview";
+    public static final String KEY_TEMPLATE_PREVIEW_SAVE = "template_preview_save";
+    public static final String KEY_TEMPLATE_PREVIEW_BACK = "template_preview_back";
 
 }

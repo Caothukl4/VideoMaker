@@ -38,6 +38,7 @@ import com.library.ads.code.admanager.AdShow_InterstitialCallback;
 import com.library.ads.code.admanager.InterAdManager;
 import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData;
 import com.library.ads.code.admanager_v1_9.RewardNormalAdManager_preloadLiveData;
+import com.library.ads.code.admanager_v1_9.analyticsManager.AdEventTracker;
 import com.slideshow.maker.VideoMakerApp;
 import com.slideshow.maker.adaper.PhotoAdapter;
 import com.slideshow.maker.ads.natip.NativeVideoCreationView;
@@ -161,6 +162,14 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
         prewedding_addRecyclerView();
         initDataPhotos();
         findViewById(R.id.back).setOnClickListener(v -> {
+            Bundle back = new Bundle();
+            String idBack = getResources().getResourceEntryName(v.getId());
+            back.putString("button_id", idBack);
+            back.putString("screen_name", Contants.SELECT_IMAGE);
+            AdEventTracker.logCustomEvent(
+                    Contants.KEY_SELECT_IMAGE_CLICK_BACK,
+                    back
+            );
             PhotoDiscardDialogV2 photoDiscardDialog = new PhotoDiscardDialogV2(SelectedPhotoActivity.this);
             Objects.requireNonNull(photoDiscardDialog.getWindow()).setBackgroundDrawable(new ColorDrawable(0));
             photoDiscardDialog.setCancelable(false);
@@ -169,37 +178,17 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
         });
 
         findViewById(R.id.btnNext).setOnClickListener(v -> {
-//            FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.SELECT_IMAGE,Contants.KEY_SELECT_IMAGE_NEXT);
+            Bundle next = new Bundle();
+            String idNext = getResources().getResourceEntryName(v.getId());
+            next.putString("button_id", idNext);
+            next.putString("screen_name", Contants.SELECT_IMAGE);
+            AdEventTracker.logCustomEvent(
+                    Contants.KEY_SELECT_IMAGE_NEXT,
+                    next
+            );
             showRatioFragment();
-            //
         });
         check();
-//        adIds.add(getString(R.string.edit_image_inter));
-//        InterAdManager_preloadLiveData.INSTANCE.preloadAd(
-//                this,
-//                adIds,
-//                new AdLoad_InterstitialCallback() {
-//                    @Override
-//                    public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
-//                    }
-//
-//                    @Override
-//                    public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull InterstitialAd interstitialAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-//                        VideoMakerApp.getRoasManager().addAdRevenue("interstitial",logAdRevenue.getRevenue());
-//                    }
-//
-//                    @Override
-//                    public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-//
-//                        Log.d("MovieActivity", "RewardId:" + s);
-//                    }
-//
-//                    @Override
-//                    public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
-//                    }
-//                }
-//        );
-
     }
 
     private void check(){
@@ -449,7 +438,14 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
     public void onClick(View view) {
         switch (view.getId()) {
             case R.id.btnEditPhoto:
-//                FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.SELECT_IMAGE,Contants.KEY_SELECT_IMAGE_EDIT);
+                Bundle edit = new Bundle();
+                String idEdit = getResources().getResourceEntryName(view.getId());
+                edit.putString("button_id", idEdit);
+                edit.putString("screen_name", Contants.SELECT_IMAGE);
+                AdEventTracker.logCustomEvent(
+                        Contants.KEY_SELECT_IMAGE_EDIT,
+                        edit
+                );
                 prewedding_gotoPhotoEditor();
                 return;
 

@@ -143,7 +143,7 @@ public class UninstallActivity extends AppCompatActivity {
     }
 
     private Config_ad find_remoteConfig_ad(AdConfig nameConfig) {
-        Config_data_ad configData = FbRemoteConfig_v2.getAdConfigData(); // <-- Dùng getter
+        Config_data_ad configData = FbRemoteConfig_v2.getAdConfigData();
 
         if (configData != null && configData.getListConfig() != null) {
             for (Config_ad config : configData.getListConfig()) {
