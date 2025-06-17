@@ -495,17 +495,9 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
         if (!remoteConfig.isNativeResult) {
             binding.banner.removeAllViews()
         }
-        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.SAVE_VIDEO_REWARD_FINAL).isOn) {
-            RewardManage.getInstance().onReset()
-            RewardManage.getInstance().loadVideoAds(this, getString(R.string.save_video_reward_final))
-        }
     }
 
     override fun onResume() {
         super.onResume()
-        if (remoteConfig.isNativeResult) {
-            // Uncomment if native ad implementation is ready
-            // binding.nativeHomeView.loadAd(true)
-        }
     }
 }
