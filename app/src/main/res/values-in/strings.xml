@@ -471,6 +471,9 @@
     <string name="fr_image_12">Olahraga</string>
     <string name="fr_image_13">Perjalanan</string>
     <string name="uset" translatable="true">Gunakan Template</string>
+    <string name="see_more" translatable="false">Lihat lebih banyak</string>
+    <string name="hot_template" translatable="false">Template Populer</string>
+
 
 
 
