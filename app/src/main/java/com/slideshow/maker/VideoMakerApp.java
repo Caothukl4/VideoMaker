@@ -80,6 +80,7 @@ public class  VideoMakerApp extends MultiDexApplication {
         FacebookSdk.setAutoLogAppEventsEnabled(true);
         FacebookSdk.setIsDebugEnabled(true);
         FacebookSdk.addLoggingBehavior(LoggingBehavior.APP_EVENTS);
+        AppEventsLogger.activateApp(this);
 
         //inir analytic manager
         FirebaseAnalytics firebaseAnalytics = FirebaseAnalytics.getInstance(this);

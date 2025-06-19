@@ -3,6 +3,7 @@ package com.slideshow.maker.Activitie;
 
 import android.animation.Animator;
 
+import com.facebook.appevents.AppEventsLogger;
 import com.library.ads.code.admanager_v1_9.analyticsManager.AdEventTracker;
 import com.slideshow.maker.utils.NetworkUtils;
 import android.annotation.SuppressLint;
@@ -725,6 +726,8 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
             String idFinish = getResources().getResourceEntryName(id);
             finish.putString("button_id", idFinish);
             finish.putString("screen_name", Contants.TEMPLATE_PREVIEW);
+            AppEventsLogger facebookLogger = AppEventsLogger.newLogger(this);
+            facebookLogger.logEvent(Contants.KEY_TEMPLATE_PREVIEW_SAVE);
             AdEventTracker.logCustomEvent(
                     Contants.KEY_TEMPLATE_PREVIEW_SAVE,
                     finish

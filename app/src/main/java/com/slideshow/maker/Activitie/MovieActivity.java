@@ -37,6 +37,7 @@ import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.facebook.appevents.AppEventsLogger;
 import com.google.android.gms.ads.ResponseInfo;
 import com.google.android.gms.ads.interstitial.InterstitialAd;
 import com.library.ads.code.admanager.AdData;
@@ -1559,6 +1560,8 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             String idFinish = getResources().getResourceEntryName(id);
             finish.putString("button_id", idFinish);
             finish.putString("screen_name", Contants.VIDEO_PREVIEW);
+            AppEventsLogger facebookLogger = AppEventsLogger.newLogger(this);
+            facebookLogger.logEvent(Contants.KEY_VIDEO_PREVIEW_SAVE);
             AdEventTracker.logCustomEvent(
                     Contants.KEY_VIDEO_PREVIEW_SAVE,
                     finish
