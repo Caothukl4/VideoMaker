@@ -311,7 +311,6 @@
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="add_music">+ Add Music</string>
-    <string name="vec_edit_add_music">Add Music</string>
     <string name="default_musics">Default Musics</string>
     <string name="record">Record</string>
     <string name="general">General</string>
@@ -498,6 +497,28 @@
     <string name="audioandmusic">Audio and music</string>
     <string name="notification">Notification</string>
     <string name="Continue">Continue</string>
+    <string name="file">files</string>
+    <string name="vec_dialog_confirm_message">Confirm Discard Changes?</string>
+    <string name="vec_dialog_confirm_title">Your progress will be lost!</string>
+    <string name="vec_edit_add_music">Add Music</string>
+    <string name="vec_edit_apply_to_all">Apply to all</string>
+    <string name="vec_edit_menu_adjustment">Adjustment</string>
+    <string name="vec_edit_menu_edit">Edit</string>
+    <string name="vec_edit_menu_effect">Effect</string>
+    <string name="vec_edit_menu_filters">Filters</string>
+    <string name="vec_edit_menu_font">Font</string>
+    <string name="vec_edit_menu_sticker">Sticker</string>
+    <string name="vec_edit_menu_speed">Speed</string>
+    <string name="vec_edit_menu_transform">Transform</string>
+
+    <string name="vec_edit_submenu_cut">Cut</string>
+    <string name="vec_hint_title">Name Video</string>
+    <string name="vec_common_resolution">Resolution</string>
+    <string name="app_dir_name" translatable="false">QuickVideoEditor</string>
+    <string name="double_click_input_text" translatable="false">Double-click to enter text</string>
+    <string name="over_text_limit" translatable="false">You have exceeded the word limit</string>
+    <string name="vec_common_preview">Preview</string>
+    <string name="vec_hint_saved">Video has been saved to internal storage</string>
 
 
 </resources>

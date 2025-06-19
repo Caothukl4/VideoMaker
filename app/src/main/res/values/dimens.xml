@@ -114,6 +114,10 @@
     <dimen name="imagepicker_padding_large">16dp</dimen>
     <dimen name="imagepicker_margin_large">16dp</dimen>
     <dimen name="imagepicker_grid_spacing">1dp</dimen>
+    <dimen name="thumb_width">30dp</dimen>
+    <dimen name="thumb_height">30dp</dimen>
+    <dimen name="bubble_thumb_height">70dp</dimen>
+    <dimen name="bubble_thumb_width">70dp</dimen>
 
     <!--VEC-->
     <dimen name="vec_default_seekbar_height">15dp</dimen>

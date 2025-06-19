@@ -1,4 +1,4 @@
-package com.demo.quickvideoeditor.effecteditor.example.marketinvideomakerfresh.views.playerview;
+package com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.views.playerview;
 
 import android.app.Activity;
 import android.content.Context;
@@ -15,7 +15,7 @@ import com.daasuu.mp4compose.filter.GlFilterGroup;
 import com.google.android.exoplayer2.C;
 import com.google.android.exoplayer2.SimpleExoPlayer;
 import com.google.android.exoplayer2.video.VideoListener;
-import com.demo.quickvideoeditor.effecteditor.example.marketinvideomakerfresh.utils.PlayerScaleType;
+import com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.utils.PlayerScaleType;
 
 public class GPUPlayerView extends GLSurfaceView implements VideoListener {
     private static final String TAG = "GPUPlayerView";

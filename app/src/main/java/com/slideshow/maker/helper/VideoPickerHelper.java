@@ -7,8 +7,10 @@ import static com.slideshow.maker.features.photo.ListPhotoActivity.EXTRA_RESULT_
 
 import android.content.Context;
 import android.content.Intent;
+import android.database.Cursor;
 import android.net.Uri;
 import android.os.Bundle;
+import android.provider.MediaStore;
 
 import androidx.activity.ComponentActivity;
 import androidx.annotation.NonNull;
@@ -43,26 +45,16 @@ public class VideoPickerHelper {
     }
 
     public static void handleReceiveVideo(@NonNull Class<?> cls, ArrayList<Video> videoList, @NonNull ComponentActivity sender) {
-        Intent result = new Intent();
-        ArrayList<Uri> selectedUris = new ArrayList<>(asListOfUri(videoList));
-        result.putParcelableArrayListExtra(EXTRA_RESULT_SELECTION, selectedUris);
+        if (videoList == null || videoList.isEmpty()) return;
 
-        ArrayList<String> selectedPaths = new ArrayList<>(asListOfString(sender, videoList));
-        result.putStringArrayListExtra(EXTRA_RESULT_SELECTION_PATH, selectedPaths);
-        result.putExtra(EXTRA_RESULT_ORIGINAL_ENABLE, true);
+        Uri videoUri = videoList.get(0).getUri();
+        String videoPath = VideoPickerHelper.getPathFromUri(sender, videoUri);
 
-        ArrayList<String> arrayList = (ArrayList<String>) Matisse.obtainPathResult(result);
-        if (sender.getIntent().hasExtra(ListPhotoActivity.class.getName())) {
-            sender.setResult(RESULT_OK, result);
-            sender.finish();
-        } else {
-            Bundle bundle = new Bundle();
-            bundle.putStringArrayList(ListPhotoActivity.class.getName(), arrayList);
-            Intent intent = new Intent(sender, cls);
-            intent.putExtras(bundle);
-            sender.startActivity(intent);
-        }
+        Intent intent = new Intent(sender, cls);
+        intent.putExtra("uri", videoPath);
+        sender.startActivity(intent);
     }
+
 
     public static void pick(@NonNull ComponentActivity activity, VideoPickerLauncher launcher) {
         VideoPickerConfig config = new VideoPickerConfig();
@@ -71,4 +63,18 @@ public class VideoPickerHelper {
         config.setLimitSize(1); // tuỳ chỉnh tối đa số lượng video chọn
         launcher.launch(config);
     }
+
+    public static String getPathFromUri(Context context, Uri uri) {
+        String[] projection = { MediaStore.Video.Media.DATA };
+        Cursor cursor = context.getContentResolver().query(uri, projection, null, null, null);
+        if (cursor != null) {
+            int columnIndex = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.DATA);
+            cursor.moveToFirst();
+            String path = cursor.getString(columnIndex);
+            cursor.close();
+            return path;
+        }
+        return uri.getPath(); // fallback
+    }
+
 }

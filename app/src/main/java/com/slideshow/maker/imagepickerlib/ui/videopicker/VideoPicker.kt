@@ -5,7 +5,6 @@ package com.slideshow.maker.imagepickerlib.ui.videopicker
 import android.content.Context
 import android.content.Intent
 import android.os.Build
-import android.provider.MediaStore
 import androidx.activity.ComponentActivity
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
@@ -13,6 +12,7 @@ import androidx.fragment.app.Fragment
 import com.slideshow.maker.imagepickerlib.helper.Constants
 import com.slideshow.maker.imagepickerlib.model.Video
 import com.slideshow.maker.imagepickerlib.model.VideoPickerConfig
+import com.slideshow.maker.imagepickerlib.ui.camera.CameraActivity
 
 typealias VideoPickerCallback = (ArrayList<Video>) -> Unit
 
@@ -38,29 +38,27 @@ class VideoPickerLauncher(
 private fun createVideoPickerIntent(context: Context, config: VideoPickerConfig): Intent {
     val intent: Intent
     if (config.isCameraMode) {
-        // Chế độ camera, mở máy ảnh quay video
-        intent = Intent(MediaStore.ACTION_VIDEO_CAPTURE)
+        intent = Intent(context, CameraActivity::class.java)
+        intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
     } else {
-        intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            // Android 13+ dùng ACTION_PICK_IMAGES
-            Intent(MediaStore.ACTION_PICK_IMAGES).apply {
+        intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
+            Intent(Intent.ACTION_PICK).apply {
                 type = "video/*"
-                // Chỉ cho phép chọn 1 video
-                putExtra(MediaStore.EXTRA_PICK_IMAGES_MAX, 1)
-            }
-        } else {
-            // Android < 13 dùng ACTION_PICK
-            Intent(Intent.ACTION_PICK, MediaStore.Video.Media.EXTERNAL_CONTENT_URI).apply {
-                type = "video/*"
-                // Chỉ cho phép chọn 1 video
                 putExtra(Intent.EXTRA_ALLOW_MULTIPLE, false)
             }
+        } else {
+            Intent(Intent.ACTION_GET_CONTENT).apply {
+                type = "video/*"
+                putExtra(Intent.EXTRA_ALLOW_MULTIPLE, false)
+                addCategory(Intent.CATEGORY_OPENABLE)
+            }
         }
+        return Intent.createChooser(intent, "Select a Video")
     }
-
     intent.putExtra(Constants.EXTRA_CONFIG, config)
     return intent
 }
+
 
 @Suppress("DEPRECATION")
 fun getVideos(data: Intent?): ArrayList<Video> {

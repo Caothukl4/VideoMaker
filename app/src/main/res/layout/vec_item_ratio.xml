@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/toolcont1"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_margin="6dp"
+    android:orientation="vertical"
+    android:gravity="center">
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/filter_image"
+        android:layout_width="42dp"
+        android:layout_height="42dp"
+        android:layout_marginBottom="4dp"
+        android:background="@drawable/vec_bg_button_circle_grey"
+        android:padding="9dp"
+        android:src="@drawable/vec_ic_ratio_origin"/>
+
+    <TextView
+        android:id="@+id/filter_text"
+        style="@style/VECBaseText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/vec_common_apply"
+        android:textSize="8sp"/>
+
+</LinearLayout>

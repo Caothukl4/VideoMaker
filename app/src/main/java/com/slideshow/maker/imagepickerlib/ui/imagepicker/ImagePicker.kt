@@ -48,30 +48,23 @@ class ImagePickerLauncher(
 private fun createImagePickerIntent(context: Context, config: ImagePickerConfig): Intent {
     val intent: Intent
     if (config.isCameraMode) {
-        // Nếu ở chế độ camera, sử dụng camera trực tiếp
         intent = Intent(context, CameraActivity::class.java)
         intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
     } else {
-        // Nếu là Android 13 trở lên, sử dụng Photo Picker
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            // Sử dụng Photo Picker cho Android 13+ (API >= 33)
             intent = Intent(MediaStore.ACTION_PICK_IMAGES)
-            // Giới hạn chỉ cho chọn ảnh, không chọn video
             intent.type = "image/*"
             if (config.isMultipleMode) {
-                intent.putExtra(MediaStore.EXTRA_PICK_IMAGES_MAX, 30) // Set maximum number of images
+                intent.putExtra(MediaStore.EXTRA_PICK_IMAGES_MAX, 30)
             } else {
-                intent.putExtra(MediaStore.EXTRA_PICK_IMAGES_MAX, 1) // Only one image
+                intent.putExtra(MediaStore.EXTRA_PICK_IMAGES_MAX, 1)
             }
             return intent
         } else {
-            // Cho phiên bản Android cũ hơn
             intent = Intent(Intent.ACTION_GET_CONTENT)
             intent.type = "image/*"
             intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, config.isMultipleMode)
             intent.addCategory(Intent.CATEGORY_OPENABLE)
-
-            // Bọc trong Intent.createChooser để hiển thị dialog chọn ứng dụng
             return Intent.createChooser(intent, "Select Pictures")
         }
     }
@@ -82,33 +75,24 @@ private fun createImagePickerIntent(context: Context, config: ImagePickerConfig)
 private fun createImagePickerTemplate(context: Context, config: ImagePickerConfig): Intent {
     val intent: Intent
     if (config.isCameraMode) {
-        // Nếu ở chế độ camera, sử dụng camera trực tiếp
         intent = Intent(context, CameraActivity::class.java)
         intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
     } else {
-        // Calculate required image count based on music duration
         val maxImageCount = config.getRequiredImageCount()
-
-        // Nếu là Android 13 trở lên, sử dụng Photo Picker
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            // Sử dụng Photo Picker cho Android 13+ (API >= 33)
             intent = Intent(MediaStore.ACTION_PICK_IMAGES)
-            // Giới hạn chỉ cho chọn ảnh, không chọn video
             intent.type = "image/*"
             if (config.isMultipleMode) {
-                intent.putExtra(MediaStore.EXTRA_PICK_IMAGES_MAX, maxImageCount) // Use calculated image count
+                intent.putExtra(MediaStore.EXTRA_PICK_IMAGES_MAX, maxImageCount)
             } else {
-                intent.putExtra(MediaStore.EXTRA_PICK_IMAGES_MAX, 1) // Only one image
+                intent.putExtra(MediaStore.EXTRA_PICK_IMAGES_MAX, 1)
             }
             return intent
         } else {
-            // Cho phiên bản Android cũ hơn
             intent = Intent(Intent.ACTION_GET_CONTENT)
             intent.type = "image/*"
             intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, config.isMultipleMode)
             intent.addCategory(Intent.CATEGORY_OPENABLE)
-
-            // Bọc trong Intent.createChooser để hiển thị dialog chọn ứng dụng
             return Intent.createChooser(intent, "Select Pictures")
         }
     }
