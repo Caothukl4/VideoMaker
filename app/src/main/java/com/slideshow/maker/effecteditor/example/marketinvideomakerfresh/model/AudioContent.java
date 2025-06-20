@@ -3,7 +3,10 @@ package com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.model;
 import android.content.Context;
 import android.net.Uri;
 
+import com.triple.photo.video.maker.R;
+
 import java.io.File;
+import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -36,10 +39,22 @@ public class AudioContent {
     }
 
     public void loadMusicList(Context context) {
-        this.items.clear();
-        File[] listFiles = new File(context.getFilesDir().getAbsolutePath() + "/resources/music").listFiles();
-        for (int i = 0; i < listFiles.length; i++) {
-            addItem(new AudioItem(listFiles[i].getAbsolutePath(), listFiles[i].getName(), "", "local", Uri.fromFile(listFiles[i])));
+        Field[] rawFields = R.raw.class.getFields();
+        for (Field field : rawFields) {
+            try {
+                int resId = field.getInt(null);
+                String title = field.getName();
+                Uri uri = Uri.parse("android.resource://" + context.getPackageName() + "/" + resId);
+                addItem(new AudioItem(
+                        uri.toString(),
+                        title,
+                        "",
+                        "raw",
+                        uri
+                ));
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         }
     }
 

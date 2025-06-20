@@ -21,6 +21,8 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.AppCompatButton;
+import androidx.core.content.ContextCompat;
 
 import com.google.android.gms.ads.AdError;
 import com.google.android.gms.ads.AdValue;
@@ -48,7 +50,7 @@ import java.util.List;
 public class UninstallActivity extends AppCompatActivity {
 
     private RadioGroup radioGroup;
-    private Button btnCancel, btnUninstall;
+    private AppCompatButton btnCancel, btnUninstall;
     private String uninstallReason = "";
     private final String currentScreen = "UninstallApp";
     private long adRequestTime = 0;
@@ -185,7 +187,10 @@ public class UninstallActivity extends AppCompatActivity {
                 View child = group.getChildAt(i);
                 if (child instanceof RadioButton) {
                     RadioButton rb = (RadioButton) child;
-                    rb.setTextColor(rb.getId() == checkedId ? Color.WHITE : Color.parseColor(getResources().getString(R.color.black)));
+                    rb.setTextColor(rb.getId() == checkedId
+                            ? Color.WHITE
+                            : ContextCompat.getColor(this, R.color.black));
+
                 }
             }
 
@@ -193,7 +198,8 @@ public class UninstallActivity extends AppCompatActivity {
             btnUninstall.setTextColor(Color.WHITE);
 
             btnCancel.setBackgroundResource(R.drawable.cancel_background);
-            btnCancel.setTextColor(Color.parseColor(getResources().getString(R.color.colorPrimary)));
+            btnCancel.setTextColor(ContextCompat.getColor(this, R.color.colorPrimary));
+
         });
 
 

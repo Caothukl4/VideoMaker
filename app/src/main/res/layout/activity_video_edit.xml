@@ -149,7 +149,7 @@
                         android:layout_width="24dp"
                         android:layout_height="24dp"
                         android:layout_marginHorizontal="12dp"
-                        android:src="@drawable/vec_ic_play_edit"/>
+                        android:src="@drawable/play_thumb"/>
 
                     <ImageView
                         android:id="@+id/play_next_main"
@@ -252,13 +252,14 @@
                         android:layout_width="3dp"
                         android:layout_height="match_parent"
                         android:layout_gravity="center"
-                        android:background="@color/vec_textColor"/>
+                        android:background="@color/colorPrimary"/>
 
                 </FrameLayout>
 
                 <FrameLayout
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
+                    android:background="@color/cardView_text_gray"
                     android:layout_weight="1">
                     <!--            android:background="@android:color/holo_blue_dark">-->
 

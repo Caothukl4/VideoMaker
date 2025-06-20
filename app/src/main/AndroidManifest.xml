@@ -25,6 +25,7 @@
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -82,6 +83,15 @@
             android:name="com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.activity.VideoEditActivity"
             android:exported="false" />
         <activity
+            android:name="com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.activity.GlitchArtVideoPhotoPlayerActivityAfterSave"
+            android:exported="false" />
+        <activity
+            android:name="com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.activity.ChooseVideo_For_Editor_Activity"
+            android:exported="false" />
+        <activity
+            android:name="com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.activity.MusicSelectActivity"
+            android:exported="false" />
+        <activity
             android:name="com.slideshow.maker.features.intro.OnboardingActivity"
             android:exported="false" />
         <activity
@@ -95,9 +105,6 @@
             android:exported="false" />
         <activity
             android:name="com.slideshow.maker.Activitie.SelectTemplateActivity"
-            android:exported="false" />
-        <activity
-            android:name="com.slideshow.maker.Activitie.VideoMakeActivity"
             android:exported="false" />
         <activity
             android:name="com.slideshow.maker.Activitie.UninstallActivity"

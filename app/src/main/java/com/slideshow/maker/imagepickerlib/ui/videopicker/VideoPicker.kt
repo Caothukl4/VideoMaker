@@ -5,6 +5,7 @@ package com.slideshow.maker.imagepickerlib.ui.videopicker
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import android.provider.MediaStore
 import androidx.activity.ComponentActivity
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
@@ -36,27 +37,18 @@ class VideoPickerLauncher(
 }
 
 private fun createVideoPickerIntent(context: Context, config: VideoPickerConfig): Intent {
-    val intent: Intent
-    if (config.isCameraMode) {
-        intent = Intent(context, CameraActivity::class.java)
-        intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
-    } else {
-        intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
-            Intent(Intent.ACTION_PICK).apply {
-                type = "video/*"
-                putExtra(Intent.EXTRA_ALLOW_MULTIPLE, false)
-            }
-        } else {
-            Intent(Intent.ACTION_GET_CONTENT).apply {
-                type = "video/*"
-                putExtra(Intent.EXTRA_ALLOW_MULTIPLE, false)
-                addCategory(Intent.CATEGORY_OPENABLE)
-            }
+    return if (config.isCameraMode) {
+        Intent(context, CameraActivity::class.java).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
+            putExtra(Constants.EXTRA_CONFIG, config)
         }
-        return Intent.createChooser(intent, "Select a Video")
+    } else {
+        Intent(Intent.ACTION_GET_CONTENT).apply {
+            type = "video/*"
+            putExtra(Intent.EXTRA_ALLOW_MULTIPLE, false)
+            addCategory(Intent.CATEGORY_OPENABLE)
+        }.let { Intent.createChooser(it, "Select a Video") }
     }
-    intent.putExtra(Constants.EXTRA_CONFIG, config)
-    return intent
 }
 
 
@@ -65,7 +57,6 @@ fun getVideos(data: Intent?): ArrayList<Video> {
     val videos = ArrayList<Video>()
 
     if (data != null) {
-        // Chỉ cho phép chọn một video
         data.data?.let { uri ->
             videos.add(Video(
                 uri = uri,

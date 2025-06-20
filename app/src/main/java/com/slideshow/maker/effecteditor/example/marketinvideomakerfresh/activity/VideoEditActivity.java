@@ -73,6 +73,7 @@ import com.daasuu.mp4compose.filter.GlSharpenFilter;
 import com.daasuu.mp4compose.filter.GlVibranceFilter;
 import com.daasuu.mp4compose.filter.GlVignetteFilter;
 import com.daasuu.mp4compose.logger.Logger;
+import com.slideshow.maker.Activitie.AddMusicActivity;
 import com.slideshow.maker._ads.AdAdmob;
 import com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.StickerView.view.BubbleInputDialog;
 import com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.StickerView.view.BubbleTextView;
@@ -320,6 +321,11 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
     }
 
     private void getAllStickers() {
+        // Initialize lists first
+        this.listOfSticker = new ArrayList<>();
+        this.sticker_cat_icon = new ArrayList<>();
+        this.arrayListCatNames = new ArrayList<>();
+
         List<StickerData> allStickers = new ArrayList<>();
 
         int[][] allStickerArrays = {
@@ -334,20 +340,41 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
                 prewedding_motivationList
         };
 
+        // Category names corresponding to each array
+        String[] categoryNames = {
+                "Christmas",
+                "Phrases",
+                "Love",
+                "Food",
+                "Sayings",
+                "Summer",
+                "Winter",
+                "Travel",
+                "Motivation"
+        };
+
+        // Populate all stickers list
         for (int[] array : allStickerArrays) {
             for (int resId : array) {
                 allStickers.add(new StickerData(resId));
             }
         }
 
-        this.listOfSticker = new ArrayList<>();
-        for (int[] array : allStickerArrays) {
+        // Populate category-wise sticker lists
+        for (int i = 0; i < allStickerArrays.length; i++) {
             ArrayList<Integer> stickerList = new ArrayList<>();
-            for (int resId : array) {
+            for (int resId : allStickerArrays[i]) {
                 stickerList.add(resId);
             }
             this.listOfSticker.add(stickerList);
+
+            // Add category names and use first sticker as icon
+            this.arrayListCatNames.add(categoryNames[i]);
+            this.sticker_cat_icon.add(allStickerArrays[i][0]); // Use first sticker as category icon
         }
+
+        Log.d("VideoEdit", "Total categories: " + this.listOfSticker.size());
+        Log.d("VideoEdit", "First category stickers: " + (this.listOfSticker.isEmpty() ? 0 : this.listOfSticker.get(0).size()));
     }
 
 
@@ -355,7 +382,7 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
     public void addNewImageSticker(int resId) {
         Bitmap bitmap = BitmapFactory.decodeResource(getResources(), resId);
         if (bitmap == null) {
-            Log.e("TAG", "Không thể decode bitmap từ resId: " + resId);
+            Log.d("VideoEdit", "Không thể decode bitmap từ resId: " + resId);
             return;
         }
         addStickerView(bitmap);
@@ -838,12 +865,21 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
             getAllStickers();
 
             Log.d("VideoEdit", "Setting up sticker adapters");
+
+            if (this.listOfSticker.isEmpty() || this.sticker_cat_icon.isEmpty() || this.arrayListCatNames.isEmpty()) {
+                Log.e("VideoEdit", "Sticker data is empty!");
+                return;
+            }
             this.stickerCategoryAdapter = new StickerCategoryAdapter(this, this.sticker_cat_icon, this.arrayListCatNames, this.listOfSticker, this.binding.stcikerListRv);
             this.stickerImgAdapter = new StickerImgAdapter(this.listOfSticker.get(0));
             this.binding.categoryStickerRv.setLayoutManager(new LinearLayoutManager(getApplicationContext(), RecyclerView.HORIZONTAL, false));
             this.binding.categoryStickerRv.setAdapter(this.stickerCategoryAdapter);
             this.binding.stcikerListRv.setLayoutManager(new GridLayoutManager(this, 4));
             this.binding.stcikerListRv.setAdapter(this.stickerImgAdapter);
+
+//            this.stickerCategoryAdapter.notifyDataSetChanged();
+//            this.stickerImgAdapter.notifyDataSetChanged();
+            Log.d("VideoEdit", "Adapters set up successfully");
 
             Log.d("VideoEdit", "Setting up sticker click listener");
             this.stickerImgAdapter.setOnImageStickeClickListner(new StickerImgAdapter.onImageStickerClick() {
@@ -1100,10 +1136,13 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
 
             Log.d("VideoEdit", "Setting up ratio adapter");
             int[] iArr = {
-                    R.drawable.bg_vb_ic_169,
-                    R.drawable.bg_vb_ic_916,
-                    R.drawable.bg_vb_ic_34,
-                    R.drawable.bg_vb_ic_43,
+                    R.drawable.vec_ic_ratio_origin,
+                    R.drawable.vec_ic_ratio_1_1,
+                    R.drawable.vec_ic_ratio_16_9,
+                    R.drawable.vec_ic_ratio_9_16,
+                    R.drawable.vec_ic_ratio_4_3,
+                    R.drawable.vec_ic_ratio_3_4,
+                    R.drawable.vec_ic_ratio_4_5
             };
             AspectRatio.RatioChoice[] ratioChoiceArr = {AspectRatio.RatioChoice.r_ori, AspectRatio.RatioChoice.r_1_1, AspectRatio.RatioChoice.r_16_9, AspectRatio.RatioChoice.r_9_16, AspectRatio.RatioChoice.r_4_3, AspectRatio.RatioChoice.r_3_4, AspectRatio.RatioChoice.r_4_5};
             this.binding.ratioRecyclerview.setLayoutManager(new LinearLayoutManager(getBaseContext(), RecyclerView.HORIZONTAL, false));
@@ -2103,14 +2142,14 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
         if (i2 % 2 != 0) {
             this.theight = i2 + 1;
         }
-        Log.e("TAG", "saveVideo scaleX : " + this.scaleX);
-        Log.e("TAG", "saveVideo scaleY : " + this.scaleY);
-        Log.e("TAG", "saveVideo filterType : " + filterType);
-        Log.e("TAG", "saveVideo glitchGpuFilter : " + glitchGpuFilter);
-        Log.e("TAG", "saveVideo glitchGpuFilter : " + glitchGpuFilter);
-        Log.e("TAG", "saveVideo getStartTrim : " + this.mediaList.get(0).getStartTrim());
-        Log.e("TAG", "saveVideo getEndTrim : " + this.mediaList.get(0).getEndTrim());
-        Log.e("TAG", "saveVideo getEndTrim : " + this.mediaList.get(0).getEndTrim());
+        Log.d("VideoEdit", "saveVideo scaleX : " + this.scaleX);
+        Log.d("VideoEdit", "saveVideo scaleY : " + this.scaleY);
+        Log.d("VideoEdit", "saveVideo filterType : " + filterType);
+        Log.d("VideoEdit", "saveVideo glitchGpuFilter : " + glitchGpuFilter);
+        Log.d("VideoEdit", "saveVideo glitchGpuFilter : " + glitchGpuFilter);
+        Log.d("VideoEdit", "saveVideo getStartTrim : " + this.mediaList.get(0).getStartTrim());
+        Log.d("VideoEdit", "saveVideo getEndTrim : " + this.mediaList.get(0).getEndTrim());
+        Log.d("VideoEdit", "saveVideo getEndTrim : " + this.mediaList.get(0).getEndTrim());
 
 
         Uri uri = FileProvider.getUriForFile(this.context, getPackageName() + ".fileprovider", new File(this.videoPath));
@@ -2148,219 +2187,213 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
 
                     @Override
                     public void onCompleted() {
-                        String str;
-                        String str2;
-                        String str3;
-                        String str4;
-                        String str5;
-                        String str6;
-                        String str7;
-                        String str10;
                         try {
                             VideoEditActivity.this.myMediaPlayer = new MediaPlayer();
                             try {
                                 VideoEditActivity.this.myMediaPlayer.setDataSource(VideoEditActivity.this.context, Uri.parse(VideoEditActivity.this.fileSavePath));
                                 VideoEditActivity.this.myMediaPlayer.prepare();
-                            } catch (IOException unused) {
-                                Log.e("TAG", "onCompleted: " + unused);
+                            } catch (IOException e) {
+                                Log.e("TAG", "onCompleted: " + e.getMessage());
                             }
+
                             int videoWidth = VideoEditActivity.this.myMediaPlayer.getVideoWidth();
                             int videoHeight = VideoEditActivity.this.myMediaPlayer.getVideoHeight();
-                            Log.e("VideoPlayerDuration", "videoWidth--+--" + videoWidth + "___+videoHeight____ " + videoHeight);
-                            int i3 = 1;
+                            Log.e("VideoPlayerDuration", "videoWidth: " + videoWidth + ", videoHeight: " + videoHeight);
+
                             VideoEditActivity.this.audio_manipulation_after_video_created = true;
                             String absolutePath = new File(packageStorageDir, VideoEditActivity.this.generateFileName(false)).getAbsolutePath();
-                            ArrayList arrayList = new ArrayList();
+
+                            ArrayList<String> arrayList = new ArrayList<>();
+
+                            // Input video
                             arrayList.add("-i");
-                            arrayList.add(VideoEditActivity.this.fileSavePath); // TODO: Save path // VideoEditActivity.this.fileSavePath
+                            arrayList.add(VideoEditActivity.this.fileSavePath);
+
+                            // Check and add silent audio if needed
                             VideoEditActivity editorActivity = VideoEditActivity.this;
-                            if (editorActivity.isVideoHaveAudioTrack(editorActivity.videoPath)) {
-                            } else {
+                            if (!editorActivity.isVideoHaveAudioTrack(editorActivity.videoPath)) {
                                 VideoEditActivity.this.videoAudioIndex = 1;
                                 arrayList.add("-f");
                                 arrayList.add("lavfi");
                                 arrayList.add("-i");
                                 arrayList.add("anullsrc");
                             }
-                            for (int i4 = 0; i4 < StickerFinal.mViewsFinalList.size(); i4++) {
+
+                            // Add sticker inputs
+                            for (int i = 0; i < StickerFinal.mViewsFinalList.size(); i++) {
                                 arrayList.add("-i");
-                                if (StickerFinal.mViewsFinalList.get(i4) instanceof StickerViewNew) {
-                                    arrayList.add(((StickerViewNew) StickerFinal.mViewsFinalList.get(i4)).getStickerPath());
+                                if (StickerFinal.mViewsFinalList.get(i) instanceof StickerViewNew) {
+                                    arrayList.add(((StickerViewNew) StickerFinal.mViewsFinalList.get(i)).getStickerPath());
                                 } else {
-                                    arrayList.add(((BubbleTextView) StickerFinal.mViewsFinalList.get(i4)).getStickerPath());
+                                    arrayList.add(((BubbleTextView) StickerFinal.mViewsFinalList.get(i)).getStickerPath());
                                 }
-                            }
-                            for (int i5 = 0; i5 < MusicList.musicFinal.size(); i5++) {
-                                arrayList.add("-i");
-                                arrayList.add(MusicList.musicFinal.get(i5).getMusic_path());
-                            }
-                            arrayList.add("-filter_complex");
-                            String str_temp = "[temp]";
-                            if (_checkMusicEmpty() && StickerFinal.mViewsFinalList.size() == 0) {
-                                str = "[" + VideoEditActivity.this.videoAudioIndex + ":a]volume=" + VideoEditActivity.this.videoVolume + "[sa];[0:v]scale=" + videoWidth + ":" + videoHeight + str_temp;
-                            } else if (StickerFinal.mViewsFinalList.size() == 0) {
-                                str = "[" + VideoEditActivity.this.videoAudioIndex + ":a]volume=" + VideoEditActivity.this.videoVolume + "[sa];[0:v]scale=" + videoWidth + ":" + videoHeight + "[temp];";
-                            } else {
-                                str = "[" + VideoEditActivity.this.videoAudioIndex + ":a]volume=" + VideoEditActivity.this.videoVolume + "[sa];";
                             }
 
-                            str2 = "[finalout]";
-                            if (0 < StickerFinal.mViewsFinalList.size()) {
-                                for (int index = 0; index < StickerFinal.mViewsFinalList.size(); index++) {
-                                    StringBuilder st = new StringBuilder();
-                                    st.append(str);
-                                    if (index == 0) {
-                                        st.append("[");
-                                    } else {
-                                        st.append("[out");
-                                        st.append(index);
-                                        st.append("];[");
-                                    }
-                                    int lable_index = index + 1;
-                                    st.append(VideoEditActivity.this.videoAudioIndex + lable_index);
-                                    st.append("]scale=");
-                                    st.append(videoWidth);
-                                    st.append(":");
-                                    st.append(videoHeight);
-                                    st.append("[sc");
-                                    st.append(lable_index);
-                                    if (index == 0) {
-                                        st.append("];[0][sc1");
-                                    } else {
-                                        st.append("];[out");
-                                        st.append(index);
-                                        st.append("][sc");
-                                        st.append(lable_index);
-                                    }
-                                    st.append("]overlay=0:0:enable='between(t,");
-                                    if (StickerFinal.mViewsFinalList.get(index) instanceof BubbleTextView) {
-                                        BubbleTextView val = (BubbleTextView) StickerFinal.mViewsFinalList.get(index);
-                                        st.append(val.getmStartDuration() / 1000);
-                                        st.append(",");
-                                        st.append(val.getmEndDuration() / 1000);
-                                        st.append(")'");
-                                    } else {
-                                        StickerViewNew val = (StickerViewNew) StickerFinal.mViewsFinalList.get(index);
-                                        st.append(val.getmStartDuration() / 1000);
-                                        st.append(",");
-                                        st.append(val.getmEndDuration() / 1000);
-                                        st.append(")'");
-                                    }
-                                    if (StickerFinal.mViewsFinalList.size() - 1 == index) {
-                                        if(0 < MusicList.musicFinal.size()){
-                                            st.append("[finalout];");
-                                        }else {
-                                            st.append("[finalout]");
-                                        }
-                                    }
-                                    str = st.toString();
-                                }
+                            // Add music inputs
+                            for (int i = 0; i < MusicList.musicFinal.size(); i++) {
+                                arrayList.add("-i");
+                                arrayList.add(MusicList.musicFinal.get(i).getMusic_path());
                             }
-                            int i11 = 0;
-                            while (i11 < MusicList.musicFinal.size()) {
-                                StringBuilder sb5 = new StringBuilder();
-                                sb5.append(str);
-                                sb5.append("[");
-                                int i12 = 1 + i11;
-                                sb5.append(StickerFinal.mViewsFinalList.size() + i12 + VideoEditActivity.this.videoAudioIndex);
-                                sb5.append("]adelay=");
-                                sb5.append(MusicList.musicFinal.get(i11).getStartTime());
-                                sb5.append("|");
-                                sb5.append(MusicList.musicFinal.get(i11).getStartTime());
-                                sb5.append("[adl");
-                                sb5.append(i11);
-                                sb5.append("];[adl");
-                                sb5.append(i11);
-                                sb5.append("]volume=");
-                                sb5.append(((float) MusicList.musicFinal.get(i11).getVolume()) / 100.0f);
-                                sb5.append("[au");
-                                sb5.append(i12);
-                                sb5.append("];");
-                                str = sb5.toString();
-                                i11 = i12;
-                            }
-                            if (MusicList.musicFinal.size() == 1) {
-                                str3 = "[au1]";
-                            } else {
-                                str3 = "";
-                            }
-                            int i13 = 0;
-                            while (i13 < MusicList.musicFinal.size() - 1) {
-                                if (i13 == 0) {
-                                    StringBuilder sb6 = new StringBuilder();
-                                    sb6.append(str);
-                                    sb6.append("[au");
-                                    int i14 = 1 + i13;
-                                    sb6.append(i14);
-                                    sb6.append("][au");
-                                    sb6.append(i14 + 1);
-                                    sb6.append("]amix[fin");
-                                    sb6.append(i13);
-                                    sb6.append("];");
-                                    str4 = "[fin" + i13 + "]";
-                                    str5 = sb6.toString();
-                                } else {
-                                    StringBuilder sb7 = new StringBuilder();
-                                    sb7.append(str);
-                                    sb7.append("[au");
-                                    sb7.append(1 + i13 + 1);
-                                    sb7.append("][fin");
-                                    sb7.append(i13 - 1);
-                                    sb7.append("]amix[fin");
-                                    sb7.append(i13);
-                                    sb7.append("];");
-                                    str5 = sb7.toString();
-                                    str4 = "[fin" + i13 + "]";
-                                }
-                                i13++;
-                                str = str5;
-                                str3 = str4;
-                            }
-                            if (MusicList.musicFinal.size() > 0) {
-                                str = str + "[sa]" + str3 + "amix[fin]";
-                            }
-                            arrayList.add(str);
-                            if (StickerFinal.mViewsFinalList.size() != 0) {
-                                arrayList.add("-map");
-                                arrayList.add(str2);
-                            } else {
-                                arrayList.add("-map");
-                                arrayList.add(str_temp);
-                            }
-                            if (MusicList.musicFinal.size() != 0) {
-                                arrayList.add("-map");
-                                arrayList.add("[fin]");
-                            } else {
-                                arrayList.add("-map");
-                                arrayList.add("[sa]");
-                            }
+
+                            // Build filter_complex
+                            arrayList.add("-filter_complex");
+                            String filterComplex = buildFilterComplex(videoWidth, videoHeight);
+                            arrayList.add(filterComplex);
+
+                            // Map outputs
+                            addOutputMappings(arrayList);
+
+                            // Encoding parameters
                             arrayList.add("-vcodec");
-                            arrayList.add("mpeg4");
-                            arrayList.add("-r");
-                            arrayList.add("30");
-                            arrayList.add("-b:v");  // Đặt bitrate cho video
-                            arrayList.add("5M");
-                            arrayList.add("-b:a");  // Đặt bitrate cho audio
-                            arrayList.add("192k");
+                            arrayList.add("libx264"); // Changed from mpeg4 to libx264 for better quality
                             arrayList.add("-preset");
                             arrayList.add("medium");
+                            arrayList.add("-crf");
+                            arrayList.add("23"); // Better quality control than bitrate
+                            arrayList.add("-acodec");
+                            arrayList.add("aac");
+                            arrayList.add("-b:a");
+                            arrayList.add("192k");
+                            arrayList.add("-r");
+                            arrayList.add("30");
                             arrayList.add("-shortest");
                             arrayList.add("-t");
-//                            arrayList.add("-y"); // TODO: Debug
                             arrayList.add(String.valueOf(VideoEditActivity.this.mDuration / 1000));
-                            arrayList.add(absolutePath);  // TODO: Save path
+                            arrayList.add("-y"); // Overwrite output file
+                            arrayList.add(absolutePath);
+
                             VideoEditActivity.this.fileToDeletePath = VideoEditActivity.this.fileSavePath;
                             VideoEditActivity.this.fileSavePath = absolutePath;
                             VideoEditActivity.access$908(VideoEditActivity.this);
-                            String[] strArr = new String[arrayList.size()];
-                            for (int i15 = 0; i15 < arrayList.size(); i15++) {
-                                strArr[i15] = (String) arrayList.get(i15);
-                            }
-                            Log.e("TestFileLogCheckFFMPEG", "cmd as list" + Arrays.asList(strArr));
+
+                            String[] strArr = arrayList.toArray(new String[0]);
+                            Log.d("TestFileLogCheckFFMPEG", "FFmpeg command: " + Arrays.toString(strArr));
                             VideoEditActivity.this.ExecuteFFmpeg(strArr);
+
                         } catch (Exception e) {
-                            Log.e("VideoCreationException", "" + e);
+                            Log.e("TestFileLogCheckFFMPEG", "Error in onCompleted: " + e.getMessage(), e);
                         }
+                    }
+
+                    private String buildFilterComplex(int videoWidth, int videoHeight) {
+                        StringBuilder filterBuilder = new StringBuilder();
+
+                        // Audio processing
+                        String audioVolume = "[" + VideoEditActivity.this.videoAudioIndex + ":a]volume=" + VideoEditActivity.this.videoVolume + "[main_audio]";
+                        filterBuilder.append(audioVolume);
+
+                        // Video processing with stickers
+                        String videoOutput = buildVideoFilter(videoWidth, videoHeight);
+                        if (!videoOutput.isEmpty()) {
+                            filterBuilder.append(";").append(videoOutput);
+                        }
+
+                        // Music processing
+                        String musicFilter = buildMusicFilter();
+                        if (!musicFilter.isEmpty()) {
+                            filterBuilder.append(";").append(musicFilter);
+                        }
+
+                        // Final audio mix
+                        String finalAudioMix = buildFinalAudioMix();
+                        if (!finalAudioMix.isEmpty()) {
+                            filterBuilder.append(";").append(finalAudioMix);
+                        }
+
+                        return filterBuilder.toString();
+                    }
+
+                    private String buildVideoFilter(int videoWidth, int videoHeight) {
+                        if (StickerFinal.mViewsFinalList.size() == 0) {
+                            String result = "[0:v]scale=" + videoWidth + ":" + videoHeight + "[video_out]";
+                            Log.d("VideoEdit", "buildVideoFilter: " + result);
+                            return result;
+                        }
+
+                        StringBuilder videoFilter = new StringBuilder();
+                        String currentInput = "[0:v]";
+
+                        for (int i = 0; i < StickerFinal.mViewsFinalList.size(); i++) {
+                            int inputIndex = VideoEditActivity.this.videoAudioIndex + 1 + i;
+                            String scaledSticker = "[" + inputIndex + ":v]scale=" + videoWidth + ":" + videoHeight + "[sticker" + i + "]";
+                            videoFilter.append(scaledSticker).append(";");
+
+                            String overlayOutput = (i == StickerFinal.mViewsFinalList.size() - 1) ? "[video_out]" : "[overlay" + i + "]";
+
+                            // Get timing info
+                            long startTime, endTime;
+                            if (StickerFinal.mViewsFinalList.get(i) instanceof BubbleTextView) {
+                                BubbleTextView textView = (BubbleTextView) StickerFinal.mViewsFinalList.get(i);
+                                startTime = textView.getmStartDuration() / 1000;
+                                endTime = textView.getmEndDuration() / 1000;
+                            } else {
+                                StickerViewNew stickerView = (StickerViewNew) StickerFinal.mViewsFinalList.get(i);
+                                startTime = stickerView.getmStartDuration() / 1000;
+                                endTime = stickerView.getmEndDuration() / 1000;
+                            }
+
+                            String overlay = currentInput + "[sticker" + i + "]overlay=0:0:enable=between(t\\," + startTime + "\\," + endTime + ")" + overlayOutput;
+                            videoFilter.append(overlay);
+
+                            if (i < StickerFinal.mViewsFinalList.size() - 1) {
+                                videoFilter.append(";");
+                                currentInput = "[overlay" + i + "]";
+                            }
+                        }
+
+                        String result = videoFilter.toString();
+                        Log.d("VideoEdit", "buildVideoFilter: " + result);
+                        return result;
+                    }
+
+
+                    private String buildMusicFilter() {
+                        if (MusicList.musicFinal.size() == 0) {
+                            return "";
+                        }
+
+                        StringBuilder musicFilter = new StringBuilder();
+                        int baseIndex = StickerFinal.mViewsFinalList.size() + VideoEditActivity.this.videoAudioIndex + 1;
+
+                        for (int i = 0; i < MusicList.musicFinal.size(); i++) {
+                            int musicIndex = baseIndex + i;
+                            float startTime = MusicList.musicFinal.get(i).getStartTime();
+                            float volume = (float) MusicList.musicFinal.get(i).getVolume() / 100.0f;
+
+                            String musicProcess = "[" + musicIndex + ":a]adelay=" + startTime + "|" + startTime + "[delayed" + i + "];" +
+                                    "[delayed" + i + "]volume=" + volume + "[music" + i + "]";
+
+                            musicFilter.append(musicProcess);
+                            if (i < MusicList.musicFinal.size() - 1) {
+                                musicFilter.append(";");
+                            }
+                        }
+
+                        return musicFilter.toString();
+                    }
+
+                    private String buildFinalAudioMix() {
+                        if (MusicList.musicFinal.size() == 0) {
+                            return "[main_audio]acopy[audio_out]";
+                        }
+
+                        StringBuilder mixBuilder = new StringBuilder();
+                        mixBuilder.append("[main_audio]");
+
+                        for (int i = 0; i < MusicList.musicFinal.size(); i++) {
+                            mixBuilder.append("[music").append(i).append("]");
+                        }
+
+                        mixBuilder.append("amix=inputs=").append(MusicList.musicFinal.size() + 1).append("[audio_out]");
+
+                        return mixBuilder.toString();
+                    }
+
+                    private void addOutputMappings(ArrayList<String> arrayList) {
+                        arrayList.add("-map");
+                        arrayList.add("[video_out]");
+                        arrayList.add("-map");
+                        arrayList.add("[audio_out]");
                     }
                 });
         this.mp4Composer = listener;

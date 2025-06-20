@@ -143,7 +143,7 @@ public class GlitchArtVideoPhotoPlayerActivityAfterSave extends AppCompatActivit
         Bundle extras = getIntent().getExtras();
         if (extras != null) {
             final String string = extras.getString("videourl");
-            final Uri uriForFile = FileProvider.getUriForFile(this, getPackageName()+".provider", new File(string));
+            final Uri uriForFile = FileProvider.getUriForFile(this, getPackageName()+".fileprovider", new File(string));
             SizeFromVideoFile sizeFromVideoFile = new SizeFromVideoFile(string);
             int width = sizeFromVideoFile.width();
             int height = sizeFromVideoFile.height();
@@ -327,7 +327,7 @@ public class GlitchArtVideoPhotoPlayerActivityAfterSave extends AppCompatActivit
                 public void onClick(View view) {
                     Uri uri;
                     if (Build.VERSION.SDK_INT >= 24) {
-                        uri = FileProvider.getUriForFile(GlitchArtVideoPhotoPlayerActivityAfterSave.this, getPackageName()+".provider", file);
+                        uri = FileProvider.getUriForFile(GlitchArtVideoPhotoPlayerActivityAfterSave.this, getPackageName()+".fileprovider", file);
                     } else {
                         uri = uriForFile;
                     }
