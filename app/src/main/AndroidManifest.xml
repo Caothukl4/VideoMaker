@@ -119,10 +119,10 @@
 
         <meta-data
             android:name="com.facebook.sdk.ApplicationId"
-            android:value="1007945671198935" />
+            android:value="@string/facebook_app_id" />
         <meta-data
             android:name="com.facebook.sdk.ClientToken"
-            android:value="9b9a0598f8fcaffb48880097a7e09f73" />
+            android:value="@string/facebook_client_token" />
 
         <activity
             android:name="com.slideshow.maker.features.splash.SplashActivity"

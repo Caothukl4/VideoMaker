@@ -151,9 +151,6 @@
     <string name="label_loading_ads">Cargando anuncio...</string>
     <string name="label_share_to">Compartir a</string>
     <string name="label_ad">Anuncio</string>
-    <string name="facebook_app_id">1086468272730580</string>
-    <string name="facebook_client_token">fe6fe649bf0e85e5fbf6e64fc03cfc80</string>
-    <string name="tiktok_app_id">7445126226215223303</string>
     <string name="imagepicker_action_ok">OK</string>
     <string name="imagepicker_action_done">HECHO</string>
     <string name="imagepicker_action_cancel">CANCELAR</string>
