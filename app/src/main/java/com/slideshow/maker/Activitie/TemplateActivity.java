@@ -726,8 +726,6 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
             String idFinish = getResources().getResourceEntryName(id);
             finish.putString("button_id", idFinish);
             finish.putString("screen_name", Contants.TEMPLATE_PREVIEW);
-            AppEventsLogger facebookLogger = AppEventsLogger.newLogger(this);
-            facebookLogger.logEvent(Contants.KEY_TEMPLATE_PREVIEW_SAVE);
             AdEventTracker.logCustomEvent(
                     Contants.KEY_TEMPLATE_PREVIEW_SAVE,
                     finish
@@ -814,6 +812,9 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
             });
             //point1
             binding.createNameVideo.saveVideoWithName.setOnClickListener(v -> {
+                AppEventsLogger facebookLogger = AppEventsLogger.newLogger(this);
+                facebookLogger.logEvent(Contants.KEY_NAME_CLICK_SAVE_VIDEO);
+
                 Bundle saveName = new Bundle();
                 String idSave = getResources().getResourceEntryName(v.getId());
                 saveName.putString("button_id", idSave);

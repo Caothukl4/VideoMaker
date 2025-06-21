@@ -16,7 +16,7 @@ android {
         applicationId "com.fotoapps.videoeditor.videomaker.slideshow.shortvideo"
         minSdk 24
         targetSdk 34
-        versionCode 35
+        versionCode 36
         versionName "1.1.6"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -150,9 +150,9 @@ dependencies {
     ///implement meditation
     implementation  'com.google.ads.mediation:inmobi:10.8.0.0'
     implementation 'com.facebook.android:audience-network-sdk:6.18.0'
-    implementation 'com.google.ads.mediation:facebook:6.18.0.0'
+    implementation 'com.google.ads.mediation:facebook:6.20.0.0'
     implementation "com.google.ads.mediation:vungle:7.4.3.0"
-    implementation 'com.facebook.android:facebook-android-sdk:18.0.2'
+    implementation 'com.facebook.android:facebook-android-sdk:18.0.3'
     implementation("com.google.ads.mediation:applovin:13.1.0.0")
     implementation("com.google.ads.mediation:mintegral:16.9.41.0")
     implementation("com.google.ads.mediation:pangle:6.5.0.4.0")

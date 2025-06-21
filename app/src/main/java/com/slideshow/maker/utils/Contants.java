@@ -47,6 +47,7 @@ public class Contants {
     // Video Preview
     public static final String VIDEO_PREVIEW = "VideoPreview";
     public static final String KEY_VIDEO_PREVIEW_SAVE = "video_preview_save";
+    public static final String KEY_NAME_CLICK_SAVE_VIDEO = "video_name_click_save_video";
     public static final String KEY_VIDEO_PREVIEW_BACK = "video_preview_back";
     public static final String KEY_VIDEO_PREVIEW_POP_UP_STAY = "video_preview_pop_up_stay";
     public static final String KEY_VIDEO_PREVIEW_POP_UP_DISCARD = "video_preview_pop_up_discard";
