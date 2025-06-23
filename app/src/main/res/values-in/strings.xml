@@ -471,6 +471,21 @@
     <string name="uset" translatable="true">Gunakan Template</string>
     <string name="see_more" translatable="false">Lihat lebih banyak</string>
     <string name="hot_template" translatable="false">Template Populer</string>
+    <string name="daily_reminder_desc_1">Bagaimana harimu? 💌</string>
+    <string name="daily_reminder_desc_2">Hai 👋 hanya ingin bilang... terasa sepi tanpa kamu</string>
+    <string name="daily_reminder_desc_3">Saatnya menambahkan sentuhan ajaib ke videomu! 😌</string>
+    <string name="daily_reminder_desc_4">Jangan lupa bagikan karya masterpiece-mu ke teman-teman! 🧐</string>
+    <string name="daily_reminder_desc_5">Coba template video baru! 🤩</string>
+    <string name="daily_reminder_desc_6">Musik baru telah ditambahkan! Lihat lagu-lagu terbaru untuk videomu! 🤔</string>
+    <string name="daily_reminder_desc_7">Siap berkarya? Yuk kembali buat video! 👋</string>
+
+    <string name="incomplete_reminder_desc_1">👋 Videomu sedang menunggu! Edit sekarang!</string>
+    <string name="incomplete_reminder_desc_2">Jangan lupa selesaikan videomu! 😎</string>
+    <string name="incomplete_reminder_desc_3">Editanmu tersimpan!😇 Lanjutkan kapan saja!</string>
+    <string name="incomplete_reminder_desc_4">Jangan biarkan videomu setengah jadi! Edit sekarang!</string>
+    <string name="incomplete_reminder_desc_5">Videomu belum selesai! 😣 Lanjutkan editnya sekarang!</string>
+    <string name="incomplete_reminder_desc_6">Videomu masih dalam proses! Ayo edit lagi! 👋</string>
+
 
 
 

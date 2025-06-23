@@ -449,28 +449,26 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                         }
                     });
         }
-        Data data = new Data.Builder()
-                .putString("reminder_type", "edit_video")
-                .build();
+//        Data data = new Data.Builder()
+//                .putString("reminder_type", "edit_video")
+//                .build();
 
-        initReminder(data);
-//        int selectedRatio = getIntent().getIntExtra("SELECTED_RATIO", 11);
-//        onRatio(selectedRatio);
+        ReminderWorker.setVideoEnteredActivity(this);
+        scheduleReminderWorker(this);
     }
+    public static void scheduleReminderWorker(Context context) {
+        WorkManager workManager = WorkManager.getInstance(context);
 
-
-    private void initReminder(Data data) {
-        WorkManager.getInstance(this).cancelAllWorkByTag("case1");
-//        WorkManager.getInstance(this).cancelUniqueWork("video_edit_remindera");
-        Log.d("MovieActivity", WorkManager.getInstance(this).cancelAllWorkByTag("case1").getResult().toString());
-        PeriodicWorkRequest reminderWork = new PeriodicWorkRequest.Builder(ReminderWorker.class, 3, TimeUnit.HOURS)
-                .setInputData(data)
-                .setInitialDelay(15, TimeUnit.MINUTES)
-                .build();
-        Log.d("MovieActivity", "ReminderWorker has been scheduled!");
-        WorkManager.getInstance(this).enqueueUniquePeriodicWork("video_edit_reminder_editing", ExistingPeriodicWorkPolicy.REPLACE, reminderWork);
+        PeriodicWorkRequest workRequest = new PeriodicWorkRequest.Builder(
+                ReminderWorker.class,
+                1, TimeUnit.HOURS
+        ).build();
+        workManager.enqueueUniquePeriodicWork(
+                "reminder_worker",
+                ExistingPeriodicWorkPolicy.KEEP,
+                workRequest
+        );
     }
-
     private void preloadNativeAds() {
         NativeAdManager_preloadLiveData.INSTANCE.preloadAd(this, adUnitIdsPre, new AdLoad_NativeCallback() {
             @Override
@@ -771,16 +769,11 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
     public void onResumeVideo() {
         if (prewedding_mPhotoMoviePlayer != null) {
-            // Tiếp tục phát video
             prewedding_mPhotoMoviePlayer.prewedding_start();
-
-            // Đảm bảo âm thanh cũng được phát lại
             if (prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer != null) {
-                // Tiếp tục phát nhạc từ vị trí hiện tại của video
                 prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer.start();
             }
 
-            // Cập nhật trạng thái UI
             if (prewedding_btnPlayPause != null) {
                 prewedding_btnPlayPause.setprewedding_isPlaying(true);
             }
@@ -1087,6 +1080,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                     public void onVideoProcessed(File outputVideo) {
                         Log.d("MovieActivity","OnFinishRecord OnVideoProcessed");
                             finishRecordVideo(gLMovieRecorder2, outputVideo, nameVideo, true);
+                            ReminderWorker.setVideoSaved(MovieActivity.this);
                             cleanupTempFiles(prewedding_audioPath);
 
                     }
@@ -1571,7 +1565,6 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 photoMoviePlayer.prewedding_pause();
             }
             saveVideo();
-//            WorkManager.getInstance(this).cancelAllWork();
             WorkManager.getInstance(this).cancelUniqueWork("video_edit_reminder");
             WorkManager.getInstance(this).cancelUniqueWork("video_edit_reminder_editing");
 

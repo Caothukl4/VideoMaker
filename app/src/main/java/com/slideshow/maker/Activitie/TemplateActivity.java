@@ -5,6 +5,7 @@ import android.animation.Animator;
 
 import com.facebook.appevents.AppEventsLogger;
 import com.library.ads.code.admanager_v1_9.analyticsManager.AdEventTracker;
+import com.slideshow.maker.features.reminder.ReminderWorker;
 import com.slideshow.maker.utils.NetworkUtils;
 import android.annotation.SuppressLint;
 import android.app.ActivityManager;
@@ -52,6 +53,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.viewpager.widget.ViewPager;
+import androidx.work.ExistingPeriodicWorkPolicy;
+import androidx.work.PeriodicWorkRequest;
 import androidx.work.WorkManager;
 
 import com.arthenica.ffmpegkit.FFmpegKit;
@@ -154,6 +157,7 @@ import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Objects;
+import java.util.concurrent.TimeUnit;
 
 import io.reactivex.Observable;
 import io.reactivex.ObservableEmitter;
@@ -334,6 +338,8 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
         onPhotoPick(stringArrayList);
         preload();
         run_Banner(frameLayout);
+        ReminderWorker.setVideoEnteredActivity(this);
+        scheduleReminderWorker(this);
     }
 
 
@@ -342,6 +348,22 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
         Context context = LanguageUtils.getInstance().setLocale(newBase);
         super.attachBaseContext(context);
     }
+
+    public static void scheduleReminderWorker(Context context) {
+        WorkManager workManager = WorkManager.getInstance(context);
+
+        PeriodicWorkRequest workRequest = new PeriodicWorkRequest.Builder(
+                ReminderWorker.class,
+                1, TimeUnit.HOURS
+        ).build();
+
+        workManager.enqueueUniquePeriodicWork(
+                "reminder_worker",
+                ExistingPeriodicWorkPolicy.KEEP,
+                workRequest
+        );
+    }
+
 
     private void CopyRAWtoSDCard(int id, String path) throws IOException {
         InputStream in = getResources().openRawResource(id);
@@ -1113,6 +1135,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                     }
                     processVideoWithFFmpeg(cachedVideoFile, finalOutputFile, overlayGifPath, () -> {
                         finishRecordVideo(gLMovieRecorder, finalOutputFile, nameVideo, true);
+                        ReminderWorker.setVideoSaved(TemplateActivity.this);
                         cleanupTempFiles(prewedding_audioPath);
                     });
                 } else {

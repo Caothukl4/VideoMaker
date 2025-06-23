@@ -472,6 +472,21 @@
     <string name="fr_image_12">Deporte</string>
     <string name="fr_image_13">Viaje</string>
     <string name="uset" translatable="true">Usar plantilla</string>
+    <string name="daily_reminder_desc_1">¿Cómo estuvo tu día? 💌</string>
+    <string name="daily_reminder_desc_2">Hola 👋 solo quería decir... se siente más tranquilo sin ti</string>
+    <string name="daily_reminder_desc_3">¡Hora de añadir algo de magia a tu video! 😌</string>
+    <string name="daily_reminder_desc_4">¡No olvides compartir tu obra maestra con tus amigos! 🧐</string>
+    <string name="daily_reminder_desc_5">¡Prueba las nuevas plantillas de video! 🤩</string>
+    <string name="daily_reminder_desc_6">¡Nueva música añadida! ¡Explora las últimas pistas para tus videos! 🤔</string>
+    <string name="daily_reminder_desc_7">¿Listo para crear? ¡Vuelve ahora! 👋</string>
+
+    <string name="incomplete_reminder_desc_1">👋 ¡Tu video te está esperando! ¡Edita ahora!</string>
+    <string name="incomplete_reminder_desc_2">¡No olvides terminar tu video! 😎</string>
+    <string name="incomplete_reminder_desc_3">¡Tus ediciones están guardadas!😇 ¡Continúa cuando quieras!</string>
+    <string name="incomplete_reminder_desc_4">¡No dejes tu video a medias! ¡Edita ahora!</string>
+    <string name="incomplete_reminder_desc_5">¡Tu video no está terminado! 😣 ¡Toca para continuar editando!</string>
+    <string name="incomplete_reminder_desc_6">¡Tu video sigue en proceso! ¡Vamos a editar! 👋</string>
+
 
 
 

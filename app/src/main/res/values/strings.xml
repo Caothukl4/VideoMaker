@@ -500,6 +500,21 @@
     <string name="audioandmusic">Audio and music</string>
     <string name="notification">Notification</string>
     <string name="Continue">Continue</string>
+    <string name="daily_reminder_desc_1">How was your day? 💌</string>
+    <string name="daily_reminder_desc_2">Hey you 👋 just wanted to say… things feel quieter without you</string>
+    <string name="daily_reminder_desc_3">Time to add some magic to your video! 😌</string>
+    <string name="daily_reminder_desc_4">Don\'t forget to share your masterpiece with friends! 🧐</string>
+    <string name="daily_reminder_desc_5">Try the new video templates! 🤩</string>
+    <string name="daily_reminder_desc_6">New music added! Check out the latest tracks for your videos! 🤔</string>
+    <string name="daily_reminder_desc_7">Ready to create? Jump back in! 👋</string>
+    <string name="incomplete_reminder_desc_1">👋 Your video is waiting! Come edit now!</string>
+    <string name="incomplete_reminder_desc_2">Don\'t forget to finish your video! 😎</string>
+    <string name="incomplete_reminder_desc_3">Your edits are saved!😇 Continue anytime!</string>
+    <string name="incomplete_reminder_desc_4">Don\'t leave your video half-done! Edit now!</string>
+    <string name="incomplete_reminder_desc_5">Your video isn\'t finished! 😣 Tap to continue editing!</string>
+    <string name="incomplete_reminder_desc_6">Your video is still in progress! Let\'s edit! 👋</string>
+
+
 
 
 </resources>
