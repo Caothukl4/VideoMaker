@@ -95,12 +95,6 @@
             android:name="com.slideshow.maker.Activitie.SelectTemplateActivity"
             android:exported="false" />
         <activity
-            android:name="com.slideshow.maker.Activitie.VideoEditActivity"
-            android:exported="false" />
-        <activity
-            android:name="com.slideshow.maker.Activitie.VideoMakeActivity"
-            android:exported="false" />
-        <activity
             android:name="com.slideshow.maker.Activitie.UninstallActivity"
             android:exported="true"
             android:theme="@style/AppTheme.NoActionBar" />
@@ -139,16 +133,6 @@
                 android:name="android.app.shortcuts"
                 android:resource="@xml/shortcut" />
         </activity>
-        <activity
-            android:name="com.slideshow.maker.features.intro.IntroActivity"
-            android:exported="true"
-            android:screenOrientation="portrait"
-            tools:ignore="DiscouragedApi,LockedOrientationActivity" />
-        <activity
-            android:name="com.slideshow.maker.features.home.HomeActivity"
-            android:exported="true"
-            android:screenOrientation="portrait"
-            tools:ignore="DiscouragedApi,LockedOrientationActivity" />
         <activity
             android:name="com.slideshow.maker.features.home.HomeActivityV2"
             android:exported="true"
