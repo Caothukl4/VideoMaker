@@ -454,7 +454,6 @@ public class FrameFragment extends Fragment {
     @Override
     public void onPause() {
         super.onPause();
-        VideoMakerApp.getRoasManager().sendSessionReport();
     }
 
     private boolean shouldShowAd(int position) {
@@ -475,8 +474,7 @@ public class FrameFragment extends Fragment {
                     getActivity(), getString(R.string.AM_frame_selected_inter), new AdShow_InterstitialCallback() {
                         @Override
                         public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
-                            VideoMakerApp.getRoasManager().addAdClick("interstitial");
+
                         }
 
                         @Override
@@ -493,8 +491,6 @@ public class FrameFragment extends Fragment {
 
                         @Override
                         public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
-                            VideoMakerApp.getRoasManager().addAdImpression("interstitial");
                         }
 
                         @Override

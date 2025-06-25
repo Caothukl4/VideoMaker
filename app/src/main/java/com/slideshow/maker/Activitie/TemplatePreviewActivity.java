@@ -609,7 +609,6 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
     @Override
     protected void onPause() {
         super.onPause();
-        VideoMakerApp.getRoasManager().sendSessionReport();
         // Không làm gì ở đây để tránh tắt khi chuyển Activity
     }
 

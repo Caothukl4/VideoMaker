@@ -4,7 +4,6 @@ package com.slideshow.maker.Activitie;
 import android.animation.Animator;
 
 import com.facebook.appevents.AppEventsLogger;
-import com.library.ads.code.admanager_v1_9.analyticsManager.AdEventTracker;
 import com.slideshow.maker.features.reminder.ReminderWorker;
 import com.slideshow.maker.utils.NetworkUtils;
 import android.annotation.SuppressLint;
@@ -646,13 +645,12 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
             @Override
             public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
-                VideoMakerApp.getRoasManager().addAdImpression("native");
-                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
+
             }
 
             @Override
             public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                VideoMakerApp.getRoasManager().addAdRevenue("native",logAdRevenue.getRevenue());
+
             }
 
             @Override
@@ -668,8 +666,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
             @Override
             public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                VideoMakerApp.getRoasManager().addAdClick("native");
-                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
+
             }
 
 
@@ -738,20 +735,14 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
             String idBack = getResources().getResourceEntryName(id);
             back.putString("button_id", idBack);
             back.putString("screen_name", Contants.TEMPLATE_PREVIEW);
-            AdEventTracker.logCustomEvent(
-                    Contants.KEY_TEMPLATE_PREVIEW_BACK,
-                    back
-            );
+
             onBackPressed();
         } else if (id == R.id.btnFinish) {
             Bundle finish = new Bundle();
             String idFinish = getResources().getResourceEntryName(id);
             finish.putString("button_id", idFinish);
             finish.putString("screen_name", Contants.TEMPLATE_PREVIEW);
-            AdEventTracker.logCustomEvent(
-                    Contants.KEY_TEMPLATE_PREVIEW_SAVE,
-                    finish
-            );
+
             PhotoMoviePlayer photoMoviePlayer = this.prewedding_mPhotoMoviePlayer;
             if (photoMoviePlayer != null) {
                 photoMoviePlayer.prewedding_pause();
@@ -841,10 +832,6 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                 String idSave = getResources().getResourceEntryName(v.getId());
                 saveName.putString("button_id", idSave);
                 saveName.putString("screen_name", Contants.SAVE_TEMPLATE);
-                AdEventTracker.logCustomEvent(
-                        Contants.KEY_TEMPLATE_NAME_CLICK_SAVE_TEMPLATE,
-                        saveName
-                );
                 textViewApp.setVisibility(View.GONE);
                 String nameVideo = Objects.requireNonNull(edName.getText()).toString();
                 String nameVideoCon= StringUtils.encodeName(nameVideo);
@@ -868,10 +855,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                 String idCancel = getResources().getResourceEntryName(v.getId());
                 cancelName.putString("button_id", idCancel);
                 cancelName.putString("screen_name", Contants.SAVE_TEMPLATE);
-                AdEventTracker.logCustomEvent(
-                        Contants.KEY_TEMPLATE_NAME_CLICK_DISCARD,
-                        cancelName
-                );                createdNameVideoLayoutpa.setVisibility(View.GONE);
+                createdNameVideoLayoutpa.setVisibility(View.GONE);
                 binding.createNameVideo.edName.setText("");
                 findViewById(R.id.btnBack).setEnabled(true);
 //
@@ -894,14 +878,11 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
                     @Override
                     public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
-                        VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
-                        VideoMakerApp.getRoasManager().addAdImpression("native");
-
                     }
 
                     @Override
                     public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                        VideoMakerApp.getRoasManager().addAdRevenue("native",logAdRevenue.getRevenue());
+
                     }
 
                     @Override
@@ -913,9 +894,6 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                     }
                     @Override
                     public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                        VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
-                        VideoMakerApp.getRoasManager().addAdClick("native");
-
                     }
                 });
             }
@@ -975,7 +953,6 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
     @Override
     protected void onPause() {
         super.onPause();
-        VideoMakerApp.getRoasManager().sendSessionReport();
     }
 
     @Override
@@ -1553,13 +1530,11 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
                         @Override
                         public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
-                            VideoMakerApp.getRoasManager().addAdImpression("native");
-                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
+
                         }
 
                         @Override
                         public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                            VideoMakerApp.getRoasManager().addAdRevenue("native",logAdRevenue.getRevenue());
 
                         }
 
@@ -1575,8 +1550,6 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
                         @Override
                         public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                            VideoMakerApp.getRoasManager().addAdClick("native");
-                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
 
                         }
 

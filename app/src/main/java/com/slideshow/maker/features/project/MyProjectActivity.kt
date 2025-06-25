@@ -163,10 +163,6 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
 
 
                         override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
-                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
-                            VideoMakerApp.getRoasManager().addAdClick("native")
-
-
                         }
 
                         override fun onAdFailedToLoad(
@@ -181,10 +177,6 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
                             adId: String,
                             logImpression: AdData.LogAdImpression
                         ) {
-                            VideoMakerApp.getRoasManager().addAdImpression("native")
-                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression")
-
-
                         }
 
                         override fun onAdLoaded(
@@ -202,7 +194,6 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
                             logPaid: AdData.LogAdRevenue,
                             logBiddingAuction: AdData.LogBiddingAuction
                         ) {
-                            VideoMakerApp.getRoasManager().addAdRevenue("native",logPaid.revenue)
 
                         }
 
@@ -276,7 +267,6 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
 
     override fun onPause() {
         super.onPause()
-        VideoMakerApp.getRoasManager().sendSessionReport();
 
     }
 

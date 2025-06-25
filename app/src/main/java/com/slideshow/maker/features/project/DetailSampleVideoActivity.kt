@@ -79,8 +79,7 @@ class DetailSampleVideoActivity :
                 getString(R.string.AM_Studio_Detail_Sample_Video_Native),
                 object : AdLoad_NativeCallback {
                     override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
-                        VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
-                        VideoMakerApp.getRoasManager().addAdClick("native")
+
 
                     }
 
@@ -96,8 +95,6 @@ class DetailSampleVideoActivity :
                         adId: String,
                         logImpression: AdData.LogAdImpression
                     ) {
-                        VideoMakerApp.getRoasManager().addAdImpression("native")
-                        VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression")
 
                     }
 
@@ -115,7 +112,6 @@ class DetailSampleVideoActivity :
                         logPaid: AdData.LogAdRevenue,
                         logBiddingAuction: AdData.LogBiddingAuction
                     ) {
-                        VideoMakerApp.getRoasManager().addAdRevenue("native",logPaid.revenue)
 
                     }
 
@@ -281,7 +277,6 @@ class DetailSampleVideoActivity :
     override fun onPause() {
         super.onPause()
         pauseMedia()
-        VideoMakerApp.getRoasManager().sendSessionReport();
 
     }
 

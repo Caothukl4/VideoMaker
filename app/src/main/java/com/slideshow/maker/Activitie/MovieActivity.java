@@ -74,7 +74,6 @@ import com.library.ads.code.admanager.RewardAdManager;
 import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData;
 import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData;
 import com.library.ads.code.admanager_v1_9.RewardNormalAdManager_preloadLiveData;
-import com.library.ads.code.admanager_v1_9.analyticsManager.AdEventTracker;
 import com.slideshow.maker.VideoMakerApp;
 import com.slideshow.maker.VideoMaker_UriUtil;
 import com.slideshow.maker.adaper.ViewPagerAdapter;
@@ -339,22 +338,16 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
                 @Override
                 public void onClick(@NonNull String s, @NonNull AdView adView, @NonNull AdData.LogAdClick logAdClick) {
-                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
-                    VideoMakerApp.getRoasManager().addAdClick("banner");
-
 
                 }
 
                 @Override
                 public void onImpression(@NonNull String s, @NonNull AdView adView, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-                    VideoMakerApp.getRoasManager().addAdImpression("banner");
-                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
 
                 }
 
                 @Override
                 public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull AdView adView, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                    VideoMakerApp.getRoasManager().addAdRevenue("banner",logAdRevenue.getRevenue());
 
                 }
 
@@ -477,14 +470,11 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
             @Override
             public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
-                VideoMakerApp.getRoasManager().addAdImpression("native");
-                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
 
             }
 
             @Override
             public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                VideoMakerApp.getRoasManager().addAdRevenue("native",logAdRevenue.getRevenue());
 
             }
 
@@ -502,8 +492,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
             @Override
             public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                VideoMakerApp.getRoasManager().addAdClick("native");
-                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
+
             }
 
 
@@ -874,10 +863,6 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 String idSave = getResources().getResourceEntryName(v.getId());
                 saveName.putString("button_id", idSave);
                 saveName.putString("screen_name", Contants.SAVE_VIDEO);
-                AdEventTracker.logCustomEvent(
-                        Contants.KEY_VIDEO_NAME_CLICK_SAVE_VIDEO,
-                        saveName
-                );
                 textViewApp.setVisibility(View.GONE);
                 String nameVideo = Objects.requireNonNull(edName.getText()).toString();
                 String nameVideoCon= StringUtils.encodeName(nameVideo);
@@ -904,10 +889,6 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 String idCancel = getResources().getResourceEntryName(v.getId());
                 cancelName.putString("button_id", idCancel);
                 cancelName.putString("screen_name", Contants.SAVE_VIDEO);
-                AdEventTracker.logCustomEvent(
-                        Contants.KEY_VIDEO_NAME_CLICK_DISCARD,
-                        cancelName
-                );
                 createdNameVideoLayoutpa.setVisibility(View.GONE);
                 binding.createNameVideo.edName.setText("");
                 findViewById(R.id.btnBack).setEnabled(true);
@@ -934,14 +915,11 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
                     @Override
                     public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
-                        VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
-                        VideoMakerApp.getRoasManager().addAdImpression("native");
 
                     }
 
                     @Override
                     public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                        VideoMakerApp.getRoasManager().addAdRevenue("native",logAdRevenue.getRevenue());
                     }
 
                     @Override
@@ -957,8 +935,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
                     @Override
                     public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                        VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
-                        VideoMakerApp.getRoasManager().addAdClick("native");
+
 
                     }
 
@@ -1297,13 +1274,11 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
                         @Override
                         public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
-                            VideoMakerApp.getRoasManager().addAdImpression("native");
-                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
+
                         }
 
                         @Override
                         public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                            VideoMakerApp.getRoasManager().addAdRevenue("native",logAdRevenue.getRevenue());
 
                         }
 
@@ -1319,8 +1294,6 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
                         @Override
                         public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                            VideoMakerApp.getRoasManager().addAdClick("native");
-                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
 
                         }
 
@@ -1544,10 +1517,6 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             String idBack = getResources().getResourceEntryName(id);
             back.putString("button_id", idBack);
             back.putString("screen_name", Contants.VIDEO_PREVIEW);
-            AdEventTracker.logCustomEvent(
-                    Contants.KEY_VIDEO_PREVIEW_BACK,
-                    back
-            );
             onBackPressed();
         } else if (id == R.id.btnFinish) {
             Bundle finish = new Bundle();
@@ -1556,10 +1525,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             finish.putString("screen_name", Contants.VIDEO_PREVIEW);
             AppEventsLogger facebookLogger = AppEventsLogger.newLogger(this);
             facebookLogger.logEvent(Contants.KEY_VIDEO_PREVIEW_SAVE);
-            AdEventTracker.logCustomEvent(
-                    Contants.KEY_VIDEO_PREVIEW_SAVE,
-                    finish
-            );
+
             PhotoMoviePlayer photoMoviePlayer = this.prewedding_mPhotoMoviePlayer;
             if (photoMoviePlayer != null) {
                 photoMoviePlayer.prewedding_pause();
@@ -1962,7 +1928,6 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     @Override
     protected void onPause() {
         super.onPause();
-        VideoMakerApp.getRoasManager().sendSessionReport();
         // Không làm gì ở đây để tránh tắt khi chuyển Activity
     }
 

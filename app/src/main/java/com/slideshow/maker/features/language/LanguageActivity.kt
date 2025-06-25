@@ -8,17 +8,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.widget.Toast
 import com.google.android.gms.ads.AdSize
-import com.google.android.gms.ads.AdValue
-import com.google.android.gms.ads.LoadAdError
-import com.google.android.gms.ads.ResponseInfo
-import com.google.android.gms.ads.nativead.NativeAd
 import com.google.android.material.snackbar.Snackbar
-import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig
-import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
-import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.find_remoteConfig_ad
-import com.library.ads.code.admanager.AdData
-import com.library.ads.code.admanager.AdLoad_NativeCallback
-import com.library.ads.code.admanager.NativeAdManager
 import com.library.ads.code.admanager_v1_9.BannerAdManager_preloadLiveData
 import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData
 import com.slideshow.maker.VideoMakerApp
@@ -66,10 +56,8 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
                 AdSize.MEDIUM_RECTANGLE,
                 findViewById(R.id.bannerAds),true
             )
-            bannerOBD.add(getString(R.string.key_ads_banner_onboard_1))
-            bannerOBD.add(getString(R.string.key_ads_banner_onboard_2))
-            bannerOBD.add(getString(R.string.key_ads_banner_onboard_3))
-            bannerOBD.add(getString(R.string.key_ads_banner_onboard_4))
+        bannerOBD.add(getString(R.string.key_ads_home_banner))
+        bannerOBD.add(getString(R.string.AM_setting_banner))
 
         BannerAdManager_preloadLiveData.preloadBanner(
             this,
@@ -125,7 +113,6 @@ class  LanguageActivity : BaseActivity<ActivityLanguageBinding, LanguageViewMode
 
     override fun onPause() {
         super.onPause()
-        VideoMakerApp.getRoasManager().sendSessionReport();
 
     }
 

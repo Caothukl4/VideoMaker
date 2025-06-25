@@ -48,8 +48,7 @@ class VideoProcessingFragment : Fragment() {
                 nativeAdProperties,
                 getString(R.string.AM_Popup_Saving_Process_native), object : AdLoad_NativeCallback {
                     override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
-                        VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
-                        VideoMakerApp.getRoasManager().addAdClick("native")
+
                     }
 
                     override fun onAdFailedToLoad(
@@ -64,8 +63,7 @@ class VideoProcessingFragment : Fragment() {
                         adId: String,
                         logImpression: AdData.LogAdImpression
                     ) {
-                        VideoMakerApp.getRoasManager().addAdImpression("native")
-                        VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression")
+
                     }
 
                     override fun onAdLoaded(
@@ -82,8 +80,6 @@ class VideoProcessingFragment : Fragment() {
                         logPaid: AdData.LogAdRevenue,
                         logBiddingAuction: AdData.LogBiddingAuction
                     ) {
-                        VideoMakerApp.getRoasManager()
-                            .addAdRevenue("native", logPaid.revenue)
 
                     }
 
@@ -100,6 +96,6 @@ class VideoProcessingFragment : Fragment() {
 
     override fun onPause() {
         super.onPause()
-        VideoMakerApp.getRoasManager().sendSessionReport();
+
     }
 }

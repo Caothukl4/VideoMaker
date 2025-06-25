@@ -109,7 +109,6 @@ public class TransferFragment extends Fragment {
                 getActivity(), getString(R.string.AM_transition_selected_inter), new AdShow_InterstitialCallback() {
                     @Override
                     public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                        VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
 
                     }
 
@@ -129,9 +128,6 @@ public class TransferFragment extends Fragment {
 
                     @Override
                     public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-                        VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
-                        VideoMakerApp.getRoasManager().addAdImpression("interstitial");
-
                     }
 
                     @Override
@@ -150,7 +146,6 @@ public class TransferFragment extends Fragment {
     @Override
     public void onPause() {
         super.onPause();
-        VideoMakerApp.getRoasManager().sendSessionReport();
     }
 
     private void apply(VideoMaker_TransferItem transferItem) {

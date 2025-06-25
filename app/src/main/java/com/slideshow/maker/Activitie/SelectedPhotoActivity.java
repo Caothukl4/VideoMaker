@@ -1,8 +1,5 @@
 package com.slideshow.maker.Activitie;
 
-
-import static com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.find_remoteConfig_ad;
-
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.graphics.drawable.ColorDrawable;
@@ -38,7 +35,6 @@ import com.library.ads.code.admanager.AdShow_InterstitialCallback;
 import com.library.ads.code.admanager.InterAdManager;
 import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData;
 import com.library.ads.code.admanager_v1_9.RewardNormalAdManager_preloadLiveData;
-import com.library.ads.code.admanager_v1_9.analyticsManager.AdEventTracker;
 import com.slideshow.maker.VideoMakerApp;
 import com.slideshow.maker.adaper.PhotoAdapter;
 import com.slideshow.maker.ads.natip.NativeVideoCreationView;
@@ -166,10 +162,6 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
             String idBack = getResources().getResourceEntryName(v.getId());
             back.putString("button_id", idBack);
             back.putString("screen_name", Contants.SELECT_IMAGE);
-            AdEventTracker.logCustomEvent(
-                    Contants.KEY_SELECT_IMAGE_CLICK_BACK,
-                    back
-            );
             PhotoDiscardDialogV2 photoDiscardDialog = new PhotoDiscardDialogV2(SelectedPhotoActivity.this);
             Objects.requireNonNull(photoDiscardDialog.getWindow()).setBackgroundDrawable(new ColorDrawable(0));
             photoDiscardDialog.setCancelable(false);
@@ -182,10 +174,6 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
             String idNext = getResources().getResourceEntryName(v.getId());
             next.putString("button_id", idNext);
             next.putString("screen_name", Contants.SELECT_IMAGE);
-            AdEventTracker.logCustomEvent(
-                    Contants.KEY_SELECT_IMAGE_NEXT,
-                    next
-            );
             showRatioFragment();
         });
         check();
@@ -202,8 +190,8 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
     }
 
     private void showInterstitialAd() {
-        boolean isHighEnabled = find_remoteConfig_ad(AdConfig.INTER_CREATE_HIGH).isOn();
-        boolean isNormalEnabled = find_remoteConfig_ad(AdConfig.INTER_CREATE).isOn();
+        boolean isHighEnabled = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.INTER_CREATE_HIGH).isOn();
+        boolean isNormalEnabled = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.INTER_CREATE).isOn();
 
         interAds.clear();
 
@@ -442,10 +430,6 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
                 String idEdit = getResources().getResourceEntryName(view.getId());
                 edit.putString("button_id", idEdit);
                 edit.putString("screen_name", Contants.SELECT_IMAGE);
-                AdEventTracker.logCustomEvent(
-                        Contants.KEY_SELECT_IMAGE_EDIT,
-                        edit
-                );
                 prewedding_gotoPhotoEditor();
                 return;
 
@@ -469,7 +453,6 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
     @Override
     protected void onPause() {
         super.onPause();
-        VideoMakerApp.getRoasManager().sendSessionReport();
     }
 
     private void prewedding_createMovie() {
@@ -566,8 +549,8 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
     private int clickEdit = 0;
 
     public void prewedding_gotoPhotoEditor() {
-        boolean isHighEnabled = find_remoteConfig_ad(AdConfig.EDIT_IMAGE_INTER_HIGH).isOn();
-        boolean isLowEnabled = find_remoteConfig_ad(AdConfig.EDIT_IMAGE_INTER).isOn();
+        boolean isHighEnabled = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.EDIT_IMAGE_INTER_HIGH).isOn();
+        boolean isLowEnabled = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.EDIT_IMAGE_INTER).isOn();
 
         if (isHighEnabled) {
             interAds.add(getString(R.string.edit_image_inter_high)); // Ad cao cấp

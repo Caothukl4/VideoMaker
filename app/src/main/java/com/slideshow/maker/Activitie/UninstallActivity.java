@@ -109,14 +109,12 @@ public class UninstallActivity extends AppCompatActivity {
 
             @Override
             public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
-                VideoMakerApp.getRoasManager().addAdImpression("native");
-                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
+
 
             }
 
             @Override
             public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                VideoMakerApp.getRoasManager().addAdRevenue("native",logAdRevenue.getRevenue());
 
 
             }
@@ -135,9 +133,7 @@ public class UninstallActivity extends AppCompatActivity {
 
             @Override
             public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                VideoMakerApp.getRoasManager().addAdClick("native");
-                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");}
-
+            }
 
         });
     }
@@ -237,14 +233,11 @@ public class UninstallActivity extends AppCompatActivity {
                                 @NonNull AdData.LogAdRevenue logPaid,
                                 @NonNull AdData.LogBiddingAuction logBiddingAuction
                         ) {
-                            VideoMakerApp.getRoasManager().addAdRevenue("native", logPaid.getRevenue());
                         }
 
 
                         @Override
                         public void onAdClick(String adId, AdData.LogAdClick logImpression) {
-                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
-                            VideoMakerApp.getRoasManager().addAdClick("native");
 
                         }
 
@@ -255,8 +248,6 @@ public class UninstallActivity extends AppCompatActivity {
 
                         @Override
                         public void onAdImpression(String adId, AdData.LogAdImpression logImpression) {
-                            VideoMakerApp.getRoasManager().addAdImpression("native");
-                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
 
                         }
 

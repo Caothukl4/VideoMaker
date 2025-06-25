@@ -441,7 +441,6 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
                 case R.id.btnBackPhoto:
                     try {
 
-                        VideoMakerApp.getAdEventTracker().logButtonClick(String.valueOf(R.id.btnBackPhoto ),Contants.KEY_EDIT_IMAGE_BACK, Contants.EDIT_IMAGE);
 //                        FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.EDIT_IMAGE,Contants.KEY_EDIT_IMAGE_BACK);
                         PhotoDiscardDialogV2 photoDiscardDialog = new PhotoDiscardDialogV2(VideoMaker_PreWedding_EditPhotoActivity.this);
                         Objects.requireNonNull(photoDiscardDialog.getWindow()).setBackgroundDrawable(new ColorDrawable(0));
@@ -456,7 +455,6 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
                     switch (id) {
                         case R.id.btnFinishPhoto:
 //                            FirebaseLogAnalyze.logEvent(getApplicationContext(), Contants.EDIT_IMAGE,Contants.KEY_EDIT_IMAGE_DONE);
-                            VideoMakerApp.getAdEventTracker().logButtonClick(String.valueOf(R.id.btnFinishPhoto ),Contants.KEY_EDIT_IMAGE_DONE, Contants.EDIT_IMAGE);
 
                             prewedding_savePhoto();
                             return;
@@ -610,7 +608,6 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
     @Override
     protected void onPause() {
         super.onPause();
-        VideoMakerApp.getRoasManager().sendSessionReport();
     }
 
     public void onClickGetEditTextChangeListener(VideoMaker_PreWedding_StrokeTextView strokeTextView, VideoMaker_PreWedding_RoundFrameLayout roundFrameLayout) {
@@ -964,23 +961,15 @@ public class  VideoMaker_PreWedding_EditPhotoActivity extends BaseSplitActivity 
 
                 @Override
                 public void onClick(@NonNull String s, @NonNull AdView adView, @NonNull AdData.LogAdClick logAdClick) {
-                    VideoMakerApp.getRoasManager().addAdImpression("click");
-                    VideoMakerApp.getRoasManager().addAdClick("banner");
-
-
-
                 }
 
                 @Override
                 public void onImpression(@NonNull String s, @NonNull AdView adView, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-                    VideoMakerApp.getRoasManager().addAdImpression("banner");
-                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
 
                 }
 
                 @Override
                 public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull AdView adView, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                    VideoMakerApp.getRoasManager().addAdRevenue("banner",logAdRevenue.getRevenue());
 
 
                 }

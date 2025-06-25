@@ -124,14 +124,11 @@ public class DefaultMusicActivity extends AppCompatActivity {
 
                             @Override
                             public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
-                                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
-                                VideoMakerApp.getRoasManager().addAdImpression("native");
 
                             }
 
                             @Override
                             public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                                VideoMakerApp.getRoasManager().addAdRevenue("native",logAdRevenue.getRevenue());
 
 
                             }
@@ -149,8 +146,7 @@ public class DefaultMusicActivity extends AppCompatActivity {
 
                             @Override
                             public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
-                                VideoMakerApp.getRoasManager().addAdClick("native");
+
 
                             }
 
@@ -179,7 +175,6 @@ public class DefaultMusicActivity extends AppCompatActivity {
     @Override
     protected void onPause() {
         super.onPause();
-        VideoMakerApp.getRoasManager().sendSessionReport();
     }
 
     private void loadMusicFilesFromRaw() {

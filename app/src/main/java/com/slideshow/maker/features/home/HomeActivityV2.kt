@@ -33,7 +33,6 @@ import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.NativeAdManager
 import com.library.ads.code.admanager_v1_9.BannerAdManager_preloadLiveData
 import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData
-import com.library.ads.code.admanager_v1_9.analyticsManager.AdEventTracker
 import com.slideshow.maker.Activitie.PermissionActivity
 import com.slideshow.maker.Activitie.SelectTemplateActivity
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
@@ -186,8 +185,6 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             object : AdLoad_NativeCallback {
                 override fun onAdClick(adId: String, logImpression: LogAdClick) {
 
-                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
-                    VideoMakerApp.getRoasManager().addAdClick("native")
                 }
 
                 override fun onAdFailedToLoad(
@@ -201,8 +198,6 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                     adId: String,
                     logImpression: LogAdImpression
                 ) {
-                    VideoMakerApp.getRoasManager().addAdImpression("native")
-                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression")
 
                 }
 
@@ -261,7 +256,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
 
     override fun onPause() {
         super.onPause()
-        VideoMakerApp.getRoasManager().sendSessionReport();
+
     }
     fun showLoadingPopUp(runnable: () -> Unit) {
         val loadingDialogApp2 = LoadingDialogAppV2(this, runnable)
@@ -281,10 +276,6 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             val fullIdName = resources.getResourceName(binding.myProject.id)
             params.putString("button_id", fullIdName)
             params.putString("screen_name", Contants.HOME)
-            AdEventTracker.logCustomEvent(
-                Contants.KEY_HOME_CLICK_CREATE,
-                params
-            )
             showLoadingPopUp {
                 createNewProject()
             }
@@ -296,10 +287,6 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             val idStudio = resources.getResourceName(binding.mystudio.id)
             studio.putString("button_id", idStudio)
             studio.putString("screen_name", Contants.HOME)
-            AdEventTracker.logCustomEvent(
-                Contants.KEY_HOME_CLICK_STUDIO,
-                studio
-            )
             openActivity(MyProjectActivity::class.java)
         }
         binding.ivSetting.setOnClickListener {
@@ -307,10 +294,6 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             val idSetting = resources.getResourceName(binding.ivSetting.id)
             setting.putString("button_id", idSetting)
             setting.putString("screen_name", Contants.HOME)
-            AdEventTracker.logCustomEvent(
-                Contants.KEY_HOME_CLICK_SETTING,
-                setting
-            )
             finish()
             openActivity(SettingActivity::class.java)
         }

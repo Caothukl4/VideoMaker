@@ -219,7 +219,6 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
                     logPaid: LogAdRevenue,
                     logBiddingAuction: LogBiddingAuction
                 ) {
-                    VideoMakerApp.getRoasManager().addAdRevenue("reward", logPaid.revenue)
                 }
 
                 override fun onRequest(adUnitId: String, logger: LogAdRequested) {
@@ -233,9 +232,7 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
             object : AdShow_RewardCallback {
 
                 override fun onAdClicked(adId: String, logClick: AdData.LogAdClick) {
-                    VideoMakerApp.getRoasManager().addAdClick("reward")
 
-                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
                 }
 
                 override fun onAdDismissed(adId: String, logDissmiss: AdData.LogAdClosed) {
@@ -256,8 +253,7 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
                     logBiddingAuction: AdData.LogBidderPerformance,
                     logAdImpression: AdData.LogAdImpression
                 ) {
-                    VideoMakerApp.getRoasManager().addAdImpression("reward")
-                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression")
+
                 }
 
                 override fun onAdShowed(adId: String) {
@@ -268,7 +264,6 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
                     rewardItem: RewardItem,
                     logUserEarned: AdData.LogRewardEarned
                 ) {
-                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("conversion")
                 }
             },
         )
@@ -439,7 +434,6 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
     override fun onPause() {
         super.onPause()
         pauseMedia()
-        VideoMakerApp.getRoasManager().sendSessionReport()
     }
 
     private fun pauseMedia() {

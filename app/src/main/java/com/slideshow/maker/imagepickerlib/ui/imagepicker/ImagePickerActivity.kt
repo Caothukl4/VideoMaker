@@ -193,9 +193,6 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
                     getString(AM_all_media_native), object: AdLoad_NativeCallback {
 
                         override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
-                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
-                            VideoMakerApp.getRoasManager().addAdClick("native")
-
                         }
 
                         override fun onAdFailedToLoad(
@@ -210,10 +207,6 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
                             adId: String,
                             logImpression: AdData.LogAdImpression
                         ) {
-
-                            VideoMakerApp.getRoasManager().addAdImpression("native")
-                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression")
-
                         }
 
                         override fun onAdLoaded(
@@ -233,7 +226,6 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
                             logPaid: AdData.LogAdRevenue,
                             logBiddingAuction: AdData.LogBiddingAuction
                         ) {
-                            VideoMakerApp.getRoasManager().addAdRevenue("native",logPaid.revenue)
 
                         }
 
@@ -406,7 +398,6 @@ class ImagePickerActivity : AppCompatActivity(), OnFolderClickListener, OnImageS
 
     override fun onPause() {
         super.onPause()
-        VideoMakerApp.getRoasManager().sendSessionReport();
 
     }
     private fun handleSelectAllImages() {

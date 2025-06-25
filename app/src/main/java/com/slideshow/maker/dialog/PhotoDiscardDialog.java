@@ -76,13 +76,10 @@ public class PhotoDiscardDialog extends Dialog {
 
                         @Override
                         public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
-                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
-                            VideoMakerApp.getRoasManager().addAdImpression("native");
                         }
 
                         @Override
                         public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                            VideoMakerApp.getRoasManager().addAdRevenue("native",logAdRevenue.getRevenue());
 
                         }
 
@@ -98,8 +95,6 @@ public class PhotoDiscardDialog extends Dialog {
 
                         @Override
                         public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
-                            VideoMakerApp.getRoasManager().addAdClick("native");
 
                         }
 
@@ -118,7 +113,6 @@ public class PhotoDiscardDialog extends Dialog {
             public void onClick(View view) {
                 //refix
 //                FirebaseLogAnalyze.logEvent(getContext(), Contants.VIDEO_PREVIEW,Contants.KEY_VIDEO_PREVIEW_POP_UP_DISCARD);
-                VideoMakerApp.getAdEventTracker().logButtonClick(String.valueOf(R.id.tvStayHere),Contants.KEY_VIDEO_PREVIEW_POP_UP_DISCARD,Contants.MEDIA);
                 PhotoDiscardDialog.this.dismiss();
                 PhotoDiscardDialog.this.prewedding_context.finish();
                 events.setValue(true);
@@ -134,9 +128,6 @@ public class PhotoDiscardDialog extends Dialog {
         this.prewedding_tvKeep.setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {
 //                FirebaseLogAnalyze.logEvent(getContext(), Contants.VIDEO_PREVIEW,Contants.KEY_VIDEO_PREVIEW_POP_UP_STAY);
-
-                VideoMakerApp.getAdEventTracker().logButtonClick(String.valueOf(R.id.tvStayHere),Contants.KEY_VIDEO_PREVIEW_POP_UP_STAY,Contants.MEDIA);
-
                 PhotoDiscardDialog.this.dismiss();
             }
         });
