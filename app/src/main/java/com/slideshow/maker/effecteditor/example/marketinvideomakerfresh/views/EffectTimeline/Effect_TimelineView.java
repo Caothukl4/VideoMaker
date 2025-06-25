@@ -144,7 +144,7 @@ public class Effect_TimelineView extends SurfaceView {
             long timeStart = filterUsed.getTimeStart() - j;
             long timeEnd = filterUsed.getTimeEnd() - j;
             float f = ((float) timeFullWidth) / ((float) this.viewWidth);
-            drawRect(canvas, new RectF((float) ((int) (((float) timeStart) / f)), 0.0f, (float) ((int) (((float) timeEnd) / f)), (float) ((int) ((float) 10))), Color.parseColor(FilterTypesName.getColorCodes()[filterUsed.getFilterType()]));
+            drawRect(canvas, new RectF((float) ((int) (((float) timeStart) / f)), 0.0f, (float) ((int) (((float) timeEnd) / f)), (float) ((int) ((float) 10))), Color.parseColor(FilterTypesName.color[filterUsed.getFilterType()]));
         }
     }
 

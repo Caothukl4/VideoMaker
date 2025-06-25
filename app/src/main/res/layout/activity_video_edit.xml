@@ -328,6 +328,132 @@
 
                     </FrameLayout>
 
+                    <FrameLayout
+                        android:id="@+id/speed_opt"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:visibility="gone">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginVertical="15dp"
+                            android:orientation="vertical">
+
+                            <com.google.android.flexbox.FlexboxLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginHorizontal="15dp"
+                                app:flexDirection="row"
+                                app:justifyContent="space_between">
+
+                                <androidx.appcompat.widget.AppCompatTextView
+                                    style="@style/VECBaseText"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="_"
+                                    android:textSize="18sp"
+                                    android:textStyle="bold"/>
+
+                                <androidx.appcompat.widget.AppCompatImageView
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:src="@drawable/vec_ic_speed_edit"/>
+
+                                <androidx.appcompat.widget.AppCompatTextView
+                                    style="@style/VECBaseText"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="+"
+                                    android:textSize="18sp"
+                                    android:textStyle="bold"/>
+
+                            </com.google.android.flexbox.FlexboxLayout>
+
+                            <com.google.android.material.slider.Slider
+                                android:id="@+id/speedSeek"
+                                style="@style/VECSlider"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:value="0"
+                                android:valueTo="5"
+                                android:valueFrom="-5"
+                                android:stepSize="1"
+                                app:labelBehavior="floating"/>
+
+                        </LinearLayout>
+
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:id="@+id/quality_option"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_30sdp"
+                        android:visibility="gone"
+                        android:orientation="vertical">
+                        <TextView
+                            style="@style/VECBaseText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="9dp"
+                            android:text="@string/vec_common_resolution"
+                            android:textSize="18sp"/>
+                    <com.google.android.material.slider.Slider
+                        android:id="@+id/qualitySeek"
+                        style="@style/VECSlider.Quality"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="9dp"
+                        android:value="1"
+                        android:valueTo="4"
+                        android:valueFrom="1"
+                        android:stepSize="1"
+                        app:labelBehavior="floating"/>
+
+                    <com.google.android.flexbox.FlexboxLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="32dp"
+                        android:layout_marginEnd="0dp"
+                        android:layout_marginStart="9dp"
+                        android:layout_marginTop="4dp"
+                        app:flexDirection="row"
+                        app:justifyContent="space_between">
+
+                        <TextView
+                            style="@style/VECBaseText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="360p"
+                            android:textSize="12sp"/>
+
+                        <TextView
+                            style="@style/VECBaseText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="480p"
+                            android:textSize="12sp"/>
+
+                        <TextView
+                            style="@style/VECBaseText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="720p"
+                            android:textSize="12sp"/>
+
+                        <TextView
+                            style="@style/VECBaseText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="1080p"
+                            android:textSize="12sp"/>
+
+
+                    </com.google.android.flexbox.FlexboxLayout>
+                    </LinearLayout>
+
                     <ScrollView
                         android:id="@+id/adjustment_options"
                         android:layout_width="match_parent"
@@ -971,8 +1097,6 @@
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:orientation="vertical">
-
-
                         </LinearLayout>
 
                     </FrameLayout>
@@ -983,8 +1107,8 @@
                         android:layout_height="match_parent"
                         android:clickable="true"
                         android:orientation="vertical"
-                        android:weightSum="10"
-                        android:visibility="gone">
+                        android:visibility="gone"
+                        android:weightSum="10">
 
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:layout_width="match_parent"
@@ -1032,7 +1156,6 @@
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintStart_toStartOf="parent" />
                         </androidx.constraintlayout.widget.ConstraintLayout>
-
                     </LinearLayout>
 
                 </FrameLayout>
@@ -1181,6 +1304,22 @@
                             android:layout_height="wrap_content"
                             android:text="@string/vec_edit_menu_effect"
                             app:icon="@drawable/vec_ic_effect_edit"/>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/speed_bg"
+                            style="@style/VECBaseButton.Icon.BottomMenu"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/vec_edit_menu_speed"
+                            app:icon="@drawable/vec_ic_speed_edit"/>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/resolution_bg"
+                            style="@style/VECBaseButton.Icon.BottomMenu"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/vec_common_resolution"
+                            app:icon="@drawable/quality"/>
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/transform_bg"
@@ -1362,122 +1501,63 @@
 
                 <!--                </com.google.android.flexbox.FlexboxLayout>-->
 
-                <FrameLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
+<!--                <FrameLayout-->
+<!--                    android:layout_width="match_parent"-->
+<!--                    android:layout_height="wrap_content">-->
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginVertical="15dp"
-                        android:orientation="vertical">
+<!--                    <LinearLayout-->
+<!--                        android:layout_width="match_parent"-->
+<!--                        android:layout_height="wrap_content"-->
+<!--                        android:layout_gravity="center"-->
+<!--                        android:layout_marginVertical="15dp"-->
+<!--                        android:orientation="vertical">-->
 
-                        <com.google.android.flexbox.FlexboxLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginHorizontal="15dp"
-                            app:flexDirection="row"
-                            app:justifyContent="space_between">
+<!--                        <com.google.android.flexbox.FlexboxLayout-->
+<!--                            android:layout_width="match_parent"-->
+<!--                            android:layout_height="wrap_content"-->
+<!--                            android:layout_marginHorizontal="15dp"-->
+<!--                            app:flexDirection="row"-->
+<!--                            app:justifyContent="space_between">-->
 
-                            <androidx.appcompat.widget.AppCompatTextView
-                                style="@style/VECBaseText"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="_"
-                                android:textSize="18sp"
-                                android:textStyle="bold"/>
+<!--                            <androidx.appcompat.widget.AppCompatTextView-->
+<!--                                style="@style/VECBaseText"-->
+<!--                                android:layout_width="wrap_content"-->
+<!--                                android:layout_height="wrap_content"-->
+<!--                                android:text="_"-->
+<!--                                android:textSize="18sp"-->
+<!--                                android:textStyle="bold"/>-->
 
-                            <androidx.appcompat.widget.AppCompatImageView
-                                android:layout_width="24dp"
-                                android:layout_height="24dp"
-                                android:src="@drawable/vec_ic_speed_edit"/>
+<!--                            <androidx.appcompat.widget.AppCompatImageView-->
+<!--                                android:layout_width="24dp"-->
+<!--                                android:layout_height="24dp"-->
+<!--                                android:src="@drawable/vec_ic_speed_edit"/>-->
 
-                            <androidx.appcompat.widget.AppCompatTextView
-                                style="@style/VECBaseText"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="+"
-                                android:textSize="18sp"
-                                android:textStyle="bold"/>
+<!--                            <androidx.appcompat.widget.AppCompatTextView-->
+<!--                                style="@style/VECBaseText"-->
+<!--                                android:layout_width="wrap_content"-->
+<!--                                android:layout_height="wrap_content"-->
+<!--                                android:text="+"-->
+<!--                                android:textSize="18sp"-->
+<!--                                android:textStyle="bold"/>-->
 
-                        </com.google.android.flexbox.FlexboxLayout>
+<!--                        </com.google.android.flexbox.FlexboxLayout>-->
 
-                        <com.google.android.material.slider.Slider
-                            android:id="@+id/speedSeek"
-                            style="@style/VECSlider"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:value="0"
-                            android:valueTo="5"
-                            android:valueFrom="-5"
-                            android:stepSize="1"
-                            app:labelBehavior="floating"/>
+<!--                        <com.google.android.material.slider.Slider-->
+<!--                            android:id="@+id/speedSeek"-->
+<!--                            style="@style/VECSlider"-->
+<!--                            android:layout_width="match_parent"-->
+<!--                            android:layout_height="wrap_content"-->
+<!--                            android:value="0"-->
+<!--                            android:valueTo="5"-->
+<!--                            android:valueFrom="-5"-->
+<!--                            android:stepSize="1"-->
+<!--                            app:labelBehavior="floating"/>-->
 
-                    </LinearLayout>
+<!--                    </LinearLayout>-->
 
-                </FrameLayout>
-
-                <TextView
-                    style="@style/VECBaseText"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="9dp"
-                    android:text="@string/vec_common_resolution"
-                    android:textSize="18sp"/>
-
-                <com.google.android.material.slider.Slider
-                    android:id="@+id/qualitySeek"
-                    style="@style/VECSlider.Quality"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="9dp"
-                    android:value="1"
-                    android:valueTo="4"
-                    android:valueFrom="1"
-                    android:stepSize="1"
-                    app:labelBehavior="floating"/>
-
-                <com.google.android.flexbox.FlexboxLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="32dp"
-                    android:layout_marginEnd="0dp"
-                    android:layout_marginStart="9dp"
-                    android:layout_marginTop="4dp"
-                    app:flexDirection="row"
-                    app:justifyContent="space_between">
-
-                    <TextView
-                        style="@style/VECBaseText"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="360p"
-                        android:textSize="12sp"/>
-
-                    <TextView
-                        style="@style/VECBaseText"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="480p"
-                        android:textSize="12sp"/>
-
-                    <TextView
-                        style="@style/VECBaseText"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="720p"
-                        android:textSize="12sp"/>
-
-                    <TextView
-                        style="@style/VECBaseText"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="1080p"
-                        android:textSize="12sp"/>
+<!--                </FrameLayout>-->
 
 
-                </com.google.android.flexbox.FlexboxLayout>
 
                 <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/button_export_video_export"
@@ -1499,6 +1579,33 @@
         </ScrollView>
 
     </LinearLayout>
+
+    <RelativeLayout
+        android:id="@+id/create_name_video_parent"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <include
+            android:id="@+id/create_name_video"
+            layout="@layout/layout_create_name_video"/>
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/discard_video_parent"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <include
+            android:id="@+id/discard_name_video"
+            layout="@layout/dialog_discard"
+            />
+    </RelativeLayout>
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/frVideoProcessing"
+        android:name="com.slideshow.maker.fragment.VideoProcessingFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/frVideoSuccess"
         android:name="com.slideshow.maker.fragment.VideoSuccessFragment"

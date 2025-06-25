@@ -89,7 +89,7 @@
                     <com.slideshow.maker.features.widget.cropvideoview.CropVideoView
                         android:id="@+id/videoView"
                         android:layout_width="match_parent"
-                        android:layout_height="@dimen/_150sdp"
+                        android:layout_height="@dimen/_290sdp"
                         android:layout_gravity="center" />
                 </LinearLayout>
             </androidx.cardview.widget.CardView>

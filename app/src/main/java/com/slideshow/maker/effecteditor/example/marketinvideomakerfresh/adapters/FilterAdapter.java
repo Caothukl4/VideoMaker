@@ -61,7 +61,7 @@ public class FilterAdapter extends RecyclerView.Adapter<FilterAdapter.MyViewHold
         myViewHolder.binding.filterImageSelectedLayout.setVisibility(isSelected ? View.VISIBLE : View.GONE);
 
         // Cập nhật ảnh filter
-        myViewHolder.binding.filterImage.setImageResource(FilterTypesName.getFilterIcons()[adapterPosition]);
+        myViewHolder.binding.filterImage.setImageResource(FilterTypesName.filter_icon[adapterPosition]);
 
         // Xử lý sự kiện click
         myViewHolder.binding.toolcont1.setOnClickListener(view -> {

@@ -786,7 +786,6 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
         EditTextApp edName = findViewById(R.id.edName);
         TextViewApp textViewApp = findViewById(R.id.textLoiUserNhapTen);
         findViewById(R.id.btnBack).setEnabled(true);
-        findViewById(R.id.btnBack).setEnabled(true);
         binding.bannerAds.setVisibility(View.VISIBLE);
         fix(edName, textViewApp);
     }

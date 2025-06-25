@@ -1,5 +1,6 @@
 package com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.activity;
 
+import android.annotation.SuppressLint;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.DialogInterface;
@@ -42,6 +43,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.appcompat.widget.AppCompatButton;
@@ -62,6 +64,11 @@ import com.arthenica.ffmpegkit.ReturnCode;
 import com.arthenica.ffmpegkit.Statistics;
 import com.arthenica.ffmpegkit.StatisticsCallback;
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.DataSource;
+import com.bumptech.glide.load.engine.GlideException;
+import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
+import com.bumptech.glide.request.RequestListener;
+import com.bumptech.glide.request.target.Target;
 import com.daasuu.mp4compose.FillMode;
 import com.daasuu.mp4compose.Rotation;
 import com.daasuu.mp4compose.composer.Mp4Composer;
@@ -101,12 +108,19 @@ import com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.adapters
 import com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.adapters.StickerCategoryAdapter;
 import com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.adapters.StickerImgAdapter;
 import com.slideshow.maker.features.home.HomeActivityV2;
+import com.slideshow.maker.features.widget.EditTextApp;
+import com.slideshow.maker.features.widget.TextViewApp;
+import com.slideshow.maker.fragment.VideoProcessingFragment;
 import com.slideshow.maker.fragment.VideoSuccessFragment;
 import com.slideshow.maker.model.StickerData;
 import com.slideshow.maker.model.VideoModel;
 import com.slideshow.maker.remotev2.Config_ad;
 import com.slideshow.maker.storage.TemplateManager;
 import com.slideshow.maker.storage.VideoStoreManager;
+import com.slideshow.maker.utils.Contants;
+import com.slideshow.maker.utils.EmptyUtils;
+import com.slideshow.maker.utils.GlideUtil;
+import com.slideshow.maker.utils.StringUtils;
 import com.slideshow.maker.vec.common.adapter.VECAdjustmentAdapter;
 import com.slideshow.maker.vec.common.VECGlFilterItem;
 import com.flask.colorpicker.ColorPickerView;
@@ -167,6 +181,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.lang.reflect.Field;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -176,6 +191,7 @@ import java.util.Date;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
 import java.util.Random;
 import java.util.UUID;
 import java.util.concurrent.Executors;
@@ -184,6 +200,7 @@ import java.util.concurrent.TimeUnit;
 
 
 public class VideoEditActivity extends AppCompatActivity implements VfxButtonCallback {
+    ActivityVideoEditBinding binding;
     public static int previousFilterType;
     private String TAG = "VideoEditActivity";
     public static int MUSIC_SELECT = 234;
@@ -196,9 +213,9 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
     public static MusicTime selectedmusicFinal = null;
     public static boolean stickerTimelineScrolling = false;
     public static boolean trimmerTimelineScrolling = false;
-    ActivityVideoEditBinding binding;
     AppCompatButton cancel_btn;
     Context context;
+    String finalMusicPath;
     String convertedAudio;
     DefaultTimelineViewCallbackImplementation defaultTimelineViewCallbackImplementation;
     EffectTimelineViewCallbackImplementation effectTimelineViewCallbackImplementation;
@@ -210,6 +227,8 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
     private String fileToDeletePath;
     private List<FilterUsed> filterUsedList;
     private FilterUsed filterUsedTemp;
+    ImageView videoThumbnail;
+
     FonstyleAdapter fonstyleAdapter;
     public static ArrayList<String> fontlistes;
     Bitmap frameAtTime;
@@ -268,6 +287,8 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
     private float oldVolumeData = 1.0f;
     private float musicVolume = 1.0f;
     VideoSuccessFragment fragmentSuccess ;
+
+    VideoProcessingFragment fragmentProcess ;
     private boolean audio_manipulation_after_video_created = false;
     private long startEffectTime = 0;
     private long endEffectTime = 0;
@@ -289,6 +310,7 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
     private Dialog vecDialogConfirm;
     private Dialog vecDialogProgress;
     private TextView vecDialogProgressText;
+    private RelativeLayout createdNameVideoLayoutpa;
 
     private boolean vecExportMode;
 
@@ -303,6 +325,7 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
     private String vecTemporarySavePath;
 
     private FilterAdapter vecFilterAdapter;
+    String nameVideoCon;
 
     public static boolean vecTypefaceBold = false;
     public static boolean vecTypefaceItalic = false;
@@ -317,10 +340,7 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
 
     public String generateFileName(boolean random) {
         if (!random) {
-            Editable textViewFileNameExportEditable = VideoEditActivity.this.binding.textViewFileNameExport.getText();
-            if (textViewFileNameExportEditable != null) {
-                format = textViewFileNameExportEditable.toString();
-            }
+                format = nameVideoCon;
         }
         if (format.isEmpty()) {
             format = new SimpleDateFormat("yyyyMMddHHmmss").format(new Date());
@@ -600,7 +620,6 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
 
         if (!fontFolder.exists()) {
             boolean created = fontFolder.mkdirs();
-            Log.d("CheckFontlistCheck", created ? "✅ Font folder created!" : "❌ Failed to create font folder");
             return arrayList;
         }
 
@@ -701,75 +720,37 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
         });
     }
 
-//    public void loadBitmapFromView(View view, View view2) {
-//        File file = new File(getFilesDir() + "/stickers");
-//        file.mkdirs();
-//        File file2 = new File(file, System.currentTimeMillis() + ".png");
-//        String absolutePath = file2.getAbsolutePath();
-//        Log.e("TstFilePathCreated", "" + absolutePath);
-//        if (view2 instanceof StickerViewNew) {
-//            ((StickerViewNew) view2).setStickerPath(absolutePath);
-//        } else {
-//            ((BubbleTextView) view2).setStickerPath(absolutePath);
-//        }
-//        Bitmap createBitmap = Bitmap.createBitmap(view.getWidth(), view.getHeight(), Bitmap.Config.ARGB_8888);
-//        view.draw(new Canvas(createBitmap));
-//        storeImage(createBitmap, file2);
-//    }
 
     private void createBitmapFromView(View view, View view2) {
-        // Kiểm tra lại kích thước View trước khi tiếp tục
         if (view.getWidth() <= 0 || view.getHeight() <= 0) {
-            Log.e("BitmapError", "Skipping bitmap creation. Invalid dimensions.");
             return;
         }
 
-        // Tạo thư mục lưu ảnh nếu chưa có
         File file = new File(getExternalFilesDir(Environment.DIRECTORY_PICTURES) + "/stickers");
         if (!file.exists() && !file.mkdirs()) {
-            Log.e("FileError", "Failed to create directory: " + file.getAbsolutePath());
             return;
         }
 
-// Tạo file ảnh PNG
         File file2 = new File(file, System.currentTimeMillis() + ".png");
-
         try {
-            if (file2.createNewFile()) { // Tạo file rỗng
-                Log.d("FileCheck", "✅ File sticker đã được tạo: " + file2.getAbsolutePath());
-            } else {
-                Log.e("FileCheck", "❌ Không thể tạo file.");
-            }
+            file2.createNewFile();
         } catch (IOException e) {
-            Log.e("FileCheck", "Lỗi khi tạo file: " + e.getMessage());
+            return;
         }
 
-// Kiểm tra lại file có tồn tại không
-        if (file2.exists()) {
-            Log.d("FileCheck", "✅ File sticker đã tồn tại: " + file2.getAbsolutePath());
-        } else {
-            Log.e("FileCheck", "❌ File sticker vẫn chưa tồn tại.");
-        }
-
-
-        // Cập nhật đường dẫn sticker nếu là StickerViewNew hoặc BubbleTextView
         if (view2 instanceof StickerViewNew) {
             ((StickerViewNew) view2).setStickerPath(file2.getAbsolutePath());
         } else if (view2 instanceof BubbleTextView) {
             ((BubbleTextView) view2).setStickerPath(file2.getAbsolutePath());
         }
 
-        // Tạo bitmap từ View
         Bitmap createBitmap = Bitmap.createBitmap(view.getWidth(), view.getHeight(), Bitmap.Config.ARGB_8888);
         if (createBitmap == null) {
-            Log.e("BitmapError", "Failed to create bitmap.");
             return;
         }
 
         Canvas canvas = new Canvas(createBitmap);
         view.draw(canvas);
-
-        // Lưu bitmap thành file
         storeImage(createBitmap, file2);
     }
 
@@ -817,85 +798,62 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
 
     @Override
     public void onCreate(Bundle bundle) {
-        Log.d("VideoEdit", "=== START onCreate ===");
-
         VideoEditActivity.FileUtils fileUtils = new VideoEditActivity.FileUtils();
-        String videoPath = fileUtils.getMyVideoFilePath(this);
-
-        Log.d("VideoEdit", "Đường dẫn tệp video: " + videoPath);
-
-        // Kiểm tra file có tồn tại không
-        File videoFile = new File(videoPath);
-        if (videoFile.exists()) {
-            Log.d("VideoEdit", "✅ File tồn tại!");
-        } else {
-            Log.d("VideoEdit", "❌ File không tồn tại!");
-        }
-
-        Log.d("VideoEdit", "Calling super.onCreate()");
+        videoPath = fileUtils.getMyVideoFilePath(this);
         super.onCreate(bundle);
-
-        Log.d("VideoEdit", "Setting context and binding");
         this.context = this;
         this.binding = ActivityVideoEditBinding.inflate(getLayoutInflater());
         setContentView(this.binding.getRoot());
 
-        Log.d("VideoEdit", "Calling _initFirstValue()");
         _initFirstValue();
 
-        Log.d("VideoEdit", "Setting up export dialog");
         Dialog dialog = new Dialog(this, android.R.style.Theme_Black_NoTitleBar_Fullscreen);
         this.export_dialog = dialog;
         dialog.setContentView(R.layout.export_layout);
         dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
         this.export_dialog.setCancelable(false);
+        createdNameVideoLayoutpa = findViewById(R.id.create_name_video_parent);
+        this.videoThumbnail = (ImageView) this.export_dialog.findViewById(R.id.videoThumbnailProcessing);
         this.progressTxt = (TextView) this.export_dialog.findViewById(R.id.progress_txt);
         this.progressSeekbar = (SeekBar) this.export_dialog.findViewById(R.id.progress_seekbar);
         this.progressPercent = (TextView) this.export_dialog.findViewById(R.id.progress_percent);
 
-        Log.d("VideoEdit", "Getting Intent extras");
         Bundle extras = getIntent().getExtras();
         StickerFinal.mViewsFinalList.clear();
         MusicList.musicFinal.clear();
 
         if (extras != null) {
-            Log.d("VideoEdit", "Intent extras found");
             this.filterUsedList = new ArrayList();
             String string = extras.getString("uri");
 
             if (string == null || string.isEmpty()) {
-                Log.e("VideoEdit", "❌ videoPath is null or empty from Intent extras!");
                 Toast.makeText(this, "Không có đường dẫn video!", Toast.LENGTH_SHORT).show();
                 finish(); // tránh lỗi crash
                 return;
             }
 
-            Log.d("VideoEdit", "✅ Received video path from extras: " + string);
-            Log.d("VideoEdit", "Calling _loadVideoFromPath()");
             _loadVideoFromPath(string);
             fragmentSuccess =
                     (VideoSuccessFragment) getSupportFragmentManager()
                             .findFragmentById(R.id.frVideoSuccess);
-            Log.d("VideoEdit", "Setting up exit dialog");
+//            fragmentProcess=(VideoProcessingFragment)getSupportFragmentManager()
+//                    .findFragmentById(R.id.frVideoProcessing);
             Dialog dialog2 = new Dialog(this, android.R.style.Theme_Black_NoTitleBar_Fullscreen);
             this.exitDailog = dialog2;
             dialog2.setContentView(R.layout.exit_dailog);
             dialog2.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
             this.cancel_btn = (AppCompatButton) this.exitDailog.findViewById(R.id.cancel_btn);
             this.exit_btn = (AppCompatButton) this.exitDailog.findViewById(R.id.exit_btn);
-
-            Log.d("VideoEdit", "Setting up exit dialog click listeners");
             this.cancel_btn.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    Log.d("VideoEdit", "Cancel button clicked");
                     VideoEditActivity.this.exitDailog.dismiss();
                 }
             });
             this.exit_btn.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    Log.d("VideoEdit", "Exit button clicked");
+
                     VideoEditActivity.this.isExit = true;
                     VideoEditActivity.this.releasePlayer();
                     VideoEditActivity.this.onBackPressed();
@@ -1038,12 +996,58 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
                 }
             });
 
+            this.binding.speedBg.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    Log.d("VideoEdit", "Filter background clicked");
+                    _updatePlayerSpeed();
+                    _hidemusictab();
+                    _handleHideAllTab(
+                            new VECConfirmDialogListener() {
+                                @Override
+                                public void onCancel() {
+                                    Log.d("VideoEdit", "Filter dialog cancelled");
+                                }
+
+                                @Override
+                                public void onConfirm() {
+                                    Log.d("VideoEdit", "Filter dialog confirmed");
+                                    VideoEditActivity.this.binding.speedOpt.setVisibility(View.VISIBLE);
+                                    _handleUpdateUI();
+                                }
+                            },
+                            false
+                    );
+                }
+            });
+
+            this.binding.resolutionBg.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    Log.d("VideoEdit", "Filter background clicked");
+                    _hidemusictab();
+                    _handleHideAllTab(
+                            new VECConfirmDialogListener() {
+                                @Override
+                                public void onCancel() {
+                                    Log.d("VideoEdit", "Filter dialog cancelled");
+                                }
+
+                                @Override
+                                public void onConfirm() {
+                                    Log.d("VideoEdit", "Filter dialog confirmed");
+                                    VideoEditActivity.this.binding.qualityOption.setVisibility(View.VISIBLE);
+                                    _handleUpdateUI();
+                                }
+                            },
+                            false
+                    );
+                }
+            });
+
             Log.d("VideoEdit", "Setting up filter RecyclerView");
             this.binding.filterRecyclerview.setLayoutManager(new GridLayoutManager(getApplicationContext(), 1, RecyclerView.HORIZONTAL, false));
-            FilterTypesName filterTypesName = new FilterTypesName(this); // this = Context hoặc Activity
-            String[] filterNames = filterTypesName.getFilterDisplayNames();
-
-            vecFilterAdapter = new FilterAdapter(this, filterNames, new FilterButtonCallback() {
+            vecFilterAdapter = new FilterAdapter(this, FilterTypesName.filter_name_list, new FilterButtonCallback() {
                 @Override
                 public void changeFilter(int i) {
                     Log.d("VideoEdit", "Filter changed to: " + i);
@@ -1055,13 +1059,8 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
 
             Log.d("VideoEdit", "Setting up effects RecyclerView");
             this.binding.effectRv.setLayoutManager(new LinearLayoutManager(getApplicationContext(), RecyclerView.HORIZONTAL, false));
-            this.binding.effectRv.setAdapter(
-                    new GlitchEffectsAdaptr(
-                            getApplicationContext(),
-                            FilterTypesName.getAllFilterNamesWithNone(getApplicationContext()),
-                            this
-                    )
-            );
+            this.binding.effectRv.setAdapter(new GlitchEffectsAdaptr(getApplicationContext(), FilterTypesName.names, this));
+
 
             Log.d("VideoEdit", "Setting up back button");
             this.binding.backMain.setOnClickListener(new View.OnClickListener() {
@@ -1086,7 +1085,7 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
                 @Override
                 public void onClick(View view) {
                     Log.d("VideoEdit", "Done main button clicked");
-                    _handleClickToggleExportMode();
+                    saveName();
                 }
             });
 
@@ -1803,7 +1802,6 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
             }
 
             try {
-                String finalMusicPath;
                 Uri uri;
 
                 // Handle content URI - convert to file path for FFmpeg
@@ -1842,7 +1840,7 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
                 int musicDuration = tempPlayer.getDuration();
 
                 MusicTime musicTime = new MusicTime();
-                musicTime.setMusic_path(finalMusicPath); // Use the final path (either original or temp file)
+                musicTime.setMusic_path(copyMusicFromUri(finalMusicPath)); // Use the final path (either original or temp file)
                 musicTime.setMusicURI(uri);
                 musicTime.setStartTime((float) videoStartTime);
                 musicTime.setEndTime((float) musicDuration);
@@ -1861,6 +1859,70 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
             } catch (Exception e) {
                 Log.e("MusicDebug", "Error while processing selected music", e);
             }
+        }
+    }
+
+    private String copyMusicFromUri(String musicUriString) {
+        if (musicUriString == null) {
+            Log.e("MusicCopy", "Chuỗi URI âm thanh là null");
+            return null;
+        }
+
+        Uri musicUri = Uri.parse(musicUriString);
+        Log.d("MusicCopy", "URI scheme: " + musicUri.getScheme() + ", URI: " + musicUri.toString());
+
+        String fileName = "music_";
+        String fileExtension = ".mp3"; // default
+        File outFile = new File(getExternalFilesDir(null), fileName + fileExtension);
+        InputStream in = null;
+
+        try {
+            if ("android.resource".equals(musicUri.getScheme())) {
+                List<String> segments = musicUri.getPathSegments(); // ["raw", "file_name"]
+                if (segments.size() >= 2) {
+                    String type = segments.get(0); // "raw"
+                    String name = segments.get(1); // "us_chills_go_slow"
+
+                    int resId = getResources().getIdentifier(name, type, getPackageName());
+                    if (resId == 0) {
+                        Log.e("MusicCopy", "Không tìm thấy resource ID từ URI: " + musicUri);
+                        return null;
+                    }
+
+                    in = getResources().openRawResource(resId);
+                } else {
+                    Log.e("MusicCopy", "URI không hợp lệ: " + musicUri);
+                    return null;
+                }
+            } else {
+                in = getContentResolver().openInputStream(musicUri);
+            }
+
+            if (in == null) {
+                Log.e("MusicCopy", "Không thể mở InputStream từ URI: " + musicUri);
+                return null;
+            }
+
+            try (OutputStream out = new FileOutputStream(outFile)) {
+                byte[] buffer = new byte[8192];
+                int len;
+                while ((len = in.read(buffer)) > 0) {
+                    out.write(buffer, 0, len);
+                }
+                out.flush();
+            }
+
+            Log.d("MusicCopy", "Copy thành công từ URI ra: " + outFile.getAbsolutePath());
+            return outFile.getAbsolutePath();
+
+        } catch (IOException e) {
+            Log.e("MusicCopy", "Lỗi sao chép nhạc: " + e.getMessage(), e);
+            if (outFile.exists()) outFile.delete();
+            return null;
+        } finally {
+            try {
+                if (in != null) in.close();
+            } catch (IOException ignored) {}
         }
     }
 
@@ -2649,6 +2711,42 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
         listener.start();
     }
 
+    @SuppressLint("SetTextI18n")
+    public void saveName() {
+        pauseAll();
+        EditTextApp edName = findViewById(R.id.edName);
+        TextViewApp textViewApp = findViewById(R.id.textLoiUserNhapTen);
+        fix(edName, textViewApp);
+    }
+
+    void fix(EditTextApp edName, TextViewApp textViewApp) {
+        if (createdNameVideoLayoutpa.getVisibility() != View.VISIBLE) {
+            createdNameVideoLayoutpa.setVisibility(View.VISIBLE);
+            binding.createNameVideo.exitName.setOnClickListener(v -> {
+            });
+            //point1
+            binding.createNameVideo.saveVideoWithName.setOnClickListener(v -> {
+                textViewApp.setVisibility(View.GONE);
+
+                String nameVideo = Objects.requireNonNull(edName.getText()).toString().trim();
+                nameVideoCon = StringUtils.encodeName(nameVideo);
+
+                if (EmptyUtils.isNotEmpty(nameVideoCon)) {
+                    createdNameVideoLayoutpa.setVisibility(View.GONE);
+                    _handleClickExportVideo();
+                    Log.d("SaveName", "Tên video đã gán vào format: " + format);
+                } else {
+                    edName.requestFocus();
+                    textViewApp.setVisibility(View.VISIBLE);
+                }
+            });
+
+            binding.createNameVideo.cancelDialogSaveVideoBtn.setOnClickListener(v -> {
+                createdNameVideoLayoutpa.setVisibility(View.GONE);
+                binding.createNameVideo.edName.setText("");
+            });
+        }
+    }
     void ExecuteFFmpeg(String[] strArr) {
 
         Log.e("AASSAVEccccc", "complete save" + VideoEditActivity.this.fileToDeletePath);
@@ -3651,6 +3749,7 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
         runOnUiThread(() -> {
             _handleExportProgressDialog(getString(R.string.download_success), false, "isSuccess");
             VideoEditActivity.this.binding.frVideoSuccess.setVisibility(View.VISIBLE);
+            deleteFileByAbsolutePath(finalMusicPath);
             finishActivity();
         });
     }
@@ -3662,6 +3761,7 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
 
             Button btnGoHome = fragmentRoot.findViewById(R.id.btn_go_to_home);
             btnGoHome.setOnClickListener(v -> {
+                Log.d("VideoEditFormat", format);
 
                 VideoModel videoModel=new VideoModel(format, System.currentTimeMillis(), fileSavePath, String.valueOf(mDuration), fileSavePath, 0);
                 VideoStoreManager.saveVideo(videoModel);
@@ -3730,20 +3830,27 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
             if (!VideoEditActivity.this.export_dialog.isShowing()) {
                 VideoEditActivity.this.progressSeekbar.setProgress(0);
                 VideoEditActivity.this.export_dialog.show();
+                if (videoPath != null && !videoPath.isEmpty()) {
+                    File file = new File(videoPath);
+                    if (videoThumbnail == null) {
+                        Log.e("VideoThumbnail", "videoThumbnail ImageView is NULL!");
+                        return;
+                    }
+                    Glide.with(VideoEditActivity.this)
+                            .asBitmap()
+                            .load(videoPath)
+                            .frame(0)
+                            .transform(new RoundedCorners(16))
+                            .placeholder(android.R.drawable.ic_media_play)
+                            .error(android.R.drawable.ic_delete)
+                            .into(videoThumbnail);
+                }
             }
         } else {
             if (VideoEditActivity.this.export_dialog.isShowing()) {
                 VideoEditActivity.this.export_dialog.dismiss();
             }
         }
-//        if (!message.isEmpty()) {
-//            VideoEditActivity.this.runOnUiThread(new Runnable() {
-//                @Override
-//                public void run() {
-//                    _showToastLong(message + " (" + tag + ")");
-//                }
-//            });
-//        }
     }
 
     void _hidemusictab(){
@@ -3773,6 +3880,17 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
                 this.binding.ratioOptions.setVisibility(View.GONE);
             }
         }
+        if (this.binding.speedOpt.getVisibility() == View.VISIBLE) {
+            if (!skipSubmenu) {
+                this.binding.speedOpt.setVisibility(View.GONE);
+            }
+        }
+        if (this.binding.qualityOption.getVisibility() == View.VISIBLE) {
+            if (!skipSubmenu) {
+                this.binding.qualityOption.setVisibility(View.GONE);
+            }
+        }
+
         if (this.binding.ratioOptions.getVisibility() == View.VISIBLE) {
             this.binding.ratioOptions.setVisibility(View.GONE);
         }
@@ -3927,13 +4045,17 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
                 this.binding.textBg,
                 this.binding.textFontOptions
         );
-//        _handleUpdateTabSelectedItem(
-//                this.binding.speedBg,
-//                this.binding.speedOptions
-//        );
+        _handleUpdateTabSelectedItem(
+                this.binding.speedBg,
+                this.binding.speedOpt
+        );
         _handleUpdateTabSelectedItem(
                 this.binding.transformBg,
                 this.binding.ratioOptions
+        );
+        _handleUpdateTabSelectedItem(
+                this.binding.resolutionBg,
+                this.binding.qualityOption
         );
 //        _handleUpdateTabSelectedItem(
 //                this.binding.stickerBg,
@@ -4562,6 +4684,16 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
                 false,
                 true
         );
+    }
+    public boolean deleteFileByAbsolutePath(String path) {
+        if (path == null) return false;
+        File file = new File(path);
+        if (file.exists()) {
+            boolean deleted = file.delete();
+            return deleted;
+        } else {
+            return false;
+        }
     }
 }
 
