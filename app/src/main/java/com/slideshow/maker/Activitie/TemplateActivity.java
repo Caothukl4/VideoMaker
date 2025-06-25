@@ -738,6 +738,8 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
             onBackPressed();
         } else if (id == R.id.btnFinish) {
+            AppEventsLogger facebookLogger = AppEventsLogger.newLogger(this);
+            facebookLogger.logEvent(Contants.KEY_VIDEO_PREVIEW_SAVE);
             Bundle finish = new Bundle();
             String idFinish = getResources().getResourceEntryName(id);
             finish.putString("button_id", idFinish);
@@ -827,7 +829,6 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
             binding.createNameVideo.saveVideoWithName.setOnClickListener(v -> {
                 AppEventsLogger facebookLogger = AppEventsLogger.newLogger(this);
                 facebookLogger.logEvent(Contants.KEY_NAME_CLICK_SAVE_VIDEO);
-
                 Bundle saveName = new Bundle();
                 String idSave = getResources().getResourceEntryName(v.getId());
                 saveName.putString("button_id", idSave);

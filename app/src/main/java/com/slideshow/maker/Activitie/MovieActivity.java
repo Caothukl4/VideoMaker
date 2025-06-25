@@ -859,6 +859,8 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             });
             //point1
             binding.createNameVideo.saveVideoWithName.setOnClickListener(v -> {
+                AppEventsLogger facebookLogger = AppEventsLogger.newLogger(this);
+                facebookLogger.logEvent(Contants.KEY_NAME_CLICK_SAVE_VIDEO);
                 Bundle saveName = new Bundle();
                 String idSave = getResources().getResourceEntryName(v.getId());
                 saveName.putString("button_id", idSave);
@@ -869,10 +871,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 if (EmptyUtils.isNotEmpty(nameVideoCon)) {
                     nameVideoCon = VideoStoreManager.checkNameVideo(nameVideoCon);
                     MovieActivity.this.onPauseVideo();
-                    //dat qc o day
-//                    saveCreateVideo(nameVideo);
                     showRewaAds(nameVideoCon);
-                    // Kích hoạt lại các tab sau khi lưu xong
                     findViewById(R.id.btnBack).setEnabled(true);
                     setTabsEnabled(true);
                     binding.bannerAds.setVisibility(View.VISIBLE);
