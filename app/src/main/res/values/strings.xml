@@ -519,6 +519,7 @@
     <string name="over_text_limit" translatable="false">You have exceeded the word limit</string>
     <string name="vec_common_preview">Preview</string>
     <string name="vec_hint_saved">Video has been saved to internal storage</string>
+    <string name="reset">Success reset</string>
 
 
 </resources>

@@ -4,6 +4,7 @@ import android.app.Dialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.res.AssetManager;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
@@ -23,6 +24,7 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
 import android.os.Message;
+import android.os.SystemClock;
 import android.text.Editable;
 import android.text.TextUtils;
 import android.util.Log;
@@ -32,6 +34,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.view.WindowMetrics;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.SeekBar;
@@ -73,7 +76,19 @@ import com.daasuu.mp4compose.filter.GlSharpenFilter;
 import com.daasuu.mp4compose.filter.GlVibranceFilter;
 import com.daasuu.mp4compose.filter.GlVignetteFilter;
 import com.daasuu.mp4compose.logger.Logger;
+import com.google.android.gms.ads.AdValue;
+import com.google.android.gms.ads.LoadAdError;
+import com.google.android.gms.ads.ResponseInfo;
+import com.google.android.gms.ads.nativead.NativeAd;
+import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
+import com.library.ads.code.admanager.AdData;
+import com.library.ads.code.admanager.AdLoad_NativeCallback;
+import com.library.ads.code.admanager.NativeAdManager;
+import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData;
 import com.slideshow.maker.Activitie.AddMusicActivity;
+import com.slideshow.maker.Activitie.TemplateActivity;
+import com.slideshow.maker.VideoMakerApp;
 import com.slideshow.maker._ads.AdAdmob;
 import com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.StickerView.view.BubbleInputDialog;
 import com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.StickerView.view.BubbleTextView;
@@ -81,10 +96,17 @@ import com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.StickerV
 import com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.adapters.FilterAdapter;
 import com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.adapters.FonstyleAdapter;
 import com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.adapters.GlitchEffectsAdaptr;
+import com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.adapters.MusicAdapter;
 import com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.adapters.RatioAdapter;
 import com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.adapters.StickerCategoryAdapter;
 import com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.adapters.StickerImgAdapter;
+import com.slideshow.maker.features.home.HomeActivityV2;
+import com.slideshow.maker.fragment.VideoSuccessFragment;
 import com.slideshow.maker.model.StickerData;
+import com.slideshow.maker.model.VideoModel;
+import com.slideshow.maker.remotev2.Config_ad;
+import com.slideshow.maker.storage.TemplateManager;
+import com.slideshow.maker.storage.VideoStoreManager;
 import com.slideshow.maker.vec.common.adapter.VECAdjustmentAdapter;
 import com.slideshow.maker.vec.common.VECGlFilterItem;
 import com.flask.colorpicker.ColorPickerView;
@@ -164,7 +186,7 @@ import java.util.concurrent.TimeUnit;
 public class VideoEditActivity extends AppCompatActivity implements VfxButtonCallback {
     public static int previousFilterType;
     private String TAG = "VideoEditActivity";
-    public static int MUSIC_SELECT = 225;
+    public static int MUSIC_SELECT = 234;
     public static boolean effectTimelineScrolling = false;
     public static int filterType = 0;
     public static View mCurrentView = null;
@@ -193,6 +215,8 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
     Bitmap frameAtTime;
     private GlitchGpuFilter glitchGpuFilter;
     private int heightSrc;
+
+    private long adRequestTime = 0;
     private boolean isExit;
     private BubbleInputDialog mBubbleInputDialog;
     private BubbleTextView mCurrentEditTextView;
@@ -243,6 +267,7 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
     private float videoVolume = 1.0f;
     private float oldVolumeData = 1.0f;
     private float musicVolume = 1.0f;
+    VideoSuccessFragment fragmentSuccess ;
     private boolean audio_manipulation_after_video_created = false;
     private long startEffectTime = 0;
     private long endEffectTime = 0;
@@ -283,6 +308,7 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
     public static boolean vecTypefaceItalic = false;
     public static boolean vecTypefaceMedium = true;
     private int posForCreateSticker;
+    String format = "";
 
     static void access$908(VideoEditActivity editorActivity) {
         int i = editorActivity.processCount;
@@ -290,7 +316,6 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
     }
 
     public String generateFileName(boolean random) {
-        String format = "";
         if (!random) {
             Editable textViewFileNameExportEditable = VideoEditActivity.this.binding.textViewFileNameExport.getText();
             if (textViewFileNameExportEditable != null) {
@@ -589,6 +614,41 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
 
         return arrayList;
     }
+    public void copyFontsFromAssets(Context context) {
+        File targetDir = new File(context.getFilesDir(), "resources/fonts");
+        if (!targetDir.exists()) targetDir.mkdirs();
+
+        AssetManager assetManager = context.getAssets();
+
+        try {
+            String[] fontFiles = assetManager.list("fonts");
+            for (String filename : fontFiles) {
+                File outFile = new File(targetDir, filename);
+                if (!outFile.exists()) {
+                    InputStream in = assetManager.open("fonts/" + filename);
+                    FileOutputStream out = new FileOutputStream(outFile);
+
+                    byte[] buffer = new byte[1024];
+                    int read;
+                    while ((read = in.read(buffer)) != -1) {
+                        out.write(buffer, 0, read);
+                    }
+
+                    in.close();
+                    out.flush();
+                    out.close();
+
+                    Log.d("FontCopy", "Copied: " + filename);
+                } else {
+                    Log.d("FontCopy", "Skipped (already exists): " + filename);
+                }
+            }
+        } catch (IOException e) {
+            Log.e("FontCopy", "Error copying fonts from assets", e);
+        }
+    }
+
+
 
 
 
@@ -720,6 +780,7 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
         } else if (!this.isSaving) {
             goBack();
         } else {
+            _hidemusictab();
             _handleHideAllTab(
                     new VECConfirmDialogListener() {
                         @Override
@@ -812,7 +873,9 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
             Log.d("VideoEdit", "✅ Received video path from extras: " + string);
             Log.d("VideoEdit", "Calling _loadVideoFromPath()");
             _loadVideoFromPath(string);
-
+            fragmentSuccess =
+                    (VideoSuccessFragment) getSupportFragmentManager()
+                            .findFragmentById(R.id.frVideoSuccess);
             Log.d("VideoEdit", "Setting up exit dialog");
             Dialog dialog2 = new Dialog(this, android.R.style.Theme_Black_NoTitleBar_Fullscreen);
             this.exitDailog = dialog2;
@@ -856,6 +919,7 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
             });
 
             Log.d("VideoEdit", "Setting up font styles");
+            copyFontsFromAssets(getApplicationContext());
             fontlistes = findItemFromDownloaded();
             this.binding.fontStyleRv.setLayoutManager(new GridLayoutManager(this.context, 1, RecyclerView.HORIZONTAL, false));
             this.fonstyleAdapter = new FonstyleAdapter(getApplicationContext(), fontlistes);
@@ -954,6 +1018,7 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
                 @Override
                 public void onClick(View view) {
                     Log.d("VideoEdit", "Filter background clicked");
+                    _hidemusictab();
                     _handleHideAllTab(
                             new VECConfirmDialogListener() {
                                 @Override
@@ -975,18 +1040,28 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
 
             Log.d("VideoEdit", "Setting up filter RecyclerView");
             this.binding.filterRecyclerview.setLayoutManager(new GridLayoutManager(getApplicationContext(), 1, RecyclerView.HORIZONTAL, false));
-            vecFilterAdapter = new FilterAdapter(this, FilterTypesName.filter_name_list, new FilterButtonCallback() {
+            FilterTypesName filterTypesName = new FilterTypesName(this); // this = Context hoặc Activity
+            String[] filterNames = filterTypesName.getFilterDisplayNames();
+
+            vecFilterAdapter = new FilterAdapter(this, filterNames, new FilterButtonCallback() {
                 @Override
                 public void changeFilter(int i) {
                     Log.d("VideoEdit", "Filter changed to: " + i);
                     _handleUpdateFilter(i);
                 }
             });
+
             this.binding.filterRecyclerview.setAdapter(vecFilterAdapter);
 
             Log.d("VideoEdit", "Setting up effects RecyclerView");
             this.binding.effectRv.setLayoutManager(new LinearLayoutManager(getApplicationContext(), RecyclerView.HORIZONTAL, false));
-            this.binding.effectRv.setAdapter(new GlitchEffectsAdaptr(getApplicationContext(), FilterTypesName.names, this));
+            this.binding.effectRv.setAdapter(
+                    new GlitchEffectsAdaptr(
+                            getApplicationContext(),
+                            FilterTypesName.getAllFilterNamesWithNone(getApplicationContext()),
+                            this
+                    )
+            );
 
             Log.d("VideoEdit", "Setting up back button");
             this.binding.backMain.setOnClickListener(new View.OnClickListener() {
@@ -1027,6 +1102,7 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
             this.binding.musicVolumeOptionDone.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
+                    _hidemusictab();
                     Log.d("VideoEdit", "Music volume option done clicked");
                     _handleHideAllTab(
                             new VECConfirmDialogListener() {
@@ -1070,33 +1146,33 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
             });
 
             Log.d("VideoEdit", "Setting up music volume button");
-            this.binding.musicVolume.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View view) {
-                    Log.d("VideoEdit", "Music volume button clicked");
-                    if (VideoEditActivity.selectedmusicFinal != null) {
-                        _handleHideAllTab(
-                                new VECConfirmDialogListener() {
-                                    @Override
-                                    public void onCancel() {
-                                        Log.d("VideoEdit", "Music volume tab cancelled");
-                                    }
-
-                                    @Override
-                                    public void onConfirm() {
-                                        Log.d("VideoEdit", "Music volume tab confirmed");
-                                        VideoEditActivity.this.binding.musicVolumeOptions.setVisibility(View.VISIBLE);
-                                        _handleUpdateUI();
-                                    }
-                                },
-                                false
-                        );
-                    } else {
-                        Log.w("VideoEdit", "No music selected for volume adjustment");
-                        Toast.makeText(VideoEditActivity.this.context, "Select/Add music first", Toast.LENGTH_SHORT).show();
-                    }
-                }
-            });
+//            this.binding.musicVolume.setOnClickListener(new View.OnClickListener() {
+//                @Override
+//                public void onClick(View view) {
+//                    Log.d("VideoEdit", "Music volume button clicked");
+//                    if (VideoEditActivity.selectedmusicFinal != null) {
+//                        _handleHideAllTab(
+//                                new VECConfirmDialogListener() {
+//                                    @Override
+//                                    public void onCancel() {
+//                                        Log.d("VideoEdit", "Music volume tab cancelled");
+//                                    }
+//
+//                                    @Override
+//                                    public void onConfirm() {
+//                                        Log.d("VideoEdit", "Music volume tab confirmed");
+//                                        VideoEditActivity.this.binding.musicVolumeOptions.setVisibility(View.VISIBLE);
+//                                        _handleUpdateUI();
+//                                    }
+//                                },
+//                                false
+//                        );
+//                    } else {
+//                        Log.w("VideoEdit", "No music selected for volume adjustment");
+//                        Toast.makeText(VideoEditActivity.this.context, "Select/Add music first", Toast.LENGTH_SHORT).show();
+//                    }
+//                }
+//            });
 
             Log.d("VideoEdit", "Setting up text color option");
             this.binding.textColorOption.setOnClickListener(new View.OnClickListener() {
@@ -1203,6 +1279,7 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
             this.binding.adjustmentBg.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
+                    _hidemusictab();
                     Log.d("VideoEdit", "Adjustment background clicked");
                     _handleHideAllTab(
                             new VECConfirmDialogListener() {
@@ -1227,6 +1304,7 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
             this.binding.musicOptionDone.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
+                    _hidemusictab();
                     Log.d("VideoEdit", "Music option done clicked");
                     _handleHideAllTab(
                             new VECConfirmDialogListener() {
@@ -1247,13 +1325,13 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
             });
 
             Log.d("VideoEdit", "Setting up add new music button");
-            this.binding.addNewMusic.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View view) {
-                    Log.d("VideoEdit", "Add new music clicked");
-                    _handleClickAddMusic();
-                }
-            });
+//            this.binding.addNewMusic.setOnClickListener(new View.OnClickListener() {
+//                @Override
+//                public void onClick(View view) {
+//                    Log.d("VideoEdit", "Add new music clicked");
+//                    _handleClickAddMusic();
+//                }
+//            });
 
             Log.d("VideoEdit", "Setting up music delete button");
             this.binding.musicDelete.setOnClickListener(new View.OnClickListener() {
@@ -1266,10 +1344,12 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
                 }
             });
 
+
             Log.d("VideoEdit", "Setting up text background button");
             this.binding.textBg.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
+                    _hidemusictab();
                     Log.d("VideoEdit", "Text background clicked");
                     _handleHideAllTab(
                             new VECConfirmDialogListener() {
@@ -1332,6 +1412,7 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
         this.binding.editBg.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                _hidemusictab();
                 Log.d("VideoEdit", "Edit background clicked");
                 _handleHideAllTab(
                         new VECConfirmDialogListener() {
@@ -1356,6 +1437,7 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
         this.binding.btnTrimSubmenuEdit.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                _hidemusictab();
                 Log.d("VideoEdit", "Trim submenu edit clicked");
                 _handleHideAllTab(
                         new VECConfirmDialogListener() {
@@ -1386,6 +1468,7 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
         this.binding.btnVolumeSubmenuEdit.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                _hidemusictab();
                 Log.d("VideoEdit", "Volume submenu edit clicked");
                 _handleHideAllTab(
                         new VECConfirmDialogListener() {
@@ -1411,6 +1494,7 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
         this.binding.btnResetSubmenuEdit.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                _hidemusictab();
                 Log.d("VideoEdit", "Reset submenu edit clicked");
                 _handleHideAllTab(
                         new VECConfirmDialogListener() {
@@ -1435,6 +1519,7 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
         this.binding.btnScaleSubmenuTransform.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                _hidemusictab();
                 Log.d("VideoEdit", "Scale submenu transform clicked");
                 _handleHideAllTab(
                         new VECConfirmDialogListener() {
@@ -1478,15 +1563,18 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
         this.binding.effectBg.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                Log.d("EffectClick", "effectBg clicked"); // Log 1: Khi nhấn vào nút effect
+                _hidemusictab();
                 _handleHideAllTab(
                         new VECConfirmDialogListener() {
                             @Override
                             public void onCancel() {
-
+                                Log.d("EffectClick", "User canceled effect panel");
                             }
 
                             @Override
                             public void onConfirm() {
+                                Log.d("EffectClick", "User confirmed opening glitch panel");
                                 VideoEditActivity.this.binding.glitchCons.setVisibility(View.VISIBLE);
                                 _handleUpdateUI();
                             }
@@ -1556,6 +1644,7 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
         this.binding.transformBg.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                _hidemusictab();
                 _handleHideAllTab(
                         new VECConfirmDialogListener() {
                             @Override
@@ -1576,6 +1665,7 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
         this.binding.stickerBg.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                _hidemusictab();
                 _handleHideAllTab(
                         new VECConfirmDialogListener() {
                             @Override
@@ -1653,6 +1743,7 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
     }
 
     public void showMusicTimeline() {
+//        _hidemusictab();
         _handleHideAllTab(
                 new VECConfirmDialogListener() {
                     @Override
@@ -1662,7 +1753,7 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
 
                     @Override
                     public void onConfirm() {
-//                        VideoEditActivity.this.binding.musicOptions.setVisibility(View.VISIBLE);
+                        VideoEditActivity.this.binding.musicOptions.setVisibility(View.VISIBLE);
                         _handleShowTimeline(
                                 true,
                                 false,
@@ -1680,33 +1771,186 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
     @Override
     public void onDestroy() {
         super.onDestroy();
+        cleanupTempFiles();
         _resetMedia();
         _resetUpdateTask();
     }
 
 
     @Override
-    public void onActivityResult(int i, int i2, Intent intent) {
-        super.onActivityResult(i, i2, intent);
-//        AdHelper.disableWithDelay();
-        if (i2 == -1 && i == MUSIC_SELECT) {
-            showMusicTimeline();
-            try {
-                MusicTime musicTime = new MusicTime();
-                musicTime.setMusic_path(intent.getStringExtra("musicpath"));
-                Log.e("TestFileLogCheckFFMPEG", "" + intent.getStringExtra("musicpath"));
-                MediaPlayer create = MediaPlayer.create(getBaseContext(), intent.getData());
-                musicTime.setMusicURI(intent.getData());
-                musicTime.setMediaPlayer(new MediaPlayer());
-                musicTime.setStartTime((float) ((int) (this.mediaList.get(0).getStartTrim() + this.mPlayer.getCurrentPosition())));
-                musicTime.setEndTime((float) create.getDuration());
-                musicTime.setMusic_Title("Audio");
-                MusicList.musicFinal.add(musicTime);
-                Log.e("Checkduration", "" + create.getDuration());
-            } catch (Exception unused) {
-                Log.e("TAG", "onActivityResult: " + unused);
+    public void onActivityResult(int requestCode, int resultCode, Intent intent) {
+        super.onActivityResult(requestCode, resultCode, intent);
+
+        Log.d("MusicDebug", "onActivityResult called with requestCode=" + requestCode + ", resultCode=" + resultCode);
+
+        if (resultCode == RESULT_OK && requestCode == MUSIC_SELECT) {
+            Log.d("MusicDebug", "Music selected successfully.");
+
+            if (intent == null) {
+                Log.e("MusicDebug", "Intent is null.");
+                return;
             }
-            _handleUpdateUI();
+
+            String musicPath = intent.getStringExtra("SELECTED_MUSIC_PATH");
+            Uri musicUri = intent.getData();
+
+            Log.d("MusicDebug", "musicPath: " + musicPath);
+            Log.d("MusicDebug", "musicUri: " + musicUri);
+
+            if (musicPath == null && musicUri == null) {
+                Log.e("MusicDebug", "Both musicPath and musicUri are null. Aborting.");
+                return;
+            }
+
+            try {
+                String finalMusicPath;
+                Uri uri;
+
+                // Handle content URI - convert to file path for FFmpeg
+                if (musicPath != null && musicPath.startsWith("content://")) {
+                    finalMusicPath = copyContentToTempFile(musicPath);
+                    if (finalMusicPath == null) {
+                        Log.e("MusicDebug", "Failed to copy content URI to temp file");
+                        return;
+                    }
+                    uri = Uri.fromFile(new File(finalMusicPath));
+                } else if (musicUri != null && musicUri.toString().startsWith("content://")) {
+                    finalMusicPath = copyContentToTempFile(musicUri.toString());
+                    if (finalMusicPath == null) {
+                        Log.e("MusicDebug", "Failed to copy content URI to temp file");
+                        return;
+                    }
+                    uri = Uri.fromFile(new File(finalMusicPath));
+                } else {
+                    // Handle regular file paths
+                    finalMusicPath = musicPath;
+                    uri = resolveUriFromPath(this, musicPath);
+                }
+
+                if (uri == null) {
+                    Log.e("MusicDebug", "Cannot resolve URI from musicPath: " + finalMusicPath);
+                    return;
+                }
+
+                MediaPlayer tempPlayer = MediaPlayer.create(this, uri);
+                if (tempPlayer == null) {
+                    Log.e("MusicDebug", "Failed to create MediaPlayer from URI: " + uri);
+                    return;
+                }
+
+                int videoStartTime = (int) (mediaList.get(0).getStartTrim() + mPlayer.getCurrentPosition());
+                int musicDuration = tempPlayer.getDuration();
+
+                MusicTime musicTime = new MusicTime();
+                musicTime.setMusic_path(finalMusicPath); // Use the final path (either original or temp file)
+                musicTime.setMusicURI(uri);
+                musicTime.setStartTime((float) videoStartTime);
+                musicTime.setEndTime((float) musicDuration);
+                musicTime.setMediaPlayer(new MediaPlayer());
+                musicTime.setMusic_Title("Audio");
+
+                MusicList.musicFinal.add(musicTime);
+
+                Log.d("MusicDebug", "Music added. Duration: " + musicDuration);
+                Log.d("MusicDebug", "Final music path for FFmpeg: " + finalMusicPath);
+                tempPlayer.release();
+
+                showMusicTimeline();
+                _handleUpdateUI();
+
+            } catch (Exception e) {
+                Log.e("MusicDebug", "Error while processing selected music", e);
+            }
+        }
+    }
+
+    private String copyContentToTempFile(String contentUri) {
+        try {
+            Uri uri = Uri.parse(contentUri);
+            InputStream inputStream = getContentResolver().openInputStream(uri);
+            if (inputStream == null) {
+                Log.e("MusicDebug", "Cannot open input stream for URI: " + contentUri);
+                return null;
+            }
+
+            File tempDir = new File(getCacheDir(), "temp_music");
+            if (!tempDir.exists()) {
+                tempDir.mkdirs();
+            }
+
+            String extension = getFileExtension(uri);
+            File tempFile = new File(tempDir, "temp_music_" + System.currentTimeMillis() + extension);
+
+            FileOutputStream outputStream = new FileOutputStream(tempFile);
+            byte[] buffer = new byte[8192];
+            int bytesRead;
+            while ((bytesRead = inputStream.read(buffer)) != -1) {
+                outputStream.write(buffer, 0, bytesRead);
+            }
+
+            inputStream.close();
+            outputStream.close();
+
+            Log.d("MusicDebug", "Content URI copied to temp file: " + tempFile.getAbsolutePath());
+            return tempFile.getAbsolutePath();
+
+        } catch (Exception e) {
+            Log.e("MusicDebug", "Error copying content URI to temp file", e);
+            return null;
+        }
+    }
+
+    private String getFileExtension(Uri uri) {
+        try {
+            String mimeType = getContentResolver().getType(uri);
+            if (mimeType != null) {
+                if (mimeType.contains("mp3") || mimeType.contains("mpeg")) return ".mp3";
+                if (mimeType.contains("mp4")) return ".mp4";
+                if (mimeType.contains("wav")) return ".wav";
+                if (mimeType.contains("aac")) return ".aac";
+                if (mimeType.contains("ogg")) return ".ogg";
+            }
+
+            // Fallback to parsing the URI path
+            String path = uri.getPath();
+            if (path != null && path.contains(".")) {
+                return path.substring(path.lastIndexOf("."));
+            }
+
+            return ".mp3"; // Default extension
+        } catch (Exception e) {
+            Log.e("MusicDebug", "Error getting file extension", e);
+            return ".mp3";
+        }
+    }
+
+    public static Uri resolveUriFromPath(Context context, String musicPath) {
+        if (musicPath == null) return null;
+
+        if (musicPath.startsWith("content://") || musicPath.startsWith("android.resource://")) {
+            return Uri.parse(musicPath);
+        } else if (musicPath.startsWith("file://") || musicPath.startsWith("/")) {
+            return Uri.fromFile(new File(musicPath));
+        } else {
+            return null;
+        }
+    }
+
+    private void cleanupTempFiles() {
+        try {
+            File tempDir = new File(getCacheDir(), "temp_music");
+            if (tempDir.exists()) {
+                File[] files = tempDir.listFiles();
+                if (files != null) {
+                    for (File file : files) {
+                        if (file.delete()) {
+                            Log.d("MusicDebug", "Deleted temp file: " + file.getName());
+                        }
+                    }
+                }
+            }
+        } catch (Exception e) {
+            Log.e("MusicDebug", "Error cleaning up temp files", e);
         }
     }
 
@@ -1729,8 +1973,8 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
         textView7.setText("" + Utils.formatTimeUnit(j - this.media.getStartTrim()));
 //        TextView textView8 = this.binding.stickerCurrentimeTv;
 //        textView8.setText("" + Utils.formatTimeUnit(j - this.media.getStartTrim()));
-        this.binding.playPauseMain.setImageResource(R.drawable.vec_ic_play_edit);
-        this.binding.playPauseMain2.setImageResource(R.drawable.vec_ic_play_edit);
+        this.binding.playPauseMain.setImageResource(R.drawable.play_thumb);
+        this.binding.playPauseMain2.setImageResource(R.drawable.play_thumb);
         Log.e("ViewTouchedCheck", "SeekingTimelineCheck");
         this.binding.defaultTimeline.setCurrentTime(j);
         this.binding.musicTimeline.setCurrentTime(j);
@@ -2124,7 +2368,7 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
         packageStorageDir.mkdirs();
         File file = new File(packageStorageDir, generateFileName(true));
         this.fileSavePath = file.getAbsolutePath();
-
+        Log.d("filesave", fileSavePath);
 
         final GlitchGpuFilter glitchGpuFilter = new GlitchGpuFilter(this);
         glitchGpuFilter.setScaleX(this.scaleX);
@@ -2212,12 +2456,17 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
                             // Check and add silent audio if needed
                             VideoEditActivity editorActivity = VideoEditActivity.this;
                             if (!editorActivity.isVideoHaveAudioTrack(editorActivity.videoPath)) {
+                                Log.d("AudioCheck", "No audio track found. Using anullsrc.");
                                 VideoEditActivity.this.videoAudioIndex = 1;
                                 arrayList.add("-f");
                                 arrayList.add("lavfi");
                                 arrayList.add("-i");
                                 arrayList.add("anullsrc");
+                            } else {
+                                Log.d("AudioCheck", "Audio track exists in input.");
+                                VideoEditActivity.this.videoAudioIndex = 0;
                             }
+
 
                             // Add sticker inputs
                             for (int i = 0; i < StickerFinal.mViewsFinalList.size(); i++) {
@@ -2603,8 +2852,8 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
     }
 
     public void pauseAll() {
-        this.binding.playPauseMain.setImageResource(R.drawable.vec_ic_play_edit);
-        this.binding.playPauseMain2.setImageResource(R.drawable.vec_ic_play_edit);
+        this.binding.playPauseMain.setImageResource(R.drawable.play_thumb);
+        this.binding.playPauseMain2.setImageResource(R.drawable.play_thumb);
         SimpleExoPlayer simpleExoPlayer = this.mPlayer;
         if (simpleExoPlayer != null) {
             simpleExoPlayer.setPlayWhenReady(false);
@@ -2650,20 +2899,33 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
 
     public boolean isVideoHaveAudioTrack(String str) {
         try {
+            Log.d("AudioCheck", "Checking audio track for: " + str);
+
             MediaMetadataRetriever mediaMetadataRetriever = new MediaMetadataRetriever();
             mediaMetadataRetriever.setDataSource(str);
+
             String extractMetadata = mediaMetadataRetriever.extractMetadata(16);
+            Log.d("AudioCheck", "extractMetadata(16): " + extractMetadata);
+
             if (extractMetadata == null) {
+                Log.d("AudioCheck", "No metadata found -> no audio track.");
                 return false;
             }
+
             if (extractMetadata.equals("yes")) {
+                Log.d("AudioCheck", "Video HAS audio track.");
                 return true;
+            } else {
+                Log.d("AudioCheck", "Video has NO audio track (value: " + extractMetadata + ")");
+                return false;
             }
-            return false;
-        } catch (Exception unused) {
+
+        } catch (Exception e) {
+            Log.e("AudioCheck", "Error while checking audio track", e);
             return false;
         }
     }
+
 
     private void startThread() {
         if (this.mUpdater != null) {
@@ -2964,29 +3226,6 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
         String[] command = {"-i", currentPath, "-filter_complex", "setpts=PTS-STARTPTS[v1];[v1]setpts=" + quality + "*PTS[v2]", "-map", "[v2]", "-preset", "ultrafast", savePath};
         FFmpegKit.executeAsync(
                 TextUtils.join(" ",command),
-//                new ExecuteCallback() {
-//                    @Override
-//                    public void apply(Session session) {
-//                        VideoEditActivity.this.runOnUiThread(new Runnable() {
-//                            @Override
-//                            public void run() {
-//                                if (ReturnCode.isSuccess(session.getReturnCode())) {
-//                                    // TODO: Remove temp file
-//                                    completeListener.onComplete(true);
-////                                    _showToastLong("Command isSuccess");
-//                                } else if (ReturnCode.isCancel(session.getReturnCode())) {
-//                                    // TODO: Remove temp file
-//                                    completeListener.onComplete(false);
-////                                    _showToastLong("Command isCancel");
-//                                } else {
-//                                    // TODO: Remove temp file
-//                                    completeListener.onComplete(false);
-//                                    Log.d("VEC", String.format("Command failed with state %s and rc %s.%s", session.getState(), session.getReturnCode(), session.getFailStackTrace()));
-//                                }
-//                            }
-//                        });
-//                    }
-//                },
                 new FFmpegSessionCompleteCallback() {
                     @Override
                     public void apply(FFmpegSession session) {
@@ -3207,11 +3446,7 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
     }
 
     void _handleClickAddMusic() {
-        VideoEditActivity.this.startActivityForResult(new Intent(VideoEditActivity.this, MusicSelectActivity.class), VideoEditActivity.MUSIC_SELECT);
-//        Intent intent = new Intent();
-//        intent.setType("audio/*");
-//        intent.setAction("android.intent.action.GET_CONTENT");
-//        startActivityForResult(Intent.createChooser(intent, "Select Music"), VideoEditActivity.MUSIC_SELECT);
+        VideoEditActivity.this.startActivityForResult(new Intent(VideoEditActivity.this, AddMusicActivity.class), VideoEditActivity.MUSIC_SELECT);
     }
 
     void _handleClickAdjustment(VECGlFilterItem filter) {
@@ -3349,36 +3584,24 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
 
 
     void _handleClickToggleExportMode() {
+        pauseAll();
         vecExportMode = !vecExportMode;
-        VideoEditActivity.this.binding.exportModeLayout.setVisibility(vecExportMode ? View.VISIBLE : View.GONE);
-        VideoEditActivity.this.binding.wholeLayout.setVisibility(vecExportMode ? View.GONE : View.VISIBLE);
+        binding.exportModeLayout.setVisibility(vecExportMode ? View.VISIBLE : View.GONE);
+        binding.wholeLayout.setVisibility(vecExportMode ? View.GONE : View.VISIBLE);
+
         if (vecExportMode) {
             MediaMetadataRetriever mediaMetadataRetriever = _getCurrentMediaMetadataRetriever();
-//            Bitmap frameAtTime = mediaMetadataRetriever.getFrameAtTime();
-//            this.binding.imageViewFrameExport.setImageBitmap(frameAtTime);
-            this.binding.qualitySeek.setValue(vecQualitySeekValue);
+            binding.qualitySeek.setValue(vecQualitySeekValue);
+
             long duration = Long.parseLong(mediaMetadataRetriever.extractMetadata(9));
-            this.binding.textViewDurationExport.setText(Utils.formatTimeUnit(duration));
-            // TODO: ???
+            binding.textViewDurationExport.setText(Utils.formatTimeUnit(duration));
+
             _resetSpeed();
             _updatePlayerSpeed();
-//            if (this.videoPath != null && this.videoPath.contains(getResources().getString(R.string.directory_name))) {
-//                String[] fileSavePathSplit = this.videoPath.split("/");
-//                if (fileSavePathSplit.length > 1) {
-//                    String[] fileSavePathSplitEx = fileSavePathSplit[fileSavePathSplit.length - 1].split("\\.");
-//                    if (fileSavePathSplitEx.length > 0) {
-//                        String oldFileName = fileSavePathSplitEx[0];
-//                        if (!oldFileName.isEmpty()) {
-//                            this.binding.textViewFileNameExport.setText(oldFileName);
-//                        }
-//                    }
-//                }
-//            }
         } else {
             _resetSpeed();
         }
         _updateCurrentVideoPreview();
-//        _handleClickExportVideo();
     }
 
     void _handleExportFFMPEGKitFinish() {
@@ -3425,15 +3648,82 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
     }
 
     void _handleExportFFMPEGKitFinishProcess() {
-        _handleExportProgressDialog(getString(R.string.download_success), false, "isSuccess");
-        Intent intent = new Intent(VideoEditActivity.this, GlitchArtVideoPhotoPlayerActivityAfterSave.class);
-        intent.putExtra("videourl", VideoEditActivity.this.fileSavePath);
-        intent.putExtra("isfrommain", "exit");
-        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        intent.addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY);
-        VideoEditActivity.this.startActivity(intent);
-        VideoEditActivity.this.finish();
+        runOnUiThread(() -> {
+            _handleExportProgressDialog(getString(R.string.download_success), false, "isSuccess");
+            VideoEditActivity.this.binding.frVideoSuccess.setVisibility(View.VISIBLE);
+            finishActivity();
+        });
     }
+    void finishActivity(){
+        if (fragmentSuccess != null && fragmentSuccess.getView() != null) {
+            View fragmentRoot = fragmentSuccess.getView();
+//            ViewGroup adContainer = fragmentRoot.findViewById(R.id.bannerAdsExitSaved);
+//            load_adNative(getString(R.string.pop_up_hooray), AdConfig.POP_UP_HOORAY, adContainer);
+
+            Button btnGoHome = fragmentRoot.findViewById(R.id.btn_go_to_home);
+            btnGoHome.setOnClickListener(v -> {
+
+                VideoModel videoModel=new VideoModel(format, System.currentTimeMillis(), fileSavePath, String.valueOf(mDuration), fileSavePath, 0);
+                VideoStoreManager.saveVideo(videoModel);
+                Intent intent = new Intent(VideoEditActivity.this, HomeActivityV2.class);
+                finish();
+                startActivity(intent);
+            });
+        } else {
+            Toast.makeText(VideoEditActivity.this.getApplicationContext(), getString(R.string.record_error), Toast.LENGTH_LONG).show();
+        }
+    }
+
+//    private void load_adNative(String AdsId, AdConfig adConfig, ViewGroup adContainerf) {
+//        Config_ad config_ad = FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(adConfig);
+//        NativeAdManager.NativeAdProperties config = new NativeAdManager.NativeAdProperties(
+//                config_ad.getCtaColor(),
+//                config_ad.getBackGroundColor(),
+//                config_ad.getTextContentColor(),
+//                config_ad.getTextCTAColor()
+//        );
+//        adRequestTime = SystemClock.elapsedRealtime();
+//        if(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.POP_UP_HOORAY).isOn()) {
+//            NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(this, adContainerf,
+//                    config_ad.getLayoutTemplate(), config, AdsId, new AdLoad_NativeCallback() {
+//                        @Override
+//                        public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
+//
+//                        }
+//
+//                        @Override
+//                        public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
+//                            VideoMakerApp.getRoasManager().addAdImpression("native");
+//                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
+//                        }
+//
+//                        @Override
+//                        public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+//                            VideoMakerApp.getRoasManager().addAdRevenue("native",logAdRevenue.getRevenue());
+//
+//                        }
+//
+//                        @Override
+//                        public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
+//
+//                        }
+//
+//                        @Override
+//                        public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
+//
+//                        }
+//
+//                        @Override
+//                        public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+//                            VideoMakerApp.getRoasManager().addAdClick("native");
+//                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
+//
+//                        }
+//
+//
+//                    });
+//        }
+//    }
 
     void _handleExportProgressDialog(@NonNull String message, boolean show, @NonNull String tag) {
         if (show) {
@@ -3454,6 +3744,12 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
 //                }
 //            });
 //        }
+    }
+
+    void _hidemusictab(){
+        if (this.binding.musicOptions.getVisibility() == View.VISIBLE) {
+            this.binding.musicOptions.setVisibility(View.GONE);
+        }
     }
 
     void _handleHideAllTab(VECConfirmDialogListener confirmDialogListener, boolean skipSubmenu) {
@@ -3924,21 +4220,23 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
         this.binding.effectTimeline.setMode(Effect_TimelineView.ViewMode.EFFECT);
         this.binding.effectTimeline.setCallback(new Effect_TimelineViewCallback() {
             @Override
-            public void setTiming(long j, long j2) {
+            public void setTiming(long jStart, long jEnd) {
+                Log.d("EffectTimeline", "setTiming: start=" + jStart + ", end=" + jEnd + ", duration=" + (jEnd - jStart));
             }
 
             @Override
-            public void onSeekEnd(long j) {
-                VideoEditActivity.this.seekAll(j);
-                Log.e("ViewTouchedCheck", "Ended");
+            public void onSeekEnd(long position) {
+                VideoEditActivity.this.seekAll(position);
+                Log.d("EffectTimeline", "onSeekEnd → position = " + position);
             }
 
             @Override
-            public void onSeekStart(long j) {
+            public void onSeekStart(long position) {
                 VideoEditActivity.this.pauseAll();
-                Log.e("ViewTouchedCheck", "Started");
+                Log.d("EffectTimeline", "onSeekStart ← position = " + position);
             }
         });
+
 
         this.binding.musicTimeline.setMode(Music_TimelineView.ViewMode.MUSIC);
         this.binding.musicTimeline.setBindingEditor(this.binding);
@@ -4006,7 +4304,7 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
         _updateVideoVolume(100);
         this.media.setEndTrim(mDuration);
         this.media.setStartTrim(0);
-        _showToastShort(getString(R.string.download_success));
+        _showToastShort(getString(R.string.reset));
     }
 
     void _resetMedia() {
@@ -4230,7 +4528,15 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
         vecTypefaceBold = bold;
         vecTypefaceItalic = italic;
         vecTypefaceMedium = medium;
-        _updateVECBubbleTextView(((BubbleTextView) VideoEditActivity.mCurrentView).getSelectedFontPos());
+
+        if (VideoEditActivity.mCurrentView instanceof BubbleTextView) {
+            BubbleTextView textView = (BubbleTextView) VideoEditActivity.mCurrentView;
+            _updateVECBubbleTextView(textView.getSelectedFontPos());
+        } else {
+            Log.w("TypefaceDebug", "mCurrentView is not a BubbleTextView: " +
+                    (VideoEditActivity.mCurrentView != null ?
+                            VideoEditActivity.mCurrentView.getClass().getSimpleName() : "null"));
+        }
         _updateVECButtonTypeface();
     }
 

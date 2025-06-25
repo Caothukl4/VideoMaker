@@ -28,7 +28,7 @@
         android:textColor="@color/black"
         android:textSize="@dimen/_10sdp" />
 
-    <Button
+    <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/dialogConfirmBtn"
         android:layout_width="@dimen/_160sdp"
         android:layout_height="@dimen/_28sdp"
@@ -37,7 +37,7 @@
         android:text="@string/label_confirm_delete_project_dialog"
         android:textColor="@color/colorWhite" />
 
-    <Button
+    <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/dialogCancelBtn"
         android:layout_width="@dimen/_160sdp"
         android:layout_height="@dimen/_28sdp"

@@ -3,10 +3,12 @@ package com.slideshow.maker.features.home.adapter
 import android.app.Dialog
 import android.content.Intent
 import android.media.MediaMetadataRetriever
+import android.net.Uri
 import android.view.View
 import android.widget.Button
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import com.bumptech.glide.Glide
 import com.slideshow.maker.base.adapter.BaseRecyclerViewAdapter
 import com.slideshow.maker.ex.pushBundle
 import com.slideshow.maker.features.project.MyProjectViewModel
@@ -21,6 +23,7 @@ import com.slideshow.maker.utils.StringUtils
 import com.slideshow.maker.utils.TimeUtils
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ItemRecentProjectBinding
+import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -71,12 +74,36 @@ class RecentProjectAdapter : BaseRecyclerViewAdapter<ProjectItem, ItemRecentProj
     }
 
     private fun bindVideo(binding: ItemRecentProjectBinding, item: VideoModel) {
-        GlideUtil.loadImage(context, binding.avatar, item.pathImage)
+        if (!item.pathImage.isNullOrEmpty()) {
+            GlideUtil.loadImage(context, binding.avatar, item.pathImage)
+        } else {
+            val videoUri = if (item.pathVideo.startsWith("content://") || item.pathVideo.startsWith("file://")) {
+                Uri.parse(item.pathVideo)
+            } else {
+                Uri.fromFile(File(item.pathVideo))
+            }
+
+            Glide.with(context)
+                .asBitmap()
+                .load(videoUri)
+                .frame(0)
+                .into(binding.avatar)
+        }
+
+        // Hiển thị tên video
         binding.nameVideo.text = StringUtils.decodeName(item.nameVideo)
+
+        // Duration
         val duration = getVideoDuration(item.pathVideo)
         binding.duration.text = context.getString(R.string.label_duration, formatDuration(duration))
-        binding.createOnVideo.text = context.getString(R.string.label_created_on_video, TimeUtils.convertTime(item.timeCreated))
+
+        // Thời gian tạo
+        binding.createOnVideo.text = context.getString(
+            R.string.label_created_on_video,
+            TimeUtils.convertTime(item.timeCreated)
+        )
     }
+
 
     private fun bindTemplate(binding: ItemRecentProjectBinding, item: TemplateModel) {
         GlideUtil.loadImage(context, binding.avatar, item.thumbnailPath)

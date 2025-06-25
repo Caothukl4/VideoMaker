@@ -16,6 +16,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
+import androidx.core.content.FileProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.arthenica.ffmpegkit.FFmpegKit;
@@ -89,6 +90,7 @@ public class MusicSelectActivity extends AppCompatActivity {
         this.progressDailog = dialog;
         dialog.setContentView(R.layout.progress_music_loading);
         AudioContent audioContent = new AudioContent();
+        audioContent.copyMusicFromAssets(this);
         audioContent.loadMusicList(this);
          musicAdapter = new MusicAdapter(this, audioContent.items, this.binding, new MusicAddListner() {
             @Override
@@ -184,6 +186,7 @@ public class MusicSelectActivity extends AppCompatActivity {
                     MusicAdapter.mediaPlayer = new MediaPlayer();
                     MusicAdapter.mediaPlayer.setAudioStreamType(3);
                     this.audiotPathTobeTrim = RealPathUtil.getRealPath(this, intent.getData());
+                    Log.d("MusicDebug", "Selected music real path: " + this.audiotPathTobeTrim);  // <-- LOG THÊM Ở ĐÂY
                     MusicAdapter.mediaPlayer.setDataSource(this, intent.getData());
                 } catch (IOException unused) {
                 }
@@ -207,6 +210,7 @@ public class MusicSelectActivity extends AppCompatActivity {
                         MusicSelectActivity musicSelectActivity = MusicSelectActivity.this;
                         musicSelectActivity.convertedAudio = sb.toString() + System.currentTimeMillis() + ".mp3";
                         String[] strArr = {"-ss", "" + Utils.ffmpegTimeFormat((long) MusicSelectActivity.this.startTimeValue), "-i", MusicSelectActivity.this.audiotPathTobeTrim, "-to", "" + Utils.ffmpegTimeFormat((long) MusicSelectActivity.this.endTimeValue), "-acodec", "libmp3lame", MusicSelectActivity.this.convertedAudio};
+                        Log.d("FFmpegCommand", "FFmpeg args: " + Arrays.toString(strArr));
                         MusicSelectActivity.this.binding.musicTrimLayout.setVisibility(View.GONE);
                         StringBuilder sb2 = new StringBuilder();
                         sb2.append("");
@@ -223,35 +227,39 @@ public class MusicSelectActivity extends AppCompatActivity {
     }
 
     void ExecuteFFmpeg(String[] strArr) {
-        FFmpegKit.executeAsync(TextUtils.join(" ",strArr), new FFmpegSessionCompleteCallback() {
-            @Override
-            public void apply(FFmpegSession session) {
-                session.getState();
-                ReturnCode returnCode = session.getReturnCode();
-                Log.d("CheckHello", "" + returnCode.isSuccess(returnCode));
-                if (ReturnCode.isSuccess(returnCode)) {
-                    if (MusicSelectActivity.this.progressDailog.isShowing()) {
-                        MusicSelectActivity.this.progressDailog.dismiss();
+        FFmpegKit.executeAsync(TextUtils.join(" ", strArr),
+                new FFmpegSessionCompleteCallback() {
+                    @Override
+                    public void apply(FFmpegSession session) {
+                        ReturnCode returnCode = session.getReturnCode();
+                        if (ReturnCode.isSuccess(returnCode)) {
+                            if (progressDailog.isShowing()) progressDailog.dismiss();
+
+                            File outputFile = new File(convertedAudio);
+                            Uri uri = FileProvider.getUriForFile(
+                                    MusicSelectActivity.this,
+                                    getPackageName() + ".fileprovider",
+                                    outputFile
+                            );
+
+                            Log.d("MusicResult", "Trimmed music path (absolute): " + convertedAudio);
+                            Log.d("MusicResult", "Trimmed music Uri (via FileProvider): " + uri.toString());
+
+                            Intent intent = new Intent();
+                            intent.setData(uri);
+                            intent.putExtra("musicpath", convertedAudio);
+                            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                            setResult(RESULT_OK, intent);
+                            finish();
+                        } else {
+                            Log.e("FFmpegResult", "Trim audio failed.");
+                            if (progressDailog.isShowing()) progressDailog.dismiss();
+                        }
                     }
-                    Intent intent = new Intent();
-                    intent.setData(Uri.parse(MusicSelectActivity.this.convertedAudio));
-                    intent.putExtra("musicpath", MusicSelectActivity.this.convertedAudio);
-                    MusicSelectActivity.this.setResult(-1, intent);
-                    MusicSelectActivity.this.finish();
-                    Toast.makeText(MusicSelectActivity.this, "Sucess", Toast.LENGTH_SHORT).show();
-                    return;
+                },
+                log -> Log.d("FFmpegLog", log.getMessage()),
+                statistics -> {
                 }
-                ReturnCode.isCancel(returnCode);
-            }
-        }, new LogCallback() {
-            @Override
-            public void apply(com.arthenica.ffmpegkit.Log log) {
-                Log.d("CheckHello", "" + log);
-            }
-        }, new StatisticsCallback() {
-            @Override
-            public void apply(Statistics statistics) {
-            }
-        });
+        );
     }
 }

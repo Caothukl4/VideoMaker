@@ -59,7 +59,13 @@ public class GlitchEffectsAdaptr extends RecyclerView.Adapter<GlitchEffectsAdapt
         }
 
         myViewHolder.textView.setText(this.names[adapterPosition]);
-        myViewHolder.imageView.setImageResource(FilterTypesName.vfxIcon[adapterPosition]);
+        int[] icons = FilterTypesName.getFilterIcons();
+        if (adapterPosition >= 0 && adapterPosition < icons.length) {
+            myViewHolder.imageView.setImageResource(icons[adapterPosition]);
+        } else {
+            myViewHolder.imageView.setImageResource(R.drawable.vb_filter_new); // hoặc ẩn ImageView
+        }
+
         myViewHolder.bg_borderview.setVisibility(View.GONE);
 
         myViewHolder.bg_adsView.setVisibility((adapterPosition + 1) % 2 == 0 ? View.VISIBLE : View.GONE);

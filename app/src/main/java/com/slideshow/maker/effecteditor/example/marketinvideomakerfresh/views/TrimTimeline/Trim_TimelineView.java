@@ -158,7 +158,7 @@ public class Trim_TimelineView extends SurfaceView {
         long timeStart = filterUsed.getTimeStart() - j;
         long timeEnd = filterUsed.getTimeEnd() - j;
         float f = ((float) timeFullWidth) / ((float) this.viewWidth);
-        drawRect(canvas, new RectF((float) ((int) (((float) timeStart) / f)), (float) this.startRectTopThumb, (float) ((int) (((float) timeEnd) / f)), (float) ((int) ((float) this.viewHeight))), Color.parseColor(FilterTypesName.color[filterUsed.getFilterType()]));
+        drawRect(canvas, new RectF((float) ((int) (((float) timeStart) / f)), (float) this.startRectTopThumb, (float) ((int) (((float) timeEnd) / f)), (float) ((int) ((float) this.viewHeight))), Color.parseColor(FilterTypesName.getColorCodes()[filterUsed.getFilterType()]));
     }
 
     private void drawCard(Canvas canvas, Media media) {

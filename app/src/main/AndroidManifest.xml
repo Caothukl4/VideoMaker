@@ -80,6 +80,9 @@
         tools:replace="android:allowBackup"
         tools:targetApi="31">
         <activity
+            android:name="com.slideshow.maker.Activitie.EditorActivity"
+            android:exported="false" />
+        <activity
             android:name="com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.activity.VideoEditActivity"
             android:exported="false" />
         <activity

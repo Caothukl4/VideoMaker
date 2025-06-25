@@ -34,6 +34,7 @@ import com.slideshow.maker.model.MusicFile;
 import com.slideshow.maker.remotev2.Config_ad;
 import com.triple.photo.video.maker.R;
 
+import java.io.File;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
@@ -85,7 +86,7 @@ public class DefaultMusicActivity extends AppCompatActivity {
         btnFinish.setOnClickListener(v -> {
             if (selectedMusicName != null && selectedMusicPath != null) {
                 sendSelectedMusic();
-                musicsAdapter.stopMusic();// Gửi nhạc đã chọn về MusicFragment
+                musicsAdapter.stopMusic();
             }
         });
         btnBack.setOnClickListener(v->{
@@ -172,6 +173,7 @@ public class DefaultMusicActivity extends AppCompatActivity {
         Intent resultIntent = new Intent();
         resultIntent.putExtra("SELECTED_MUSIC_NAME", selectedMusicName);
         resultIntent.putExtra("SELECTED_MUSIC_PATH", selectedMusicPath);
+        resultIntent.setData(Uri.fromFile(new File(selectedMusicPath))); // optional nhưng nên có
         setResult(Activity.RESULT_OK, resultIntent);
         finish();
     }

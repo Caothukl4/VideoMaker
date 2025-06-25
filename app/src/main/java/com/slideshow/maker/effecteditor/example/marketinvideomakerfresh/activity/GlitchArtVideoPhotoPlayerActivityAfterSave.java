@@ -176,7 +176,7 @@ public class GlitchArtVideoPhotoPlayerActivityAfterSave extends AppCompatActivit
                     if (GlitchArtVideoPhotoPlayerActivityAfterSave.this.videoView.isPlaying()) {
                         GlitchArtVideoPhotoPlayerActivityAfterSave.this.videoView.pause();
                         GlitchArtVideoPhotoPlayerActivityAfterSave.this.handler.removeCallbacks(GlitchArtVideoPhotoPlayerActivityAfterSave.this.runnable);
-                        GlitchArtVideoPhotoPlayerActivityAfterSave.this.play_pause_prev.setImageResource(R.drawable.vec_ic_play_edit);
+                        GlitchArtVideoPhotoPlayerActivityAfterSave.this.play_pause_prev.setImageResource(R.drawable.play_thumb);
                         return;
                     }
                     GlitchArtVideoPhotoPlayerActivityAfterSave.this.play_pause_prev.setImageResource(R.drawable.ic_pause_vide);
@@ -216,7 +216,7 @@ public class GlitchArtVideoPhotoPlayerActivityAfterSave extends AppCompatActivit
                     if (GlitchArtVideoPhotoPlayerActivityAfterSave.this.videoView.isPlaying()) {
                         GlitchArtVideoPhotoPlayerActivityAfterSave.this.videoView.pause();
                         GlitchArtVideoPhotoPlayerActivityAfterSave.this.handler.removeCallbacks(GlitchArtVideoPhotoPlayerActivityAfterSave.this.runnable);
-                        GlitchArtVideoPhotoPlayerActivityAfterSave.this.play_pause_prev.setImageResource(R.drawable.vec_ic_play_edit);
+                        GlitchArtVideoPhotoPlayerActivityAfterSave.this.play_pause_prev.setImageResource(R.drawable.play_thumb);
                         return;
                     }
                     GlitchArtVideoPhotoPlayerActivityAfterSave.this.play_pause_prev.setImageResource(R.drawable.ic_pause_vide);
@@ -256,7 +256,7 @@ public class GlitchArtVideoPhotoPlayerActivityAfterSave extends AppCompatActivit
                 @Override 
                 public void onCompletion(MediaPlayer mediaPlayer) {
                     GlitchArtVideoPhotoPlayerActivityAfterSave.this.handler.removeCallbacks(GlitchArtVideoPhotoPlayerActivityAfterSave.this.runnable);
-                    GlitchArtVideoPhotoPlayerActivityAfterSave.this.play_pause_prev.setImageResource(R.drawable.vec_ic_play_edit);
+                    GlitchArtVideoPhotoPlayerActivityAfterSave.this.play_pause_prev.setImageResource(R.drawable.play_thumb);
                 }
             });
 //            this.iv_whatsapp.setOnClickListener(new View.OnClickListener() {
@@ -375,7 +375,7 @@ public class GlitchArtVideoPhotoPlayerActivityAfterSave extends AppCompatActivit
         if (videoView != null) {
             videoView.pause();
             this.handler.removeCallbacks(this.runnable);
-            this.play_pause_prev.setImageResource(R.drawable.vec_ic_play_edit);
+            this.play_pause_prev.setImageResource(R.drawable.play_thumb);
             this.seekvalue = this.videoView.getCurrentPosition();
         }
     }

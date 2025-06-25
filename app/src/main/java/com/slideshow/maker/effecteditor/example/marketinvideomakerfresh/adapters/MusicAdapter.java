@@ -33,6 +33,7 @@ import com.triple.photo.video.maker.databinding.MusicListItemBinding;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
 
 
 public class MusicAdapter extends RecyclerView.Adapter<MusicAdapter.MyViewHolder> {
@@ -67,7 +68,7 @@ public class MusicAdapter extends RecyclerView.Adapter<MusicAdapter.MyViewHolder
                 MusicAdapter.this.playingHandler.removeCallbacks(MusicAdapter.this.playingRunnable);
                 MusicAdapter.mediaPlayer.pause();
                 MusicAdapter.mediaPlayer.seekTo(MusicAdapter.this.startTimeValue);
-                activityMusicSelectBinding.playPauseButton.setImageResource(R.drawable.play_thumb);
+                activityMusicSelectBinding.playPauseButton.setImageResource(R.drawable.ic_pause_vide);
             }
         };
         this.activityMusicSelectBinding.playPauseButton.setOnClickListener(new View.OnClickListener() { 
@@ -83,7 +84,7 @@ public class MusicAdapter extends RecyclerView.Adapter<MusicAdapter.MyViewHolder
                     return;
                 }
                 MusicAdapter.mediaPlayer.start();
-                activityMusicSelectBinding.playPauseButton.setImageResource(R.drawable.ic_music_pause_btn);
+                activityMusicSelectBinding.playPauseButton.setImageResource(R.drawable.ic_pause_vide);
                 MusicAdapter.this.playingHandler.postDelayed(MusicAdapter.this.playingRunnable, 100);
             }
         });
@@ -122,24 +123,45 @@ public class MusicAdapter extends RecyclerView.Adapter<MusicAdapter.MyViewHolder
                 MusicAdapter.mediaPlayer.release();
             }
         });
-        this.activityMusicSelectBinding.addMusic.setOnClickListener(new View.OnClickListener() { 
-            @Override 
+        this.activityMusicSelectBinding.addMusic.setOnClickListener(new View.OnClickListener() {
+            @Override
             public void onClick(View view) {
+                Log.d("MusicAdd", "User clicked addMusic button");
+
                 MusicAdapter.this.playingHandler.removeCallbacks(MusicAdapter.this.playingRunnable);
+
                 if (MusicAdapter.mediaPlayer != null) {
+                    Log.d("MusicAdd", "Releasing media player");
                     MusicAdapter.mediaPlayer.pause();
                     MusicAdapter.mediaPlayer.release();
                     MusicAdapter.mediaPlayer = null;
                 }
+
                 StringBuilder sb = new StringBuilder();
                 sb.append(context.getFilesDir().getAbsolutePath());
                 sb.append("/musicReources/");
-                new File(sb.toString()).mkdirs();
+                String folderPath = sb.toString();
+                new File(folderPath).mkdirs();
+                Log.d("MusicAdd", "Output folder: " + folderPath);
+
                 MusicAdapter musicAdapter = MusicAdapter.this;
-                musicAdapter.convertedAudio = sb.toString() + System.currentTimeMillis() + ".mp3";
-                String[] strArr = {"-ss", "" + Utils.ffmpegTimeFormat((long) MusicAdapter.this.startTimeValue), "-i", MusicAdapter.this.audiotPathTobeTrim, "-to", "" + Utils.ffmpegTimeFormat((long) MusicAdapter.this.endTimeValue), "-async", "1", "-c:a", "copy", MusicAdapter.this.convertedAudio};
+                musicAdapter.convertedAudio = folderPath + System.currentTimeMillis() + ".mp3";
+                Log.d("MusicAdd", "Output file: " + musicAdapter.convertedAudio);
+
+                String[] strArr = {
+                        "-ss", "" + Utils.ffmpegTimeFormat((long) MusicAdapter.this.startTimeValue),
+                        "-i", MusicAdapter.this.audiotPathTobeTrim,
+                        "-to", "" + Utils.ffmpegTimeFormat((long) MusicAdapter.this.endTimeValue),
+                        "-async", "1",
+                        "-c:a", "copy",
+                        MusicAdapter.this.convertedAudio
+                };
+                Log.d("MusicAdd", "FFmpeg command: " + Arrays.toString(strArr));
+
                 MusicAdapter.this.activityMusicSelectBinding.musicTrimLayout.setVisibility(View.GONE);
                 MusicAdapter.this.ExecuteFFmpeg(strArr);
+
+                Log.d("MusicAdd", "Started executing FFmpeg");
             }
         });
         notifyDataSetChanged();
@@ -154,8 +176,8 @@ public class MusicAdapter extends RecyclerView.Adapter<MusicAdapter.MyViewHolder
                 if (ReturnCode.isSuccess(returnCode)) {
                     Log.e("TAG", "apply isSuccess: "+ musicAddListner);
                     Log.e("TAG", "apply convertedAudio: "+convertedAudio);
-                    Log.e("TAG", "apply getUriForFile: "+ FileProvider.getUriForFile(MusicAdapter.this.context, MusicAdapter.this.context.getPackageName()+".provider", new File(convertedAudio)));
-                    MusicAdapter.this.musicAddListner.musicAdd(FileProvider.getUriForFile(MusicAdapter.this.context, MusicAdapter.this.context.getPackageName()+".provider", new File(convertedAudio)), convertedAudio);
+                    Log.e("TAG", "apply getUriForFile: "+ FileProvider.getUriForFile(MusicAdapter.this.context, MusicAdapter.this.context.getPackageName()+".fileprovider", new File(convertedAudio)));
+                    MusicAdapter.this.musicAddListner.musicAdd(FileProvider.getUriForFile(MusicAdapter.this.context, MusicAdapter.this.context.getPackageName()+".fileprovider", new File(convertedAudio)), convertedAudio);
                     return;
                 }
                 ReturnCode.isCancel(returnCode);

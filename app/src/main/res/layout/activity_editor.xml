@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context="com.slideshow.maker.Activitie.EditorActivity">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        app:layout_constraintTop_toTopOf="parent"
+        android:orientation="vertical"
+        android:weightSum="1">
+        <RelativeLayout
+            android:id="@+id/rl1"
+            android:layout_width="match_parent"
+            android:layout_height="60.0dip"
+            android:background="@color/colorBlack">
+
+            <include
+                layout="@layout/toolbar_movie"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_alignParentStart="true"
+                android:layout_alignParentBottom="true"
+                android:layout_marginStart="0.0dip" />
+        </RelativeLayout>
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="0.36"
+            android:background="@color/vec_textColor2">
+
+            <com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.views.playerview.GPUPlayerView
+                android:id="@+id/videoPreview"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:scaleType="fitCenter" />
+
+            <RelativeLayout
+                android:id="@+id/new_main_sticker_view"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="20dp"
+                android:layout_marginRight="20dp"
+                android:layout_marginTop="16dp"
+                android:orientation="horizontal">
+
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"/>
+
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/text_view_duration_edit"
+                style="@style/VECBaseText.Duration"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center|bottom"
+                android:layout_margin="23dp"
+                android:gravity="center"/>
+        </FrameLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="0.64"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="15dp"
+                android:orientation="horizontal"
+                android:paddingHorizontal="2dp">
+
+                <TextView
+                    style="@style/VECBaseText"
+                    android:id="@+id/startTime"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_weight="1"
+                    android:gravity="start"
+                    android:text="-:-"
+                    android:textSize="10sp"/>
+
+                <TextView
+                    style="@style/VECBaseText"
+                    android:id="@+id/currentTime"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="-:-"
+                    android:textSize="10sp"/>
+
+                <TextView
+                    style="@style/VECBaseText"
+                    android:id="@+id/endTime"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_weight="1"
+                    android:gravity="end"
+                    android:text="-:-"
+                    android:textSize="10sp"/>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="10dp"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/play_prev_main"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/vec_ic_play_forward_edit"/>
+
+                <ImageView
+                    android:id="@+id/play_pause_main"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginHorizontal="12dp"
+                    android:src="@drawable/play_thumb"/>
+
+                <ImageView
+                    android:id="@+id/play_next_main"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/vec_ic_play_fast_edit"/>
+
+            </LinearLayout>
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="164dp"
+                android:background="@color/vec_borderColor2">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical">
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:clickable="true">
+
+                        <com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.views.DefaultTimeline.Default_TimelineView
+                            android:id="@+id/default_timeline"
+                            style="@style/VECBaseTimeline"
+                            android:layout_width="match_parent"
+                            android:layout_height="150dp"
+                            android:visibility="visible" />
+
+                        <com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.views.EffectTimeline.Effect_TimelineView
+                            android:id="@+id/effect_timeline"
+                            style="@style/VECBaseTimeline"
+                            android:layout_width="match_parent"/>
+
+                        <com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.views.StickerTimeline.Sticker_TimelineView
+                            android:id="@+id/sticker_timeline"
+                            style="@style/VECBaseTimeline"
+                            android:layout_width="match_parent"/>
+
+                        <com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.views.TrimTimeline.Trim_TimelineView
+                            android:id="@+id/trim_timeline"
+                            style="@style/VECBaseTimeline"
+                            android:layout_width="match_parent"/>
+
+                    </FrameLayout>
+
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="3dp"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center"
+                    android:background="@color/colorPrimary"/>
+
+            </FrameLayout>
+            <LinearLayout
+                android:id="@+id/rl2"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_220sdp"
+                android:background="@color/white"
+                android:orientation="vertical">
+
+                <androidx.viewpager.widget.ViewPager
+                    android:id="@+id/viewpagerMovie"
+                    android:layout_gravity="center"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_120sdp" />
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_alignParentBottom="true"
+                    android:background="#24243E">
+
+                    <com.google.android.material.tabs.TabLayout
+                        android:id="@+id/tablayoutMovie"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_alignParentEnd="true"
+                        android:layout_alignParentBottom="true"
+                        android:layout_marginEnd="0dp"
+                        android:layout_marginBottom="0dp"
+                        android:background="@color/toolbar_edit_video"
+                        app:tabGravity="fill"
+                        app:tabIconTint="@color/colorPrimary"
+                        app:tabIndicatorColor="@color/tab_indicator_dark"
+                        app:tabIndicatorHeight="0dp"
+                        app:tabMode="scrollable" />
+                </RelativeLayout>
+            </LinearLayout>
+
+        </LinearLayout>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -543,22 +543,22 @@
                                 android:textColor="@color/white"
                                 android:textSize="18sp" />
 
-                            <ImageView
-                                android:id="@+id/add_new_music"
-                                android:layout_width="50dp"
-                                android:layout_height="match_parent"
-                                android:layout_toLeftOf="@+id/music_volume"
-                                android:background="?attr/selectableItemBackgroundBorderless"
-                                android:padding="15dp"
-                                android:src="@drawable/ic_add_music_button" />
+<!--                            <ImageView-->
+<!--                                android:id="@+id/add_new_music"-->
+<!--                                android:layout_width="50dp"-->
+<!--                                android:layout_height="match_parent"-->
+<!--                                android:layout_toLeftOf="@+id/music_volume"-->
+<!--                                android:background="?attr/selectableItemBackgroundBorderless"-->
+<!--                                android:padding="15dp"-->
+<!--                                android:src="@drawable/ic_add_music_button" />-->
 
-                            <ImageView
-                                android:id="@+id/music_volume"
-                                android:layout_width="50dp"
-                                android:layout_height="match_parent"
-                                android:layout_toLeftOf="@+id/music_delete"
-                                android:background="?attr/selectableItemBackgroundBorderless"
-                                android:src="@drawable/ic_volume_main_screen_for_all" />
+<!--                            <ImageView-->
+<!--                                android:id="@+id/music_volume"-->
+<!--                                android:layout_width="50dp"-->
+<!--                                android:layout_height="match_parent"-->
+<!--                                android:layout_toLeftOf="@+id/music_delete"-->
+<!--                                android:background="?attr/selectableItemBackgroundBorderless"-->
+<!--                                android:src="@drawable/ic_volume_main_screen_for_all" />-->
 
                             <ImageView
                                 android:id="@+id/music_delete"
@@ -1253,31 +1253,26 @@
 
                 <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
-                    android:layout_height="247dp"
-                    android:layout_margin="9dp"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="5dp"
                     app:cardBackgroundColor="@color/vec_textColor2"
                     app:cardCornerRadius="7dp">
 
                     <FrameLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent">
-
-                        <!--                        <androidx.appcompat.widget.AppCompatImageView-->
-                        <!--                            android:id="@+id/image_view_frame_export"-->
-                        <!--                            android:layout_width="match_parent"-->
-                        <!--                            android:layout_height="match_parent"/>-->
+                        android:layout_height="@dimen/_250sdp"
+                        android:layout_gravity="center">
 
                         <com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.views.playerview.GPUPlayerView
                             android:id="@+id/videoPreview2"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:layout_gravity="center"/>
+                            android:layout_height="200dp"
+                            android:layout_gravity="center" />
 
                         <RelativeLayout
                             android:id="@+id/new_main_sticker_view2"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:layout_gravity="center"/>
+                            android:layout_height="200dp" />
 
                         <TextView
                             android:id="@+id/text_view_duration_export"
@@ -1286,7 +1281,7 @@
                             android:layout_height="wrap_content"
                             android:layout_gravity="center|bottom"
                             android:layout_margin="23dp"
-                            android:gravity="center"/>
+                            android:gravity="center" />
 
                     </FrameLayout>
 
@@ -1310,7 +1305,7 @@
                         android:layout_width="24dp"
                         android:layout_height="24dp"
                         android:layout_marginHorizontal="12dp"
-                        android:src="@drawable/vec_ic_play_edit"/>
+                        android:src="@drawable/play_thumb"/>
 
                     <ImageView
                         android:id="@+id/play_next_main2"
@@ -1504,5 +1499,11 @@
         </ScrollView>
 
     </LinearLayout>
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/frVideoSuccess"
+        android:name="com.slideshow.maker.fragment.VideoSuccessFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"/>
 
 </FrameLayout>

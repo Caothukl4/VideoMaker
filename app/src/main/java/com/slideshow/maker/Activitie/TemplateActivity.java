@@ -895,7 +895,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                             });
                         });
 
-                compositeDisposable.add(disposable); // Nếu bạn đang dùng RxJava lifecycle management
+                compositeDisposable.add(disposable);
 
             } else {
                 System.err.println("File is null or does not exist, unable to proceed.");
@@ -1179,6 +1179,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                     thumbnail,
                     file.getPath()
             );
+//            initToLoad(templateModel);
 
             Log.d("TemplateModel", templateModel.toString());
             Log.d("TemplateModel", nameVideo);

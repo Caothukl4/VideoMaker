@@ -56,12 +56,12 @@ public class FilterAdapter extends RecyclerView.Adapter<FilterAdapter.MyViewHold
         // Cập nhật trạng thái lựa chọn
         boolean isSelected = (VideoEditActivity.filterType == adapterPosition);
         myViewHolder.binding.filterImageSelectedLayout.setBackgroundResource(
-                isSelected ? R.drawable.cancel_background : R.drawable.cancel_button_background
+                isSelected ? R.drawable.selection_effect_item_press : R.drawable.selection_effect_item_unpress
         );
         myViewHolder.binding.filterImageSelectedLayout.setVisibility(isSelected ? View.VISIBLE : View.GONE);
 
         // Cập nhật ảnh filter
-        myViewHolder.binding.filterImage.setImageResource(FilterTypesName.filter_icon[adapterPosition]);
+        myViewHolder.binding.filterImage.setImageResource(FilterTypesName.getFilterIcons()[adapterPosition]);
 
         // Xử lý sự kiện click
         myViewHolder.binding.toolcont1.setOnClickListener(view -> {

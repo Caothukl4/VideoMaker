@@ -336,11 +336,9 @@ public class AddMusicActivity extends AppCompatActivity {
                 Uri selectedMusicUri = data.getData();
 
                 if (selectedMusicUri != null) {
-                    // Truy cập tạm thời: luôn cần cấp quyền đọc
                     getContentResolver().takePersistableUriPermission(selectedMusicUri,
                             Intent.FLAG_GRANT_READ_URI_PERMISSION);
 
-                    // Nếu là từ DocumentProvider -> có thể xin quyền persistable
                     if (canTakePersistablePermission(data) && isFromDocumentProvider(selectedMusicUri)) {
                         int takeFlags = data.getFlags()
                                 & (Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
