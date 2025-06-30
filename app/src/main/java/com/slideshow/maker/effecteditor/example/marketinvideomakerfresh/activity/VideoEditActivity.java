@@ -120,6 +120,7 @@ import com.slideshow.maker.storage.VideoStoreManager;
 import com.slideshow.maker.utils.Contants;
 import com.slideshow.maker.utils.EmptyUtils;
 import com.slideshow.maker.utils.GlideUtil;
+import com.slideshow.maker.utils.LanguageUtils;
 import com.slideshow.maker.utils.StringUtils;
 import com.slideshow.maker.vec.common.adapter.VECAdjustmentAdapter;
 import com.slideshow.maker.vec.common.VECGlFilterItem;
@@ -4694,6 +4695,12 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
         } else {
             return false;
         }
+    }
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        Context context = LanguageUtils.getInstance().setLocale(newBase);
+        super.attachBaseContext(context);
     }
 }
 

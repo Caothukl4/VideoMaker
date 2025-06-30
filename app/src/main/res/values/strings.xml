@@ -503,7 +503,6 @@
     <string name="file">files</string>
     <string name="vec_dialog_confirm_message">Confirm Discard Changes?</string>
     <string name="vec_dialog_confirm_title">Your progress will be lost!</string>
-    <string name="vec_edit_add_music">Add Music</string>
     <string name="vec_edit_apply_to_all">Apply to all</string>
     <string name="vec_edit_menu_adjustment">Adjustment</string>
     <string name="vec_edit_menu_edit">Edit</string>
