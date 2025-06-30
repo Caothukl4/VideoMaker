@@ -148,14 +148,12 @@ public class AddMusicActivity extends AppCompatActivity {
 
                             @Override
                             public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
-                                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
-                                VideoMakerApp.getRoasManager().addAdImpression("native");
+
 
                             }
 
                             @Override
                             public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                                VideoMakerApp.getRoasManager().addAdRevenue("native",logAdRevenue.getRevenue());
 
 
                             }
@@ -174,8 +172,6 @@ public class AddMusicActivity extends AppCompatActivity {
 
                             @Override
                             public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                                VideoMakerApp.getRoasManager().addAdClick("native");
-                                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
 
                             }
 
@@ -338,7 +334,6 @@ public class AddMusicActivity extends AppCompatActivity {
                 if (selectedMusicUri != null) {
                     getContentResolver().takePersistableUriPermission(selectedMusicUri,
                             Intent.FLAG_GRANT_READ_URI_PERMISSION);
-
                     if (canTakePersistablePermission(data) && isFromDocumentProvider(selectedMusicUri)) {
                         int takeFlags = data.getFlags()
                                 & (Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
@@ -376,12 +371,12 @@ public class AddMusicActivity extends AppCompatActivity {
 
 
     private void openRecordings() {
-        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT); // <-- Quan trọng
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
         intent.setType("audio/*");
         intent.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{
                 "audio/amr", "audio/wav", "audio/mp3", "audio/m4a"
         });
-        intent.addCategory(Intent.CATEGORY_OPENABLE); // <-- Quan trọng
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
         intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         intent.addFlags(Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
         startActivityForResult(intent, REQUEST_MUSIC_SYSTEM);
@@ -448,7 +443,6 @@ public class AddMusicActivity extends AppCompatActivity {
     @Override
     protected void onPause() {
         super.onPause();
-        VideoMakerApp.getRoasManager().sendSessionReport();
 
     }
 }

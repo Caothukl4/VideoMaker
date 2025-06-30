@@ -3,7 +3,6 @@ package com.slideshow.maker.features.language
 import android.annotation.SuppressLint
 import androidx.core.content.ContextCompat
 import com.slideshow.maker.base.adapter.BaseRecyclerViewAdapter
-import com.slideshow.maker.features.intro.IntroActivity
 import com.slideshow.maker.features.intro.OnboardingActivity
 import com.slideshow.maker.features.splash.SplashActivity
 import com.slideshow.maker.model.Lang

@@ -56,8 +56,8 @@
                 android:id="@+id/imgPhotoEditor"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:clickable="true"
                 android:background="@android:color/transparent"
+                android:clickable="true"
                 android:focusable="true" />
 
             <ProgressBar
@@ -158,8 +158,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="45dp"
                     android:layout_toRightOf="@+id/tvTransparency"
-                    android:progressBackgroundTint="@color/cardView_text_gray"
-                    android:paddingRight="8dp" />
+                    android:paddingRight="8dp"
+                    android:progressBackgroundTint="@color/cardView_text_gray" />
 
                 <TextView
                     android:layout_width="match_parent"
@@ -176,8 +176,8 @@
                     android:layout_height="45dp"
                     android:layout_below="@+id/seekbar_photo_transparency"
                     android:layout_toRightOf="@+id/tvTransparency"
-                    android:progressBackgroundTint="@color/cardView_text_gray"
-                    android:paddingRight="8dp" />
+                    android:paddingRight="8dp"
+                    android:progressBackgroundTint="@color/cardView_text_gray" />
 
                 <RelativeLayout
                     android:id="@+id/rl_color_photo"

@@ -125,14 +125,11 @@ public class DefaultMusicActivity extends AppCompatActivity {
 
                             @Override
                             public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
-                                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
-                                VideoMakerApp.getRoasManager().addAdImpression("native");
 
                             }
 
                             @Override
                             public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                                VideoMakerApp.getRoasManager().addAdRevenue("native",logAdRevenue.getRevenue());
 
 
                             }
@@ -150,8 +147,7 @@ public class DefaultMusicActivity extends AppCompatActivity {
 
                             @Override
                             public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
-                                VideoMakerApp.getRoasManager().addAdClick("native");
+
 
                             }
 
@@ -181,16 +177,15 @@ public class DefaultMusicActivity extends AppCompatActivity {
     @Override
     protected void onPause() {
         super.onPause();
-        VideoMakerApp.getRoasManager().sendSessionReport();
     }
 
     private void loadMusicFilesFromRaw() {
         musicList.clear();
-        Field[] fields = R.raw.class.getFields(); // Lấy danh sách file trong raw
+        Field[] fields = R.raw.class.getFields();
 
         for (Field field : fields) {
             try {
-                String fileName = field.getName(); // Lấy tên file (không có phần mở rộng)
+                String fileName = field.getName();
 
                 // Kiểm tra nếu file không theo định dạng `country_category_` thì bỏ qua
                 if (!fileName.matches("^[a-zA-Z]+_[a-zA-Z]+_.*$")) {
@@ -203,13 +198,11 @@ public class DefaultMusicActivity extends AppCompatActivity {
                     continue;
                 }
 
-                // Nếu `selectedCountry = "general"`, hiển thị tất cả các bài hát có category tương ứng
                 if (selectedCountry.equals("general")) {
                     if (fileName.contains("_" + category + "_")) {
                         musicList.add(createMusicFile(fileName));
                     }
                 }
-                // Nếu không, chỉ hiển thị bài hát của quốc gia và category tương ứng
                 else if (fileName.startsWith(selectedCountry + "_" + category + "_")) {
                     musicList.add(createMusicFile(fileName));
                 }
@@ -229,7 +222,6 @@ public class DefaultMusicActivity extends AppCompatActivity {
     }
 
     private String extractDisplayName(String fileName) {
-        // Nếu `category = "all"` hoặc `selectedCountry = "general"`, loại bỏ cả phần `country_category_`
         if (category.equals("all") || selectedCountry.equals("general")) {
             String[] parts = fileName.split("_", 3);
             if (parts.length > 2) {

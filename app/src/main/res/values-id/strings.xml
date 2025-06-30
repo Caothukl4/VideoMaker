@@ -153,9 +153,6 @@
     <string name="label_loading_ads">Memuat iklan...</string>
     <string name="label_share_to">Bagikan ke</string>
     <string name="label_ad">Iklan</string>
-    <string name="facebook_app_id">1086468272730580</string>
-    <string name="facebook_client_token">fe6fe649bf0e85e5fbf6e64fc03cfc80</string>
-    <string name="tiktok_app_id">7445126226215223303</string>
 
     <string name="imagepicker_action_ok">OK</string>
     <string name="imagepicker_action_done">SELESAI</string>
@@ -475,6 +472,21 @@
     <string name="fr_image_12">Olahraga</string>
     <string name="fr_image_13">Perjalanan</string>
     <string name="uset" translatable="true">Gunakan Template</string>
+    <string name="daily_reminder_desc_1">Bagaimana harimu? 💌</string>
+    <string name="daily_reminder_desc_2">Hai 👋 hanya ingin bilang... terasa sepi tanpa kamu</string>
+    <string name="daily_reminder_desc_3">Saatnya menambahkan sentuhan ajaib ke videomu! 😌</string>
+    <string name="daily_reminder_desc_4">Jangan lupa bagikan karya masterpiece-mu ke teman-teman! 🧐</string>
+    <string name="daily_reminder_desc_5">Coba template video baru! 🤩</string>
+    <string name="daily_reminder_desc_6">Musik baru telah ditambahkan! Lihat lagu-lagu terbaru untuk videomu! 🤔</string>
+    <string name="daily_reminder_desc_7">Siap berkarya? Yuk kembali buat video! 👋</string>
+
+    <string name="incomplete_reminder_desc_1">👋 Videomu sedang menunggu! Edit sekarang!</string>
+    <string name="incomplete_reminder_desc_2">Jangan lupa selesaikan videomu! 😎</string>
+    <string name="incomplete_reminder_desc_3">Editanmu tersimpan!😇 Lanjutkan kapan saja!</string>
+    <string name="incomplete_reminder_desc_4">Jangan biarkan videomu setengah jadi! Edit sekarang!</string>
+    <string name="incomplete_reminder_desc_5">Videomu belum selesai! 😣 Lanjutkan editnya sekarang!</string>
+    <string name="incomplete_reminder_desc_6">Videomu masih dalam proses! Ayo edit lagi! 👋</string>
+
 
 
 </resources>

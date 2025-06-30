@@ -153,9 +153,6 @@
     <string name="label_loading_ads">Carregando anúncio...</string>
     <string name="label_share_to">Compartilhar para</string>
     <string name="label_ad">Anúncio</string>
-    <string name="facebook_app_id">1086468272730580</string>
-    <string name="facebook_client_token">fe6fe649bf0e85e5fbf6e64fc03cfc80</string>
-    <string name="tiktok_app_id">7445126226215223303</string>
 
     <string name="imagepicker_action_ok">OK</string>
     <string name="imagepicker_action_done">CONCLUÍDO</string>
@@ -475,6 +472,21 @@
     <string name="fr_image_12">Esporte</string>
     <string name="fr_image_13">Viagem</string>
     <string name="uset" translatable="true">Usar modelo</string>
+    <string name="daily_reminder_desc_1">Como foi seu dia? 💌</string>
+    <string name="daily_reminder_desc_2">Ei 👋 só queria dizer... tudo está mais calmo sem você</string>
+    <string name="daily_reminder_desc_3">Hora de adicionar um pouco de magia ao seu vídeo! 😌</string>
+    <string name="daily_reminder_desc_4">Não esqueça de compartilhar sua obra-prima com os amigos! 🧐</string>
+    <string name="daily_reminder_desc_5">Experimente os novos modelos de vídeo! 🤩</string>
+    <string name="daily_reminder_desc_6">Nova música adicionada! Confira as novas faixas para seus vídeos! 🤔</string>
+    <string name="daily_reminder_desc_7">Pronto para criar? Volte agora! 👋</string>
+
+    <string name="incomplete_reminder_desc_1">👋 Seu vídeo está esperando! Edite agora!</string>
+    <string name="incomplete_reminder_desc_2">Não se esqueça de finalizar seu vídeo! 😎</string>
+    <string name="incomplete_reminder_desc_3">Suas edições foram salvas!😇 Continue quando quiser!</string>
+    <string name="incomplete_reminder_desc_4">Não deixe seu vídeo pela metade! Edite agora!</string>
+    <string name="incomplete_reminder_desc_5">Seu vídeo ainda não está finalizado! 😣 Continue editando!</string>
+    <string name="incomplete_reminder_desc_6">Seu vídeo ainda está em andamento! Vamos editar! 👋</string>
+
 
 
 

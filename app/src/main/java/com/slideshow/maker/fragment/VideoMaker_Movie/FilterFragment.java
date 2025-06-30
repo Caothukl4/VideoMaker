@@ -101,9 +101,6 @@ public class FilterFragment extends Fragment {
             InterAdManager_preloadLiveData.INSTANCE.loadAndShow(getActivity(), getString(R.string.AM_frame_selected_inter), new AdShow_InterstitialCallback() {
                 @Override
                 public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
-                    VideoMakerApp.getRoasManager().addAdClick("interstitial");
-
 
                 }
                 @Override
@@ -142,7 +139,6 @@ public class FilterFragment extends Fragment {
     @Override
     public void onPause() {
         super.onPause();
-        VideoMakerApp.getRoasManager().sendSessionReport();
         Log.d("Filter","OnPaused");
     }
 

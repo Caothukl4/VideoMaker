@@ -2,6 +2,7 @@ package com.slideshow.maker.features.home
 
 import android.annotation.SuppressLint
 import android.app.AlertDialog
+import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.os.Handler
@@ -12,10 +13,10 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
 import androidx.preference.PreferenceManager
 import androidx.work.Constraints
-import androidx.work.Data
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.PeriodicWorkRequest
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import com.google.android.gms.ads.AdSize
@@ -61,6 +62,7 @@ import com.slideshow.maker.model.AppFeatureModel
 import com.slideshow.maker.model.VideoModel
 import com.slideshow.maker.remotev2.Config_ad
 import com.slideshow.maker.storage.VideoStoreManager
+import com.slideshow.maker.utils.Contants
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ActivityHomeV2Binding
 import java.util.concurrent.TimeUnit
@@ -106,14 +108,19 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
         }
     }
 
+    private fun updateLastOpenTime() {
+        ReminderWorker.setLastOpenTime(this)
+        Log.d("HomeActivity", "Last open time updated")
+    }
+
     private fun schedulePeriodicReminderCheck() {
         val constraints = Constraints.Builder()
             .setRequiredNetworkType(NetworkType.NOT_REQUIRED)
             .build()
 
         val periodicRequest = PeriodicWorkRequestBuilder<ReminderWorker>(
-            15, TimeUnit.MINUTES,
-            5, TimeUnit.MINUTES
+            1, TimeUnit.HOURS,           // repeat interval
+            15, TimeUnit.MINUTES         // flex interval
         )
             .setConstraints(constraints)
             .addTag("reminder_periodic")
@@ -124,33 +131,25 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             ExistingPeriodicWorkPolicy.KEEP,
             periodicRequest
         )
+
+        Log.d("HomeActivity", "Periodic reminder work scheduled")
     }
 
-    private fun scheduleImmediateReminderCheck() {
-        val immediateRequest = OneTimeWorkRequestBuilder<ReminderWorker>()
-            .setInputData(Data.Builder().putString("reminder_type", "immediate").build())
-            .addTag("reminder_immediate")
-            .build()
+    private fun resetOldNotificationFlags() {
+        val sharedPreferences: SharedPreferences = PreferenceManager.getDefaultSharedPreferences(
+            this
+        )
+        val editor: SharedPreferences.Editor = sharedPreferences.edit()
 
-        WorkManager.getInstance(this).enqueue(immediateRequest)
-
-        schedulePeriodicReminderCheck()
-    }
-
-    private fun resetNotificationFlags() {
-        val sharedPreferences = PreferenceManager.getDefaultSharedPreferences(this)
-        val editor = sharedPreferences.edit()
-
-        // Reset all notification flags
+        // Chỉ reset notification flags của logic cũ (24h, 36h, 60h) vì user đã quay lại
         editor.putBoolean("notification_sent_24", false)
         editor.putBoolean("notification_sent_36", false)
         editor.putBoolean("notification_sent_60", false)
 
-        // Update last open time
-        editor.putLong("last_open_time", System.currentTimeMillis())
+        // KHÔNG reset daily và incomplete reminder flags vì chúng theo ngày
+        // Daily và incomplete reminder sẽ tự reset khi qua ngày mới
         editor.apply()
-
-        Log.d("MainActivity", "Notification flags reset and last open time updated")
+        Log.d("HomeActivity", "Old notification flags reset")
     }
 
 
@@ -199,8 +198,6 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             object : AdLoad_NativeCallback {
                 override fun onAdClick(adId: String, logImpression: LogAdClick) {
 
-                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
-                    VideoMakerApp.getRoasManager().addAdClick("native")
                 }
 
                 override fun onAdFailedToLoad(
@@ -214,8 +211,6 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                     adId: String,
                     logImpression: LogAdImpression
                 ) {
-                    VideoMakerApp.getRoasManager().addAdImpression("native")
-                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression")
 
                 }
 
@@ -250,7 +245,9 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
 
 
     override fun initData() {
-        scheduleImmediateReminderCheck()
+        updateLastOpenTime()
+        resetOldNotificationFlags()
+        schedulePeriodicReminderCheck()
         initAdapter()
     }
 
@@ -266,13 +263,13 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
 
     override fun onResume() {
         super.onResume()
-
+        updateLastOpenTime()
 
     }
 
     override fun onPause() {
         super.onPause()
-        VideoMakerApp.getRoasManager().sendSessionReport();
+
     }
     fun showLoadingPopUp(runnable: () -> Unit) {
         val loadingDialogApp2 = LoadingDialogAppV2(this, runnable)
@@ -287,6 +284,10 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
 
         }
         binding.myProject.setOnClickListener {
+            val params = Bundle()
+            val fullIdName = resources.getResourceName(binding.myProject.id)
+            params.putString("button_id", fullIdName)
+            params.putString("screen_name", Contants.HOME)
             showLoadingPopUp {
                 createNewProject()
             }
@@ -299,10 +300,17 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
         }
 
         binding.mystudio.setOnClickListener {
-
+            val studio = Bundle()
+            val idStudio = resources.getResourceName(binding.mystudio.id)
+            studio.putString("button_id", idStudio)
+            studio.putString("screen_name", Contants.HOME)
             openActivity(MyProjectActivity::class.java)
         }
         binding.ivSetting.setOnClickListener {
+            val setting = Bundle()
+            val idSetting = resources.getResourceName(binding.ivSetting.id)
+            setting.putString("button_id", idSetting)
+            setting.putString("screen_name", Contants.HOME)
             finish()
             openActivity(SettingActivity::class.java)
         }

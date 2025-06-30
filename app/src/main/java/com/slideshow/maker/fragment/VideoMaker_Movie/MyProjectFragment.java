@@ -53,7 +53,7 @@ import java.util.List;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 
-public class MyProjectFragment extends Fragment implements OnDeleteMode {
+public class MyProjectFragment extends Fragment  {
 
     private FragmentMyProjectBinding binding;
     private ImagePickerConfig imagePickerConfig;
@@ -145,11 +145,11 @@ public class MyProjectFragment extends Fragment implements OnDeleteMode {
         startActivity(intent);
     }
 
-    @Override
-    public void toogleDeleteMode(boolean isDelete) {
-        this.isDeleteMode = isDelete;
-        if (recentTemplateAdapter != null) {
-            recentTemplateAdapter.toogleDeleteMode(isDelete);
-        }
-    }
+//    @Override
+//    public void toogleDeleteMode(boolean isDelete) {
+//        this.isDeleteMode = isDelete;
+//        if (recentTemplateAdapter != null) {
+//            recentTemplateAdapter.toogleDeleteMode(isDelete);
+//        }
+//    }
 }

@@ -24,6 +24,7 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
@@ -128,10 +129,10 @@
 
         <meta-data
             android:name="com.facebook.sdk.ApplicationId"
-            android:value="1667952710468577" />
+            android:value="@string/facebook_app_id" />
         <meta-data
             android:name="com.facebook.sdk.ClientToken"
-            android:value="9b9a0598f8fcaffb48880097a7e09f73" />
+            android:value="@string/facebook_client_token" />
 
         <activity
             android:name="com.slideshow.maker.features.splash.SplashActivity"
@@ -148,16 +149,6 @@
                 android:name="android.app.shortcuts"
                 android:resource="@xml/shortcut" />
         </activity>
-        <activity
-            android:name="com.slideshow.maker.features.intro.IntroActivity"
-            android:exported="true"
-            android:screenOrientation="portrait"
-            tools:ignore="DiscouragedApi,LockedOrientationActivity" />
-        <activity
-            android:name="com.slideshow.maker.features.home.HomeActivity"
-            android:exported="true"
-            android:screenOrientation="portrait"
-            tools:ignore="DiscouragedApi,LockedOrientationActivity" />
         <activity
             android:name="com.slideshow.maker.features.home.HomeActivityV2"
             android:exported="true"
@@ -265,10 +256,10 @@
             android:screenOrientation="portrait"
             android:theme="@style/imagepicker_CameraTheme"
             tools:ignore="DiscouragedApi,LockedOrientationActivity" /> <!-- ImagePicker -->
-        <property
-            android:name="android.adservices.AD_SERVICES_CONFIG"
-            android:resource="@xml/gma_ad_services_config"
-            tools:replace="android:resource" /> <!-- Comment by Merged Manifest -->
+<!--        <property-->
+<!--            android:name="android.adservices.AD_SERVICES_CONFIG"-->
+<!--            android:resource="@xml/gma_ad_services_config"-->
+<!--            tools:replace="android:resource" /> &lt;!&ndash; Comment by Merged Manifest &ndash;&gt;-->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

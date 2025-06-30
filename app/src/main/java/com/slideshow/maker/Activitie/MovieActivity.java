@@ -37,6 +37,7 @@ import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.facebook.appevents.AppEventsLogger;
 import com.google.android.gms.ads.ResponseInfo;
 import com.google.android.gms.ads.interstitial.InterstitialAd;
 import com.library.ads.code.admanager.AdData;
@@ -337,22 +338,16 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
                 @Override
                 public void onClick(@NonNull String s, @NonNull AdView adView, @NonNull AdData.LogAdClick logAdClick) {
-                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
-                    VideoMakerApp.getRoasManager().addAdClick("banner");
-
 
                 }
 
                 @Override
                 public void onImpression(@NonNull String s, @NonNull AdView adView, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
-                    VideoMakerApp.getRoasManager().addAdImpression("banner");
-                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
 
                 }
 
                 @Override
                 public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull AdView adView, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                    VideoMakerApp.getRoasManager().addAdRevenue("banner",logAdRevenue.getRevenue());
 
                 }
 
@@ -427,7 +422,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                     new AdShow_InterstitialCallback() {
                         @Override
                         public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-}
+                        }
 
                         @Override
                         public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
@@ -447,28 +442,26 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                         }
                     });
         }
-        Data data = new Data.Builder()
-                .putString("reminder_type", "edit_video")
-                .build();
+//        Data data = new Data.Builder()
+//                .putString("reminder_type", "edit_video")
+//                .build();
 
-        initReminder(data);
-//        int selectedRatio = getIntent().getIntExtra("SELECTED_RATIO", 11);
-//        onRatio(selectedRatio);
+        ReminderWorker.setVideoEnteredActivity(this);
+        scheduleReminderWorker(this);
     }
+    public static void scheduleReminderWorker(Context context) {
+        WorkManager workManager = WorkManager.getInstance(context);
 
-
-    private void initReminder(Data data) {
-        WorkManager.getInstance(this).cancelAllWorkByTag("case1");
-//        WorkManager.getInstance(this).cancelUniqueWork("video_edit_remindera");
-        Log.d("MovieActivity", WorkManager.getInstance(this).cancelAllWorkByTag("case1").getResult().toString());
-        PeriodicWorkRequest reminderWork = new PeriodicWorkRequest.Builder(ReminderWorker.class, 3, TimeUnit.HOURS)
-                .setInputData(data)
-                .setInitialDelay(15, TimeUnit.MINUTES)
-                .build();
-        Log.d("MovieActivity", "ReminderWorker has been scheduled!");
-        WorkManager.getInstance(this).enqueueUniquePeriodicWork("video_edit_reminder_editing", ExistingPeriodicWorkPolicy.REPLACE, reminderWork);
+        PeriodicWorkRequest workRequest = new PeriodicWorkRequest.Builder(
+                ReminderWorker.class,
+                1, TimeUnit.HOURS
+        ).build();
+        workManager.enqueueUniquePeriodicWork(
+                "reminder_worker",
+                ExistingPeriodicWorkPolicy.KEEP,
+                workRequest
+        );
     }
-
     private void preloadNativeAds() {
         NativeAdManager_preloadLiveData.INSTANCE.preloadAd(this, adUnitIdsPre, new AdLoad_NativeCallback() {
             @Override
@@ -477,14 +470,11 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
             @Override
             public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
-                VideoMakerApp.getRoasManager().addAdImpression("native");
-                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
 
             }
 
             @Override
             public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                VideoMakerApp.getRoasManager().addAdRevenue("native",logAdRevenue.getRevenue());
 
             }
 
@@ -502,8 +492,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
             @Override
             public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                VideoMakerApp.getRoasManager().addAdClick("native");
-                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
+
             }
 
 
@@ -645,32 +634,28 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         viewPagerAdapter.addFrag(musicFragment, getString(R.string.str_music));
         musicFragment.prewedding_setMusicFragmentListener(this);
 
-        viewPager.addOnPageChangeListener(new ViewPager.OnPageChangeListener() {
-            @Override
-            public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
-                // Không cần xử lý
-            }
-
-            @Override
-            public void onPageSelected(int position) {
-                // Khi tab được chọn (position 0 là Music tab)
-                if (position == 0) {
-                    // Tạm dừng phát nhạc khi chuyển đến tab Music
-                    if (prewedding_mPhotoMoviePlayer != null && prewedding_mPhotoMoviePlayer.isPlaying()) {
-                        onPauseVideo();
-                        // Cập nhật trạng thái của nút play/pause
-                        if (prewedding_btnPlayPause != null) {
-                            prewedding_btnPlayPause.setprewedding_isPlaying(false);
-                        }
-                    }
-                }
-            }
-
-            @Override
-            public void onPageScrollStateChanged(int state) {
-                // Không cần xử lý
-            }
-        });
+//        viewPager.addOnPageChangeListener(new ViewPager.OnPageChangeListener() {
+//            @Override
+//            public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
+//            }
+//
+//            @Override
+//            public void onPageSelected(int position) {
+//                if (position == 0) {
+//                    if (prewedding_mPhotoMoviePlayer != null && prewedding_mPhotoMoviePlayer.isPlaying()) {
+//                        onPauseVideo();
+//                        if (prewedding_btnPlayPause != null) {
+//                            prewedding_btnPlayPause.setprewedding_isPlaying(false);
+//                        }
+//                    }
+//                }
+//            }
+//
+//            @Override
+//            public void onPageScrollStateChanged(int state) {
+//                // Không cần xử lý
+//            }
+//        });
 
         DurationFragment durationFragment = new DurationFragment();
         viewPagerAdapter.addFrag(durationFragment, getString(R.string.str_duration));
@@ -757,16 +742,13 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
     public void onPauseVideo() {
         if (prewedding_mPhotoMoviePlayer != null) {
-            // Tạm dừng video
             prewedding_mPhotoMoviePlayer.prewedding_pause();
 
-            // Đảm bảo âm thanh cũng tạm dừng
             if (prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer != null &&
                     prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer.isPlaying()) {
                 prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer.pause();
             }
 
-            // Cập nhật trạng thái UI
             if (prewedding_btnPlayPause != null) {
                 prewedding_btnPlayPause.setprewedding_isPlaying(false);
             }
@@ -776,16 +758,11 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
     public void onResumeVideo() {
         if (prewedding_mPhotoMoviePlayer != null) {
-            // Tiếp tục phát video
             prewedding_mPhotoMoviePlayer.prewedding_start();
-
-            // Đảm bảo âm thanh cũng được phát lại
             if (prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer != null) {
-                // Tiếp tục phát nhạc từ vị trí hiện tại của video
                 prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer.start();
             }
 
-            // Cập nhật trạng thái UI
             if (prewedding_btnPlayPause != null) {
                 prewedding_btnPlayPause.setprewedding_isPlaying(true);
             }
@@ -882,18 +859,19 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             });
             //point1
             binding.createNameVideo.saveVideoWithName.setOnClickListener(v -> {
-                VideoMakerApp.getAdEventTracker().logButtonClick(String.valueOf(R.id.saveVideoWithName), Contants.KEY_VIDEO_NAME_CLICK_SAVE_VIDEO, Contants.SAVE_VIDEO);
-
+                AppEventsLogger facebookLogger = AppEventsLogger.newLogger(this);
+                facebookLogger.logEvent(Contants.KEY_NAME_CLICK_SAVE_VIDEO);
+                Bundle saveName = new Bundle();
+                String idSave = getResources().getResourceEntryName(v.getId());
+                saveName.putString("button_id", idSave);
+                saveName.putString("screen_name", Contants.SAVE_VIDEO);
                 textViewApp.setVisibility(View.GONE);
                 String nameVideo = Objects.requireNonNull(edName.getText()).toString();
                 String nameVideoCon= StringUtils.encodeName(nameVideo);
                 if (EmptyUtils.isNotEmpty(nameVideoCon)) {
                     nameVideoCon = VideoStoreManager.checkNameVideo(nameVideoCon);
                     MovieActivity.this.onPauseVideo();
-                    //dat qc o day
-//                    saveCreateVideo(nameVideo);
                     showRewaAds(nameVideoCon);
-                    // Kích hoạt lại các tab sau khi lưu xong
                     findViewById(R.id.btnBack).setEnabled(true);
                     setTabsEnabled(true);
                     binding.bannerAds.setVisibility(View.VISIBLE);
@@ -906,7 +884,10 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             });
 
             binding.createNameVideo.cancelDialogSaveVideoBtn.setOnClickListener(v -> {
-                VideoMakerApp.getAdEventTracker().logButtonClick(String.valueOf(R.id.cancelDialogSaveVideoBtn), Contants.KEY_VIDEO_NAME_CLICK_DISCARD, Contants.SAVE_VIDEO);
+                Bundle cancelName = new Bundle();
+                String idCancel = getResources().getResourceEntryName(v.getId());
+                cancelName.putString("button_id", idCancel);
+                cancelName.putString("screen_name", Contants.SAVE_VIDEO);
                 createdNameVideoLayoutpa.setVisibility(View.GONE);
                 binding.createNameVideo.edName.setText("");
                 findViewById(R.id.btnBack).setEnabled(true);
@@ -933,14 +914,11 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
                     @Override
                     public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
-                        VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
-                        VideoMakerApp.getRoasManager().addAdImpression("native");
 
                     }
 
                     @Override
                     public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                        VideoMakerApp.getRoasManager().addAdRevenue("native",logAdRevenue.getRevenue());
                     }
 
                     @Override
@@ -956,8 +934,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
                     @Override
                     public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                        VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
-                        VideoMakerApp.getRoasManager().addAdClick("native");
+
 
                     }
 
@@ -1079,6 +1056,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                     public void onVideoProcessed(File outputVideo) {
                         Log.d("MovieActivity","OnFinishRecord OnVideoProcessed");
                             finishRecordVideo(gLMovieRecorder2, outputVideo, nameVideo, true);
+                            ReminderWorker.setVideoSaved(MovieActivity.this);
                             cleanupTempFiles(prewedding_audioPath);
 
                     }
@@ -1295,13 +1273,11 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
                         @Override
                         public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
-                            VideoMakerApp.getRoasManager().addAdImpression("native");
-                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
+
                         }
 
                         @Override
                         public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                            VideoMakerApp.getRoasManager().addAdRevenue("native",logAdRevenue.getRevenue());
 
                         }
 
@@ -1317,8 +1293,6 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
                         @Override
                         public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                            VideoMakerApp.getRoasManager().addAdClick("native");
-                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
 
                         }
 
@@ -1538,19 +1512,24 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     public void onClick(View view) {
         int id = view.getId();
         if (id == R.id.btnBack) {
-//
-            VideoMakerApp.getAdEventTracker().logButtonClick(String.valueOf(R.id.btnBack), Contants.KEY_VIDEO_PREVIEW_BACK, Contants.VIDEO_PREVIEW);
+            Bundle back = new Bundle();
+            String idBack = getResources().getResourceEntryName(id);
+            back.putString("button_id", idBack);
+            back.putString("screen_name", Contants.VIDEO_PREVIEW);
             onBackPressed();
         } else if (id == R.id.btnFinish) {
-//            openActivity(MovieResuilt_Activity.class);
-//            gotoResuiltActivity();
-            VideoMakerApp.getAdEventTracker().logButtonClick(String.valueOf(R.id.btnFinish), Contants.KEY_VIDEO_PREVIEW_SAVE, Contants.VIDEO_PREVIEW);
+            Bundle finish = new Bundle();
+            String idFinish = getResources().getResourceEntryName(id);
+            finish.putString("button_id", idFinish);
+            finish.putString("screen_name", Contants.VIDEO_PREVIEW);
+            AppEventsLogger facebookLogger = AppEventsLogger.newLogger(this);
+            facebookLogger.logEvent(Contants.KEY_VIDEO_PREVIEW_SAVE);
+
             PhotoMoviePlayer photoMoviePlayer = this.prewedding_mPhotoMoviePlayer;
             if (photoMoviePlayer != null) {
                 photoMoviePlayer.prewedding_pause();
             }
             saveVideo();
-//            WorkManager.getInstance(this).cancelAllWork();
             WorkManager.getInstance(this).cancelUniqueWork("video_edit_reminder");
             WorkManager.getInstance(this).cancelUniqueWork("video_edit_reminder_editing");
 
@@ -1643,7 +1622,6 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     }
 
     public void onMusicFragmentInteraction() {
-        // Tạm dừng phát video khi người dùng tương tác với Music Fragment
         if (prewedding_mPhotoMoviePlayer != null && prewedding_mPhotoMoviePlayer.isPlaying()) {
             onPauseVideo();
             // Cập nhật trạng thái của nút play/pause
@@ -1934,6 +1912,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         if (i2 == -1 && i == REQUEST_MUSIC) {
             setMusic(intent.getData());
             this.prewedding_musicPath = VideoMaker_UriUtil.getPath(this, this.prewedding_mMusicUri);
+            Log.d("MusicPathCheck", "Music path: " + this.prewedding_musicPath);
         }
     }
 
@@ -1948,7 +1927,6 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     @Override
     protected void onPause() {
         super.onPause();
-        VideoMakerApp.getRoasManager().sendSessionReport();
         // Không làm gì ở đây để tránh tắt khi chuyển Activity
     }
 
@@ -1971,10 +1949,9 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
     @Override
     protected void onResume() {
         super.onResume();
-        // Chỉ phát lại nếu trước đó đang phát
         if (wasPlayingBeforeLeaving) {
             onResumeVideo();
-            wasPlayingBeforeLeaving = false; // Reset flag
+            wasPlayingBeforeLeaving = false;
         }
     }
 
@@ -2055,8 +2032,4 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         }
 
     }
-
-
-
-
 }

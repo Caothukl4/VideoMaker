@@ -80,14 +80,11 @@ public class PhotoDiscardDialogV2 extends Dialog {
 
                         @Override
                         public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
-                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
-                            VideoMakerApp.getRoasManager().addAdImpression("native");
 
                         }
 
                         @Override
                         public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                            VideoMakerApp.getRoasManager().addAdRevenue("native", logAdRevenue.getRevenue());
 
                         }
 
@@ -103,8 +100,6 @@ public class PhotoDiscardDialogV2 extends Dialog {
 
                         @Override
                         public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
-                            VideoMakerApp.getRoasManager().addAdClick("native");
 
                         }
 
@@ -121,7 +116,6 @@ public class PhotoDiscardDialogV2 extends Dialog {
         this.prewedding_tvDiscard.setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {
                 if (PhotoDiscardDialogV2.this.prewedding_context instanceof ImagePickerActivity) {
-                    VideoMakerApp.getAdEventTracker().logButtonClick(String.valueOf(R.id.tvDiscard), Contants.KEY_MEDIA_POP_UP_DISCARD, Contants.MEDIA);
                 }
                 PhotoDiscardDialogV2.this.dismiss();
 //                Intent intent = new Intent(PhotoDiscardDialogV2.this.prewedding_context, HomeActivityV2.class);
@@ -148,7 +142,6 @@ public class PhotoDiscardDialogV2 extends Dialog {
         this.prewedding_tvKeep.setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {
                 if (PhotoDiscardDialogV2.this.prewedding_context instanceof ImagePickerActivity) {
-                    VideoMakerApp.getAdEventTracker().logButtonClick(String.valueOf(R.id.tvStayHere), Contants.KEY_MEDIA_POP_UP_STAY, Contants.MEDIA);
                 }
                 PhotoDiscardDialogV2.this.dismiss();
             }

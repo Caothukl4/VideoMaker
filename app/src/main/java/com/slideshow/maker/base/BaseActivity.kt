@@ -13,7 +13,6 @@ import androidx.lifecycle.lifecycleScope
 import androidx.viewbinding.ViewBinding
 import com.slideshow.maker.base.viewmodel.BaseViewModel
 import com.slideshow.maker.ex.getGenericSuperclass
-import com.slideshow.maker.features.intro.IntroActivity
 import com.slideshow.maker.storage.data.StorageLocal
 import com.slideshow.maker.utils.LanguageUtils
 import kotlinx.coroutines.launch

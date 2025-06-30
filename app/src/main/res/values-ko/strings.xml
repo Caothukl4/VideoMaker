@@ -151,9 +151,7 @@
     <string name="label_loading_ads">광고 로딩 중...</string>
     <string name="label_share_to">공유하기</string>
     <string name="label_ad">광고</string>
-    <string name="facebook_app_id">1086468272730580</string>
-    <string name="facebook_client_token">fe6fe649bf0e85e5fbf6e64fc03cfc80</string>
-    <string name="tiktok_app_id">7445126226215223303</string>
+
 
     <string name="imagepicker_action_ok">확인</string>
     <string name="imagepicker_action_done">완료</string>
@@ -473,6 +471,21 @@
     <string name="fr_image_12">스포츠</string>
     <string name="fr_image_13">여행</string>
     <string name="uset" translatable="true">템플릿 사용</string>
+    <string name="daily_reminder_desc_1">오늘 하루 어땠나요? 💌</string>
+    <string name="daily_reminder_desc_2">안녕하세요 👋 그냥 말하고 싶었어요... 당신 없이는 조용하네요</string>
+    <string name="daily_reminder_desc_3">이제 영상에 마법을 더할 시간이에요! 😌</string>
+    <string name="daily_reminder_desc_4">걸작을 친구들과 공유하는 걸 잊지 마세요! 🧐</string>
+    <string name="daily_reminder_desc_5">새로운 비디오 템플릿을 사용해보세요! 🤩</string>
+    <string name="daily_reminder_desc_6">새로운 음악이 추가되었어요! 최신 트랙을 확인해보세요! 🤔</string>
+    <string name="daily_reminder_desc_7">창작할 준비 되셨나요? 돌아오세요! 👋</string>
+
+    <string name="incomplete_reminder_desc_1">👋 당신의 영상이 기다리고 있어요! 지금 편집하세요!</string>
+    <string name="incomplete_reminder_desc_2">비디오 완성하는 거 잊지 마세요! 😎</string>
+    <string name="incomplete_reminder_desc_3">편집이 저장되었습니다!😇 언제든지 계속하세요!</string>
+    <string name="incomplete_reminder_desc_4">영상을 반쯤 편집한 채로 두지 마세요! 지금 완료하세요!</string>
+    <string name="incomplete_reminder_desc_5">영상이 아직 끝나지 않았어요! 😣 계속 편집하세요!</string>
+    <string name="incomplete_reminder_desc_6">영상 편집이 아직 진행 중이에요! 함께 해요! 👋</string>
+
 
 
 

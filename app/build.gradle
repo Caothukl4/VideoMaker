@@ -16,7 +16,7 @@ android {
         applicationId "com.fotoapps.videoeditor.videomaker.slideshow.shortvideo"
         minSdk 24
         targetSdk 34
-        versionCode 34
+        versionCode 36
         versionName "1.1.6"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -132,7 +132,7 @@ dependencies {
     implementation 'com.airbnb.android:lottie:6.3.0'
     implementation 'com.github.QuadFlask:colorpicker:0.0.13'
     implementation 'com.intuit.sdp:sdp-android:1.1.0'
-    implementation 'com.google.android.gms:play-services-ads:23.5.0'
+    implementation 'com.google.android.gms:play-services-ads:24.4.0'
 //    implementation 'net.premiumads.sdk:admob-adapter:2.2.5'
 
 
@@ -151,9 +151,9 @@ dependencies {
     ///implement meditation
     implementation  'com.google.ads.mediation:inmobi:10.8.0.0'
     implementation 'com.facebook.android:audience-network-sdk:6.18.0'
-    implementation 'com.google.ads.mediation:facebook:6.18.0.0'
+    implementation 'com.google.ads.mediation:facebook:6.20.0.0'
     implementation "com.google.ads.mediation:vungle:7.4.3.0"
-    implementation 'com.facebook.android:facebook-android-sdk:18.0.2'
+    implementation 'com.facebook.android:facebook-android-sdk:18.0.3'
     implementation("com.google.ads.mediation:applovin:13.1.0.0")
     implementation("com.google.ads.mediation:mintegral:16.9.41.0")
     implementation("com.google.ads.mediation:pangle:6.5.0.4.0")
@@ -189,10 +189,10 @@ dependencies {
 
 
     implementation 'com.google.android.gms:play-services-ads-identifier:18.0.1'
-    implementation 'com.google.android.gms:play-services-location:21.0.1'
+    implementation 'com.google.android.gms:play-services-location:21.3.0'
     implementation 'androidx.browser:browser:1.4.0'
     implementation 'com.squareup.picasso:picasso:2.8'
-    implementation 'com.google.android.gms:play-services-appset:16.0.2'
+    implementation 'com.google.android.gms:play-services-appset:16.1.0'
     //optional dependency for better targeting
     implementation 'com.google.android.gms:play-services-tasks:18.0.2'
     implementation 'androidx.multidex:multidex:2.0.1'

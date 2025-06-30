@@ -2,6 +2,9 @@ package com.slideshow.maker.Activitie;
 
 
 import android.animation.Animator;
+
+import com.facebook.appevents.AppEventsLogger;
+import com.slideshow.maker.features.reminder.ReminderWorker;
 import com.slideshow.maker.utils.NetworkUtils;
 import android.annotation.SuppressLint;
 import android.app.ActivityManager;
@@ -49,6 +52,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.viewpager.widget.ViewPager;
+import androidx.work.ExistingPeriodicWorkPolicy;
+import androidx.work.PeriodicWorkRequest;
 import androidx.work.WorkManager;
 
 import com.arthenica.ffmpegkit.FFmpegKit;
@@ -151,6 +156,7 @@ import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Objects;
+import java.util.concurrent.TimeUnit;
 
 import io.reactivex.Observable;
 import io.reactivex.ObservableEmitter;
@@ -331,6 +337,8 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
         onPhotoPick(stringArrayList);
         preload();
         run_Banner(frameLayout);
+        ReminderWorker.setVideoEnteredActivity(this);
+        scheduleReminderWorker(this);
     }
 
 
@@ -339,6 +347,22 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
         Context context = LanguageUtils.getInstance().setLocale(newBase);
         super.attachBaseContext(context);
     }
+
+    public static void scheduleReminderWorker(Context context) {
+        WorkManager workManager = WorkManager.getInstance(context);
+
+        PeriodicWorkRequest workRequest = new PeriodicWorkRequest.Builder(
+                ReminderWorker.class,
+                1, TimeUnit.HOURS
+        ).build();
+
+        workManager.enqueueUniquePeriodicWork(
+                "reminder_worker",
+                ExistingPeriodicWorkPolicy.KEEP,
+                workRequest
+        );
+    }
+
 
     private void CopyRAWtoSDCard(int id, String path) throws IOException {
         InputStream in = getResources().openRawResource(id);
@@ -621,13 +645,12 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
             @Override
             public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
-                VideoMakerApp.getRoasManager().addAdImpression("native");
-                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
+
             }
 
             @Override
             public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                VideoMakerApp.getRoasManager().addAdRevenue("native",logAdRevenue.getRevenue());
+
             }
 
             @Override
@@ -643,8 +666,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
             @Override
             public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                VideoMakerApp.getRoasManager().addAdClick("native");
-                VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
+
             }
 
 
@@ -709,13 +731,20 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
     public void onClick(View view) {
         int id = view.getId();
         if (id == R.id.btnBack) {
+            Bundle back = new Bundle();
+            String idBack = getResources().getResourceEntryName(id);
+            back.putString("button_id", idBack);
+            back.putString("screen_name", Contants.TEMPLATE_PREVIEW);
 
-            VideoMakerApp.getAdEventTracker().logButtonClick(String.valueOf(R.id.btnBack), Contants.KEY_VIDEO_PREVIEW_BACK, Contants.VIDEO_PREVIEW);
             onBackPressed();
         } else if (id == R.id.btnFinish) {
-//            openActivity(MovieResuilt_Activity.class);
-//            gotoResuiltActivity();
-            VideoMakerApp.getAdEventTracker().logButtonClick(String.valueOf(R.id.btnFinish), Contants.KEY_VIDEO_PREVIEW_SAVE, Contants.VIDEO_PREVIEW);
+            AppEventsLogger facebookLogger = AppEventsLogger.newLogger(this);
+            facebookLogger.logEvent(Contants.KEY_VIDEO_PREVIEW_SAVE);
+            Bundle finish = new Bundle();
+            String idFinish = getResources().getResourceEntryName(id);
+            finish.putString("button_id", idFinish);
+            finish.putString("screen_name", Contants.TEMPLATE_PREVIEW);
+
             PhotoMoviePlayer photoMoviePlayer = this.prewedding_mPhotoMoviePlayer;
             if (photoMoviePlayer != null) {
                 photoMoviePlayer.prewedding_pause();
@@ -797,8 +826,12 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
             });
             //point1
             binding.createNameVideo.saveVideoWithName.setOnClickListener(v -> {
-                VideoMakerApp.getAdEventTracker().logButtonClick(String.valueOf(R.id.saveVideoWithName), Contants.KEY_VIDEO_NAME_CLICK_SAVE_VIDEO, Contants.SAVE_VIDEO);
-
+                AppEventsLogger facebookLogger = AppEventsLogger.newLogger(this);
+                facebookLogger.logEvent(Contants.KEY_NAME_CLICK_SAVE_VIDEO);
+                Bundle saveName = new Bundle();
+                String idSave = getResources().getResourceEntryName(v.getId());
+                saveName.putString("button_id", idSave);
+                saveName.putString("screen_name", Contants.SAVE_TEMPLATE);
                 textViewApp.setVisibility(View.GONE);
                 String nameVideo = Objects.requireNonNull(edName.getText()).toString();
                 String nameVideoCon= StringUtils.encodeName(nameVideo);
@@ -818,7 +851,10 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
             });
 
             binding.createNameVideo.cancelDialogSaveVideoBtn.setOnClickListener(v -> {
-                VideoMakerApp.getAdEventTracker().logButtonClick(String.valueOf(R.id.cancelDialogSaveVideoBtn), Contants.KEY_VIDEO_NAME_CLICK_DISCARD, Contants.SAVE_VIDEO);
+                Bundle cancelName = new Bundle();
+                String idCancel = getResources().getResourceEntryName(v.getId());
+                cancelName.putString("button_id", idCancel);
+                cancelName.putString("screen_name", Contants.SAVE_TEMPLATE);
                 createdNameVideoLayoutpa.setVisibility(View.GONE);
                 binding.createNameVideo.edName.setText("");
                 findViewById(R.id.btnBack).setEnabled(true);
@@ -842,14 +878,11 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
                     @Override
                     public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
-                        VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
-                        VideoMakerApp.getRoasManager().addAdImpression("native");
-
                     }
 
                     @Override
                     public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                        VideoMakerApp.getRoasManager().addAdRevenue("native",logAdRevenue.getRevenue());
+
                     }
 
                     @Override
@@ -861,9 +894,6 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                     }
                     @Override
                     public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                        VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
-                        VideoMakerApp.getRoasManager().addAdClick("native");
-
                     }
                 });
             }
@@ -923,7 +953,6 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
     @Override
     protected void onPause() {
         super.onPause();
-        VideoMakerApp.getRoasManager().sendSessionReport();
     }
 
     @Override
@@ -1083,6 +1112,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                     }
                     processVideoWithFFmpeg(cachedVideoFile, finalOutputFile, overlayGifPath, () -> {
                         finishRecordVideo(gLMovieRecorder, finalOutputFile, nameVideo, true);
+                        ReminderWorker.setVideoSaved(TemplateActivity.this);
                         cleanupTempFiles(prewedding_audioPath);
                     });
                 } else {
@@ -1168,9 +1198,6 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
             thumbnail = TemplateUtil.createThumbnailWithOverlay(TemplateActivity.this, file.getAbsolutePath(), framePath);
 
-            //load ad native refix
-//            View fragmentRoot = fragmentSuccess.getView();
-//            ViewGroup adContainer = fragmentRoot.findViewById(R.id.bannerAdsExitSaved);
             TemplateModel templateModel = new TemplateModel(
                     nameVideo,
                     System.currentTimeMillis(),
@@ -1186,24 +1213,6 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
             Log.d("TemplateModel", videoDurationStr);
             Log.d("TemplateModel", thumbnail);
 
-//            if (fragmentSuccess != null && fragmentSuccess.getView() != null) {
-//                Button btnGoHome = fragmentRoot.findViewById(R.id.btn_go_to_home);
-//                btnGoHome.setOnClickListener(v -> {
-//                    Log.d("TemplateActivity", "Go to home button clicked");
-//                    Log.d("TemplateActivity", "Saving template...");
-//                    TemplateManager.saveTemplate(templateModel);
-//                    Log.d("TemplateActivity", "Template saved");
-//
-//                    Log.d("TemplateActivity", "Navigating back to home...");
-//
-//                    Intent intent = new Intent(TemplateActivity.this, HomeActivityV2.class);
-//                    finish();
-//                    startActivity(intent);
-//                });
-//            }
-//        } else {
-//            Toast.makeText(TemplateActivity.this.getApplicationContext(), "Record error!", Toast.LENGTH_LONG).show();
-//        }
             if (fragmentSuccess != null && fragmentSuccess.getView() != null) {
                 View fragmentRoot = fragmentSuccess.getView();
                 ViewGroup adContainer = fragmentRoot.findViewById(R.id.bannerAdsExitSaved);
@@ -1512,6 +1521,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
         );
         adRequestTime = SystemClock.elapsedRealtime();
         if(FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.POP_UP_HOORAY).isOn()) {
+            adContainerf.removeAllViews();
             NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(this, adContainerf,
                     config_ad.getLayoutTemplate(), config, AdsId, new AdLoad_NativeCallback() {
                         @Override
@@ -1521,13 +1531,11 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
                         @Override
                         public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
-                            VideoMakerApp.getRoasManager().addAdImpression("native");
-                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
+
                         }
 
                         @Override
                         public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                            VideoMakerApp.getRoasManager().addAdRevenue("native",logAdRevenue.getRevenue());
 
                         }
 
@@ -1543,8 +1551,6 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
                         @Override
                         public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
-                            VideoMakerApp.getRoasManager().addAdClick("native");
-                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
 
                         }
 

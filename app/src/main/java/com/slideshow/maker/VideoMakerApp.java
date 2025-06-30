@@ -17,12 +17,6 @@ import com.facebook.appevents.AppEventsLogger;
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.firebase.crashlytics.FirebaseCrashlytics;
-import com.inmobi.sdk.InMobiSdk;
-import com.inmobi.sdk.SdkInitializationListener;
-import com.library.ads.code.admanager_v1_9.analyticsManager.AdEventTracker;
-import com.library.ads.code.admanager_v1_9.analyticsManager.ROASReportingManager;
-import com.library.ads.code.admanager_v1_9.analyticsManager.UserSegmentationManager;
-import com.slideshow.maker.features.intro.IntroActivity;
 import com.slideshow.maker.storage.data.StorageLocal;
 import com.facebook.LoggingBehavior;
 import com.slideshow.maker.utils.LanguageUtils;
@@ -38,9 +32,6 @@ import java.util.Locale;
 public class  VideoMakerApp extends MultiDexApplication {
 
     private volatile static VideoMakerApp instance = null;
-    private static ROASReportingManager roasManager;
-    private static UserSegmentationManager userSegmentationManager;
-    private static AdEventTracker adEventTracker;
 
 
     public static VideoMakerApp getInstance() {
@@ -58,17 +49,6 @@ public class  VideoMakerApp extends MultiDexApplication {
         super.onConfigurationChanged(newConfig);
         LanguageUtils.getInstance().setLocale(this);
     }
-    public static ROASReportingManager getRoasManager() {
-        return roasManager;
-    }
-
-    public static UserSegmentationManager getUserSegmentationManager() {
-        return userSegmentationManager;
-    }
-
-    public static AdEventTracker getAdEventTracker(){
-        return adEventTracker;
-    }
 
     public void onCreate() {
         super.onCreate();
@@ -80,11 +60,7 @@ public class  VideoMakerApp extends MultiDexApplication {
         FacebookSdk.setAutoLogAppEventsEnabled(true);
         FacebookSdk.setIsDebugEnabled(true);
         FacebookSdk.addLoggingBehavior(LoggingBehavior.APP_EVENTS);
-
-        //inir analytic manager
-        FirebaseAnalytics firebaseAnalytics = FirebaseAnalytics.getInstance(this);
-        roasManager = new ROASReportingManager(this);
-        userSegmentationManager = new UserSegmentationManager(this);
+        AppEventsLogger.activateApp(this);
         FirebaseAnalytics.getInstance(this).setAnalyticsCollectionEnabled(!BuildConfig.DEBUG);
         FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(!BuildConfig.DEBUG);
 

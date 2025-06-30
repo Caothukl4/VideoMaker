@@ -222,7 +222,6 @@ public class RatioFragment extends Fragment implements View.OnClickListener {
 
                         @Override
                         public void onPaidEvent(@NonNull AdValue adValue, @NonNull String adUnitId, @NonNull RewardedAd ad, @NonNull AdData.LogAdRevenue logPaid, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
-                            VideoMakerApp.getRoasManager().addAdRevenue("reward",logPaid.getRevenue());
 
                         }
 
@@ -239,8 +238,7 @@ public class RatioFragment extends Fragment implements View.OnClickListener {
                     new AdShow_RewardCallback() {
                         @Override
                         public void onAdClicked(@NonNull String adId, @NonNull AdData.LogAdClick logClick) {
-                            VideoMakerApp.getRoasManager().addAdClick("reward");
-                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click");
+
                         }
 
                         @Override
@@ -260,8 +258,7 @@ public class RatioFragment extends Fragment implements View.OnClickListener {
 
                         @Override
                         public void onAdImpression(@NonNull String adId, @NonNull AdData.LogBidderPerformance logBiddingAuction, @NonNull AdData.LogAdImpression logAdImpression) {
-                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression");
-                            VideoMakerApp.getRoasManager().addAdImpression("reward");
+
                         }
 
                         @Override
@@ -271,7 +268,7 @@ public class RatioFragment extends Fragment implements View.OnClickListener {
 
                         @Override
                         public void onUserEarnedReward(@NonNull RewardItem rewardItem, @NonNull AdData.LogRewardEarned logUserEarned) {
-                            VideoMakerApp.getUserSegmentationManager().trackAdInteraction("conversion");
+
                         }
                     }
             );

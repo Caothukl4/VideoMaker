@@ -55,6 +55,7 @@ import com.slideshow.maker.utils.StringUtils
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ActivityFinalVideoBinding
 import io.reactivex.Observable
+import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
 import java.io.File
 import java.io.IOException
@@ -134,12 +135,13 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
     private fun navigateToMyProjectActivity() {
         val intent = Intent(this, MyProjectActivity::class.java)
         intent.putExtra("videoDeleted", true)
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
         startActivity(intent)
         finish()
     }
 
     private fun navigateToSelectedTemplateActivity() {
-        val intent = Intent(this, SelectTemplateActivity::class.java)
+        val intent = Intent(this, MyProjectActivity::class.java)
         intent.putExtra("templateDeleted", true)
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP) // Clear activities on top to return to SelectedTemplateActivity
         startActivity(intent)
@@ -161,30 +163,30 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
         }
     }
 
+    @SuppressLint("CheckResult")
     private fun initToLoad() {
+        if (supportFragmentManager.isStateSaved) {
+            return
+        }
         val loadingDialogApp = LoadingDialogApp()
-        loadingDialogApp.show(supportFragmentManager, LoadingDialogApp::class.java.name)
-        Thread.sleep(300L)
-        val file = getVideoPath()?.let { path -> File(path) }
-        moveFile(file).subscribe({ _: Boolean ->
-            println("Download video successfully")
-            runOnUiThread {
-                Toast.makeText(
-                    applicationContext,
-                    "Download video successfully",
-                    Toast.LENGTH_SHORT
-                ).show()
-                loadingDialogApp.dismissAllowingStateLoss()
-            }
+        val transaction = supportFragmentManager.beginTransaction()
+        transaction.add(loadingDialogApp, LoadingDialogApp::class.java.name)
+        transaction.commitAllowingStateLoss()
 
-        }, { error: Throwable ->
-            System.err.println("Download video error" + error.message)
-            runOnUiThread {
-                Toast.makeText(applicationContext, "Download video error", Toast.LENGTH_SHORT)
-                    .show()
-                loadingDialogApp.dismissAllowingStateLoss()
-            }
-        })
+        val file = getVideoPath()?.let { File(it) }
+
+        Handler(Looper.getMainLooper()).postDelayed({
+            moveFile(file)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe({ _: Boolean ->
+                    Toast.makeText(applicationContext, "Download video successfully", Toast.LENGTH_SHORT).show()
+                    loadingDialogApp.dismiss()
+                }, { error: Throwable ->
+                    Toast.makeText(applicationContext, "Download video error", Toast.LENGTH_SHORT).show()
+                    loadingDialogApp.dismiss()
+                })
+        }, 300)
     }
 
     @SuppressLint("CheckResult")
@@ -217,7 +219,6 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
                     logPaid: LogAdRevenue,
                     logBiddingAuction: LogBiddingAuction
                 ) {
-                    VideoMakerApp.getRoasManager().addAdRevenue("reward", logPaid.revenue)
                 }
 
                 override fun onRequest(adUnitId: String, logger: LogAdRequested) {
@@ -231,9 +232,7 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
             object : AdShow_RewardCallback {
 
                 override fun onAdClicked(adId: String, logClick: AdData.LogAdClick) {
-                    VideoMakerApp.getRoasManager().addAdClick("reward")
 
-                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("click")
                 }
 
                 override fun onAdDismissed(adId: String, logDissmiss: AdData.LogAdClosed) {
@@ -254,8 +253,7 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
                     logBiddingAuction: AdData.LogBidderPerformance,
                     logAdImpression: AdData.LogAdImpression
                 ) {
-                    VideoMakerApp.getRoasManager().addAdImpression("reward")
-                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("impression")
+
                 }
 
                 override fun onAdShowed(adId: String) {
@@ -266,7 +264,6 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
                     rewardItem: RewardItem,
                     logUserEarned: AdData.LogRewardEarned
                 ) {
-                    VideoMakerApp.getUserSegmentationManager().trackAdInteraction("conversion")
                 }
             },
         )
@@ -437,7 +434,6 @@ class FinalVideoActivity : BaseActivity<ActivityFinalVideoBinding, MyProjectView
     override fun onPause() {
         super.onPause()
         pauseMedia()
-        VideoMakerApp.getRoasManager().sendSessionReport()
     }
 
     private fun pauseMedia() {

@@ -1,6 +1,9 @@
 <resources>
     <string name="app_name" translatable="false">Photo Video Maker With Music</string>
 
+    <string name="facebook_app_id" translatable="false">1007945671198935</string>
+    <string name="facebook_client_token" translatable="false">b03b95b14fb482bfb3398fc398369df5</string>
+
     <string name="privacy" translatable="false">https://www.google.com/</string>
 
     <string name="BannerAdID" translatable="false">/6499/example/banner</string>
@@ -137,8 +140,7 @@
     <string name="label_loading_ads" translatable="false">Loading ad...</string>
     <string name="label_share_to" translatable="false">Share to</string>
     <string name="label_ad" translatable="false">Ad</string>
-    <string name="facebook_app_id" translatable="false">1086468272730580</string>
-    <string name="facebook_client_token" translatable="false">fe6fe649bf0e85e5fbf6e64fc03cfc80</string>
+
     <string name="tiktok_app_id" translatable="false">7468232747195039762</string>
 
     <string name="imagepicker_action_ok" translatable="false">OK</string>
@@ -311,6 +313,7 @@
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="add_music">+ Add Music</string>
+    <string name="vec_edit_add_music">Add Music</string>
     <string name="default_musics">Default Musics</string>
     <string name="record">Record</string>
     <string name="general">General</string>
@@ -520,6 +523,21 @@
     <string name="vec_common_preview">Preview</string>
     <string name="vec_hint_saved">Video has been saved to internal storage</string>
     <string name="reset">Success reset</string>
+    <string name="daily_reminder_desc_1">How was your day? 💌</string>
+    <string name="daily_reminder_desc_2">Hey you 👋 just wanted to say… things feel quieter without you</string>
+    <string name="daily_reminder_desc_3">Time to add some magic to your video! 😌</string>
+    <string name="daily_reminder_desc_4">Don\'t forget to share your masterpiece with friends! 🧐</string>
+    <string name="daily_reminder_desc_5">Try the new video templates! 🤩</string>
+    <string name="daily_reminder_desc_6">New music added! Check out the latest tracks for your videos! 🤔</string>
+    <string name="daily_reminder_desc_7">Ready to create? Jump back in! 👋</string>
+    <string name="incomplete_reminder_desc_1">👋 Your video is waiting! Come edit now!</string>
+    <string name="incomplete_reminder_desc_2">Don\'t forget to finish your video! 😎</string>
+    <string name="incomplete_reminder_desc_3">Your edits are saved!😇 Continue anytime!</string>
+    <string name="incomplete_reminder_desc_4">Don\'t leave your video half-done! Edit now!</string>
+    <string name="incomplete_reminder_desc_5">Your video isn\'t finished! 😣 Tap to continue editing!</string>
+    <string name="incomplete_reminder_desc_6">Your video is still in progress! Let\'s edit! 👋</string>
+
+
 
 
 </resources>

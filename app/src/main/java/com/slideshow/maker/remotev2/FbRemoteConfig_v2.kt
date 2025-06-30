@@ -8,7 +8,6 @@ import com.google.gson.Gson
 import com.slideshow.maker.model.ConfigRemote
 import com.library.ads.code.admanager.NativeAdManager
 import com.slideshow.maker.callback.RemoteConfigListener
-import com.slideshow.maker.features.intro.IntroActivity
 import com.slideshow.maker.features.intro.OnboardingActivity
 import com.slideshow.maker.remotev2.Config_ad
 import com.slideshow.maker.remotev2.Config_data_ad
@@ -20,10 +19,10 @@ enum class AdConfig(val configName: String) {
     SPLASHBANNER("splash_banner"),
     NATIVELANGUAGE("language_native"),
     NATIVELANGUAGE_SELECT("language_native_select"),
-    NATIVE_ONBOARDING_1("native_onboard_1"),
-    NATIVE_ONBOARDING_2("native_onboard_2"),
-    NATIVE_ONBOARDING_3("native_onboard_3"),
-    NATIVE_ONBOARDING_4("native_onboard_4"),
+    ONBOARDING_1("native_onboard_1"),
+    ONBOARDING_2("native_onboard_2"),
+    ONBOARDING_3("native_onboard_3"),
+    ONBOARDING_4("native_onboard_4"),
     SAVING_PROCESS_NATIVE("Popup_Saving_process_native"),
     FULL_SCREEN_ONBOARDING("native_onboard_full_screen"),
     HOME_BANNER("home_banner"),

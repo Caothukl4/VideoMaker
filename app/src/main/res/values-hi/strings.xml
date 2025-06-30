@@ -153,9 +153,6 @@
     <string name="label_loading_ads">विज्ञापन लोड हो रहा है...</string>
     <string name="label_share_to">साझा करें</string>
     <string name="label_ad">विज्ञापन</string>
-    <string name="facebook_app_id">1086468272730580</string>
-    <string name="facebook_client_token">fe6fe649bf0e85e5fbf6e64fc03cfc80</string>
-    <string name="tiktok_app_id">7445126226215223303</string>
 
     <string name="imagepicker_action_ok">ठीक</string>
     <string name="imagepicker_action_done">पूरा</string>
@@ -476,6 +473,21 @@
     <string name="fr_image_12">खेल</string>
     <string name="fr_image_13">यात्रा</string>
     <string name="uset" translatable="true">टेम्पलेट का उपयोग करें</string>
+    <string name="daily_reminder_desc_1">आपका दिन कैसा रहा? 💌</string>
+    <string name="daily_reminder_desc_2">अरे आप 👋 बस कहना था... आपके बिना सब शांत लग रहा है</string>
+    <string name="daily_reminder_desc_3">अपने वीडियो में कुछ जादू जोड़ने का समय है! 😌</string>
+    <string name="daily_reminder_desc_4">अपनी कला को दोस्तों के साथ साझा करना न भूलें! 🧐</string>
+    <string name="daily_reminder_desc_5">नए वीडियो टेम्पलेट आज़माएं! 🤩</string>
+    <string name="daily_reminder_desc_6">नया म्यूज़िक जोड़ा गया है! अपने वीडियो के लिए नए ट्रैक्स देखें! 🤔</string>
+    <string name="daily_reminder_desc_7">तैयार हैं? वापस आकर क्रिएट करें! 👋</string>
+
+    <string name="incomplete_reminder_desc_1">👋 आपका वीडियो इंतजार कर रहा है! अभी एडिट करें!</string>
+    <string name="incomplete_reminder_desc_2">अपने वीडियो को पूरा करना न भूलें! 😎</string>
+    <string name="incomplete_reminder_desc_3">आपका एडिट सेव हो गया है!😇 कभी भी जारी रखें!</string>
+    <string name="incomplete_reminder_desc_4">अपना वीडियो अधूरा मत छोड़ें! अभी संपादित करें!</string>
+    <string name="incomplete_reminder_desc_5">आपका वीडियो अभी पूरा नहीं हुआ है! 😣 एडिटिंग जारी रखें!</string>
+    <string name="incomplete_reminder_desc_6">आपका वीडियो अभी प्रगति में है! चलिए एडिट करें! 👋</string>
+
 
 
 
