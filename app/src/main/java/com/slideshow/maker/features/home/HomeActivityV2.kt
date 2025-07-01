@@ -19,6 +19,7 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequest
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
+import com.airbnb.lottie.LottieDrawable
 import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdValue
 import com.google.android.gms.ads.LoadAdError
@@ -249,10 +250,20 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
         resetOldNotificationFlags()
         schedulePeriodicReminderCheck()
         initAdapter()
+        lottie()
     }
 
     private fun initAdapter() {
 
+    }
+
+    private fun lottie() {
+        val lottie = binding.lottieView
+        lottie.setAnimation(R.raw.trim)
+        lottie.scaleX = 1.5f
+        lottie.scaleY = 1.5f
+        lottie.repeatCount = LottieDrawable.INFINITE
+        lottie.playAnimation()
     }
 
     private fun openVideo(video: VideoModel) {

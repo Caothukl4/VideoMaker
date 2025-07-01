@@ -2441,14 +2441,17 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
         setFilterByTime(glitchGpuFilter, 0L);
 
 
-        int i = this.twidth;
-        if (i % 2 != 0) {
-            this.twidth = i + 1;
-        }
-        int i2 = this.theight;
-        if (i2 % 2 != 0) {
-            this.theight = i2 + 1;
-        }
+//        int i = this.twidth;
+//        if (i % 2 != 0) {
+//            this.twidth = i + 1;
+//        }
+//        int i2 = this.theight;
+//        if (i2 % 2 != 0) {
+//            this.theight = i2 + 1;
+//        }
+
+        this.twidth = 1080;
+        this.theight = 1920;
         Log.d("VideoEdit", "saveVideo scaleX : " + this.scaleX);
         Log.d("VideoEdit", "saveVideo scaleY : " + this.scaleY);
         Log.d("VideoEdit", "saveVideo filterType : " + filterType);
@@ -2460,11 +2463,13 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
 
 
         Uri uri = FileProvider.getUriForFile(this.context, getPackageName() + ".fileprovider", new File(this.videoPath));
+        int bitrate = _convertQualityToVideoBitrate(this.theight, this.vecQualitySeekValue, this.twidth);
+        int bitrateInKbps = bitrate / 1000;
         Mp4Composer listener = new Mp4Composer(uri, file.getAbsolutePath(), getApplicationContext(), (Logger) null)
                 .size(this.twidth, this.theight)
                 .fillMode(FillMode.NOSCALE)
                 .rotation(Rotation.NORMAL)
-                .videoBitrate(_convertQualityToVideoBitrate(this.theight, this.vecQualitySeekValue, this.twidth))
+                .videoBitrate(bitrate)
                 .filter(_convertFinalFilter(glitchGpuFilter))
                 .trim(this.mediaList.get(0).getStartTrim(), this.mediaList.get(0).getEndTrim())
                 .listener(new Mp4Composer.Listener() {
@@ -2560,8 +2565,8 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
                             arrayList.add("libx264"); // Changed from mpeg4 to libx264 for better quality
                             arrayList.add("-preset");
                             arrayList.add("medium");
-                            arrayList.add("-crf");
-                            arrayList.add("23"); // Better quality control than bitrate
+                            arrayList.add("-b:v");
+                            arrayList.add(String.valueOf(bitrateInKbps) + "k");
                             arrayList.add("-acodec");
                             arrayList.add("aac");
                             arrayList.add("-b:a");
@@ -3430,7 +3435,7 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
     }
 
     int _convertQualityToVideoBitrate(int height, float qualityValue, int width) {
-        final int min = (int) (0.25 * 30 * width * height);
+//        final int min = (int) (0.25 * 30 * width * height);
         int result = 750;
         if (qualityValue == 1) { // 360
             result = 750;
@@ -3441,7 +3446,9 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
         } else if (qualityValue == 4) { // 1080
             result = 4500;
         }
-        return 9000000; // Math.max(result, min); // 360;
+        int bitrate = result * 1000;
+        Log.d("BitrateCalc", "Width: " + width + ", Height: " + height + ", Quality: " + qualityValue + ", ResultBitrate: " + bitrate);
+        return bitrate;
     }
 
     float _convertSpeedValueToQuality(float speedValue) {
@@ -4618,6 +4625,17 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
             }
             ((BubbleTextView) VideoEditActivity.mCurrentView).setSelectedFontPos(fontIndex);
         }
+    }
+
+    protected void onResume() {
+        super.onResume();
+        pauseAll();
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        playAll();
     }
 
     void _updateVECButtonTypeface() {

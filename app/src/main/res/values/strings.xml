@@ -535,6 +535,10 @@
     <string name="incomplete_reminder_desc_4">Don\'t leave your video half-done! Edit now!</string>
     <string name="incomplete_reminder_desc_5">Your video isn\'t finished! 😣 Tap to continue editing!</string>
     <string name="incomplete_reminder_desc_6">Your video is still in progress! Let\'s edit! 👋</string>
+    <string name="editvideo">Edit Video</string>
+    <string name="makevideo">Make Your Video</string>
+
+
 
 
 

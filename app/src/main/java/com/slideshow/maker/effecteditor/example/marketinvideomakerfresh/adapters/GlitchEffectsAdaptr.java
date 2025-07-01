@@ -63,7 +63,7 @@ public class GlitchEffectsAdaptr extends RecyclerView.Adapter<GlitchEffectsAdapt
 
         myViewHolder.bg_borderview.setVisibility(View.GONE);
 
-        myViewHolder.bg_adsView.setVisibility((adapterPosition + 1) % 2 == 0 ? View.VISIBLE : View.GONE);
+//        myViewHolder.bg_adsView.setVisibility((adapterPosition + 1) % 2 == 0 ? View.VISIBLE : View.GONE);
 
         myViewHolder.toolcont1.setOnTouchListener(new View.OnTouchListener() {
             @SuppressLint("ClickableViewAccessibility")
@@ -112,7 +112,7 @@ public class GlitchEffectsAdaptr extends RecyclerView.Adapter<GlitchEffectsAdapt
         public MyViewHolder(View view) {
             super(view);
             this.imageView = (RoundedImageView) view.findViewById(R.id.filter_image);
-            this.bg_adsView = (ViewGroup) view.findViewById(R.id.filter_image_ads);
+//            this.bg_adsView = (ViewGroup) view.findViewById(R.id.filter_image_ads);
             this.bg_borderview = (ViewGroup) view.findViewById(R.id.filter_image_selected_layout);
             this.textView = (TextView) view.findViewById(R.id.filter_text);
             this.toolcont1 = (LinearLayout) view.findViewById(R.id.toolcont1);

@@ -44,26 +44,21 @@ public class FilterAdapter extends RecyclerView.Adapter<FilterAdapter.MyViewHold
     public void onBindViewHolder(MyViewHolder myViewHolder, int position) {
         int adapterPosition = myViewHolder.getAdapterPosition();
         if (adapterPosition == RecyclerView.NO_POSITION) {
-            return; // Tránh lỗi khi vị trí không hợp lệ
+            return;
         }
 
-        // Cập nhật văn bản
         myViewHolder.binding.filterText.setText(this.names[adapterPosition]);
 
-        // Hiển thị/quảng cáo xen kẽ
-        myViewHolder.binding.filterImageAds.setVisibility((adapterPosition + 1) % 2 == 0 ? View.VISIBLE : View.GONE);
+//        myViewHolder.binding.filterImageAds.setVisibility((adapterPosition + 1) % 2 == 0 ? View.VISIBLE : View.GONE);
 
-        // Cập nhật trạng thái lựa chọn
         boolean isSelected = (VideoEditActivity.filterType == adapterPosition);
         myViewHolder.binding.filterImageSelectedLayout.setBackgroundResource(
                 isSelected ? R.drawable.selection_effect_item_press : R.drawable.selection_effect_item_unpress
         );
         myViewHolder.binding.filterImageSelectedLayout.setVisibility(isSelected ? View.VISIBLE : View.GONE);
 
-        // Cập nhật ảnh filter
         myViewHolder.binding.filterImage.setImageResource(FilterTypesName.filter_icon[adapterPosition]);
 
-        // Xử lý sự kiện click
         myViewHolder.binding.toolcont1.setOnClickListener(view -> {
             if (VideoEditActivity.filterType != adapterPosition) {
                 VideoEditActivity.filterType = adapterPosition;
