@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/mainContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Khung hiển thị ảnh ghép -->
+        <FrameLayout
+            android:id="@+id/mainCollageLayout"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@color/backgroundEditActivitySecondary">
+
+            <!-- FrameLayout con chính giữa, nơi sẽ hiển thị ảnh -->
+            <FrameLayout
+                android:id="@+id/collageContainer"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_300sdp"
+                android:layout_gravity="center_vertical"
+                android:background="@android:color/transparent" />
+
+        </FrameLayout>
+
+        <!-- Thanh chọn layout -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/layoutSelectorRecycler"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_100sdp"
+            android:background="@color/white"/>
+    </LinearLayout>
+
+
+    <ImageButton
+        android:id="@+id/btnSaveCollage"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="top|end"
+        android:layout_margin="8dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/save"
+        android:src="@drawable/vec_ic_export_edit"/>
+
+    <ImageButton
+        android:id="@+id/btnBack"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="top|start"
+        android:layout_margin="8dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/save"
+        android:src="@drawable/vec_ic_back_edit"/>
+</FrameLayout>
+

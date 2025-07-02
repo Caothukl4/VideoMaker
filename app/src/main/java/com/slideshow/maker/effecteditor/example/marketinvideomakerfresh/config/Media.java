@@ -26,6 +26,7 @@ public class Media {
     private long fileDurationMs;
     private Uri filePath;
     private Bitmap icon;
+
     List<Bitmap> imageList;
     private long startTimeLine;
     private long startTrim;
@@ -168,7 +169,7 @@ public class Media {
     }
 
 
-    public class LoadFramesThumb extends AsyncTask<Context, Void, Void> {
+    public  class LoadFramesThumb extends AsyncTask<Context, Void, Void> {
         Bitmap decoded;
 
         public Void doInBackground(Context... contextArr) {

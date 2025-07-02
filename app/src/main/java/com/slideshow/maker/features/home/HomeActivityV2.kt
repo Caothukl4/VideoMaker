@@ -2,6 +2,7 @@ package com.slideshow.maker.features.home
 
 import android.annotation.SuppressLint
 import android.app.AlertDialog
+import android.content.Intent
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.os.Bundle
@@ -13,10 +14,10 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
 import androidx.preference.PreferenceManager
 import androidx.work.Constraints
+import androidx.work.Data
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequestBuilder
-import androidx.work.PeriodicWorkRequest
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import com.airbnb.lottie.LottieDrawable
@@ -35,6 +36,7 @@ import com.library.ads.code.admanager.AdLoad_NativeCallback
 import com.library.ads.code.admanager.NativeAdManager
 import com.library.ads.code.admanager_v1_9.BannerAdManager_preloadLiveData
 import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData
+import com.slideshow.maker.Activitie.CaptureActivity
 import com.slideshow.maker.Activitie.PermissionActivity
 import com.slideshow.maker.Activitie.SelectTemplateActivity
 import com.slideshow.maker.Activitie.SelectedPhotoActivity
@@ -108,6 +110,15 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             )
         }
     }
+    private val launcherVd_2 = registerVideoPicker { video ->
+        if (video.isNotEmpty()) {
+            VideoPickerHelper.handleReceiveVideo(
+                CaptureActivity::class.java,
+                video,
+                this@HomeActivityV2
+            )
+        }
+    }
 
     private fun updateLastOpenTime() {
         ReminderWorker.setLastOpenTime(this)
@@ -120,8 +131,8 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             .build()
 
         val periodicRequest = PeriodicWorkRequestBuilder<ReminderWorker>(
-            1, TimeUnit.HOURS,           // repeat interval
-            15, TimeUnit.MINUTES         // flex interval
+            1, TimeUnit.HOURS,
+            15, TimeUnit.MINUTES
         )
             .setConstraints(constraints)
             .addTag("reminder_periodic")
@@ -142,13 +153,10 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
         )
         val editor: SharedPreferences.Editor = sharedPreferences.edit()
 
-        // Chỉ reset notification flags của logic cũ (24h, 36h, 60h) vì user đã quay lại
         editor.putBoolean("notification_sent_24", false)
         editor.putBoolean("notification_sent_36", false)
         editor.putBoolean("notification_sent_60", false)
 
-        // KHÔNG reset daily và incomplete reminder flags vì chúng theo ngày
-        // Daily và incomplete reminder sẽ tự reset khi qua ngày mới
         editor.apply()
         Log.d("HomeActivity", "Old notification flags reset")
     }
@@ -309,10 +317,14 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
                 createVideo()
             }
         }
-
-        binding.mystudio.setOnClickListener {
+        binding.btnCapture.setOnClickListener {
+            showLoadingPopUp {
+                gotoVideo_2()
+            }
+        }
+        binding.myProjectBlock.setOnClickListener {
             val studio = Bundle()
-            val idStudio = resources.getResourceName(binding.mystudio.id)
+            val idStudio = resources.getResourceName(binding.myProjectBlock.id)
             studio.putString("button_id", idStudio)
             studio.putString("screen_name", Contants.HOME)
             openActivity(MyProjectActivity::class.java)
@@ -373,6 +385,13 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
         VideoPickerHelper.pick(
             this,
             launcherVd
+        )
+    }
+    private fun gotoVideo_2() {
+        Log.d("test-navigate", "gotoListPhoto")
+        VideoPickerHelper.pick(
+            this,
+            launcherVd_2
         )
     }
 

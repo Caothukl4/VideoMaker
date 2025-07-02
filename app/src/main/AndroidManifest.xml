@@ -81,6 +81,12 @@
         tools:replace="android:allowBackup"
         tools:targetApi="31">
         <activity
+            android:name="com.slideshow.maker.Activitie.CollageActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.slideshow.maker.Activitie.CaptureActivity"
+            android:exported="false" />
+        <activity
             android:name="com.slideshow.maker.Activitie.EditorActivity"
             android:exported="false" />
         <activity

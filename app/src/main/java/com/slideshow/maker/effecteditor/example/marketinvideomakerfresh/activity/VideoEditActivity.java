@@ -25,15 +25,12 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
 import android.os.Message;
-import android.os.SystemClock;
-import android.text.Editable;
 import android.text.TextUtils;
 import android.util.Log;
 import android.util.Size;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
 import android.view.WindowMetrics;
 import android.widget.Button;
 import android.widget.ImageView;
@@ -43,11 +40,9 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.appcompat.widget.AppCompatButton;
-import androidx.core.app.NotificationCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 import androidx.recyclerview.widget.GridLayoutManager;
@@ -64,11 +59,7 @@ import com.arthenica.ffmpegkit.ReturnCode;
 import com.arthenica.ffmpegkit.Statistics;
 import com.arthenica.ffmpegkit.StatisticsCallback;
 import com.bumptech.glide.Glide;
-import com.bumptech.glide.load.DataSource;
-import com.bumptech.glide.load.engine.GlideException;
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
-import com.bumptech.glide.request.RequestListener;
-import com.bumptech.glide.request.target.Target;
 import com.daasuu.mp4compose.FillMode;
 import com.daasuu.mp4compose.Rotation;
 import com.daasuu.mp4compose.composer.Mp4Composer;
@@ -83,27 +74,14 @@ import com.daasuu.mp4compose.filter.GlSharpenFilter;
 import com.daasuu.mp4compose.filter.GlVibranceFilter;
 import com.daasuu.mp4compose.filter.GlVignetteFilter;
 import com.daasuu.mp4compose.logger.Logger;
-import com.google.android.gms.ads.AdValue;
-import com.google.android.gms.ads.LoadAdError;
-import com.google.android.gms.ads.ResponseInfo;
-import com.google.android.gms.ads.nativead.NativeAd;
-import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
-import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
-import com.library.ads.code.admanager.AdData;
-import com.library.ads.code.admanager.AdLoad_NativeCallback;
-import com.library.ads.code.admanager.NativeAdManager;
-import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData;
 import com.slideshow.maker.Activitie.AddMusicActivity;
-import com.slideshow.maker.Activitie.TemplateActivity;
-import com.slideshow.maker.VideoMakerApp;
-import com.slideshow.maker._ads.AdAdmob;
 import com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.StickerView.view.BubbleInputDialog;
 import com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.StickerView.view.BubbleTextView;
 import com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.StickerView.view.StickerViewNew;
+import com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.adapters.CaptureImageAdapter;
 import com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.adapters.FilterAdapter;
 import com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.adapters.FonstyleAdapter;
 import com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.adapters.GlitchEffectsAdaptr;
-import com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.adapters.MusicAdapter;
 import com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.adapters.RatioAdapter;
 import com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.adapters.StickerCategoryAdapter;
 import com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.adapters.StickerImgAdapter;
@@ -114,10 +92,7 @@ import com.slideshow.maker.fragment.VideoProcessingFragment;
 import com.slideshow.maker.fragment.VideoSuccessFragment;
 import com.slideshow.maker.model.StickerData;
 import com.slideshow.maker.model.VideoModel;
-import com.slideshow.maker.remotev2.Config_ad;
-import com.slideshow.maker.storage.TemplateManager;
 import com.slideshow.maker.storage.VideoStoreManager;
-import com.slideshow.maker.utils.Contants;
 import com.slideshow.maker.utils.EmptyUtils;
 import com.slideshow.maker.utils.GlideUtil;
 import com.slideshow.maker.utils.LanguageUtils;
@@ -183,11 +158,9 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.lang.reflect.Field;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.Date;
 import java.util.Iterator;
 import java.util.List;
@@ -266,6 +239,8 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
     public ArrayList<Integer> musicPlayingIds = new ArrayList<>();
     public int stickerStartTimeValue = 0;
     public int stickerEndTimeValue = 0;
+
+    private int selectedImagePosition = -1;
     boolean isVideoMute = false;
     List<Media> mediaList = new ArrayList();
     boolean isCreated = true;
@@ -3435,15 +3410,14 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
     }
 
     int _convertQualityToVideoBitrate(int height, float qualityValue, int width) {
-//        final int min = (int) (0.25 * 30 * width * height);
-        int result = 750;
-        if (qualityValue == 1) { // 360
+        int result = 750; // default cho 360p
+        if (qualityValue == 1) {
             result = 750;
-        } else if (qualityValue == 2) { // 480
+        } else if (qualityValue == 2) {
             result = 1000;
-        } else if (qualityValue == 3) { // 720
+        } else if (qualityValue == 3) {
             result = 2500;
-        } else if (qualityValue == 4) { // 1080
+        } else if (qualityValue == 4) {
             result = 4500;
         }
         int bitrate = result * 1000;

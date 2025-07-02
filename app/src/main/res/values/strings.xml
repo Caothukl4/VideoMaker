@@ -507,6 +507,7 @@
     <string name="vec_edit_menu_adjustment">Adjustment</string>
     <string name="vec_edit_menu_edit">Edit</string>
     <string name="vec_edit_menu_effect">Effect</string>
+    <string name="vec_edit_menu_capture">Capture</string>
     <string name="vec_edit_menu_filters">Filters</string>
     <string name="vec_edit_menu_font">Font</string>
     <string name="vec_edit_menu_sticker">Sticker</string>
