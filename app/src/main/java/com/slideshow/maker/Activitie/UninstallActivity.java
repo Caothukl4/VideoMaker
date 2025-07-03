@@ -61,12 +61,13 @@ public class UninstallActivity extends AppCompatActivity {
         setContentView(R.layout.activity_uninstall);
 
         adUnitIdsPre.add(getString(R.string.AM_uninstall_native));
-        preloadNativeAds();
-        loadNativeAd();
+        adUnitIdsPre.add(getString(R.string.AM_uninstall_native_high));
 
-        // Luôn thêm cả hai loại ad, không cần check Remote Config
-        interAds.add(getString(R.string.AM_uninstall_inter_high)); // Ad cao cấp
-        interAds.add(getString(R.string.AM_uninstall_inter));      // Ad thường
+        preloadNativeAds();
+
+
+        interAds.add(getString(R.string.AM_uninstall_inter_high));
+        interAds.add(getString(R.string.AM_uninstall_inter));
 
         if (!interAds.isEmpty()) {
             InterAdManager_preloadLiveData.INSTANCE.loadAndShowHighLow(
@@ -116,13 +117,11 @@ public class UninstallActivity extends AppCompatActivity {
             @Override
             public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
 
-
             }
 
             @Override
             public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
-
-
+                loadNativeAd();
             }
 
             @Override
@@ -136,31 +135,6 @@ public class UninstallActivity extends AppCompatActivity {
             }
 
         });
-    }
-
-    private Config_ad find_remoteConfig_ad(AdConfig nameConfig) {
-        Config_data_ad configData = FbRemoteConfig_v2.getAdConfigData();
-
-        if (configData != null && configData.getListConfig() != null) {
-            for (Config_ad config : configData.getListConfig()) {
-                if (config.getNameConfig().equals(nameConfig.getConfigName())) {
-                    return config;
-                }
-            }
-        }
-
-        return new Config_ad(
-                nameConfig.getConfigName(),
-                false,
-                "native",
-                "#000000",
-                NativeAdManager.NativeAdType.MEDIUM_CTA_RIGHT,
-                "#FFFFFF",
-                "#000000",
-                "#FF00FF",
-                "Default description",
-                null
-        );
     }
 
 
@@ -218,11 +192,12 @@ public class UninstallActivity extends AppCompatActivity {
 
         adRequestTime = SystemClock.elapsedRealtime();
 
-        NativeAdManager_preloadLiveData.INSTANCE.showPreloadedAd(
+        NativeAdManager_preloadLiveData.INSTANCE.showAdsHighNomal(
                 this,
                 findViewById(R.id.bannerAds),
                 adconfig.getLayoutTemplate(),
-                nativeAdProperties,
+                Config_ad.nativeAdPropertiesDefault,
+                getString(R.string.AM_uninstall_native_high),
                 getString(R.string.AM_uninstall_native),
                     new AdLoad_NativeCallback() {
                         @Override

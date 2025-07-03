@@ -4,6 +4,7 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.ichime.photo.editor.collage.maker.remote_v2.LayoutTemplateTypeAdapter;
 import com.library.ads.code.admanager.NativeAdManager;
+import com.triple.photo.video.maker.R;
 
 import java.util.List;
 
@@ -132,5 +133,11 @@ public class Config_ad {
         this.des = des;
         this.keyAds = keyAds;
     }
-
+    public static final NativeAdManager.NativeAdProperties nativeAdPropertiesDefault =
+            new NativeAdManager.NativeAdProperties(
+                    String.valueOf(R.color.colorPrimary),
+                    String.valueOf(R.color.backgroundEditActivitySecondary),
+                    String.valueOf(R.color.colorBlack),
+                    String.valueOf(R.color.colorBlack)
+            );
 }

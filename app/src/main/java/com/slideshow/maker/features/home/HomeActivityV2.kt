@@ -157,75 +157,21 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             fragment.arguments = bundle
             loadFragment(fragment)
         }
-        if (find_remoteConfig_ad(AdConfig.HOME_NATIVE2).isOn) {
-            val adconfig: Config_ad =
-                find_remoteConfig_ad(AdConfig.HOME_NATIVE2)
 
-            val nativeAdProperties =
-                NativeAdManager.NativeAdProperties(
-                    adconfig.ctaColor,
-                    adconfig.backGroundColor,
-                    adconfig.textContentColor,
-                    adconfig.textCTAColor
-                )
-            adRequestTime = SystemClock.elapsedRealtime();
-
-        }
         var nativeads = mutableListOf<String>()
+
         if (find_remoteConfig_ad(AdConfig.POP_UP_DISCARD).isOn) {
             nativeads.add(getString(R.string.pop_up_discard))
         }
+
         if (find_remoteConfig_ad(AdConfig.POP_UP_LOADING).isOn) {
             nativeads.add(getString(R.string.pop_up_loading))
         }
 
         NativeAdManager_preloadLiveData.preloadAd(
             this,
-            nativeads,
-            object : AdLoad_NativeCallback {
-                override fun onAdClick(adId: String, logImpression: LogAdClick) {
-
-                }
-
-                override fun onAdFailedToLoad(
-                    adId: String,
-                    adError: LoadAdError,
-                    logAdLoadFailure: AdData.LogAdLoadFailure
-                ) {
-                }
-
-                override fun onAdImpression(
-                    adId: String,
-                    logImpression: LogAdImpression
-                ) {
-
-                }
-
-                override fun onAdLoaded(
-                    adId: String,
-                    responseInfo: ResponseInfo,
-                    logSuccess: AdData.LogAdLoaded
-                ) {
-
-                }
-
-                override fun onPaidEvent(
-                    adValue: AdValue,
-                    adUnitId: String,
-                    ad: NativeAd,
-                    logPaid: AdData.LogAdRevenue,
-                    logBiddingAuction: AdData.LogBiddingAuction
-                ) {
-                }
-
-                override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
-
-
-                }
-            }
+            nativeads
         )
-
-        Log.d("AdsDebug", "Loading ads in HomeActivity")
 
         initData()
     }
@@ -243,7 +189,6 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
     }
 
     private fun openVideo(video: VideoModel) {
-
         openActivity(FinalVideoActivity::class.java, pushBundle(video))
     }
 
@@ -264,12 +209,6 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
     }
 
     override fun initListener() {
-//        binding.btnHome.setOnClickListener {
-//            showLoadingPopUp {
-//                createNewProject()
-//            }
-//
-//        }
 
         binding.myProject.setOnClickListener {
             val params = Bundle()
@@ -349,62 +288,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             return
         }
         gotoListPhoto()
-
-//        val threshold = FbRemoteConfig_v2.getCreateProjectAdThreshold()
-//        val currentCount = StorageLocal.get(keyCount, 0) + 1
-//        StorageLocal.put(keyCount, currentCount)
-//
-//        if (currentCount > threshold) {
-//            showInterstitialAd()
-//        }
     }
-
-//    private fun showInterstitialAd() {
-//
-//        val isHighEnabled = find_remoteConfig_ad(AdConfig.INTER_CREATE_HIGH).isOn
-//        val isNormalEnabled = find_remoteConfig_ad(AdConfig.INTER_CREATE).isOn
-//
-//        if (isHighEnabled) {
-//            interAds.add(getString(R.string.AM_home_inter_high)) // ID quảng cáo High
-//        }
-//
-//        if (!isHighEnabled && isNormalEnabled) {
-//            interAds.add(getString(R.string.AM_home_inter)) // ID quảng cáo Normal
-//        }
-//
-//        if (interAds.isNotEmpty()) {
-//            InterAdManager_preloadLiveData.loadAndShowHighLow(
-//                this,
-//                interAds,
-//                object : AdShow_InterstitialCallback {
-//                    override fun onAdClicked(id: String, logClick: LogAdClick) {}
-//
-//                    override fun onAdDismissed(id: String, logDissmiss: LogAdClosed) {
-////                        gotoListPhoto()
-//                    }
-//
-//                    override fun onAdFailedToShow(
-//                        id: String,
-//                        adError: AdError,
-//                        logFailedToShow: LogAdShowFailure
-//                    ) {
-////                        gotoListPhoto()
-//                    }
-//
-//                    override fun onAdImpression(
-//                        id: String,
-//                        logAdImpression: LogAdImpression,
-//                        logBiddingAuction: LogBidderPerformance
-//                    ) {}
-//
-//                    override fun onAdShowed(id: String) {}
-//                }
-//            )
-//        } else {
-////            gotoListPhoto()
-//        }
-//    }
-
 
 
     override fun onRequestPermissionsResult(

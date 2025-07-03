@@ -5,7 +5,10 @@ import static com.vungle.ads.VunglePrivacySettings.setGDPRStatus;
 import android.app.Activity;
 import android.util.Log;
 
+import com.bytedance.sdk.openadsdk.api.PAGConstant;
+import com.google.ads.mediation.pangle.PangleMediationAdapter;
 import com.google.android.gms.ads.MobileAds;
+import com.google.android.gms.ads.RequestConfiguration;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 
@@ -40,10 +43,15 @@ public class AdsConsentManager {
         googleMobileAdsConsentManager = GoogleMobileAdsConsentManager.getInstance(context);
         googleMobileAdsConsentManager.gatherConsent(context, onReloadAds, consentError -> {
             if (consentError != null) {
-                // Consent not obtained in current session.
                 Log.w(TAG, String.format("%s: %s", consentError.getErrorCode(), consentError.getMessage()));
             }
             if (googleMobileAdsConsentManager.canRequestAds()) {
+                RequestConfiguration configuration = new RequestConfiguration.Builder()
+                        .setTagForChildDirectedTreatment(RequestConfiguration.TAG_FOR_CHILD_DIRECTED_TREATMENT_UNSPECIFIED)
+                        .setTagForUnderAgeOfConsent(RequestConfiguration.TAG_FOR_UNDER_AGE_OF_CONSENT_UNSPECIFIED)
+                        .build();
+                MobileAds.setRequestConfiguration(configuration);
+                PangleMediationAdapter.setGDPRConsent(PAGConstant.PAGGDPRConsentType.PAG_GDPR_CONSENT_TYPE_CONSENT);
                 intMediation(true);
                 initializeMobileAdsSdk();
                 if (onReloadAds != null) onReloadAds.reloadAds(true);
@@ -51,12 +59,6 @@ public class AdsConsentManager {
                 intMediation(false);
                 if (onReloadAds != null) onReloadAds.onDismiss();
             }
-//            if (googleMobileAdsConsentManager != null && googleMobileAdsConsentManager.isPrivacyOptionsRequired()) {
-//                googleMobileAdsConsentManager.showPrivacyOptionsForm(context, formError -> {
-//                    System.out.println("isLoadAdsConsent" + "formError");
-//                    if (onReloadAds != null) onReloadAds.reloadAds(false);
-//                });
-//            }
         });
     }
 
@@ -68,6 +70,7 @@ public class AdsConsentManager {
         if (isMobileAdsInitializeCalled.getAndSet(true)) {
             return;
         }
+
 
         // Initialize the Mobile Ads SDK.
         MobileAds.initialize(context, initializationStatus -> {

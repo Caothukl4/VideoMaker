@@ -11,7 +11,6 @@ import android.text.TextUtils;
 
 import androidx.preference.PreferenceManager;
 
-import com.slideshow.maker.features.intro.IntroActivity;
 import com.slideshow.maker.model.Lang;
 
 

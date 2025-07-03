@@ -29,16 +29,23 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.ads.mediationtestsuite.activities.HomeActivity;
 import com.google.android.gms.ads.AdSize;
+import com.google.android.gms.ads.AdValue;
+import com.google.android.gms.ads.LoadAdError;
+import com.google.android.gms.ads.ResponseInfo;
+import com.google.android.gms.ads.nativead.NativeAd;
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.MultiplePermissionsReport;
 import com.karumi.dexter.PermissionToken;
 import com.karumi.dexter.listener.PermissionRequest;
 import com.karumi.dexter.listener.multi.MultiplePermissionsListener;
+import com.library.ads.code.admanager.AdData;
+import com.library.ads.code.admanager.AdLoad_NativeCallback;
 import com.library.ads.code.admanager.NativeAdManager;
 import com.library.ads.code.admanager_v1_9.BannerAdManager_preloadLiveData;
 import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData;
 import com.slideshow.maker.features.home.HomeActivityV2;
+import com.slideshow.maker.remotev2.Config_ad;
 import com.slideshow.maker.storage.data.StorageLocal;
 import com.triple.photo.video.maker.R;
 import com.triple.photo.video.maker.databinding.ActivityPermissionBinding;
@@ -120,12 +127,42 @@ public class PermissionActivity extends AppCompatActivity {
         });
 
         if (find_remoteConfig_ad(AdConfig.SETTING_BANNER).isOn()) {
-            BannerAdManager_preloadLiveData.INSTANCE.showPreload(
+            NativeAdManager_preloadLiveData.INSTANCE.showAdsHighNomal(
                     this,
-                    getString(R.string.AM_setting_banner),
-                    AdSize.MEDIUM_RECTANGLE,
-                    binding.adContainer4,false,true
-            );
+                    findViewById(R.id.adContainer4),
+                    NativeAdManager.NativeAdType.NORMAL,
+                    Config_ad.nativeAdPropertiesDefault,
+                    getString(R.string.permission_native_high),
+                    getString(R.string.permission_native), new AdLoad_NativeCallback()  {
+                        @Override
+                        public void onRequest(@NonNull String s, @NonNull AdData.LogAdRequested logAdRequested) {
+
+                        }
+
+                        @Override
+                        public void onAdClick(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+
+                        }
+
+                        @Override
+                        public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression) {
+
+                        }
+
+                        @Override
+                        public void onPaidEvent(@NonNull AdValue adValue, @NonNull String s, @NonNull NativeAd nativeAd, @NonNull AdData.LogAdRevenue logAdRevenue, @NonNull AdData.LogBiddingAuction logBiddingAuction) {
+
+                        }
+
+                        @Override
+                        public void onAdLoaded(@NonNull String s, @NonNull ResponseInfo responseInfo, @NonNull AdData.LogAdLoaded logAdLoaded) {
+
+                        }
+
+                        @Override
+                        public void onAdFailedToLoad(@NonNull String s, @NonNull LoadAdError loadAdError, @NonNull AdData.LogAdLoadFailure logAdLoadFailure) {
+
+                        }});
         }
         hideUI();
     }

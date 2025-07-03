@@ -16,6 +16,7 @@ import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2.find_remoteConfig_ad
 import com.library.ads.code.admanager.*
 import com.library.ads.code.admanager_v1_9.BannerAdManager_preloadLiveData
+import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData
 import com.slideshow.maker.AudienceNetworkInitializeHelper
 import com.slideshow.maker.ads.AdMobManage
 import com.slideshow.maker.ads.AdsConsentManager
@@ -49,7 +50,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
     fun initDataX() {
         KeyUtils.printHashKey(this)
         AdMobManage.getInstance().onDestroy()
-        AudienceNetworkInitializeHelper.initialize(applicationContext, BuildConfig.DEBUG)
         fetchRemoteConfig()
 
         if (!NetworkUtils.isNetworkAvailable(this)) {
@@ -62,7 +62,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
             loadBannerSplash {
                 showOpenAds()
             }
-            preloadIntroBanners(getIntroBannerKeys())
+            preloadIntroNative(getIntroKeys())
         } else {
             FbRemoteConfig_v2.requestRemoteConfig {
                 if (find_remoteConfig_ad(AdConfig.SPLASHBANNER).isOn) {
@@ -74,7 +74,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
                     listOf(getString(R.string.key_ads_home_banner))
                 else emptyList()
 
-                preloadIntroBanners(nativeAds)
+                preloadBanners(nativeAds)
             }
         }
     }
@@ -110,17 +110,35 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
         })
     }
 
-    private fun preloadIntroBanners(nativeAds: List<String>) {
+    private fun preloadIntroNative(nativeAds: List<String>) {
+//        BannerAdManager_preloadLiveData.preloadBanner(this, AdSize.MEDIUM_RECTANGLE, nativeAds)
+        NativeAdManager_preloadLiveData.preloadAd(this, nativeAds)
+    }
+
+    private fun preloadBanners(nativeAds: List<String>) {
         BannerAdManager_preloadLiveData.preloadBanner(this, AdSize.MEDIUM_RECTANGLE, nativeAds)
     }
 
-    private fun getIntroBannerKeys() = listOf(
-        getString(R.string.key_ads_banner_language),
-        getString(R.string.key_ads_banner_language_dup),
-        getString(R.string.key_ads_banner_onboard_1),
-        getString(R.string.key_ads_banner_onboard_2),
-        getString(R.string.key_ads_banner_onboard_3),
-        getString(R.string.key_ads_banner_onboard_4)
+
+    private fun getIntroKeys() = listOf(
+//        getString(R.string.key_ads_banner_language),
+//        getString(R.string.key_ads_banner_language_dup),
+//        getString(R.string.key_ads_banner_onboard_1),
+//        getString(R.string.key_ads_banner_onboard_2),
+//        getString(R.string.key_ads_banner_onboard_3),
+//        getString(R.string.key_ads_banner_onboard_4),
+        getString(R.string.key_ads_native_language_high),
+        getString(R.string.key_ads_native_language_dup_high),
+        getString(R.string.key_ads_native_onboard_1_high),
+        getString(R.string.key_ads_native_onboard_2_high),
+        getString(R.string.key_ads_native_onboard_3_high),
+        getString(R.string.key_ads_native_onboard_4_high),
+        getString(R.string.key_ads_native_language),
+        getString(R.string.key_ads_native_language_dup),
+        getString(R.string.key_ads_native_onboard_1_1),
+        getString(R.string.key_ads_native_onboard_2_1),
+        getString(R.string.key_ads_native_onboard_3_1),
+        getString(R.string.key_ads_native_onboard_4_1),
     )
 
     override fun initView() {
@@ -149,7 +167,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
             override fun onPaidEvent(adValue: AdValue, adUnitId: String, ad: AppOpenAd) {}
         }
         openAdManager = OpenAdManager(this, adUnitIds, callback)
-        openAdManager.loadAd {}
+        openAdManager.loadAndShowAds{gotoMain()}
     }
 
     override fun onResume() {

@@ -859,6 +859,8 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             });
             //point1
             binding.createNameVideo.saveVideoWithName.setOnClickListener(v -> {
+                AppEventsLogger facebookLogger = AppEventsLogger.newLogger(this);
+                facebookLogger.logEvent(Contants.KEY_NAME_CLICK_SAVE_VIDEO);
                 Bundle saveName = new Bundle();
                 String idSave = getResources().getResourceEntryName(v.getId());
                 saveName.putString("button_id", idSave);
