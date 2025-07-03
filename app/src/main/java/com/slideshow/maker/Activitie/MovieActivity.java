@@ -871,10 +871,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 if (EmptyUtils.isNotEmpty(nameVideoCon)) {
                     nameVideoCon = VideoStoreManager.checkNameVideo(nameVideoCon);
                     MovieActivity.this.onPauseVideo();
-                    //dat qc o day
-//                    saveCreateVideo(nameVideo);
                     showRewaAds(nameVideoCon);
-                    // Kích hoạt lại các tab sau khi lưu xong
                     findViewById(R.id.btnBack).setEnabled(true);
                     setTabsEnabled(true);
                     binding.bannerAds.setVisibility(View.VISIBLE);
