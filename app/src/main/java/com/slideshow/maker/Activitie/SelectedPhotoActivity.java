@@ -196,11 +196,11 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
         interAds.clear();
 
         if (isHighEnabled) {
-            interAds.add(getString(R.string.AM_home_inter_high)); // ID quảng cáo High
+            interAds.add(getString(R.string.AM_home_inter_high));
         }
 
-        if (!isHighEnabled && isNormalEnabled) {
-            interAds.add(getString(R.string.AM_home_inter)); // ID quảng cáo Normal
+        if (isNormalEnabled) {
+            interAds.add(getString(R.string.AM_home_inter));
         }
 
         if (!interAds.isEmpty()) {

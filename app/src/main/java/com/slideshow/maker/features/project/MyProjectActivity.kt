@@ -138,7 +138,6 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
 
     override fun onResume() {
         super.onResume()
-        //if (recentProjectAdapter.itemCount >= 1) {
         if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.STUIO_NATIVE).isOn) {
             val adconfig: Config_ad =
                 FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.STUIO_NATIVE)
@@ -153,7 +152,6 @@ class MyProjectActivity : BaseActivity<ActivityMyProjectBinding, MyProjectViewMo
 
             if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.STUIO_NATIVE).isOn) {
                 adRequestTime = SystemClock.elapsedRealtime()
-//                analyticsHelper.logAdRequested(getString(R.string.studio_native), "native");
                 NativeAdManager_preloadLiveData.showPreloadedAd(
                     this,
                     findViewById(R.id.nativeHomeView),

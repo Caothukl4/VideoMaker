@@ -2,44 +2,6 @@
 
 <resources>
 
-<!--    <string name="key_ads_inter_splash" translatable="false">ca-app-pub-9407055650066012/6824402025</string>//done-->
-<!--    <string name="key_ads_inter_splash_high" translatable="false">ca-app-pub-9407055650066012/9234007168</string>//done-->
-<!--&lt;!&ndash;    <string name="key_ads_inter_home" translatable="false">ca-app-pub-9678478338298312/5282262241</string>//&ndash;&gt;-->
-<!--    <string name="key_ads_inter_select_photo" translatable="false">ca-app-pub-9407055650066012/7304981851</string>//done-->
-
-
-
-
-
-<!--    <string name="key_ads_banner_edit" translatable="false">ca-app-pub-9407055650066012/5266841999</string>//done-->
-<!--    <string name="key_ads_banner_editM" translatable="false">ca-app-pub-9407055650066012/6349759305</string>//done-->
-<!--&lt;!&ndash;    <string name="key_ads_collapsible_banner" translatable="false">ca-app-pub-9407055650066012/8861606100</string>//done&ndash;&gt;-->
-<!--&lt;!&ndash;    <string name="key_ads_resume" translatable="false">ca-app-pub-9407055650066012/1097432628</string>//done&ndash;&gt;-->
-
-
-<!--&lt;!&ndash;    <string name="key_ads_inter_open_app" translatable="false">ca-app-pub-9407055650066012/9234007168</string>//done&ndash;&gt;-->
-
-<!--    <string name="key_ads_native_select_photo_view" translatable="false">ca-app-pub-9407055650066012/4287235573</string>//done-->
-
-<!--    <string name="key_ads_native_select_photo_view_high" translatable="false">ca-app-pub-9407055650066012/6319203246</string>//done-->
-<!--&lt;!&ndash;&lt;!&ndash;    <string name="key_ads_native_arrange_photo_view" translatable="false">ca-app-pub-9407055650066012/4287235573</string>//&ndash;&gt;&ndash;&gt;-->
-
-<!--&lt;!&ndash;    <string name="key_ads_native_result" translatable="false">ca-app-pub-9678478338298312/4491363672</string>//&ndash;&gt;-->
-
-<!--&lt;!&ndash;    <string name="key_ads_reward_download" translatable="false">ca-app-pub-9678478338298312/4735740402</string>//&ndash;&gt;-->
-<!--    <string name="key_ads_reward_save_video" translatable="false">ca-app-pub-9407055650066012/6239312192</string>//done-->
-<!--&lt;!&ndash;    <string name="native_popup_loading_result" translatable="false">ca-app-pub-9678478338298312/2446315535</string>//&ndash;&gt;-->
-<!--    <string name="key_ads_native_my_project_view" translatable="false">ca-app-pub-9407055650066012/4824924648</string>//done-->
-
-
-
-
-
-
-
-
-
-
 <!--    new key ad-->
 
     <string name="id_ads_app" translatable="false">ca-app-pub-9407055650066012~5554376328</string>//done
@@ -49,18 +11,25 @@
 
 
     <string name="key_ads_native_language" translatable="false">ca-app-pub-9407055650066012/5736547024</string>//done
+    <string name="key_ads_native_language_high" translatable="false">ca-app-pub-9407055650066012/7547357454</string>//done
 
     <string name="key_ads_native_language_dup" translatable="false">ca-app-pub-9407055650066012/5206891962</string>//done
-
-
+    <string name="key_ads_native_language_dup_high" translatable="false">ca-app-pub-9407055650066012/4971766204</string>//done
 
     <string name="key_ads_native_onboard_1_1" translatable="false">ca-app-pub-9407055650066012/2766768753</string>//done
+    <string name="key_ads_native_onboard_1_high" translatable="false">ca-app-pub-9407055650066012/7184363557</string>//done
 
     <string name="key_ads_native_onboard_2_1" translatable="false">ca-app-pub-9407055650066012/7868714328</string>//done
+    <string name="key_ads_native_onboard_2_high" translatable="false">ca-app-pub-9407055650066012/1140332409</string>//done
 
     <string name="key_ads_native_onboard_3_1" translatable="false">ca-app-pub-9407055650066012/1453687089</string>//done
+    <string name="key_ads_native_onboard_3_high" translatable="false">ca-app-pub-9407055650066012/6847970565</string>//done
 
     <string name="key_ads_native_onboard_4_1" translatable="false">ca-app-pub-9407055650066012/7647370394</string>//done
+    <string name="key_ads_native_onboard_4_high" translatable="false">ca-app-pub-9407055650066012/6201087392</string>//done
+
+    <string name="permission_native" translatable="false">ca-app-pub-9407055650066012/6960168127</string>//done
+    <string name="permission_native_high" translatable="false">ca-app-pub-9407055650066012/7733660918</string>//done
 
 <!--    ///// new-->
     <string name="key_ads_banner_language" translatable="false">ca-app-pub-9407055650066012/6006473285</string>//done
@@ -84,6 +53,7 @@
 
 
     <string name="key_ads_home_banner" translatable="false">ca-app-pub-9407055650066012/2293524833</string>//done
+    <string name="key_ads_home_banner_high" translatable="false">ca-app-pub-9407055650066012/2293524833</string>//done
 
     <string name="all_media_banner_collab" translatable="false">ca-app-pub-9407055650066012/1267646951</string>//done
 
@@ -131,6 +101,7 @@
     <string name="AM_uninstall_inter_high" translatable="false">ca-app-pub-9407055650066012/1608111006</string>
     <string name="AM_uninstall_inter" translatable="false">ca-app-pub-9407055650066012/7280216451</string>
     <string name="AM_uninstall_native" translatable="false">ca-app-pub-9407055650066012/6255270781</string>
+    <string name="AM_uninstall_native_high" translatable="false">ca-app-pub-9407055650066012/4788783437</string>
     <string name="AM_setting_banner" translatable="false">ca-app-pub-9407055650066012/5592755330
 </string>
     <string name="AM_home_inter_high" translatable="false">ca-app-pub-9407055650066012/2266827805</string>

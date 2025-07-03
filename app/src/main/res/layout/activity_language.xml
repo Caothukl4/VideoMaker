@@ -19,6 +19,15 @@
             android:layout_centerInParent="true"
             android:layout_gravity="center"
             android:gravity="center">
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/back"
+                android:layout_width="@dimen/_40sdp"
+                android:layout_height="@dimen/_20sdp"
+                android:src="@drawable/ic_back"
+                android:tint="#000000"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
             <com.slideshow.maker.features.widget.TextViewApp
                 android:id="@+id/logo"
@@ -26,24 +35,12 @@
                 android:layout_width="364dp"
                 android:layout_gravity="center"
                 android:gravity="left"
-                android:paddingStart="@dimen/_15sdp"
                 android:text="@string/select_language"
                 android:textColor="#FE3721"
-                android:textSize="@dimen/_15sdp"
+                android:textSize="@dimen/_16sdp"
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <androidx.appcompat.widget.AppCompatImageView
-            android:id="@+id/back"
-            android:layout_width="?actionBarSize"
-            android:layout_height="?actionBarSize"
-            android:layout_marginLeft="@dimen/_1sdp"
-            android:padding="@dimen/_1sdp"
-            android:src="@drawable/ic_back"
-            android:tint="#FFFFFF"
-            android:visibility="gone"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
 
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/btn_checked"
@@ -51,7 +48,6 @@
             android:layout_height="?actionBarSize"
             android:layout_alignParentEnd="true"
             android:padding="@dimen/_12sdp"
-
             android:src="@drawable/ic_check_language"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent" />

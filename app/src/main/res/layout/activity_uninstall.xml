@@ -59,18 +59,6 @@
             android:text="Video processing time is very long"
             android:textColor="@android:color/black" />
 
-        <RadioButton
-            android:id="@+id/rb_not_enough_features"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            android:background="@drawable/radio_background"
-            android:button="@null"
-            android:drawableStart="?android:attr/listChoiceIndicatorSingle"
-            android:drawablePadding="8dp"
-            android:padding="16dp"
-            android:text="Not enough feature as expected"
-            android:textColor="@android:color/black" />
 
         <RadioButton
             android:id="@+id/rb_difficult_interface"
@@ -148,8 +136,8 @@
 
     <LinearLayout
         android:id="@+id/bannerAds"
-        android:layout_width="@dimen/_285sdp"
-        android:layout_height="0dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:visibility="visible"
         app:layout_constraintBottom_toBottomOf="parent"

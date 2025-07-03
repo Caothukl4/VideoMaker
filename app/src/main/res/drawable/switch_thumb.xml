@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector
+    xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="false">
+        <shape android:shape="oval">
+            <solid android:color="#E6E7E7" />
+            <size android:width="@dimen/_20sdp" android:height="@dimen/_20sdp" />
+        </shape>
+    </item>
+    <item android:state_selected="true">
+        <shape android:shape="oval">
+            <gradient
+                android:startColor="#A18CD1"
+                android:endColor="#FBA9D4"
+                />
+            <size android:width="@dimen/_20sdp" android:height="@dimen/_20sdp" />
+        </shape>
+    </item>
+</selector>

@@ -65,13 +65,58 @@ class LanguageDupActivity : BaseActivity<ActivityLanguageDupBinding, LanguageVie
             }
         }
 
-        BannerAdManager_preloadLiveData.showPreload(
-                this,
-                getString(R.string.key_ads_banner_language_dup),
-                AdSize.MEDIUM_RECTANGLE,
-                findViewById(R.id.bannerAds),true
-            )
+//        BannerAdManager_preloadLiveData.showPreload(
+//                this,
+//                getString(R.string.key_ads_banner_language_dup),
+//                AdSize.MEDIUM_RECTANGLE,
+//                findViewById(R.id.bannerAds),true
+//            )
+        NativeAdManager_preloadLiveData.showAdsHighNomal(
+            this,
+            findViewById(R.id.bannerAds),
+            NativeAdManager.NativeAdType.NORMAL,
+            Config_ad.nativeAdPropertiesDefault,
+            getString(R.string.key_ads_native_language_dup_high),
+            getString(R.string.key_ads_native_language_dup), object : AdLoad_NativeCallback {
+                override fun onAdClick(adId: String, logImpression: AdData.LogAdClick) {
+                }
 
+                override fun onAdFailedToLoad(
+                    adId: String,
+                    adError: LoadAdError,
+                    logAdLoadFailure: AdData.LogAdLoadFailure
+                ) {
+
+                }
+
+                override fun onAdImpression(
+                    adId: String,
+                    logImpression: AdData.LogAdImpression
+                ) {
+                }
+
+                override fun onAdLoaded(
+                    adId: String,
+                    responseInfo: ResponseInfo,
+                    logSuccess: AdData.LogAdLoaded
+                ) {
+
+                }
+
+                override fun onPaidEvent(
+                    adValue: AdValue,
+                    adUnitId: String,
+                    ad: NativeAd,
+                    logPaid: AdData.LogAdRevenue,
+                    logBiddingAuction: AdData.LogBiddingAuction
+                ) {
+
+                }
+
+                override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
+                }
+            }
+        )
     }
 
 

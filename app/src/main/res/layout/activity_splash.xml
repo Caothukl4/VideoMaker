@@ -35,6 +35,7 @@
         android:layout_alignParentBottom="true"
         android:layout_centerHorizontal="true"
         android:gravity="center"
+        android:paddingBottom="@dimen/_40sdp"
         android:orientation="vertical">
             <com.airbnb.lottie.LottieAnimationView
                 android:id="@+id/splash_animationView"
@@ -44,12 +45,14 @@
                 app:lottie_loop="true"
                 app:lottie_autoPlay="true"
                 />
-        <FrameLayout
-            android:id="@+id/banner"
-            style="@style/match_wrap"
-            android:background="@color/white"
-            android:visibility="visible"
-             />
     </LinearLayout>
+    <FrameLayout
+        android:id="@+id/banner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:background="@color/white"
+        android:visibility="visible" />
 </RelativeLayout>
 

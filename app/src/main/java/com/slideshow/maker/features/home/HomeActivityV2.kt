@@ -179,75 +179,21 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             fragment.arguments = bundle
             loadFragment(fragment)
         }
-        if (find_remoteConfig_ad(AdConfig.HOME_NATIVE2).isOn) {
-            val adconfig: Config_ad =
-                find_remoteConfig_ad(AdConfig.HOME_NATIVE2)
 
-            val nativeAdProperties =
-                NativeAdManager.NativeAdProperties(
-                    adconfig.ctaColor,
-                    adconfig.backGroundColor,
-                    adconfig.textContentColor,
-                    adconfig.textCTAColor
-                )
-            adRequestTime = SystemClock.elapsedRealtime();
-
-        }
         var nativeads = mutableListOf<String>()
+
         if (find_remoteConfig_ad(AdConfig.POP_UP_DISCARD).isOn) {
             nativeads.add(getString(R.string.pop_up_discard))
         }
+
         if (find_remoteConfig_ad(AdConfig.POP_UP_LOADING).isOn) {
             nativeads.add(getString(R.string.pop_up_loading))
         }
 
         NativeAdManager_preloadLiveData.preloadAd(
             this,
-            nativeads,
-            object : AdLoad_NativeCallback {
-                override fun onAdClick(adId: String, logImpression: LogAdClick) {
-
-                }
-
-                override fun onAdFailedToLoad(
-                    adId: String,
-                    adError: LoadAdError,
-                    logAdLoadFailure: AdData.LogAdLoadFailure
-                ) {
-                }
-
-                override fun onAdImpression(
-                    adId: String,
-                    logImpression: LogAdImpression
-                ) {
-
-                }
-
-                override fun onAdLoaded(
-                    adId: String,
-                    responseInfo: ResponseInfo,
-                    logSuccess: AdData.LogAdLoaded
-                ) {
-
-                }
-
-                override fun onPaidEvent(
-                    adValue: AdValue,
-                    adUnitId: String,
-                    ad: NativeAd,
-                    logPaid: AdData.LogAdRevenue,
-                    logBiddingAuction: AdData.LogBiddingAuction
-                ) {
-                }
-
-                override fun onRequest(adUnitId: String, logger: AdData.LogAdRequested) {
-
-
-                }
-            }
+            nativeads
         )
-
-        Log.d("AdsDebug", "Loading ads in HomeActivity")
 
         initData()
     }
@@ -275,7 +221,6 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
     }
 
     private fun openVideo(video: VideoModel) {
-
         openActivity(FinalVideoActivity::class.java, pushBundle(video))
     }
 
