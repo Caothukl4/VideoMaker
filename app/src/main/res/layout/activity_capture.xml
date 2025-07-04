@@ -229,14 +229,14 @@
                                 app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
                                 app:spanCount="3"/>
 
-                            <Button
+                            <androidx.appcompat.widget.AppCompatButton
                                 android:id="@+id/btnCapture"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginHorizontal="15dp"
                                 android:text="Capture Frame"
                                 android:textStyle="bold"
-                                android:backgroundTint="@color/colorPrimary"
+                                android:background="@drawable/uninstall_background"
                                 android:textColor="@android:color/white"/>
                         </LinearLayout>
                     </FrameLayout>
@@ -247,5 +247,11 @@
         </LinearLayout>
 
     </LinearLayout>
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/collageFragment"
+        android:name="com.slideshow.maker.fragment.CollageFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"/>
 
 </FrameLayout>

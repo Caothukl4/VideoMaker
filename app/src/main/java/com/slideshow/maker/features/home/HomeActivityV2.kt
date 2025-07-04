@@ -64,6 +64,7 @@ import com.slideshow.maker.listener.RatingDialogListener
 import com.slideshow.maker.model.AppFeatureModel
 import com.slideshow.maker.model.VideoModel
 import com.slideshow.maker.remotev2.Config_ad
+import com.slideshow.maker.remotev2.analyticsManager.AdEventTracker
 import com.slideshow.maker.storage.VideoStoreManager
 import com.slideshow.maker.utils.Contants
 import com.triple.photo.video.maker.R
@@ -241,21 +242,15 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
     }
 
     override fun initListener() {
-        binding.btnHome.setOnClickListener {
-            showLoadingPopUp {
-                createNewProject()
-            }
-
-        }
         binding.myProject.setOnClickListener {
             val params = Bundle()
             val fullIdName = resources.getResourceName(binding.myProject.id)
             params.putString("button_id", fullIdName)
             params.putString("screen_name", Contants.HOME)
+            AdEventTracker.logCustomEvent(Contants.KEY_HOME_CLICK_CREATE, params)
             showLoadingPopUp {
                 createNewProject()
             }
-
         }
         binding.videoedit.setOnClickListener {
             showLoadingPopUp {
@@ -272,6 +267,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             val idStudio = resources.getResourceName(binding.myProjectBlock.id)
             studio.putString("button_id", idStudio)
             studio.putString("screen_name", Contants.HOME)
+            AdEventTracker.logCustomEvent(Contants.KEY_HOME_CLICK_STUDIO, studio)
             openActivity(MyProjectActivity::class.java)
         }
         binding.ivSetting.setOnClickListener {
@@ -279,6 +275,7 @@ class HomeActivityV2 : BaseActivity<ActivityHomeV2Binding, HomeViewModel>() {
             val idSetting = resources.getResourceName(binding.ivSetting.id)
             setting.putString("button_id", idSetting)
             setting.putString("screen_name", Contants.HOME)
+            AdEventTracker.logCustomEvent(Contants.KEY_HOME_CLICK_SETTING, setting)
             finish()
             openActivity(SettingActivity::class.java)
         }

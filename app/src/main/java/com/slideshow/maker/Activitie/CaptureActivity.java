@@ -12,6 +12,7 @@ import android.graphics.drawable.ColorDrawable;
 import android.media.MediaMetadataRetriever;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Environment;
 import android.os.Handler;
 import android.os.Message;
 import android.util.Log;
@@ -19,16 +20,20 @@ import android.util.Size;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.AppCompatButton;
 import androidx.core.content.FileProvider;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
 import com.daasuu.mp4compose.filter.GlBrightnessFilter;
 import com.daasuu.mp4compose.filter.GlContrastFilter;
 import com.daasuu.mp4compose.filter.GlExposureFilter;
@@ -44,8 +49,10 @@ import com.google.android.exoplayer2.SimpleExoPlayer;
 import com.google.android.exoplayer2.source.ProgressiveMediaSource;
 import com.google.android.exoplayer2.upstream.DefaultDataSourceFactory;
 import com.google.android.exoplayer2.util.Util;
+import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
 import com.slideshow.maker.dialog.LoadingDialogAppV2;
 import com.slideshow.maker.dialog.PhotoDiscardDialog;
+import com.slideshow.maker.dialog.PhotoDiscardDialogV2;
 import com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.adapters.CaptureImageAdapter;
 import com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.config.AspectRatio;
 import com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.config.Media;
@@ -57,6 +64,10 @@ import com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.views.De
 import com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.views.DefaultTimeline.Default_TimelineView;
 import com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.views.DefaultTimeline.Default_TimelineViewCallback;
 import com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.views.playerview.GPUPlayerView;
+import com.slideshow.maker.features.home.HomeActivityV2;
+import com.slideshow.maker.fragment.CollageFragment;
+import com.slideshow.maker.fragment.VideoSuccessFragment;
+import com.slideshow.maker.storage.TemplateManager;
 import com.slideshow.maker.vec.common.VECGlFilterItem;
 import com.slideshow.videomaker.activity.VideoMaker_PreWedding_EditPhotoActivity;
 import com.triple.photo.video.maker.BuildConfig;
@@ -88,7 +99,7 @@ public class CaptureActivity extends AppCompatActivity {
     private int maxHeight;
     private int maxWidth;
 
-
+    CollageFragment collageFragment;
     public boolean createBitmapInBG = true;
 
     private ScheduledExecutorService mUpdater;
@@ -146,8 +157,6 @@ public class CaptureActivity extends AppCompatActivity {
         musicPlayingIds = new ArrayList<>();
         vecAdjustmentGlFilterItemList = new ArrayList<>();
 
-
-
         CaptureActivity.FileUtils fileUtils = new CaptureActivity.FileUtils();
         videoPath = fileUtils.getMyVideoFilePath(this);
 
@@ -158,6 +167,9 @@ public class CaptureActivity extends AppCompatActivity {
         captureImageAdapter = new CaptureImageAdapter(this, capturedImages);
         textViewImageCount = findViewById(R.id.number);
         updateImageCountText();
+
+        collageFragment = (CollageFragment) getSupportFragmentManager()
+                .findFragmentById(R.id.collageFragment);
 
         RecyclerView recyclerCapture = findViewById(R.id.recyclerCapture);
         if (recyclerCapture != null) {
@@ -193,18 +205,16 @@ public class CaptureActivity extends AppCompatActivity {
             Log.d("CaptureActivityActivity", "Received video URI: " + string);
 
             if (string == null || string.isEmpty()) {
-                Toast.makeText(this, "Không có đường dẫn video!", Toast.LENGTH_SHORT).show();
-                finish(); // tránh lỗi crash
+                Toast.makeText(this, "No video URI received!", Toast.LENGTH_SHORT).show();
+                finish();
                 return;
             }
 
-            // Setup all UI listeners first
             setupUIListeners();
             _updateDuration();
             _captureImage();
 
 
-            // Then load video
             _loadVideoFromPath(string);
             Log.d("VideoEdit", "Setting up delayed handler for layout measurements");
             new Handler().postDelayed(new Runnable() {
@@ -319,27 +329,6 @@ public class CaptureActivity extends AppCompatActivity {
     }
 
 
-
-
-    private void checkIfListEmpty() {
-        if (capturedImages == null || capturedImages.isEmpty()) {
-            selectedImagePosition = -1;
-            Log.d("CaptureFrame", "Danh sách ảnh trống");
-        }
-    }
-
-    private void updateSelectedPositionAfterDelete(int deletedPosition) {
-        int currentSelected = captureImageAdapter.getSelectedPosition();
-
-        if (currentSelected == -1) {
-            selectedImagePosition = -1;
-        } else if (currentSelected >= capturedImages.size()) {
-            selectedImagePosition = capturedImages.size() > 0 ? capturedImages.size() - 1 : -1;
-        } else {
-            selectedImagePosition = currentSelected;
-        }
-    }
-
     public void chooseAspect(AspectRatio.RatioChoice ratioChoice) {
         if (ratioChoice.equals(AspectRatio.RatioChoice.r_ori)) {
             calculateTargetWidthOri(this.widthSrc, this.heightSrc);
@@ -372,9 +361,9 @@ public class CaptureActivity extends AppCompatActivity {
         });
     }
 
+    MediaMetadataRetriever mediaMetadataRetriever = new MediaMetadataRetriever();
 
     private void captureFrameAtCurrentPosition() {
-        MediaMetadataRetriever mediaMetadataRetriever = new MediaMetadataRetriever();
         mediaMetadataRetriever.setDataSource(videoPath);
         try {
             if (mPlayer == null || mediaMetadataRetriever == null) {
@@ -402,8 +391,6 @@ public class CaptureActivity extends AppCompatActivity {
 
             binding.recyclerCapture.scrollToPosition(capturedImages.size() - 1);
 
-            Log.d("CaptureFrame", "Đã capture frame tại " + currentPositionMs + "ms và thêm vào danh sách!");
-
         } catch (Exception e) {
             Log.d("CaptureFrame", "Exception khi capture: " + e.getMessage());
             e.printStackTrace();
@@ -411,32 +398,16 @@ public class CaptureActivity extends AppCompatActivity {
     }
 
     private void transferToCollageActivity() {
-        if (capturedImages == null || capturedImages.isEmpty()) {
-            Log.d("CaptureFrame", "No images to transfer");
-            Toast.makeText(this, "No images to transfer", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        showLoadingPopUp(new Runnable() {
+        new Thread(new Runnable() {
             @Override
             public void run() {
                 try {
                     ArrayList<String> savedImagePaths = new ArrayList<>();
-
                     for (int i = 0; i < capturedImages.size(); i++) {
-                        try {
-                            Bitmap bitmap = capturedImages.get(i);
-
-                            File cacheFile = new File(getCacheDir(), "collage_img_" + System.currentTimeMillis() + "_" + i + ".jpg");
-                            FileOutputStream fos = new FileOutputStream(cacheFile);
-                            bitmap.compress(Bitmap.CompressFormat.JPEG, 80, fos);
-                            fos.close();
-
-                            savedImagePaths.add(cacheFile.getAbsolutePath());
-
-                            Log.d("CaptureFrame", "Saved image " + (i + 1) + "/" + capturedImages.size());
-                        } catch (Exception e) {
-                            Log.e("CaptureFrame", "Error saving image " + (i + 1) + ": " + e.getMessage());
+                        Bitmap bitmap = capturedImages.get(i);
+                        String savedPath = saveBitmapToFile(bitmap, i);
+                        if (savedPath != null) {
+                            savedImagePaths.add(savedPath);
                         }
                     }
 
@@ -459,13 +430,31 @@ public class CaptureActivity extends AppCompatActivity {
                     runOnUiThread(() -> Toast.makeText(CaptureActivity.this, "Error preparing data", Toast.LENGTH_SHORT).show());
                 }
             }
-        });
+        }).start();
     }
 
+    private String saveBitmapToFile(Bitmap bitmap, int index) {
+        try {
+            File picturesDir = new File(Environment.getExternalStoragePublicDirectory(
+                    Environment.DIRECTORY_PICTURES), "MyCollageApp");
+            if (!picturesDir.exists()) {
+                picturesDir.mkdirs();
+            }
 
-    public void showLoadingPopUp(Runnable runnable) {
-        LoadingDialogAppV2 loadingDialogApp2 = new LoadingDialogAppV2(this, runnable);
-        loadingDialogApp2.show();
+            File imageFile = new File(picturesDir, "collage_img_" + System.currentTimeMillis() + "_" + index + ".jpg");
+
+            FileOutputStream fos = new FileOutputStream(imageFile);
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 80, fos);
+            fos.close();
+
+            Intent mediaScanIntent = new Intent(Intent.ACTION_MEDIA_SCANNER_SCAN_FILE);
+            mediaScanIntent.setData(Uri.fromFile(imageFile));
+            sendBroadcast(mediaScanIntent);
+
+            return imageFile.getAbsolutePath();
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     void _updateDuration() {
@@ -486,11 +475,9 @@ public class CaptureActivity extends AppCompatActivity {
         if (this.twidth < this.theight) {
             layoutParams.width = (int) (this.outRatio * ((double) num.intValue()));
             layoutParams.height = num.intValue();
-//            gPUPlayerView.setPlayerScaleType(PlayerScaleType.RESIZE_FIT_HEIGHT);
         } else {
             layoutParams.height = (int) (((double) num.intValue()) / this.outRatio);
             layoutParams.width = num.intValue();
-//            gPUPlayerView.setPlayerScaleType(PlayerScaleType.RESIZE_FIT_WIDTH);
         }
         gPUPlayerView.setLayoutParams(layoutParams);
         _getNewMainStickerView().setLayoutParams(layoutParams);
@@ -573,19 +560,57 @@ public class CaptureActivity extends AppCompatActivity {
         }
 
         Log.d("CaptureActivity", "Setting up done button");
-        if (binding.doneMain != null) {
-            binding.doneMain.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View view) {
-                    pauseAll();
-                    transferToCollageActivity();
-                    Log.d("CaptureActivity", "Done main button clicked");
+        binding.doneMain.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                pauseAll();
+                if (_checkimage()) {
+                    _showFragment();
                 }
-            });
-        }
+                Log.d("CaptureActivity", "Done main button clicked");
 
+            }
+        });
         Log.d("CaptureActivity", "UI listeners setup completed");
     }
+
+    boolean _checkimage() {
+        if (capturedImages == null || capturedImages.isEmpty()) {
+            Log.d("CaptureFrame", "No images to transfer");
+            Toast.makeText(this, "No images to transfer", Toast.LENGTH_SHORT).show();
+            return false;
+        }
+        return true;
+    }
+
+    void _showFragment() {
+        FrameLayout container = findViewById(R.id.collageFragment);
+        container.setVisibility(View.VISIBLE);
+
+        if (collageFragment != null && collageFragment.getView() != null) {
+            View fragmentRoot = collageFragment.getView();
+            AppCompatButton btnGoHome = fragmentRoot.findViewById(R.id.btn_go_to_home);
+            AppCompatButton btnGoCollage = fragmentRoot.findViewById(R.id.btn_go_to_collage);
+            ImageView thumbnail = fragmentRoot.findViewById(R.id.videoThumbnail);
+            if (capturedImages != null && !capturedImages.isEmpty()) {
+                Glide.with(this)
+                        .load(capturedImages.get(0))
+                        .into(thumbnail);
+            }
+
+            btnGoHome.setOnClickListener(v -> {
+                Intent intent = new Intent(CaptureActivity.this, HomeActivityV2.class);
+                finish();
+                startActivity(intent);
+            });
+            btnGoCollage.setOnClickListener(v -> {
+                container.setVisibility(View.GONE);
+                transferToCollageActivity();
+            });
+        } else {
+            Toast.makeText(CaptureActivity.this.getApplicationContext(), getString(R.string.record_error), Toast.LENGTH_LONG).show();
+        }}
+
     void _loadVideoFromPath(String path) {
         Log.d("CaptureActivityActivity", "_loadVideoFromPath() called with path: " + path);
         releasePlayer();
@@ -594,7 +619,6 @@ public class CaptureActivity extends AppCompatActivity {
 
         this.videoPath = path;
 
-        // Initialize mediaList immediately if it's null
         if (this.mediaList == null) {
             this.mediaList = new ArrayList<>();
             Log.w("CaptureActivityActivity", "mediaList was null, initialized new ArrayList.");
@@ -602,7 +626,6 @@ public class CaptureActivity extends AppCompatActivity {
             this.mediaList.clear();
         }
 
-        // Check audio track
         boolean hasAudio = isVideoHaveAudioTrack(path);
         Log.d("CaptureActivityActivity", "Video has audio track: " + hasAudio);
 
@@ -797,7 +820,7 @@ public class CaptureActivity extends AppCompatActivity {
 
     public void goBack() {
         pauseAll();
-        PhotoDiscardDialog photoDiscardDialog = new PhotoDiscardDialog(CaptureActivity.this);
+        PhotoDiscardDialogV2 photoDiscardDialog = new PhotoDiscardDialogV2(CaptureActivity.this);
         Objects.requireNonNull(photoDiscardDialog.getWindow()).setBackgroundDrawable(new ColorDrawable(0));
         photoDiscardDialog.setCancelable(false);
         photoDiscardDialog.show();
@@ -1063,14 +1086,12 @@ public class CaptureActivity extends AppCompatActivity {
                     CaptureActivity.this.pauseAll();
                 }
 
-                // Cập nhật timeline & thời gian
                 CaptureActivity.this.binding.defaultTimeline.setCurrentTime(currentPosition);
 
                 CaptureActivity.this.binding.endTime.setText(Utils.formatTimeUnit(CaptureActivity.this.media.getEndTrim() - CaptureActivity.this.media.getStartTrim()));
                 CaptureActivity.this.binding.currentTime.setText(Utils.formatTimeUnit(currentPosition - CaptureActivity.this.media.getStartTrim()));
 
             }
-            // Xử lý tua lại nếu hết video
             if (CaptureActivity.this.mPlayer != null &&
                     (CaptureActivity.this.mPlayer.getPlaybackState() == Player.STATE_ENDED ||
                             CaptureActivity.this.mPlayer.getContentPosition() > CaptureActivity.this.media.getEndTrim())) {

@@ -145,13 +145,9 @@ public class UninstallActivity extends AppCompatActivity {
         radioGroup = findViewById(R.id.reasons_group);
         btnCancel = findViewById(R.id.btn_cancel);
         btnUninstall = findViewById(R.id.btn_uninstall);
-
-        btnUninstall.setEnabled(false);
-
         radioGroup.setOnCheckedChangeListener((group, checkedId) -> {
             RadioButton selectedRadio = findViewById(checkedId);
             uninstallReason = selectedRadio.getText().toString();
-            btnUninstall.setEnabled(true);
 
             for (int i = 0; i < group.getChildCount(); i++) {
                 View child = group.getChildAt(i);
@@ -160,7 +156,6 @@ public class UninstallActivity extends AppCompatActivity {
                     rb.setTextColor(rb.getId() == checkedId
                             ? Color.WHITE
                             : ContextCompat.getColor(this, R.color.black));
-
                 }
             }
 
@@ -169,9 +164,12 @@ public class UninstallActivity extends AppCompatActivity {
 
             btnCancel.setBackgroundResource(R.drawable.cancel_background);
             btnCancel.setTextColor(ContextCompat.getColor(this, R.color.colorPrimary));
-
         });
 
+        if (radioGroup.getChildCount() > 0) {
+            RadioButton firstRadio = (RadioButton) radioGroup.getChildAt(0);
+            radioGroup.check(firstRadio.getId());
+        }
 
         btnCancel.setOnClickListener(v -> finish());
 
@@ -181,7 +179,6 @@ public class UninstallActivity extends AppCompatActivity {
             startActivity(intent);
             finish();
         });
-
     }
 
 

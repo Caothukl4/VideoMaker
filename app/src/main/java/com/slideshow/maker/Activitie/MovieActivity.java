@@ -97,6 +97,7 @@ import com.slideshow.maker.model.FrameItem;
 import com.slideshow.maker.model.VideoMaker_TransferItem;
 import com.slideshow.maker.model.VideoModel;
 import com.slideshow.maker.remotev2.Config_ad;
+import com.slideshow.maker.remotev2.analyticsManager.AdEventTracker;
 import com.slideshow.maker.storage.VideoStoreManager;
 import com.slideshow.maker.utils.Contants;
 import com.slideshow.maker.utils.EmptyUtils;
@@ -799,13 +800,11 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
         boolean isHighEnabled = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.SAVE_VIDEO_REWARD_HIGH).isOn();
         boolean isLowEnabled = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.SAVE_VIDEO_REWARD).isOn();
 
-        // Ưu tiên ad cao cấp nếu bật
         if (isHighEnabled) {
             adUnitList.add(getString(R.string.save_video_reward_high));
         }
 
-        // Nếu không có ad cao cấp, và ad thường được bật thì thêm
-        if (!isHighEnabled && isLowEnabled) {
+        if (isLowEnabled) {
             adUnitList.add(getString(R.string.save_video_reward));
         }
         if(!adUnitList.isEmpty()) {
@@ -865,6 +864,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 String idSave = getResources().getResourceEntryName(v.getId());
                 saveName.putString("button_id", idSave);
                 saveName.putString("screen_name", Contants.SAVE_VIDEO);
+                AdEventTracker.logCustomEvent(Contants.KEY_VIDEO_NAME_CLICK_SAVE_VIDEO,saveName);
                 textViewApp.setVisibility(View.GONE);
                 String nameVideo = Objects.requireNonNull(edName.getText()).toString();
                 String nameVideoCon= StringUtils.encodeName(nameVideo);
@@ -888,6 +888,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 String idCancel = getResources().getResourceEntryName(v.getId());
                 cancelName.putString("button_id", idCancel);
                 cancelName.putString("screen_name", Contants.SAVE_VIDEO);
+                AdEventTracker.logCustomEvent(Contants.KEY_VIDEO_NAME_CLICK_DISCARD,cancelName);
                 createdNameVideoLayoutpa.setVisibility(View.GONE);
                 binding.createNameVideo.edName.setText("");
                 findViewById(R.id.btnBack).setEnabled(true);
@@ -1516,6 +1517,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             String idBack = getResources().getResourceEntryName(id);
             back.putString("button_id", idBack);
             back.putString("screen_name", Contants.VIDEO_PREVIEW);
+            AdEventTracker.logCustomEvent(Contants.KEY_VIDEO_PREVIEW_BACK,back);
             onBackPressed();
         } else if (id == R.id.btnFinish) {
             Bundle finish = new Bundle();
@@ -1524,6 +1526,7 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             finish.putString("screen_name", Contants.VIDEO_PREVIEW);
             AppEventsLogger facebookLogger = AppEventsLogger.newLogger(this);
             facebookLogger.logEvent(Contants.KEY_VIDEO_PREVIEW_SAVE);
+            AdEventTracker.logCustomEvent(Contants.KEY_VIDEO_PREVIEW_SAVE,finish);
 
             PhotoMoviePlayer photoMoviePlayer = this.prewedding_mPhotoMoviePlayer;
             if (photoMoviePlayer != null) {

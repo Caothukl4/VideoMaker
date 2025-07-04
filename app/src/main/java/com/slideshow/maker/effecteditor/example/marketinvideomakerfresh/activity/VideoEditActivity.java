@@ -2416,17 +2416,20 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
         setFilterByTime(glitchGpuFilter, 0L);
 
 
-//        int i = this.twidth;
-//        if (i % 2 != 0) {
-//            this.twidth = i + 1;
-//        }
-//        int i2 = this.theight;
-//        if (i2 % 2 != 0) {
-//            this.theight = i2 + 1;
-//        }
+        int i = this.twidth;
+        if (i % 2 != 0) {
+            this.twidth = i + 1;
+            Log.d("GlitchGpuFilter", "twidth: "+ twidth);
+        }
+        int i2 = this.theight;
+        if (i2 % 2 != 0) {
+            this.theight = i2 + 1;
+            Log.d("GlitchGpuFilter", "theight: "+theight);
 
-        this.twidth = 1080;
-        this.theight = 1920;
+        }
+
+//        this.twidth = 1080;
+//        this.theight = 1920;
         Log.d("VideoEdit", "saveVideo scaleX : " + this.scaleX);
         Log.d("VideoEdit", "saveVideo scaleY : " + this.scaleY);
         Log.d("VideoEdit", "saveVideo filterType : " + filterType);

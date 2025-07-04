@@ -30,7 +30,9 @@ import com.slideshow.maker.base.BaseActivity
 import com.slideshow.maker.base.viewmodel.NoneViewModel
 import com.slideshow.maker.features.home.HomeActivityV2
 import com.slideshow.maker.remotev2.Config_ad
+import com.slideshow.maker.remotev2.analyticsManager.AdEventTracker
 import com.slideshow.maker.storage.data.StorageLocal
+import com.slideshow.maker.utils.Contants
 import com.triple.photo.video.maker.R
 import com.triple.photo.video.maker.databinding.ActivityOnboardingBinding
 
@@ -109,6 +111,10 @@ class OnboardingActivity : BaseActivity<ActivityOnboardingBinding, NoneViewModel
             0, 1, 2 -> {
                 nextButton.text = getString(R.string.next)
                 nextButton.setOnClickListener {
+                    val params = Bundle()
+                    params.putString("button_id", nextButton.toString())
+                    params.putString("screen_name", Contants.ONBOARDING)
+                    AdEventTracker.logCustomEvent(Contants.KEY_ONBOARDING_CLICK_NEXT, params)
                     if (viewPager.currentItem < maxPage - 1) {
                         viewPager.setCurrentItem(viewPager.currentItem + 1, true)
                     }
@@ -130,13 +136,23 @@ class OnboardingActivity : BaseActivity<ActivityOnboardingBinding, NoneViewModel
                     }, (countdownTime.coerceAtLeast(3)) * 1000L)
                 } else {
                     nextButton.text = getString(R.string.label_get_started)
-                    nextButton.setOnClickListener { goNextActivity() }
+                    nextButton.setOnClickListener {
+                        val params = Bundle()
+                        params.putString("button_id", nextButton.toString())
+                        params.putString("screen_name", Contants.ONBOARDING)
+                        AdEventTracker.logCustomEvent(Contants.KEY_ONBOARDING_CLICK_STARTED, params)
+                        goNextActivity() }
                 }
             }
 
             else -> {
                 nextButton.text = getString(R.string.label_get_started)
-                nextButton.setOnClickListener { goNextActivity() }
+                nextButton.setOnClickListener {
+                    val params = Bundle()
+                    params.putString("button_id", nextButton.toString())
+                    params.putString("screen_name", Contants.ONBOARDING)
+                    AdEventTracker.logCustomEvent(Contants.KEY_ONBOARDING_CLICK_STARTED, params)
+                    goNextActivity() }
             }
         }
     }

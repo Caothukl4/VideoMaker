@@ -2,8 +2,7 @@ package com.slideshow.maker.dialog;
 
 import android.app.Activity;
 import android.app.Dialog;
-import android.os.SystemClock;
-import android.util.Log;
+import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
@@ -24,9 +23,9 @@ import com.library.ads.code.admanager.NativeAdManager;
 import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData;
 import com.slideshow.maker.Activitie.MovieActivity;
 import com.slideshow.maker.Activitie.ResultActivity;
-import com.slideshow.maker.VideoMakerApp;
 
 import com.slideshow.maker.remotev2.Config_ad;
+import com.slideshow.maker.remotev2.analyticsManager.AdEventTracker;
 import com.slideshow.maker.utils.Contants;
 import com.triple.photo.video.maker.R;
 
@@ -111,8 +110,11 @@ public class PhotoDiscardDialog extends Dialog {
     private void prewedding_addEvents() {
         this.prewedding_tvDiscard.setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {
-                //refix
-//                FirebaseLogAnalyze.logEvent(getContext(), Contants.VIDEO_PREVIEW,Contants.KEY_VIDEO_PREVIEW_POP_UP_DISCARD);
+                Bundle discard = new Bundle();
+                String idDiscard = getContext().getResources().getResourceEntryName(view.getId());
+                discard.putString("button_id",idDiscard);
+                discard.putString("screen_name",Contants.VIDEO_PREVIEW);
+                AdEventTracker.logCustomEvent(Contants.KEY_VIDEO_PREVIEW_POP_UP_DISCARD,discard);
                 PhotoDiscardDialog.this.dismiss();
                 PhotoDiscardDialog.this.prewedding_context.finish();
                 events.setValue(true);
@@ -127,7 +129,11 @@ public class PhotoDiscardDialog extends Dialog {
         });
         this.prewedding_tvKeep.setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {
-//                FirebaseLogAnalyze.logEvent(getContext(), Contants.VIDEO_PREVIEW,Contants.KEY_VIDEO_PREVIEW_POP_UP_STAY);
+                Bundle keep = new Bundle();
+                String idKeep = getContext().getResources().getResourceEntryName(view.getId());
+                keep.putString("button_id", idKeep);
+                keep.putString("screen_name",Contants.VIDEO_PREVIEW);
+                AdEventTracker.logCustomEvent(Contants.KEY_VIDEO_PREVIEW_POP_UP_STAY,keep);
                 PhotoDiscardDialog.this.dismiss();
             }
         });

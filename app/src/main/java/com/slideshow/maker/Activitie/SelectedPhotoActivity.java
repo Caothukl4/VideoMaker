@@ -52,6 +52,7 @@ import com.slideshow.maker.helper.JvmImagePickerCallback;
 import com.slideshow.maker.listener.itemClickListener;
 import com.slideshow.maker.model.VideoMaker_Photo;
 import com.slideshow.maker.remote.FbRemoteConfig;
+import com.slideshow.maker.remotev2.analyticsManager.AdEventTracker;
 import com.slideshow.maker.storage.data.StorageLocal;
 import com.slideshow.maker.utils.Contants;
 import com.slideshow.maker.viewsvideo.VideoMaker_RoundRectView;
@@ -162,6 +163,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
             String idBack = getResources().getResourceEntryName(v.getId());
             back.putString("button_id", idBack);
             back.putString("screen_name", Contants.SELECT_IMAGE);
+            AdEventTracker.logCustomEvent(Contants.KEY_SELECT_IMAGE_CLICK_BACK,back);
             PhotoDiscardDialogV2 photoDiscardDialog = new PhotoDiscardDialogV2(SelectedPhotoActivity.this);
             Objects.requireNonNull(photoDiscardDialog.getWindow()).setBackgroundDrawable(new ColorDrawable(0));
             photoDiscardDialog.setCancelable(false);
@@ -174,6 +176,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
             String idNext = getResources().getResourceEntryName(v.getId());
             next.putString("button_id", idNext);
             next.putString("screen_name", Contants.SELECT_IMAGE);
+            AdEventTracker.logCustomEvent(Contants.KEY_SELECT_IMAGE_NEXT,next);
             showRatioFragment();
         });
         check();
@@ -430,6 +433,7 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
                 String idEdit = getResources().getResourceEntryName(view.getId());
                 edit.putString("button_id", idEdit);
                 edit.putString("screen_name", Contants.SELECT_IMAGE);
+                AdEventTracker.logCustomEvent(Contants.KEY_SELECT_IMAGE_EDIT,edit);
                 prewedding_gotoPhotoEditor();
                 return;
 
@@ -553,10 +557,10 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
         boolean isLowEnabled = FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.EDIT_IMAGE_INTER).isOn();
 
         if (isHighEnabled) {
-            interAds.add(getString(R.string.edit_image_inter_high)); // Ad cao cấp
+            interAds.add(getString(R.string.edit_image_inter_high));
         }
-        if (!isHighEnabled && isLowEnabled) {
-            interAds.add(getString(R.string.edit_image_inter)); // Ad bình thường
+        if (isLowEnabled) {
+            interAds.add(getString(R.string.edit_image_inter));
         }
 
         runOnUiThread(() -> {

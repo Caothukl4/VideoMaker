@@ -538,10 +538,11 @@
     <string name="incomplete_reminder_desc_6">Your video is still in progress! Let\'s edit! 👋</string>
     <string name="editvideo">Edit Video</string>
     <string name="makevideo">Make Your Video</string>
-
-
-
-
-
+    <string name="hot">Hot</string>
+    <string name="newFeat">New</string>
+    <string name="frame_capture">Frame Capture</string>
+    <string name="image_save">Image saved</string>
+    <string name="magic">Time to make more magic!</string>
+    <string name="collage">Create Collage</string>
 
 </resources>

@@ -30,7 +30,9 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.slideshow.maker.adaper.LayoutSelectorAdapter;
 import com.slideshow.maker.dialog.PhotoDiscardDialog;
+import com.slideshow.maker.dialog.PhotoDiscardDialogV2;
 import com.slideshow.maker.features.home.HomeActivityV2;
+import com.slideshow.maker.fragment.CollageFragment;
 import com.slideshow.maker.layer.Collage;
 import com.triple.photo.video.maker.R;
 
@@ -57,12 +59,10 @@ public class CollageActivity extends AppCompatActivity {
         collageContainer = findViewById(R.id.collageContainer);
 
         if (layoutSelector == null) {
-            Toast.makeText(this, "Lỗi layout: không tìm thấy RecyclerView", Toast.LENGTH_LONG).show();
             return;
         }
 
         if (collageContainer == null) {
-            Toast.makeText(this, "Lỗi layout: không tìm thấy FrameLayout", Toast.LENGTH_LONG).show();
             return;
         }
 
@@ -79,14 +79,13 @@ public class CollageActivity extends AppCompatActivity {
 
 
     private void loadBitmaps() {
-        Log.d("CollageActivity", "loadBitmaps() bắt đầu");
+        Log.d("CollageActivity", "loadBitmaps() started");
 
         Intent intent = getIntent();
         int imageCount = intent.getIntExtra("image_count", 0);
 
         if (imageCount <= 0) {
-            Toast.makeText(this, "Không nhận được ảnh nào! Count: " + imageCount, Toast.LENGTH_LONG).show();
-
+            Toast.makeText(this, "No images received! Count: " + imageCount, Toast.LENGTH_LONG).show();
             return;
         }
 
@@ -97,18 +96,17 @@ public class CollageActivity extends AppCompatActivity {
 
             if (imagePath != null) {
                 Bitmap bitmap = BitmapFactory.decodeFile(imagePath);
-                    Bitmap scaledBitmap = loadScaledBitmap(bitmap, 1000, 1000);
-                    if (scaledBitmap != null) {
-                        selectedBitmaps.add(scaledBitmap);
-                    }
+                Bitmap scaledBitmap = loadScaledBitmap(bitmap, 1000, 1000);
+                if (scaledBitmap != null) {
+                    selectedBitmaps.add(scaledBitmap);
+                }
             }
         }
-
         if (selectedBitmaps.isEmpty()) {
-            Toast.makeText(this, "Tất cả ảnh lỗi khi giải mã!", Toast.LENGTH_LONG).show();
-
+            Toast.makeText(this, "Failed to decode all images!", Toast.LENGTH_LONG).show();
         }
     }
+
 
     private void saveCollageImage() {
         collageContainer.post(() -> {
@@ -247,7 +245,6 @@ public class CollageActivity extends AppCompatActivity {
             Log.d("CollageDebug", "collageContainer đo xong: width=" + layoutWidth + ", height=" + layoutHeight);
 
             if (layoutWidth <= 0 || layoutHeight <= 0) {
-                Toast.makeText(this, "Layout chưa sẵn sàng! Vui lòng thử lại sau.", Toast.LENGTH_SHORT).show();
                 return;
             }
 
@@ -317,7 +314,7 @@ public class CollageActivity extends AppCompatActivity {
     }
 
     public void goBack() {
-        PhotoDiscardDialog photoDiscardDialog = new PhotoDiscardDialog(CollageActivity.this);
+        PhotoDiscardDialogV2 photoDiscardDialog = new PhotoDiscardDialogV2(CollageActivity.this);
         Objects.requireNonNull(photoDiscardDialog.getWindow()).setBackgroundDrawable(new ColorDrawable(0));
         photoDiscardDialog.setCancelable(false);
         photoDiscardDialog.show();

@@ -744,8 +744,6 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
             String idFinish = getResources().getResourceEntryName(id);
             finish.putString("button_id", idFinish);
             finish.putString("screen_name", Contants.TEMPLATE_PREVIEW);
-            AppEventsLogger facebookLogger = AppEventsLogger.newLogger(this);
-            facebookLogger.logEvent(Contants.KEY_VIDEO_PREVIEW_SAVE);
             PhotoMoviePlayer photoMoviePlayer = this.prewedding_mPhotoMoviePlayer;
             if (photoMoviePlayer != null) {
                 photoMoviePlayer.prewedding_pause();
@@ -988,7 +986,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                 adUnitList.add(getString(R.string.save_video_reward_high));
             }
 
-            if (!isHighEnabled && isLowEnabled) {
+            if (isLowEnabled) {
                 adUnitList.add(getString(R.string.save_video_reward));
             }
             if(!adUnitList.isEmpty()) {

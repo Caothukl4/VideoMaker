@@ -17,7 +17,6 @@
             android:layout_weight="1"
             android:background="@color/backgroundEditActivitySecondary">
 
-            <!-- FrameLayout con chính giữa, nơi sẽ hiển thị ảnh -->
             <FrameLayout
                 android:id="@+id/collageContainer"
                 android:layout_width="match_parent"

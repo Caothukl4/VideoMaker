@@ -448,11 +448,24 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
     }
 
     public void startVideo() {
-        this.prewedding_mPhotoMoviePlayer.prewedding_start();
-        int duration2 = this.prewedding_mPhotoMovie.prewedding_getDuration() / 1000;
-        this.prewedding_tvControlTotalTime.setText(DeviceUtils.getTimeString(duration2));
-        this.prewedding_sbControl.setMax(duration2);
+        if (prewedding_mPhotoMoviePlayer != null) {
+            prewedding_mPhotoMoviePlayer.prewedding_start();
+        } else {
+            return;
+        }
+
+        if (prewedding_mPhotoMovie != null) {
+            int durationSec = prewedding_mPhotoMovie.prewedding_getDuration() / 1000;
+
+            if (prewedding_tvControlTotalTime != null) {
+                prewedding_tvControlTotalTime.setText(DeviceUtils.getTimeString(durationSec));
+            }
+            if (prewedding_sbControl != null) {
+                prewedding_sbControl.setMax(durationSec);
+            }
+        }
     }
+
 
 
     @Override
