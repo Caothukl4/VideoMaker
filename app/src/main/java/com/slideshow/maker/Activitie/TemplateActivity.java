@@ -744,6 +744,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
             String idFinish = getResources().getResourceEntryName(id);
             finish.putString("button_id", idFinish);
             finish.putString("screen_name", Contants.TEMPLATE_PREVIEW);
+            facebookLogger.logEvent(Contants.KEY_VIDEO_PREVIEW_SAVE);
             PhotoMoviePlayer photoMoviePlayer = this.prewedding_mPhotoMoviePlayer;
             if (photoMoviePlayer != null) {
                 photoMoviePlayer.prewedding_pause();
@@ -813,6 +814,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
     public void saveVideo() {
         EditTextApp edName = findViewById(R.id.edName);
         TextViewApp textViewApp = findViewById(R.id.textLoiUserNhapTen);
+        findViewById(R.id.btnBack).setEnabled(true);
         findViewById(R.id.btnBack).setEnabled(true);
         binding.bannerAds.setVisibility(View.VISIBLE);
         fix(edName, textViewApp);

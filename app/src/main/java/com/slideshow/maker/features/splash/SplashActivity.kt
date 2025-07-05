@@ -40,13 +40,19 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
     private val remoteConfig = Firebase.remoteConfig
 
     override fun initData() {
-        AdsConsentManager.getInstance().init(this, object : AdsConsentManager.OnReloadAds {
-            override fun reloadAds(canRequestAds: Boolean) = initDataX()
-            override fun onDismiss() = initDataX()
-        })
+            AdsConsentManager.getInstance()
+                .init(this@SplashActivity, object : AdsConsentManager.OnReloadAds {
+                    override fun reloadAds(canRequestAds: Boolean) {
+                        initDataX()
+                    }
+
+                    override fun onDismiss() {
+                        initDataX()
+                    }
+                })
     }
 
-    @SuppressLint("SuspiciousIndentation")
+
     fun initDataX() {
         KeyUtils.printHashKey(this)
         AdMobManage.getInstance().onDestroy()
@@ -184,6 +190,8 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
         super.onDestroy()
         AppOpenController.getInstance().DeleteAdsListener()
     }
+
+
 
     override fun initListener() {}
 
