@@ -30,6 +30,7 @@ import com.google.firebase.crashlytics.FirebaseCrashlytics;
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
 import com.library.ads.code.admanager.AdLoad_AppOpenCallback;
 import com.library.ads.code.admanager.OpenAdManager;
+import com.slideshow.maker.ads.AdsConsentManager;
 import com.slideshow.maker.features.splash.SplashActivity;
 import com.slideshow.maker.storage.data.StorageLocal;
 import com.slideshow.maker.utils.LanguageUtils;
@@ -65,6 +66,10 @@ public class VideoMakerApp extends MultiDexApplication {
     public void onCreate() {
         super.onCreate();
         instance = this;
+//        AdsConsentManager.getInstance().init(this, object : AdsConsentManager.OnReloadAds {
+//            override fun reloadAds(canRequestAds: Boolean) = initDataX()
+//            override fun onDismiss() = initDataX()
+//        })
         AudienceNetworkInitializeHelper.initialize(this, BuildConfig.DEBUG);
         firebaseAnalytics = FirebaseAnalytics.getInstance(this);
         firebaseAnalytics.setAnalyticsCollectionEnabled(!BuildConfig.DEBUG);
