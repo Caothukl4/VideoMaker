@@ -39,8 +39,21 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
     private lateinit var openAdManager: OpenAdManager
     private val remoteConfig = Firebase.remoteConfig
 
-
     override fun initData() {
+            AdsConsentManager.getInstance()
+                .init(this@SplashActivity, object : AdsConsentManager.OnReloadAds {
+                    override fun reloadAds(canRequestAds: Boolean) {
+                        initDataX()
+                    }
+
+                    override fun onDismiss() {
+                        initDataX()
+                    }
+                })
+    }
+
+
+    fun initDataX() {
         KeyUtils.printHashKey(this)
         AdMobManage.getInstance().onDestroy()
         fetchRemoteConfig()
@@ -177,6 +190,8 @@ class SplashActivity : BaseActivity<ActivitySplashBinding, NoneViewModel>() {
         super.onDestroy()
         AppOpenController.getInstance().DeleteAdsListener()
     }
+
+
 
     override fun initListener() {}
 
