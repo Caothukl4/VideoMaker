@@ -118,48 +118,6 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
             btn5.setTextColor(getResources().getColor(R.color.white));
             btn5.setBackgroundResource(R.drawable.uninstall_background);
         });
-
-//        btn6.setOnClickListener(v -> {
-//            updateTemplateList(dataSet6);
-//            resetButtonBackgrounds();
-//            btn6.setTextColor(getResources().getColor(R.color.white));
-//            btn6.setBackgroundResource(R.drawable.uninstall_background);
-//        });
-//
-//        btn7.setOnClickListener(v -> {
-//            updateTemplateList(dataSet7);
-//            resetButtonBackgrounds();
-//            btn7.setTextColor(getResources().getColor(R.color.white));
-//            btn7.setBackgroundResource(R.drawable.uninstall_background);
-//        });
-//
-//        btn8.setOnClickListener(v -> {
-//            updateTemplateList(dataSet8);
-//            resetButtonBackgrounds();
-//            btn8.setTextColor(getResources().getColor(R.color.white));
-//            btn8.setBackgroundResource(R.drawable.uninstall_background);
-//        });
-//
-//        btn9.setOnClickListener(v -> {
-//            updateTemplateList(dataSet9);
-//            resetButtonBackgrounds();
-//            btn9.setTextColor(getResources().getColor(R.color.white));
-//            btn9.setBackgroundResource(R.drawable.uninstall_background);
-//        });
-//
-//        btn10.setOnClickListener(v -> {
-//            updateTemplateList(dataSet10);
-//            resetButtonBackgrounds();
-//            btn10.setTextColor(getResources().getColor(R.color.white));
-//            btn10.setBackgroundResource(R.drawable.uninstall_background);
-//        });
-//
-//        btn11.setOnClickListener(v -> {
-//            updateTemplateList(dataSet11);
-//            resetButtonBackgrounds();
-//            btn11.setTextColor(getResources().getColor(R.color.white));
-//            btn11.setBackgroundResource(R.drawable.uninstall_background);
-//        });
     }
 
     private void resetButtonBackgrounds() {
@@ -185,78 +143,78 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
                 1,
                 getString(R.string.template_daily_neon),
                 "http://159.223.66.60:2025/public-pvm/image/dl1.gif",
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill1,
+                "http://159.223.66.60:2025/public-pvm/music/chill1.mp3",
                 R.drawable.dl1ex));
 
         dataSet1.add(new AnimationTemplate(
                 2,
                 getString(R.string.template_daily_party_lights),
                 "http://159.223.66.60:2025/public-pvm/image/dl2.gif",
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill2,
+                "http://159.223.66.60:2025/public-pvm/music/chill2.mp3",
                 R.drawable.dl2ex));
 
         dataSet1.add(new AnimationTemplate(
                 3,
                 getString(R.string.template_daily_vibes),
                 "http://159.223.66.60:2025/public-pvm/image/dl3.gif",
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill3,
+                "http://159.223.66.60:2025/public-pvm/music/chill3.mp3",
                 R.drawable.dl3ex));
 
         dataSet1.add(new AnimationTemplate(
                 4,
                 getString(R.string.template_chill_mode),
                 "http://159.223.66.60:2025/public-pvm/image/dl4.gif",
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill4,
+                "http://159.223.66.60:2025/public-pvm/music/chill4.mp3",
                 R.drawable.dl4ex));
 
         dataSet1.add(new AnimationTemplate(
                 5,
                 getString(R.string.template_urban_glow),
                 "http://159.223.66.60:2025/public-pvm/image/dl5.gif",
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill5,
+                "http://159.223.66.60:2025/public-pvm/music/chill5.mp3",
                 R.drawable.dl5ex));
 
         dataSet1.add(new AnimationTemplate(
                 6,
                 getString(R.string.template_everyday_motion),
                 "http://159.223.66.60:2025/public-pvm/image/dl6.gif",
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill6,
+                "http://159.223.66.60:2025/public-pvm/music/chill6.mp3",
                 R.drawable.dl6ex));
         dataSet1.add(new AnimationTemplate(
                 7,
                 getString(R.string.template_daily_calm),
                 "http://159.223.66.60:2025/public-pvm/image/dai8.gif",
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill6,
+                "http://159.223.66.60:2025/public-pvm/music/chill7.mp3",
                 R.drawable.dai8ex));
         dataSet1.add(new AnimationTemplate(
                 9,
                 getString(R.string.template_gentle_breeze),
                 "http://159.223.66.60:2025/public-pvm/image/dai9.gif",
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill6,
+                "http://159.223.66.60:2025/public-pvm/music/chill6.mp3",
                 R.drawable.dai9ex));
         dataSet1.add(new AnimationTemplate(
                 10,
                 getString(R.string.template_tranquil_moments),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.dai10,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill6,
+                "http://159.223.66.60:2025/public-pvm/image/dai10.png",
+                "http://159.223.66.60:2025/public-pvm/music/chill6.mp3",
                 R.drawable.dai10ex));
         dataSet1.add(new AnimationTemplate(
                 11,
                 getString(R.string.template_peaceful_reflections),
-                "http://159.223.66.60:2025/public-pvm/image/dai11.gif",
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill6,
+                "http://159.223.66.60:2025/public-pvm/image/dai11.png",
+                "http://159.223.66.60:2025/public-pvm/music/chill6.mp3",
                 R.drawable.dai11ex));
         dataSet1.add(new AnimationTemplate(
                 12,
                 getString(R.string.template_soothing_lights),
-                "http://159.223.66.60:2025/public-pvm/image/dai12.gif",
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill6,
+                "http://159.223.66.60:2025/public-pvm/image/dai12.png",
+                "http://159.223.66.60:2025/public-pvm/music/chill6.mp3",
                 R.drawable.dai12ex));
         dataSet1.add(new AnimationTemplate(
                 13,
                 getString(R.string.template_dreamy_evening),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.dai13,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill6,
+                "http://159.223.66.60:2025/public-pvm/image/dai13.png",
+                "http://159.223.66.60:2025/public-pvm/music/chill6.mp3",
                 R.drawable.dai13ex));
 
 
@@ -264,146 +222,146 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
         dataSet2.add(new AnimationTemplate(
                 1,
                 getString(R.string.template_birthday_rainbow),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.bd1,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.birth1,
+                "http://159.223.66.60:2025/public-pvm/image/bd1.gif",
+                "http://159.223.66.60:2025/public-pvm/music/birth1.mp3",
                 R.drawable.bd1ex));
 
         dataSet2.add(new AnimationTemplate(
                 2,
                 getString(R.string.template_birthday_sunset),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.bd2,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.birth2,
+                "http://159.223.66.60:2025/public-pvm/image/bd2.gif",
+                "http://159.223.66.60:2025/public-pvm/music/birth2.mp3",
                 R.drawable.bd2ex));
 
         dataSet2.add(new AnimationTemplate(
                 3,
                 getString(R.string.template_ocean_birthday),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.bd3,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.birth3,
+                "http://159.223.66.60:2025/public-pvm/image/bd3.gif",
+                "http://159.223.66.60:2025/public-pvm/music/birth3.mp3",
                 R.drawable.bd3ex));
 
         dataSet2.add(new AnimationTemplate(
                 4,
                 getString(R.string.template_birthday_fireworks),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.bd4,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.birth4,
+                "http://159.223.66.60:2025/public-pvm/image/bd4.gif",
+                "http://159.223.66.60:2025/public-pvm/music/birth4.mp3",
                 R.drawable.bd4ex));
 
         dataSet2.add(new AnimationTemplate(
                 5,
                 getString(R.string.template_galaxy_birthday),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.bd5,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.birth5,
+                "http://159.223.66.60:2025/public-pvm/image/bd5.gif",
+                "http://159.223.66.60:2025/public-pvm/music/birth5.mp3",
                 R.drawable.bd5ex));
 
         dataSet2.add(new AnimationTemplate(
                 6,
                 getString(R.string.template_rainbow_celebration),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.bd7,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.birth6,
+                "http://159.223.66.60:2025/public-pvm/image/bd7.gif",
+                "http://159.223.66.60:2025/public-pvm/music/birth6.mp3",
                 R.drawable.bd7ex));
         dataSet2.add(new AnimationTemplate(
                 7,
                 getString(R.string.template_sunset_party),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.bd9,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.birth6,
+                "http://159.223.66.60:2025/public-pvm/image/bd9.png",
+                "http://159.223.66.60:2025/public-pvm/music/birth6.mp3",
                 R.drawable.bd9ex));
         dataSet2.add(new AnimationTemplate(
                 8,
                 getString(R.string.template_ocean_bliss),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.bd10,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.birth6,
+                "http://159.223.66.60:2025/public-pvm/image/bd10.png",
+                "http://159.223.66.60:2025/public-pvm/music/birth6.mp3",
                 R.drawable.bd10ex));
         dataSet2.add(new AnimationTemplate(
                 9,
                 getString(R.string.template_fireworks_extravaganza),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.bd11,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.birth6,
+                "http://159.223.66.60:2025/public-pvm/image/bd11.png",
+                "http://159.223.66.60:2025/public-pvm/music/birth6.mp3",
                 R.drawable.bd11ex));
         dataSet2.add(new AnimationTemplate(
                 10,
                 getString(R.string.template_galactic_celebration),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.bd12,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.birth6,
+                "http://159.223.66.60:2025/public-pvm/image/bd12.png",
+                "http://159.223.66.60:2025/public-pvm/music/birth6.mp3",
                 R.drawable.bd12ex));
 
 //// dataSet3 - Love
         dataSet3.add(new AnimationTemplate(
                 1,
                 getString(R.string.animation_love_1),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.love1,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.love1,
+                "http://159.223.66.60:2025/public-pvm/image/love1.gif",
+                "http://159.223.66.60:2025/public-pvm/music/love1.mp3",
                 R.drawable.love1ex));
 //
         dataSet3.add(new AnimationTemplate(
                 2,
                 getString(R.string.animation_love_2),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.love2,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.love2,
+                "http://159.223.66.60:2025/public-pvm/image/love2.gif",
+                "http://159.223.66.60:2025/public-pvm/music/love2.mp3",
                 R.drawable.love2ex));
 
         dataSet3.add(new AnimationTemplate(
                 3,
                 getString(R.string.animation_love_3),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.love3,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.love3,
+                "http://159.223.66.60:2025/public-pvm/image/love3.gif",
+                "http://159.223.66.60:2025/public-pvm/music/love3.mp3",
                 R.drawable.love3ex));
 
         dataSet3.add(new AnimationTemplate(
                 4,
                 getString(R.string.animation_love_4),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.love4,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.love4,
+                "http://159.223.66.60:2025/public-pvm/image/love4.gif",
+                "http://159.223.66.60:2025/public-pvm/music/love4.mp3",
                 R.drawable.love4ex));
 
         dataSet3.add(new AnimationTemplate(
                 5,
                 getString(R.string.animation_love_5),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.love5,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.love5,
+                "http://159.223.66.60:2025/public-pvm/image/love5.gif",
+                "http://159.223.66.60:2025/public-pvm/music/love5.mp3",
                 R.drawable.love5ex));
         dataSet3.add(new AnimationTemplate(
                 6,
                 getString(R.string.animation_love_6),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.lo7,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.love5,
+                "http://159.223.66.60:2025/public-pvm/image/lo7.gif",
+                "http://159.223.66.60:2025/public-pvm/music/love6.mp3",
                 R.drawable.lo7ex));
         dataSet3.add(new AnimationTemplate(
                 7,
                 getString(R.string.animation_love_7),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.lo8,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.love5,
+                "http://159.223.66.60:2025/public-pvm/image/lo8.gif",
+                "http://159.223.66.60:2025/public-pvm/music/love5.mp3",
                 R.drawable.lo8ex));
         dataSet3.add(new AnimationTemplate(
                 8,
                 getString(R.string.animation_love_8),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.lo9,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.love5,
+                "http://159.223.66.60:2025/public-pvm/image/lo9.png",
+                "http://159.223.66.60:2025/public-pvm/music/love5.mp3",
                 R.drawable.lo9ex));
         dataSet3.add(new AnimationTemplate(
                 9,
                 getString(R.string.animation_love_9),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.lo10,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.love5,
+                "http://159.223.66.60:2025/public-pvm/image/lo10.png",
+                "http://159.223.66.60:2025/public-pvm/music/love5.mp3",
                 R.drawable.lo10ex));
 
         dataSet3.add(new AnimationTemplate(
                 10,
                 getString(R.string.animation_love_10),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.lo11,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.love5,
+                "http://159.223.66.60:2025/public-pvm/image/lo11.png",
+                "http://159.223.66.60:2025/public-pvm/music/love5.mp3",
                 R.drawable.lo11ex));
         dataSet3.add(new AnimationTemplate(
                 11,
                 getString(R.string.animation_love_11),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.lo12,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.love5,
+                "http://159.223.66.60:2025/public-pvm/image/lo12.png",
+                "http://159.223.66.60:2025/public-pvm/music/love5.mp3",
                 R.drawable.lo12ex));
         dataSet3.add(new AnimationTemplate(
                 12,
                 getString(R.string.animation_love_12),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.lo13,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.love5,
+                "http://159.223.66.60:2025/public-pvm/image/lo13.png",
+                "http://159.223.66.60:2025/public-pvm/music/love5.mp3",
                 R.drawable.lo13ex));
 
 
@@ -411,66 +369,66 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
         dataSet4.add(new AnimationTemplate(
                 1,
                 getString(R.string.animation_christmas_1),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.mc1,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.cere1,
+                "http://159.223.66.60:2025/public-pvm/image/mc1.gif",
+                "http://159.223.66.60:2025/public-pvm/music/cere1.mp3",
                 R.drawable.mc1ex));
 
         dataSet4.add(new AnimationTemplate(
                 2,
                 getString(R.string.animation_christmas_2),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.mc2,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.cere2,
+                "http://159.223.66.60:2025/public-pvm/image/mc2.gif",
+                "http://159.223.66.60:2025/public-pvm/music/cere2.mp3",
                 R.drawable.mc2ex));
 
         dataSet4.add(new AnimationTemplate(
                 3,
                 getString(R.string.animation_christmas_3),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.mc3,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.cere3,
+                "http://159.223.66.60:2025/public-pvm/image/mc3.gif",
+                "http://159.223.66.60:2025/public-pvm/music/cere3.mp3",
                 R.drawable.mc3ex));
 
         dataSet4.add(new AnimationTemplate(
                 4,
                 getString(R.string.animation_christmas_4),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.mc5,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.cere5,
+                "http://159.223.66.60:2025/public-pvm/image/mc5.gif",
+                "http://159.223.66.60:2025/public-pvm/music/cere5.mp3",
                 R.drawable.mc4ex));
 
         dataSet4.add(new AnimationTemplate(
                 5,
                 getString(R.string.animation_christmas_5),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.mc6,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.cere6,
+                "http://159.223.66.60:2025/public-pvm/image/mc6.gif",
+                "http://159.223.66.60:2025/public-pvm/music/cere6.mp3",
                 R.drawable.mc5ex));
         dataSet4.add(new AnimationTemplate(
                 6,
                 getString(R.string.animation_christmas_6),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.ch8,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.cere6,
+                "http://159.223.66.60:2025/public-pvm/image/ch8.png",
+                "http://159.223.66.60:2025/public-pvm/music/cere7.mp3",
                 R.drawable.ch8ex));
         dataSet4.add(new AnimationTemplate(
                 7,
                 getString(R.string.animation_christmas_7),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.ch9,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.cere6,
+                "http://159.223.66.60:2025/public-pvm/image/ch9.png",
+                "http://159.223.66.60:2025/public-pvm/music/cere6.mp3",
                 R.drawable.ch9ex));
         dataSet4.add(new AnimationTemplate(
                 8,
                 getString(R.string.animation_christmas_8),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.ch10,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.cere6,
+                "http://159.223.66.60:2025/public-pvm/image/ch10.png",
+                "http://159.223.66.60:2025/public-pvm/music/cere6.mp3",
                 R.drawable.ch10ex));
         dataSet4.add(new AnimationTemplate(
                 9,
                 getString(R.string.animation_christmas_9),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.ch11,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.cere6,
+                "http://159.223.66.60:2025/public-pvm/image/ch11.png",
+                "http://159.223.66.60:2025/public-pvm/music/cere6.mp3",
                 R.drawable.ch11ex));
         dataSet4.add(new AnimationTemplate(
                 10,
                 getString(R.string.animation_christmas_10),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.ch12,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.cere6,
+                "http://159.223.66.60:2025/public-pvm/image/ch12.png",
+                "http://159.223.66.60:2025/public-pvm/music/cere6.mp3",
                 R.drawable.ch12ex));
 
 
@@ -478,53 +436,53 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
         dataSet5.add(new AnimationTemplate(
                 1,
                 getString(R.string.animation_newyear_1),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.ny1,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.new1,
+                "http://159.223.66.60:2025/public-pvm/image/ny1.gif",
+                "http://159.223.66.60:2025/public-pvm/music/new1.mp3",
                 R.drawable.ny1ex));
 
         dataSet5.add(new AnimationTemplate(
                 2,
                 getString(R.string.animation_newyear_2),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.ny2,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.new2,
+                "http://159.223.66.60:2025/public-pvm/image/ny2.gif",
+                "http://159.223.66.60:2025/public-pvm/music/new2.mp3",
                 R.drawable.ny1ex));
 
         dataSet5.add(new AnimationTemplate(
                 3,
                 getString(R.string.animation_newyear_3),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.ny3,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.new3,
+                "http://159.223.66.60:2025/public-pvm/image/ny3.gif",
+                "http://159.223.66.60:2025/public-pvm/music/new3.mp3",
                 R.drawable.ny3ex));
 
         dataSet5.add(new AnimationTemplate(
                 4,
                 getString(R.string.animation_newyear_4),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.ny4,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.new4,
+                "http://159.223.66.60:2025/public-pvm/image/ny4.gif",
+                "http://159.223.66.60:2025/public-pvm/music/new4.mp3",
                 R.drawable.ny4ex));
         dataSet5.add(new AnimationTemplate(
                 5,
                 getString(R.string.animation_newyear_5),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.ney7,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.new4,
+                "http://159.223.66.60:2025/public-pvm/image/ny7.gif",
+                "http://159.223.66.60:2025/public-pvm/music/new4.mp3",
                 R.drawable.ney7ex));
         dataSet5.add(new AnimationTemplate(
                 6,
                 getString(R.string.animation_newyear_6),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.ney8,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.new4,
+                "http://159.223.66.60:2025/public-pvm/image/ney8.png",
+                "http://159.223.66.60:2025/public-pvm/music/new4.mp3",
                 R.drawable.ney8ex));
         dataSet5.add(new AnimationTemplate(
                 7,
                 getString(R.string.animation_newyear_7),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.ney9,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.new4,
+                "http://159.223.66.60:2025/public-pvm/image/ney9.png",
+                "http://159.223.66.60:2025/public-pvm/music/new4.mp3",
                 R.drawable.ney9ex));
         dataSet5.add(new AnimationTemplate(
                 8,
                 getString(R.string.animation_newyear_8),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.ney10,
-                "android.resource://" + requireContext().getPackageName() + "/" + R.raw.new4,
+                "http://159.223.66.60:2025/public-pvm/image/ney10.png",
+                "http://159.223.66.60:2025/public-pvm/music/new4.mp3",
                 R.drawable.ney10ex));
 
 

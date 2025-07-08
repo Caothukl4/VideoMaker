@@ -2,8 +2,6 @@ package com.slideshow.maker.dialog;
 
 import android.app.Activity;
 import android.app.Dialog;
-import android.os.SystemClock;
-import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
@@ -23,11 +21,8 @@ import com.library.ads.code.admanager.AdLoad_NativeCallback;
 import com.library.ads.code.admanager.NativeAdManager;
 import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData;
 import com.slideshow.maker.Activitie.MovieActivity;
-import com.slideshow.maker.Activitie.ResultActivity;
-import com.slideshow.maker.VideoMakerApp;
 
 import com.slideshow.maker.remotev2.Config_ad;
-import com.slideshow.maker.utils.Contants;
 import com.triple.photo.video.maker.R;
 
 import java.util.ArrayList;
@@ -118,10 +113,6 @@ public class PhotoDiscardDialog extends Dialog {
                 events.setValue(true);
                 if (PhotoDiscardDialog.this.prewedding_context instanceof MovieActivity) {
                     ((MovieActivity) PhotoDiscardDialog.this.prewedding_context).prewedding_destroyMovie();
-
-                } if (PhotoDiscardDialog.this.prewedding_context instanceof ResultActivity) {
-                    ((ResultActivity) PhotoDiscardDialog.this.prewedding_context).prewedding_destroyMovie();
-
                 }
             }
         });

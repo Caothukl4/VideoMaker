@@ -62,7 +62,6 @@ public class TemplateAdapter extends RecyclerView.Adapter<TemplateAdapter.Templa
             e.printStackTrace();
         }
 
-        // Set template name
         holder.templateName.setText(template.getName());
 
         // Click listener
@@ -101,4 +100,9 @@ public class TemplateAdapter extends RecyclerView.Adapter<TemplateAdapter.Templa
         notifyDataSetChanged();
     }
 
+    @Override
+    public void onViewRecycled(@NonNull TemplateViewHolder holder) {
+        super.onViewRecycled(holder);
+        Glide.with(context).clear(holder.gifImageView);
+    }
 }

@@ -1,12 +1,7 @@
 package com.slideshow.maker.dialog;
 
-import static android.view.View.GONE;
-import static android.view.View.VISIBLE;
-
 import android.app.Activity;
 import android.app.Dialog;
-import android.content.Intent;
-import android.os.SystemClock;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
@@ -26,17 +21,12 @@ import com.library.ads.code.admanager.AdLoad_NativeCallback;
 import com.library.ads.code.admanager.NativeAdManager;
 import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData;
 import com.slideshow.maker.Activitie.MovieActivity;
-import com.slideshow.maker.Activitie.ResultActivity;
-import com.slideshow.maker.VideoMakerApp;
 
-import com.slideshow.maker.features.home.HomeActivityV2;
 import com.slideshow.maker.imagepickerlib.ui.imagepicker.ImagePickerActivity;
 import com.slideshow.maker.remotev2.Config_ad;
-import com.slideshow.maker.utils.Contants;
 import com.triple.photo.video.maker.R;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 public class PhotoDiscardDialogV2 extends Dialog {
@@ -126,10 +116,6 @@ public class PhotoDiscardDialogV2 extends Dialog {
                 events.setValue(true);
                 if (PhotoDiscardDialogV2.this.prewedding_context instanceof MovieActivity) {
                     ((MovieActivity) PhotoDiscardDialogV2.this.prewedding_context).prewedding_destroyMovie();
-
-                }
-                if (PhotoDiscardDialogV2.this.prewedding_context instanceof ResultActivity) {
-                    ((ResultActivity) PhotoDiscardDialogV2.this.prewedding_context).prewedding_destroyMovie();
 
                 }
                 if (PhotoDiscardDialogV2.this.prewedding_context instanceof ImagePickerActivity) {
