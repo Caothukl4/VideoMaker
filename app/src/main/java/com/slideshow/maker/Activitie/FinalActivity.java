@@ -16,6 +16,7 @@ import android.widget.Toast;
 
 import androidx.core.content.FileProvider;
 
+import com.slideshow.maker.VideoMakerApp;
 import com.slideshow.maker._ads.AdAdmob;
 import com.slideshow.maker.model.FrameItem;
 import com.slideshow.maker.model.MySharedPreferences;
@@ -118,7 +119,7 @@ public class FinalActivity extends BaseSplitActivity implements View.OnClickList
                 prewedding_shareVideo(getString(R.string.app_name_string), this.prewedding_uri.getPath(), Config.YOUTU);
                 return;
             case R.id.btn_new:
-                Intent intent = new Intent(this, MainActivity.class).putExtra("my_boolean_key", true);
+                Intent intent = new Intent(this, VideoMakerApp.class).putExtra("my_boolean_key", true);
                 startActivity(intent);
                 finish();
                 return;

@@ -22,7 +22,6 @@ import com.library.ads.code.admanager.AdLoad_NativeCallback;
 import com.library.ads.code.admanager.NativeAdManager;
 import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData;
 import com.slideshow.maker.Activitie.MovieActivity;
-import com.slideshow.maker.Activitie.ResultActivity;
 
 import com.slideshow.maker.remotev2.Config_ad;
 import com.slideshow.maker.remotev2.analyticsManager.AdEventTracker;
@@ -120,10 +119,6 @@ public class PhotoDiscardDialog extends Dialog {
                 events.setValue(true);
                 if (PhotoDiscardDialog.this.prewedding_context instanceof MovieActivity) {
                     ((MovieActivity) PhotoDiscardDialog.this.prewedding_context).prewedding_destroyMovie();
-
-                } if (PhotoDiscardDialog.this.prewedding_context instanceof ResultActivity) {
-                    ((ResultActivity) PhotoDiscardDialog.this.prewedding_context).prewedding_destroyMovie();
-
                 }
             }
         });

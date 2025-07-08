@@ -72,7 +72,12 @@ public class AdsConsentManager {
             return;
         }
 
-
+        RequestConfiguration configuration = new RequestConfiguration.Builder()
+                .setTagForChildDirectedTreatment(RequestConfiguration.TAG_FOR_CHILD_DIRECTED_TREATMENT_UNSPECIFIED)
+                .setTagForUnderAgeOfConsent(RequestConfiguration.TAG_FOR_UNDER_AGE_OF_CONSENT_UNSPECIFIED)
+                .build();
+        MobileAds.setRequestConfiguration(configuration);
+        PangleMediationAdapter.setGDPRConsent(PAGConstant.PAGGDPRConsentType.PAG_GDPR_CONSENT_TYPE_CONSENT);
         // Initialize the Mobile Ads SDK.
         MobileAds.initialize(context, initializationStatus -> {
         });

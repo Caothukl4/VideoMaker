@@ -373,32 +373,32 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
 
         stringArrayList = getIntent().getExtras().getStringArrayList("PHOTO");
         int[] iArr = {
-                // India Music
-                R.raw.india_birthday_birthday_india, R.raw.india_birthday_happy_birthday, R.raw.india_birthday_happy_birthday1my_dear,
-                R.raw.india_birthday_party, R.raw.india_ceremony_bangla, R.raw.india_ceremony_bollywood_dream, R.raw.india_ceremony_night,
-                R.raw.india_chills_de_usa_da_alefria, R.raw.india_chills_deusa_da_prosperidade, R.raw.india_chills_piano,
-                R.raw.india_chills_summer_a_calm_and_relaxing, R.raw.india_chills_tropa_da_india, R.raw.india_love_funk_na_india,
-                R.raw.india_love_lotus_blossoms, R.raw.india_love_love, R.raw.india_love_remember_us_this_way, R.raw.india_love_sad,
-                R.raw.india_love_sharasvati, R.raw.india_love_spirit, R.raw.india_love_sunlight_over_varanasi, R.raw.india_newyear_beat_boy,
-                R.raw.india_newyear_prom, R.raw.india_trending_abencoada, R.raw.india_trending_city_vibes, R.raw.india_trending_dance,
-                R.raw.india_trending_india, R.raw.india_trending_journey, R.raw.india_trending_kley_kley, R.raw.india_trending_sound,
-                R.raw.india_trending_street_in_india, R.raw.india_trending_the_indian,
-
-                // Pakistan Music
-                R.raw.pakistan_birthday_happy_birthday, R.raw.pakistan_ceremony_asa_da_dil_asa_di_jaan, R.raw.pakistan_ceremony_bright_and_pop,
-                R.raw.pakistan_ceremony_celebrate, R.raw.pakistan_ceremony_shohnran, R.raw.pakistan_chills_ka_matlab_kya,
-                R.raw.pakistan_love_i_love_you, R.raw.pakistan_love_you_are, R.raw.pakistan_treding_mera_eman,
-                R.raw.pakistan_trending_kashmir_banay_ga_pakistan, R.raw.pakistan_trending_pyara_pakistan_zindabad,
-                R.raw.pakistan_trending_sound, R.raw.pakistan_trending_we_love,
-
-                // US Music
-                R.raw.us_birthday_and_we_say, R.raw.us_birthday_birthday, R.raw.us_birthday_happy_birthday_to_you,
-                R.raw.us_ceremony_army, R.raw.us_ceremony_bright_and_pop, R.raw.us_chills_chilllllllllllllll, R.raw.us_chills_every_you_and_me,
-                R.raw.us_chills_go_slow, R.raw.us_chills_lazy_holiday, R.raw.us_love_love, R.raw.us_love_love_story,
-                R.raw.us_love_love_under_frost, R.raw.us_love_remember_us_this_way, R.raw.us_love_the_sound_of_us, R.raw.us_love_us,
-                R.raw.us_love_you_are, R.raw.us_newyear_happy_new_year_2025, R.raw.us_trending_all_you_need_is, R.raw.us_trending_cute_song,
-                R.raw.us_trending_dj_viral, R.raw.us_trending_happy, R.raw.us_trending_united_states_nation, R.raw.us_trending_vibes,
-                R.raw.us_trending_vuk_vuk_trending, R.raw.us_trending_your_new_favorite_song
+//                // India Music
+//                R.raw.india_birthday_birthday_india, R.raw.india_birthday_happy_birthday, R.raw.india_birthday_happy_birthday1my_dear,
+//                R.raw.india_birthday_party, R.raw.india_ceremony_bangla, R.raw.india_ceremony_bollywood_dream, R.raw.india_ceremony_night,
+//                R.raw.india_chills_de_usa_da_alefria, R.raw.india_chills_deusa_da_prosperidade, R.raw.india_chills_piano,
+//                R.raw.india_chills_summer_a_calm_and_relaxing, R.raw.india_chills_tropa_da_india, R.raw.india_love_funk_na_india,
+//                R.raw.india_love_lotus_blossoms, R.raw.india_love_love, R.raw.india_love_remember_us_this_way, R.raw.india_love_sad,
+//                R.raw.india_love_sharasvati, R.raw.india_love_spirit, R.raw.india_love_sunlight_over_varanasi, R.raw.india_newyear_beat_boy,
+//                R.raw.india_newyear_prom, R.raw.india_trending_abencoada, R.raw.india_trending_city_vibes, R.raw.india_trending_dance,
+//                R.raw.india_trending_india, R.raw.india_trending_journey, R.raw.india_trending_kley_kley, R.raw.india_trending_sound,
+//                R.raw.india_trending_street_in_india, R.raw.india_trending_the_indian,
+//
+//                // Pakistan Music
+//                R.raw.pakistan_birthday_happy_birthday, R.raw.pakistan_ceremony_asa_da_dil_asa_di_jaan, R.raw.pakistan_ceremony_bright_and_pop,
+//                R.raw.pakistan_ceremony_celebrate, R.raw.pakistan_ceremony_shohnran, R.raw.pakistan_chills_ka_matlab_kya,
+//                R.raw.pakistan_love_i_love_you, R.raw.pakistan_love_you_are, R.raw.pakistan_treding_mera_eman,
+//                R.raw.pakistan_trending_kashmir_banay_ga_pakistan, R.raw.pakistan_trending_pyara_pakistan_zindabad,
+//                R.raw.pakistan_trending_sound, R.raw.pakistan_trending_we_love,
+//
+//                // US Music
+//                R.raw.us_birthday_and_we_say, R.raw.us_birthday_birthday, R.raw.us_birthday_happy_birthday_to_you,
+//                R.raw.us_ceremony_army, R.raw.us_ceremony_bright_and_pop, R.raw.us_chills_chilllllllllllllll, R.raw.us_chills_every_you_and_me,
+//                R.raw.us_chills_go_slow, R.raw.us_chills_lazy_holiday, R.raw.us_love_love, R.raw.us_love_love_story,
+//                R.raw.us_love_love_under_frost, R.raw.us_love_remember_us_this_way, R.raw.us_love_the_sound_of_us, R.raw.us_love_us,
+//                R.raw.us_love_you_are, R.raw.us_newyear_happy_new_year_2025, R.raw.us_trending_all_you_need_is, R.raw.us_trending_cute_song,
+//                R.raw.us_trending_dj_viral, R.raw.us_trending_happy, R.raw.us_trending_united_states_nation, R.raw.us_trending_vibes,
+//                R.raw.us_trending_vuk_vuk_trending, R.raw.us_trending_your_new_favorite_song
         };
 
         for (int i = 0; i < iArr.length; i++) {
@@ -1655,228 +1655,228 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
                 this.prewedding_musicPath = null;
                 return;
             case 1:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song1);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/song1.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "1.m4r";
                 return;
             case 2:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song2);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/song2.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "2.m4r";
                 return;
             case 3:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song3);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/song3.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "3.m4r";
                 return;
             case 4:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song4);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/song4.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "4.m4r";
                 return;
             case 5:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song5);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/song5.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "5.m4r";
                 return;
             case 6:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song6);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/song6.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "6.m4r";
                 return;
             case 7:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song7);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/song7.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "7.m4r";
                 return;
             case 8:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song8);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/song8.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "8.m4r";
                 return;
             case 9:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song9);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/song9.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "9.m4r";
                 return;
             case 10:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song10);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/song10.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "10.m4r";
                 return;
             case 11:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song11);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/song11.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "11.m4r";
                 return;
             case 12:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.song12);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/song12.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "12.m4r";
                 return;
 
             case 13:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.cere8);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/cere8.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "13.m4r";
                 return;
             case 14:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.cere1);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/cere1.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "14.m4r";
                 return;
             case 15:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.cere2);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/cere2.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "15.m4r";
                 return;
             case 16:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.cere3);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/cere3.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "16.m4r";
                 return;
             case 17:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.cere4);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/cere4.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "17.m4r";
                 return;
             case 18:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.cere5);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/cere5.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "18.m4r";
                 return;
             case 19:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.cere6);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/cere6.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "19.m4r";
                 return;
             case 20:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.cere7);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/cere8.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "20.m4r";
                 return;
             case 21:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.birth1);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/birth1.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "21.m4r";
                 return;
             case 22:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.birth2);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/birth2.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "22.m4r";
                 return;
             case 23:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.birth3);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/birth3.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "23.m4r";
                 return;
             case 24:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.birth4);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/birth4.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "24.m4r";
                 return;
             case 25:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.birth5);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/birth5.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "25.m4r";
                 return;
             case 26:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.birth6);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/birth6.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "26.m4r";
                 return;
             case 27:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.trend1);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/trend1.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "27.m4r";
                 return;
             case 28:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.trend2);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/trend2.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "28.m4r";
                 return;
             case 29:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.trend3);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/trend3.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "29.m4r";
                 return;
             case 30:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.trend4);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/trend4.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "30.m4r";
                 return;
             case 31:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.trend5);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/trend5.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "31.m4r";
                 return;
             case 32:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.trend6);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/trend6.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "32.m4r";
                 return;
             case 33:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.trend7);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/trend7.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "33.m4r";
                 return;
             case 34:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.trend8);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/trend8.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "34.m4r";
                 return;
             case 35:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.trend9);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/trend9.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "35.m4r";
                 return;
             case 36:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.trend10);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/trend10.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "36.m4r";
                 return;
             case 37:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.trend11);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/trend11.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "37.m4r";
                 return;
             case 38:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.trend12);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/trend12.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "38.m4r";
                 return;
             case 39:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.new1);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/new1.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "39.m4r";
                 return;
             case 40:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.new2);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/new2.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "40.m4r";
                 return;
             case 41:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.new3);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/new3.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "41.m4r";
                 return;
             case 42:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.new4);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/new4.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "42.m4r";
                 return;
             case 43:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.chill1);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/new5.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "43.m4r";
                 return;
             case 44:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.chill2);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/chill2.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "44.m4r";
                 return;
             case 45:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.chill3);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/chill3.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "45.m4r";
                 return;
             case 46:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.chill4);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/chill4.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "46.m4r";
                 return;
             case 47:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.chill5);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/chill5.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "47.m4r";
                 return;
             case 48:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.chill6);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/chill6.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "48.m4r";
                 return;
             case 49:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.chill7);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/chill7.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "49.m4r";
                 return;
             case 50:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.chill8);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/chill8.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "50.m4r";
                 return;
             case 51:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.love1);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/love1.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "51.m4r";
                 return;
             case 52:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.love2);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/love2.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "52.m4r";
                 return;
             case 53:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.love3);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/love3.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "53.m4r";
                 return;
             case 54:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.love4);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/love4.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "54.m4r";
                 return;
             case 55:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.love5);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/love5.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "55.m4r";
                 return;
             case 56:
-                this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + R.raw.love6);
+                this.prewedding_mMusicUri = Uri.parse("http://159.223.66.60:2025/public-pvm/music/love6.mp3");
                 this.prewedding_musicPath = this.prewedding_path + File.separator + "56.m4r";
                 return;
 

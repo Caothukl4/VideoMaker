@@ -507,14 +507,6 @@ public class SelectedPhotoActivity extends BaseActivity<ActivitySelectedPhotoBin
         startActivity(intent);
     }
 
-    private void gotoResultActivity() {
-        Intent intent = new Intent(SelectedPhotoActivity.this, ResultActivity.class);
-        Bundle bundle = new Bundle();
-        bundle.putStringArrayList("PHOTO", prewedding_sendPhotos);
-        intent.putExtras(bundle);
-        startActivity(intent);
-        //finish();
-    }
 
 
     private void prewedding_addPhoto() {

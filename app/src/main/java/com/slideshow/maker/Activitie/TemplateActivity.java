@@ -271,32 +271,32 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
         });
 
         int[] iArr = {
-                // India Music
-                R.raw.india_birthday_birthday_india, R.raw.india_birthday_happy_birthday, R.raw.india_birthday_happy_birthday1my_dear,
-                R.raw.india_birthday_party, R.raw.india_ceremony_bangla, R.raw.india_ceremony_bollywood_dream, R.raw.india_ceremony_night,
-                R.raw.india_chills_de_usa_da_alefria, R.raw.india_chills_deusa_da_prosperidade, R.raw.india_chills_piano,
-                R.raw.india_chills_summer_a_calm_and_relaxing, R.raw.india_chills_tropa_da_india, R.raw.india_love_funk_na_india,
-                R.raw.india_love_lotus_blossoms, R.raw.india_love_love, R.raw.india_love_remember_us_this_way, R.raw.india_love_sad,
-                R.raw.india_love_sharasvati, R.raw.india_love_spirit, R.raw.india_love_sunlight_over_varanasi, R.raw.india_newyear_beat_boy,
-                R.raw.india_newyear_prom, R.raw.india_trending_abencoada, R.raw.india_trending_city_vibes, R.raw.india_trending_dance,
-                R.raw.india_trending_india, R.raw.india_trending_journey, R.raw.india_trending_kley_kley, R.raw.india_trending_sound,
-                R.raw.india_trending_street_in_india, R.raw.india_trending_the_indian,
-
-                // Pakistan Music
-                R.raw.pakistan_birthday_happy_birthday, R.raw.pakistan_ceremony_asa_da_dil_asa_di_jaan, R.raw.pakistan_ceremony_bright_and_pop,
-                R.raw.pakistan_ceremony_celebrate, R.raw.pakistan_ceremony_shohnran, R.raw.pakistan_chills_ka_matlab_kya,
-                R.raw.pakistan_love_i_love_you, R.raw.pakistan_love_you_are, R.raw.pakistan_treding_mera_eman,
-                R.raw.pakistan_trending_kashmir_banay_ga_pakistan, R.raw.pakistan_trending_pyara_pakistan_zindabad,
-                R.raw.pakistan_trending_sound, R.raw.pakistan_trending_we_love,
-
-                // US Music
-                R.raw.us_birthday_and_we_say, R.raw.us_birthday_birthday, R.raw.us_birthday_happy_birthday_to_you,
-                R.raw.us_ceremony_army, R.raw.us_ceremony_bright_and_pop, R.raw.us_chills_chilllllllllllllll, R.raw.us_chills_every_you_and_me,
-                R.raw.us_chills_go_slow, R.raw.us_chills_lazy_holiday, R.raw.us_love_love, R.raw.us_love_love_story,
-                R.raw.us_love_love_under_frost, R.raw.us_love_remember_us_this_way, R.raw.us_love_the_sound_of_us, R.raw.us_love_us,
-                R.raw.us_love_you_are, R.raw.us_newyear_happy_new_year_2025, R.raw.us_trending_all_you_need_is, R.raw.us_trending_cute_song,
-                R.raw.us_trending_dj_viral, R.raw.us_trending_happy, R.raw.us_trending_united_states_nation, R.raw.us_trending_vibes,
-                R.raw.us_trending_vuk_vuk_trending, R.raw.us_trending_your_new_favorite_song
+//                // India Music
+//                R.raw.india_birthday_birthday_india, R.raw.india_birthday_happy_birthday, R.raw.india_birthday_happy_birthday1my_dear,
+//                R.raw.india_birthday_party, R.raw.india_ceremony_bangla, R.raw.india_ceremony_bollywood_dream, R.raw.india_ceremony_night,
+//                R.raw.india_chills_de_usa_da_alefria, R.raw.india_chills_deusa_da_prosperidade, R.raw.india_chills_piano,
+//                R.raw.india_chills_summer_a_calm_and_relaxing, R.raw.india_chills_tropa_da_india, R.raw.india_love_funk_na_india,
+//                R.raw.india_love_lotus_blossoms, R.raw.india_love_love, R.raw.india_love_remember_us_this_way, R.raw.india_love_sad,
+//                R.raw.india_love_sharasvati, R.raw.india_love_spirit, R.raw.india_love_sunlight_over_varanasi, R.raw.india_newyear_beat_boy,
+//                R.raw.india_newyear_prom, R.raw.india_trending_abencoada, R.raw.india_trending_city_vibes, R.raw.india_trending_dance,
+//                R.raw.india_trending_india, R.raw.india_trending_journey, R.raw.india_trending_kley_kley, R.raw.india_trending_sound,
+//                R.raw.india_trending_street_in_india, R.raw.india_trending_the_indian,
+//
+//                // Pakistan Music
+//                R.raw.pakistan_birthday_happy_birthday, R.raw.pakistan_ceremony_asa_da_dil_asa_di_jaan, R.raw.pakistan_ceremony_bright_and_pop,
+//                R.raw.pakistan_ceremony_celebrate, R.raw.pakistan_ceremony_shohnran, R.raw.pakistan_chills_ka_matlab_kya,
+//                R.raw.pakistan_love_i_love_you, R.raw.pakistan_love_you_are, R.raw.pakistan_treding_mera_eman,
+//                R.raw.pakistan_trending_kashmir_banay_ga_pakistan, R.raw.pakistan_trending_pyara_pakistan_zindabad,
+//                R.raw.pakistan_trending_sound, R.raw.pakistan_trending_we_love,
+//
+//                // US Music
+//                R.raw.us_birthday_and_we_say, R.raw.us_birthday_birthday, R.raw.us_birthday_happy_birthday_to_you,
+//                R.raw.us_ceremony_army, R.raw.us_ceremony_bright_and_pop, R.raw.us_chills_chilllllllllllllll, R.raw.us_chills_every_you_and_me,
+//                R.raw.us_chills_go_slow, R.raw.us_chills_lazy_holiday, R.raw.us_love_love, R.raw.us_love_love_story,
+//                R.raw.us_love_love_under_frost, R.raw.us_love_remember_us_this_way, R.raw.us_love_the_sound_of_us, R.raw.us_love_us,
+//                R.raw.us_love_you_are, R.raw.us_newyear_happy_new_year_2025, R.raw.us_trending_all_you_need_is, R.raw.us_trending_cute_song,
+//                R.raw.us_trending_dj_viral, R.raw.us_trending_happy, R.raw.us_trending_united_states_nation, R.raw.us_trending_vibes,
+//                R.raw.us_trending_vuk_vuk_trending, R.raw.us_trending_your_new_favorite_song
         };
         fragmentSuccess =
                 (VideoSuccessFragment) getSupportFragmentManager()
@@ -1466,13 +1466,13 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
     private final int[] musicResIds = {
             0, // placeholder cho case 0 (vì case 0 là lấy từ musicPath)
-            R.raw.song1, R.raw.song2, R.raw.song3, R.raw.song4, R.raw.song5, R.raw.song6, R.raw.song7, R.raw.song8, R.raw.song9, R.raw.song10, R.raw.song11, R.raw.song12,
-            R.raw.cere8, R.raw.cere1, R.raw.cere2, R.raw.cere3, R.raw.cere4, R.raw.cere5, R.raw.cere6, R.raw.cere7,
-            R.raw.birth1, R.raw.birth2, R.raw.birth3, R.raw.birth4, R.raw.birth5, R.raw.birth6,
-            R.raw.trend1, R.raw.trend2, R.raw.trend3, R.raw.trend4, R.raw.trend5, R.raw.trend6, R.raw.trend7, R.raw.trend8, R.raw.trend9, R.raw.trend10, R.raw.trend11, R.raw.trend12,
-            R.raw.new1, R.raw.new2, R.raw.new3, R.raw.new4,
-            R.raw.chill1, R.raw.chill2, R.raw.chill3, R.raw.chill4, R.raw.chill5, R.raw.chill6, R.raw.chill7, R.raw.chill8,
-            R.raw.love1, R.raw.love2, R.raw.love3, R.raw.love4, R.raw.love5, R.raw.love6
+//            R.raw.song1, R.raw.song2, R.raw.song3, R.raw.song4, R.raw.song5, R.raw.song6, R.raw.song7, R.raw.song8, R.raw.song9, R.raw.song10, R.raw.song11, R.raw.song12,
+//            R.raw.cere8, R.raw.cere1, R.raw.cere2, R.raw.cere3, R.raw.cere4, R.raw.cere5, R.raw.cere6, R.raw.cere7,
+//            R.raw.birth1, R.raw.birth2, R.raw.birth3, R.raw.birth4, R.raw.birth5, R.raw.birth6,
+//            R.raw.trend1, R.raw.trend2, R.raw.trend3, R.raw.trend4, R.raw.trend5, R.raw.trend6, R.raw.trend7, R.raw.trend8, R.raw.trend9, R.raw.trend10, R.raw.trend11, R.raw.trend12,
+//            R.raw.new1, R.raw.new2, R.raw.new3, R.raw.new4,
+//            R.raw.chill1, R.raw.chill2, R.raw.chill3, R.raw.chill4, R.raw.chill5, R.raw.chill6, R.raw.chill7, R.raw.chill8,
+//            R.raw.love1, R.raw.love2, R.raw.love3, R.raw.love4, R.raw.love5, R.raw.love6
     };
     private void getMusicData(int i) {
         String packageName = getPackageName();
