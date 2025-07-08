@@ -184,54 +184,54 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
         dataSet1.add(new AnimationTemplate(
                 1,
                 getString(R.string.template_daily_neon),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.dl1,
+                "http://159.223.66.60:2025/public-pvm/image/dl1.gif",
                 "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill1,
                 R.drawable.dl1ex));
 
         dataSet1.add(new AnimationTemplate(
                 2,
                 getString(R.string.template_daily_party_lights),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.dl2,
+                "http://159.223.66.60:2025/public-pvm/image/dl2.gif",
                 "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill2,
                 R.drawable.dl2ex));
 
         dataSet1.add(new AnimationTemplate(
                 3,
                 getString(R.string.template_daily_vibes),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.dl3,
+                "http://159.223.66.60:2025/public-pvm/image/dl3.gif",
                 "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill3,
                 R.drawable.dl3ex));
 
         dataSet1.add(new AnimationTemplate(
                 4,
                 getString(R.string.template_chill_mode),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.dl4,
+                "http://159.223.66.60:2025/public-pvm/image/dl4.gif",
                 "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill4,
                 R.drawable.dl4ex));
 
         dataSet1.add(new AnimationTemplate(
                 5,
                 getString(R.string.template_urban_glow),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.dl5,
+                "http://159.223.66.60:2025/public-pvm/image/dl5.gif",
                 "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill5,
                 R.drawable.dl5ex));
 
         dataSet1.add(new AnimationTemplate(
                 6,
                 getString(R.string.template_everyday_motion),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.dl6,
+                "http://159.223.66.60:2025/public-pvm/image/dl6.gif",
                 "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill6,
                 R.drawable.dl6ex));
         dataSet1.add(new AnimationTemplate(
                 7,
                 getString(R.string.template_daily_calm),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.dai8,
+                "http://159.223.66.60:2025/public-pvm/image/dai8.gif",
                 "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill6,
                 R.drawable.dai8ex));
         dataSet1.add(new AnimationTemplate(
                 9,
                 getString(R.string.template_gentle_breeze),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.dai9,
+                "http://159.223.66.60:2025/public-pvm/image/dai9.gif",
                 "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill6,
                 R.drawable.dai9ex));
         dataSet1.add(new AnimationTemplate(
@@ -243,13 +243,13 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
         dataSet1.add(new AnimationTemplate(
                 11,
                 getString(R.string.template_peaceful_reflections),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.dai11,
+                "http://159.223.66.60:2025/public-pvm/image/dai11.gif",
                 "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill6,
                 R.drawable.dai11ex));
         dataSet1.add(new AnimationTemplate(
                 12,
                 getString(R.string.template_soothing_lights),
-                "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.dai12,
+                "http://159.223.66.60:2025/public-pvm/image/dai12.gif",
                 "android.resource://" + requireContext().getPackageName() + "/" + R.raw.chill6,
                 R.drawable.dai12ex));
         dataSet1.add(new AnimationTemplate(

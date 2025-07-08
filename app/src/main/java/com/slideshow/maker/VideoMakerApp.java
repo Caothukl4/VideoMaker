@@ -19,12 +19,16 @@ import androidx.lifecycle.ProcessLifecycleOwner;
 import androidx.multidex.MultiDex;
 import androidx.multidex.MultiDexApplication;
 
+import com.bytedance.sdk.openadsdk.api.PAGConstant;
 import com.facebook.FacebookSdk;
 import com.facebook.appevents.AppEventsLogger;
 import com.facebook.LoggingBehavior;
+import com.google.ads.mediation.pangle.PangleMediationAdapter;
 import com.google.android.gms.ads.AdActivity;
 import com.google.android.gms.ads.AdValue;
 import com.google.android.gms.ads.LoadAdError;
+import com.google.android.gms.ads.MobileAds;
+import com.google.android.gms.ads.RequestConfiguration;
 import com.google.android.gms.ads.appopen.AppOpenAd;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.firebase.crashlytics.FirebaseCrashlytics;
@@ -77,8 +81,10 @@ public class VideoMakerApp extends MultiDexApplication {
         super.onCreate();
         instance = this;
 
+        // Init storage
         StorageLocal.init(this).build();
 
+        // Save country code
         if (StorageLocal.get("countryLocate") == null) {
             Configuration config = getResources().getConfiguration();
             Locale locale = config.getLocales().get(0);
@@ -86,14 +92,25 @@ public class VideoMakerApp extends MultiDexApplication {
             StorageLocal.put("countryLocate", country);
         }
 
-        // Delay heavy SDKs initialization to improve startup speed
+        // Delay heavy init
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
-            initializeFirebaseAndFacebook();
-            AudienceNetworkInitializeHelper.initialize(this, BuildConfig.DEBUG);
-            fixWebViewIssueForAndroidP();
-            ProcessLifecycleOwner.get().getLifecycle().addObserver(lifecycleEventObserver);
-        },0);
+            // Ads config
 
+            // Firebase + Facebook init
+            initializeFirebaseAndFacebook();
+
+            // Facebook Ads (Audience Network)
+            AudienceNetworkInitializeHelper.initialize(this, BuildConfig.DEBUG);
+
+            // Fix WebView crash on Android P+
+            fixWebViewIssueForAndroidP();
+
+            // Observe app foreground/background
+            ProcessLifecycleOwner.get().getLifecycle().addObserver(lifecycleEventObserver);
+
+        }, 0);
+
+        // Track current activity
         registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {
             @Override public void onActivityCreated(Activity activity, Bundle savedInstanceState) {}
 
