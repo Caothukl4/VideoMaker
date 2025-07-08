@@ -544,5 +544,8 @@
     <string name="image_save">Image saved</string>
     <string name="magic">Time to make more magic!</string>
     <string name="collage">Create Collage</string>
+    <string name="export">Export</string>
+    <string name="capture">Frame Capture</string>
+
 
 </resources>

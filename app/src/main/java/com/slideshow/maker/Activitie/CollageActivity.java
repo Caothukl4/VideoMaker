@@ -47,8 +47,11 @@ public class CollageActivity extends AppCompatActivity {
 
     private RecyclerView layoutSelector;
     private FrameLayout collageContainer;
-    private ImageButton btnSave;
-    private ImageButton btnBack;
+
+    TextView btnFinish;
+    ImageView btnBack;
+
+    TextView tittletxt;
     private List<Bitmap> selectedBitmaps = new ArrayList<>();
 
     @Override
@@ -65,11 +68,16 @@ public class CollageActivity extends AppCompatActivity {
         if (collageContainer == null) {
             return;
         }
+        ImageView imageView = (ImageView) findViewById(R.id.btnBack);
+        this.btnBack = imageView;
+        TextView imageView2 = (TextView) findViewById(R.id.btnFinish);
+        this.btnFinish = imageView2;
+        imageView2.setText(R.string.export);
+        TextView textView = (TextView) findViewById(R.id.selected_album);
+        this.tittletxt = textView;
+        textView.setText(getString(R.string.collage));
 
-        btnSave = findViewById(R.id.btnSaveCollage);
-        btnSave.setOnClickListener(v -> saveCollageImage());
-
-        btnBack = findViewById(R.id.btnBack);
+        btnFinish.setOnClickListener(v -> saveCollageImage());
         btnBack.setOnClickListener(v -> goBack());
 
 

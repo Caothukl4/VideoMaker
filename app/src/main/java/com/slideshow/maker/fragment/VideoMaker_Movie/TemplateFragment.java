@@ -526,8 +526,6 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
                 "android.resource://" + requireContext().getPackageName() + "/" + R.drawable.ney10,
                 "android.resource://" + requireContext().getPackageName() + "/" + R.raw.new4,
                 R.drawable.ney10ex));
-
-
     }
     private void show_popUp_before_OnScreen(AnimationTemplate template) {
         LoadingDialogAppV2 loadingDialogAppV2 = new LoadingDialogAppV2(getActivity(), () -> {

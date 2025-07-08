@@ -26,6 +26,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.AppCompatButton;
@@ -49,7 +50,15 @@ import com.google.android.exoplayer2.SimpleExoPlayer;
 import com.google.android.exoplayer2.source.ProgressiveMediaSource;
 import com.google.android.exoplayer2.upstream.DefaultDataSourceFactory;
 import com.google.android.exoplayer2.util.Util;
+import com.google.android.gms.ads.AdError;
+import com.google.android.gms.ads.rewarded.RewardItem;
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
+import com.library.ads.code.admanager.AdData;
+import com.library.ads.code.admanager.AdShow_InterstitialCallback;
+import com.library.ads.code.admanager.AdShow_RewardCallback;
+import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData;
+import com.library.ads.code.admanager_v1_9.RewardNormalAdManager_preloadLiveData;
 import com.slideshow.maker.dialog.LoadingDialogAppV2;
 import com.slideshow.maker.dialog.PhotoDiscardDialog;
 import com.slideshow.maker.dialog.PhotoDiscardDialogV2;
@@ -116,6 +125,10 @@ public class CaptureActivity extends AppCompatActivity {
     private int twidth = 1080;
     private double outRatio;
 
+    TextView btnFinish;
+    ImageView btnBack;
+
+    TextView tittletxt;
 
 
     private int heightSrc;
@@ -167,7 +180,14 @@ public class CaptureActivity extends AppCompatActivity {
         captureImageAdapter = new CaptureImageAdapter(this, capturedImages);
         textViewImageCount = findViewById(R.id.number);
         updateImageCountText();
-
+        ImageView imageView = (ImageView) findViewById(R.id.btnBack);
+        this.btnBack = imageView;
+        TextView imageView2 = (TextView) findViewById(R.id.btnFinish);
+        this.btnFinish = imageView2;
+        imageView2.setText(R.string.export);
+        TextView textView = (TextView) findViewById(R.id.selected_album);
+        this.tittletxt = textView;
+        textView.setText(getString(R.string.capture));
         collageFragment = (CollageFragment) getSupportFragmentManager()
                 .findFragmentById(R.id.collageFragment);
 
@@ -183,7 +203,7 @@ public class CaptureActivity extends AppCompatActivity {
             captureImageAdapter.setOnItemClickListener(new CaptureImageAdapter.OnItemClickListener() {
                 @Override
                 public void onItemClick(int position, Bitmap bitmap) {
-                    gotoPhotoEditor(position, bitmap);
+                    showEditInter(position, bitmap);
                 }
 
                 @Override
@@ -213,7 +233,7 @@ public class CaptureActivity extends AppCompatActivity {
             setupUIListeners();
             _updateDuration();
             _captureImage();
-
+            preloadAds();
 
             _loadVideoFromPath(string);
             Log.d("VideoEdit", "Setting up delayed handler for layout measurements");
@@ -275,6 +295,45 @@ public class CaptureActivity extends AppCompatActivity {
         intent.putExtra("POSITION", 0);
         intent.putExtra("ORIGINAL_POSITION", position);
         startActivityForResult(intent, 113);
+    }
+
+
+    void showEditInter(int position,Bitmap bitmap ){
+        if(FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.FRAME_CAPTURE_IMAGE_EDIT_INTER).isOn()){
+            InterAdManager_preloadLiveData.INSTANCE.loadAndShow(
+                    this,
+                    getString(R.string.AM_frame_capture_edit_inter),
+                    new AdShow_InterstitialCallback() {
+                        @Override
+                        public void onAdShowed(@NonNull String s) {
+
+                        }
+
+                        @Override
+                        public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
+
+                        }
+
+                        @Override
+                        public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
+                            gotoPhotoEditor(position, bitmap);
+                        }
+
+                        @Override
+                        public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
+                            gotoPhotoEditor(position, bitmap);
+                        }
+
+                        @Override
+                        public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+
+                        }
+
+                    }
+            );
+        }else{
+            gotoPhotoEditor(position, bitmap);
+        }
     }
 
 
@@ -391,9 +450,49 @@ public class CaptureActivity extends AppCompatActivity {
 
             binding.recyclerCapture.scrollToPosition(capturedImages.size() - 1);
 
+            if (capturedImages.size() == 6) {
+                loadInter();
+            }
+
         } catch (Exception e) {
             Log.d("CaptureFrame", "Exception khi capture: " + e.getMessage());
             e.printStackTrace();
+        }
+    }
+
+    void loadInter(){
+        if(FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.FRAME_CAPTURE_IMAGE_4_INTER).isOn()){
+            InterAdManager_preloadLiveData.INSTANCE.loadAndShow(
+                    this,
+                    getString(R.string.AM_frame_capture_image4_inter),
+                    new AdShow_InterstitialCallback() {
+                        @Override
+                        public void onAdShowed(@NonNull String s) {
+
+                        }
+
+                        @Override
+                        public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
+
+                        }
+
+                        @Override
+                        public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
+
+                        }
+
+                        @Override
+                        public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
+
+                        }
+
+                        @Override
+                        public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+
+                        }
+
+                    }
+            );
         }
     }
 
@@ -549,8 +648,8 @@ public class CaptureActivity extends AppCompatActivity {
         }
 
         Log.d("CaptureActivity", "Setting up back button");
-        if (binding.backMain != null) {
-            binding.backMain.setOnClickListener(new View.OnClickListener() {
+        if (btnBack != null) {
+            btnBack.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
                     Log.d("CaptureActivity", "Back main button clicked");
@@ -560,12 +659,12 @@ public class CaptureActivity extends AppCompatActivity {
         }
 
         Log.d("CaptureActivity", "Setting up done button");
-        binding.doneMain.setOnClickListener(new View.OnClickListener() {
+        btnFinish.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 pauseAll();
                 if (_checkimage()) {
-                    _showFragment();
+                    showReward();
                 }
                 Log.d("CaptureActivity", "Done main button clicked");
 
@@ -581,6 +680,89 @@ public class CaptureActivity extends AppCompatActivity {
             return false;
         }
         return true;
+    }
+
+    void preloadAds(){
+        if(FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.FRAME_CAPTURE_SAVE_REWARD).isOn()){
+            RewardNormalAdManager_preloadLiveData.INSTANCE.showPreloadedAd(
+                    this,
+                    getString(R.string.AM_frame_capture_save_reward),
+                    true,
+                    new AdShow_RewardCallback() {
+                        @Override
+                        public void onUserEarnedReward(@NonNull RewardItem rewardItem, @NonNull AdData.LogRewardEarned logRewardEarned) {
+
+                        }
+
+                        @Override
+                        public void onAdShowed(@NonNull String s) {
+
+                        }
+
+                        @Override
+                        public void onAdImpression(@NonNull String s, @NonNull AdData.LogBidderPerformance logBidderPerformance, @NonNull AdData.LogAdImpression logAdImpression) {
+
+                        }
+
+                        @Override
+                        public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
+
+                        }
+
+                        @Override
+                        public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
+
+                        }
+
+                        @Override
+                        public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+
+                        }
+                    }
+            );
+        }
+    }
+
+    void showReward() {
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.FRAME_CAPTURE_SAVE_REWARD).isOn()) {
+            RewardNormalAdManager_preloadLiveData.INSTANCE.showAd(
+                    this,
+                    getString(R.string.AM_frame_capture_save_reward),
+                    new AdShow_RewardCallback() {
+                        @Override
+                        public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+
+                        }
+
+                        @Override
+                        public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
+                            _showFragment();
+                        }
+
+                        @Override
+                        public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
+                            _showFragment();
+                        }
+
+                        @Override
+                        public void onAdImpression(@NonNull String s, @NonNull AdData.LogBidderPerformance logBidderPerformance, @NonNull AdData.LogAdImpression logAdImpression) {
+
+                        }
+
+                        @Override
+                        public void onAdShowed(@NonNull String s) {
+
+                        }
+
+                        @Override
+                        public void onUserEarnedReward(@NonNull RewardItem rewardItem, @NonNull AdData.LogRewardEarned logRewardEarned) {
+
+                        }
+                    }
+            );
+        } else{
+            _showFragment();
+        }
     }
 
     void _showFragment() {

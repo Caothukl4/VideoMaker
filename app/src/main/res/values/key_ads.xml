@@ -111,6 +111,14 @@
     <string name="am_detail_template_banner" translatable="false">ca-app-pub-9407055650066012/9537398455</string>
     <string name="am_detail_template_inter" translatable="false">ca-app-pub-9407055650066012/5328650587</string>
     <string name="am_template_view_banner" translatable="false">ca-app-pub-9407055650066012/3957768713</string>
+
+    <string name="AM_edit_video_inter" translatable="false">ca-app-pub-9407055650066012/3862467159</string>
+    <string name="AM_edit_video_resolution_inter" translatable="false">ca-app-pub-9407055650066012/9534462205</string>
+    <string name="AM_edit_video_save_reward" translatable="false">ca-app-pub-9407055650066012/5502883708</string>
+    <string name="AM_frame_capture_edit_inter" translatable="false">ca-app-pub-9407055650066012/8708465696</string>
+    <string name="AM_frame_capture_image4_inter" translatable="false">ca-app-pub-9407055650066012/3456139016</string>
+    <string name="AM_frame_capture_save_reward" translatable="false">ca-app-pub-9407055650066012/5183319501</string>
+    <string name="AM_frame_capture_edit_done_inter" translatable="false">ca-app-pub-9407055650066012/5954309841</string>
 </resources>
 
 

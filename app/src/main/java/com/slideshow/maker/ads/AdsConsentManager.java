@@ -52,6 +52,7 @@ public class AdsConsentManager {
                         .build();
                 MobileAds.setRequestConfiguration(configuration);
                 PangleMediationAdapter.setGDPRConsent(PAGConstant.PAGGDPRConsentType.PAG_GDPR_CONSENT_TYPE_CONSENT);
+//                PangleMediationAdapter.setPAConsent(PAGConstant.PAGPAConsentType.PAG_PA_CONSENT_TYPE_CONSENT);
                 intMediation(true);
                 initializeMobileAdsSdk();
                 if (onReloadAds != null) onReloadAds.reloadAds(true);

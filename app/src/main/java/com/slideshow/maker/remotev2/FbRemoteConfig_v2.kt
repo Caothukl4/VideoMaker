@@ -62,7 +62,14 @@ enum class AdConfig(val configName: String) {
     BANNER_DETAIL("detail_template_banner"),
     INTER_DETAIL("detail_template_inter"),
     TEMPLATE_VIEW("template_view_banner"),
-    BANNER_TEMPLATE("template_banner");
+    BANNER_TEMPLATE("template_banner"),
+    EDIT_VIDEO_INTER("edit_video_inter"),
+    RESOLUTION_INTER("resolution_inter"),
+    EDIT_VIDEO_SAVE_REWARD("edit_video_save_reward"),
+    FRAME_CAPTURE_IMAGE_EDIT_INTER("frame_capture_image_edit_inter"),
+    FRAME_CAPTURE_IMAGE_4_INTER("frame_capture_image_4_inter"),
+    FRAME_CAPTURE_SAVE_REWARD("frame_capture_save_reward"),
+    DONE_EDIT_IMAGE_INTER("done_edit_image_inter");
 
 
     // Constructor to get the configName

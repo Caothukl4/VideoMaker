@@ -74,6 +74,15 @@ import com.daasuu.mp4compose.filter.GlSharpenFilter;
 import com.daasuu.mp4compose.filter.GlVibranceFilter;
 import com.daasuu.mp4compose.filter.GlVignetteFilter;
 import com.daasuu.mp4compose.logger.Logger;
+import com.google.android.gms.ads.AdError;
+import com.google.android.gms.ads.rewarded.RewardItem;
+import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
+import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
+import com.library.ads.code.admanager.AdData;
+import com.library.ads.code.admanager.AdShow_InterstitialCallback;
+import com.library.ads.code.admanager.AdShow_RewardCallback;
+import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData;
+import com.library.ads.code.admanager_v1_9.RewardNormalAdManager_preloadLiveData;
 import com.slideshow.maker.Activitie.AddMusicActivity;
 import com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.StickerView.view.BubbleInputDialog;
 import com.slideshow.maker.effecteditor.example.marketinvideomakerfresh.StickerView.view.BubbleTextView;
@@ -275,6 +284,11 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
     private boolean isEffectPressedWhenPaused = false;
     private int progressSave = 0;
     private int processCount = 1;
+
+    TextView btnFinish;
+    ImageView btnBack;
+
+    TextView tittletxt;
 
     private VECAdjustmentAdapter vecAdjustmentAdapter;
     private VECGlFilterItem vecAdjustmentGlFilterItemFocused;
@@ -807,8 +821,17 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
                 finish(); // tránh lỗi crash
                 return;
             }
-
+            preloadAds();
             _loadVideoFromPath(string);
+            showAdInter();
+            ImageView imageView = (ImageView) findViewById(R.id.btnBack);
+            this.btnBack = imageView;
+            TextView imageView2 = (TextView) findViewById(R.id.btnFinish);
+            this.btnFinish = imageView2;
+
+            TextView textView = (TextView) findViewById(R.id.selected_album);
+            this.tittletxt = textView;
+            textView.setText(getString(R.string.editvideo));
             fragmentSuccess =
                     (VideoSuccessFragment) getSupportFragmentManager()
                             .findFragmentById(R.id.frVideoSuccess);
@@ -1039,7 +1062,7 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
 
 
             Log.d("VideoEdit", "Setting up back button");
-            this.binding.backMain.setOnClickListener(new View.OnClickListener() {
+            btnBack.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
                     Log.d("VideoEdit", "Back main button clicked");
@@ -1057,7 +1080,7 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
             });
 
             Log.d("VideoEdit", "Setting up done button");
-            this.binding.doneMain.setOnClickListener(new View.OnClickListener() {
+            btnFinish.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
                     Log.d("VideoEdit", "Done main button clicked");
@@ -2717,7 +2740,7 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
 
                 if (EmptyUtils.isNotEmpty(nameVideoCon)) {
                     createdNameVideoLayoutpa.setVisibility(View.GONE);
-                    _handleClickExportVideo();
+                    showReward();
                     Log.d("SaveName", "Tên video đã gán vào format: " + format);
                 } else {
                     edName.requestFocus();
@@ -2729,6 +2752,89 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
                 createdNameVideoLayoutpa.setVisibility(View.GONE);
                 binding.createNameVideo.edName.setText("");
             });
+        }
+    }
+    void preloadAds() {
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.EDIT_VIDEO_SAVE_REWARD).isOn()) {
+            RewardNormalAdManager_preloadLiveData.INSTANCE.showPreloadedAd(
+                    this,
+                    getString(R.string.AM_edit_video_save_reward),
+                    true,
+                    new AdShow_RewardCallback() {
+                        @Override
+                        public void onUserEarnedReward(@NonNull RewardItem rewardItem, @NonNull AdData.LogRewardEarned logRewardEarned) {
+
+                        }
+
+                        @Override
+                        public void onAdShowed(@NonNull String s) {
+
+                        }
+
+                        @Override
+                        public void onAdImpression(@NonNull String s, @NonNull AdData.LogBidderPerformance logBidderPerformance, @NonNull AdData.LogAdImpression logAdImpression) {
+
+                        }
+
+                        @Override
+                        public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
+
+                        }
+
+                        @Override
+                        public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
+
+                        }
+
+                        @Override
+                        public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+
+                        }
+                    }
+            );
+        }
+    }
+
+
+    void showReward() {
+        if (FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.EDIT_VIDEO_SAVE_REWARD).isOn()) {
+            RewardNormalAdManager_preloadLiveData.INSTANCE.showAd(
+                    this,
+                    getString(R.string.AM_edit_video_save_reward),
+                    new AdShow_RewardCallback() {
+                        @Override
+                        public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+
+                        }
+
+                        @Override
+                        public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
+                            _handleClickExportVideo();
+                        }
+
+                        @Override
+                        public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
+                            _handleClickExportVideo();
+                        }
+
+                        @Override
+                        public void onAdImpression(@NonNull String s, @NonNull AdData.LogBidderPerformance logBidderPerformance, @NonNull AdData.LogAdImpression logAdImpression) {
+
+                        }
+
+                        @Override
+                        public void onAdShowed(@NonNull String s) {
+
+                        }
+
+                        @Override
+                        public void onUserEarnedReward(@NonNull RewardItem rewardItem, @NonNull AdData.LogRewardEarned logRewardEarned) {
+
+                        }
+                    }
+            );
+        } else{
+            _handleClickExportVideo();
         }
     }
     void ExecuteFFmpeg(String[] strArr) {
@@ -2825,6 +2931,41 @@ public class VideoEditActivity extends AppCompatActivity implements VfxButtonCal
             return 100;
         }
         return duration;
+    }
+
+    public void showAdInter(){
+        if(FbRemoteConfig_v2.find_remoteConfig_ad(AdConfig.EDIT_VIDEO_INTER).isOn()){
+            InterAdManager_preloadLiveData.INSTANCE.loadAndShow(
+                    this,
+                    getString(R.string.AM_edit_video_inter),
+                    new AdShow_InterstitialCallback() {
+                        @Override
+                        public void onAdShowed(@NonNull String s) {
+
+                        }
+
+                        @Override
+                        public void onAdImpression(@NonNull String s, @NonNull AdData.LogAdImpression logAdImpression, @NonNull AdData.LogBidderPerformance logBidderPerformance) {
+
+                        }
+
+                        @Override
+                        public void onAdFailedToShow(@NonNull String s, @NonNull AdError adError, @NonNull AdData.LogAdShowFailure logAdShowFailure) {
+
+                        }
+
+                        @Override
+                        public void onAdDismissed(@NonNull String s, @NonNull AdData.LogAdClosed logAdClosed) {
+
+                        }
+
+                        @Override
+                        public void onAdClicked(@NonNull String s, @NonNull AdData.LogAdClick logAdClick) {
+
+                        }
+                    }
+            );
+        }
     }
 
 

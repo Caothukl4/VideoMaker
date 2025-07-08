@@ -62,9 +62,9 @@ public class FilterAdapter extends RecyclerView.Adapter<FilterAdapter.MyViewHold
         myViewHolder.binding.toolcont1.setOnClickListener(view -> {
             if (VideoEditActivity.filterType != adapterPosition) {
                 VideoEditActivity.filterType = adapterPosition;
-                notifyItemChanged(VideoEditActivity.previousFilterType); // Cập nhật filter cũ
-                notifyItemChanged(adapterPosition); // Cập nhật filter mới
-                VideoEditActivity.previousFilterType = adapterPosition; // Lưu vị trí filter trước đó
+                notifyItemChanged(VideoEditActivity.previousFilterType);
+                notifyItemChanged(adapterPosition);
+                VideoEditActivity.previousFilterType = adapterPosition;
                 new ChangeFilterOnClick(FilterAdapter.this.filterButtonCallback, adapterPosition).onClick(view);
             }
         });
