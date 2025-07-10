@@ -5,6 +5,7 @@ import android.animation.Animator;
 
 import com.facebook.appevents.AppEventsLogger;
 import com.slideshow.maker.features.reminder.ReminderWorker;
+import android.media.MediaScannerConnection;
 import com.slideshow.maker.utils.NetworkUtils;
 import android.annotation.SuppressLint;
 import android.app.ActivityManager;
@@ -150,6 +151,8 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -180,6 +183,8 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
     private String framePath;
     private String musicPath;
+
+    private List<String> musicUrls;
     List<String> adUnitIdsPre = new ArrayList<>();
     public ProgressDialog prewedding_progressDialog;
     public PhotoMoviePlayer prewedding_mPhotoMoviePlayer;
@@ -298,40 +303,94 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 //                R.raw.us_trending_dj_viral, R.raw.us_trending_happy, R.raw.us_trending_united_states_nation, R.raw.us_trending_vibes,
 //                R.raw.us_trending_vuk_vuk_trending, R.raw.us_trending_your_new_favorite_song
         };
+
+        int i = 0;
+
+        List<String> musicUrls = Arrays.asList(
+                //INDIA
+                "http://159.223.66.60:2025/public-pvm/music/india_birthday_birthday_india.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/india_birthday_happy_birthday.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/india_birthday_happy_birthday1my_dear.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/india_birthday_party.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/india_ceremony_bangla.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/india_ceremony_bollywood_dream.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/india_ceremony_night.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/india_chills_de_usa_da_alefria.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/india_chills_deusa_da_prosperidade.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/india_chills_piano.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/india_chills_summer_a_calm_and_relaxing.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/india_chills_tropa_da_india.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/india_love_funk_na_india.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/india_love_lotus_blossoms.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/india_love_love.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/india_love_remember_us_this_way.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/india_love_sad.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/india_love_sharasvati.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/india_love_spirit.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/india_love_sunlight_over_varanasi.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/india_newyear_beat_boy.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/india_newyear_prom.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/india_trending_abencoada.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/india_trending_city_vibes.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/india_trending_dance.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/india_trending_india.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/india_trending_journey.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/india_trending_kley_kley.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/india_trending_sound.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/india_trending_street_in_india.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/india_trending_the_indian.MP3",
+
+                //PAKISTAN
+                "http://159.223.66.60:2025/public-pvm/music/pakistan_birthday_happy_birthday.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/pakistan_ceremony_asa_da_dil_asa_di_jaan.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/pakistan_ceremony_bright_and_pop.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/pakistan_ceremony_celebrate.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/pakistan_ceremony_shohnran.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/pakistan_chills_ka_matlab_kya.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/pakistan_love_i_love_you.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/pakistan_love_you_are.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/pakistan_treding_mera_eman.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/pakistan_trending_kashmir_banay_ga_pakistan.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/pakistan_trending_pyara_pakistan_zindabad.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/pakistan_trending_sound.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/pakistan_trending_we_love.MP3",
+
+                //US
+                "http://159.223.66.60:2025/public-pvm/music/us_birthday_and_we_say.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/us_birthday_birthday.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/us_birthday_happy_birthday_to_you.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/us_ceremony_army.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/us_ceremony_bright_and_pop.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/us_chills_chilllllllllllllll.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/us_chills_every_you_and_me.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/us_chills_go_slow.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/us_chills_lazy_holiday.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/us_love_love.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/us_love_love_story.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/us_love_love_under_frost.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/us_love_remember_us_this_way.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/us_love_the_sound_of_us.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/us_love_us.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/us_love_you_are.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/us_newyear_happy_new_year_2025.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/us_trending_all_you_need_is.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/us_trending_cute_song.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/us_trending_dj_viral.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/us_trending_happy.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/us_trending_united_states_nation.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/us_trending_vibes.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/us_trending_vuk_vuk_trending.MP3",
+                "http://159.223.66.60:2025/public-pvm/music/us_trending_your_new_favorite_song.MP3"
+                );
         fragmentSuccess =
                 (VideoSuccessFragment) getSupportFragmentManager()
                         .findFragmentById(R.id.frVideoSuccess);
         fragmentProcessing=(VideoProcessingFragment)getSupportFragmentManager()
                 .findFragmentById(R.id.frVideoProcessing);
-        this.prewedding_path = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS).getAbsolutePath() + "/StoryMaker";
-        File folder = new File(prewedding_path);
-        if (!folder.exists()) {
-            folder.mkdirs();
-        }
+        File downloadDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
+        String outputFolder = new File(downloadDir, "VideoMaker").getAbsolutePath();
 
-        int i = 0;
-        for (int resId : iArr) {
-            String name = "unknown";
-            try {
-                name = getResources().getResourceEntryName(resId);
-            } catch (Exception e) {
-                Log.e("TAG", "Invalid resId: " + resId);
-                continue; // skip if invalid
-            }
-
-            String filePath = prewedding_path + File.separator + name + ".mp3"; // hoặc .m4r nếu đúng
-            File outputFile = new File(filePath);
-            if (outputFile.exists()) {
-                Log.d("TAG", "File already exists: " + filePath);
-                continue;
-            }
-
-            try {
-                CopyRAWtoSDCard(resId, filePath);
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-        }
+        downloadMusicListToStorage(musicUrls, outputFolder);
         getMusicData(i);
         initMoviePlayer();
         onPhotoPick(stringArrayList);
@@ -339,6 +398,57 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
         run_Banner(frameLayout);
         ReminderWorker.setVideoEnteredActivity(this);
         scheduleReminderWorker(this);
+    }
+
+    private void downloadMusicListToStorage(List<String> musicUrls, String outputFolderPath) {
+        new Thread(() -> {
+            for (String urlStr : musicUrls) {
+                try {
+                    String fileName = Uri.parse(urlStr).getLastPathSegment();
+                    if (fileName == null || !fileName.endsWith(".MP3")) {
+                        Log.e("MusicDownload", "Bỏ qua URL không hợp lệ: " + urlStr);
+                        continue;
+                    }
+
+                    // Tạo đường dẫn output
+                    File outputFile = new File(outputFolderPath, fileName);
+                    if (outputFile.exists()) {
+                        Log.d("MusicDownload", "Đã tồn tại: " + outputFile.getAbsolutePath());
+                        continue;
+                    }
+
+                    // Tải file
+                    URL url = new URL(urlStr);
+                    HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+                    connection.connect();
+
+                    InputStream input = connection.getInputStream();
+                    FileOutputStream output = new FileOutputStream(outputFile);
+
+                    byte[] buffer = new byte[4096];
+                    int bytesRead;
+                    while ((bytesRead = input.read(buffer)) != -1) {
+                        output.write(buffer, 0, bytesRead);
+                    }
+
+                    input.close();
+                    output.close();
+
+                    Log.d("MusicDownload", "Tải thành công: " + outputFile.getAbsolutePath());
+
+                    // Quét Media để hiện trong thư viện (nếu cần)
+                    MediaScannerConnection.scanFile(
+                            this,
+                            new String[]{outputFile.getAbsolutePath()},
+                            new String[]{"audio/mp3"},
+                            null
+                    );
+
+                } catch (Exception e) {
+                    Log.e("MusicDownload", "Lỗi khi tải từ URL: " + urlStr, e);
+                }
+            }
+        }).start();
     }
 
 
@@ -478,8 +588,9 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
         DisCardVideoLayoutpa = findViewById(R.id.discard_video_parent);
 
         this.prewedding_tvSaving = (TextView) findViewById(R.id.tv_saving);
-        String framePath = getIntent().getStringExtra("FRAME_PATH");
+//        String framePath = getIntent().getStringExtra("FRAME_PATH");
         Uri uri = Uri.parse(framePath);
+        Log.d("GIF", "Received framePath: " + framePath);
         binding.gifOverlay.setScaleType(ImageView.ScaleType.FIT_XY);
         Glide.with(this).load(uri).into(binding.gifOverlay);
         ViewPager viewPager = (ViewPager) findViewById(R.id.viewpagerMovie);
@@ -1389,7 +1500,8 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
     @Override
     public void onMusicSelected(String name, String path) {
         prewedding_musicPath = path;
-        setMusicFromAssets(prewedding_musicPath);
+//        setMusicFromAssets(prewedding_musicPath);
+        setMusic(Uri.parse(path)); // play bằng URL
     }
 
     @Override
@@ -1475,22 +1587,28 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 //            R.raw.love1, R.raw.love2, R.raw.love3, R.raw.love4, R.raw.love5, R.raw.love6
     };
     private void getMusicData(int i) {
-        String packageName = getPackageName();
-        if (i == 0) {
-            this.prewedding_mMusicUri = Uri.parse(musicPath);
-            this.prewedding_musicPath = musicPath;
-        } else if (i > 0 && i < musicResIds.length) {
-            int resId = musicResIds[i];
-            this.prewedding_mMusicUri = Uri.parse("android.resource://" + packageName + "/" + resId);
-            this.prewedding_musicPath = this.prewedding_path + File.separator + i + ".mp3";
+        if (musicUrls == null || i < 0 || i >= musicUrls.size()) {
+            Log.e("getMusicData", "Invalid index or musicUrls not initialized");
+            return;
+        }
+
+        String musicUrl = musicUrls.get(i);
+
+        String fileName = musicUrl.substring(musicUrl.lastIndexOf('/') + 1);
+
+        File downloadDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
+        File musicFile = new File(downloadDir, "VideoMaker/" + fileName);
+
+        if (musicFile.exists()) {
+            this.prewedding_mMusicUri = Uri.fromFile(musicFile);
+            this.prewedding_musicPath = musicFile.getAbsolutePath();
+            Log.d("getMusicData", "Dùng file local: " + prewedding_musicPath);
         } else {
-            Log.e("getMusicData", "Invalid index: " + i);
+            this.prewedding_mMusicUri = Uri.parse(musicUrl);
+            this.prewedding_musicPath = musicUrl;
+            Log.w("getMusicData", "Chưa tải xong, dùng URL trực tiếp: " + musicUrl);
         }
     }
-
-
-
-
 
     private File initVideoCacheFile(String nameVideo) {
         return new File(getCacheDir(this), nameVideo + ".mp4");
@@ -1653,13 +1771,17 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
         }
     }
 
-    private String saveGifToTempFile(String uriString, String fileName) throws IOException {
-        Uri uri = Uri.parse(uriString);
+    private String saveGifToTempFile(String urlString, String fileName) throws IOException {
+        URL url = new URL(urlString);
+        HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+        connection.connect();
 
-        int resId = Integer.parseInt(uri.getLastPathSegment());
-
+        if (connection.getResponseCode() != HttpURLConnection.HTTP_OK) {
+            throw new IOException("Server returned HTTP " + connection.getResponseCode()
+                    + " " + connection.getResponseMessage());
+        }
+        InputStream inputStream = connection.getInputStream();
         File outFile = new File(getCacheDir(), fileName);
-        InputStream inputStream = getResources().openRawResource(resId);
         FileOutputStream outputStream = new FileOutputStream(outFile);
 
         byte[] buffer = new byte[1024];
@@ -1670,7 +1792,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
 
         inputStream.close();
         outputStream.close();
-
+        connection.disconnect();
         return outFile.getAbsolutePath();
     }
     public void onActivityResult(int i, int i2, Intent intent) {

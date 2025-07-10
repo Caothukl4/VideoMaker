@@ -77,6 +77,8 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -162,6 +164,7 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
         templateId = getIntent().getIntExtra("TEMPLATE_ID", 0);
         framePath = getIntent().getStringExtra("FRAME_PATH");
         musicPath = getIntent().getStringExtra("MUSIC_PATH");
+        Log.d("MUSIC PATH", "Received musicPath: " + musicPath);
         previewImageRes = getIntent().getIntExtra("PREVIEW_IMAGE", 0);
         templateName = getIntent().getStringExtra("TEMPLATE_NAME");
         Log.d("GIF", "Received framePath: " + framePath);
@@ -187,11 +190,7 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
 
     private void setupSynchronizedMusic() {
         if (this.musicPath != null) {
-            // Show progress dialog while setting up music
-
-            // Update music URI from the intent
             String prewedding_mMusicUri = musicPath;
-            // Set the music to the photo movie player
             this.prewedding_mPhotoMoviePlayer.prewedding_setMusic(this, Uri.parse(prewedding_mMusicUri),
                     new MusicPlayer.OnMusicOKListener() {
                         public void onMusicOK() {
@@ -209,7 +208,6 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
                         }
                     });
         } else {
-            // If no music is provided, pause the music player
             this.prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer.pause();
         }
     }
@@ -499,59 +497,52 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
 
 
     private void handleOnActivityResult(ArrayList<Image> imageList) {
-        musicPathFinal = saveMusicToLocalStorage(Uri.parse(musicPath));
-        // Kiểm tra imagePickerConfig có null hay không trước khi sử dụng
-        if (imagePickerConfig == null) {
-            Log.e("TemplatePreview", "imagePickerConfig is null");
-            Toast.makeText(this, "Vui lòng thử lại.", Toast.LENGTH_SHORT).show();
+        if (musicPath == null) {
             return;
         }
 
-        // Dừng nhạc trước khi chuyển tiếp
-        if (prewedding_mPhotoMoviePlayer != null && prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer != null) {
-            prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer.pause();
-        }
+        new Thread(() -> {
+            musicPathFinal = saveMusicToLocalStorage(Uri.parse(musicPath));
 
-        // Dừng photo movie player nếu đang chạy
-        if (prewedding_mPhotoMoviePlayer != null) {
-            prewedding_mPhotoMoviePlayer.prewedding_stop();
-        }
+            runOnUiThread(() -> {
+                if (imagePickerConfig == null) {
+                    Log.e("TemplatePreview", "imagePickerConfig is null");
+                    return;
+                }
 
-        // Lấy số lượng ảnh tối đa từ imagePickerConfig
-        int maxImages = imagePickerConfig.getRequiredImageCount();
+                if (prewedding_mPhotoMoviePlayer != null && prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer != null) {
+                    prewedding_mPhotoMoviePlayer.prewedding_mMusicPlayer.pause();
+                }
 
-        // Kiểm tra nếu người dùng chọn quá nhiều ảnh
-        if (imageList != null && imageList.size() > maxImages) {
-            Toast.makeText(this, "Bạn chỉ có thể chọn tối đa " + maxImages + " ảnh", Toast.LENGTH_SHORT).show();
-            return;
-        }
+                if (prewedding_mPhotoMoviePlayer != null) {
+                    prewedding_mPhotoMoviePlayer.prewedding_stop();
+                }
 
-        // Kiểm tra nếu người dùng không chọn ảnh nào
-//        if (imageList == null || imageList.isEmpty()) {
-//            Toast.makeText(this, "Vui lòng chọn ít nhất một ảnh", Toast.LENGTH_SHORT).show();
-//            return;
-//        }
+                int maxImages = imagePickerConfig.getRequiredImageCount();
 
+                if (imageList != null && imageList.size() > maxImages) {
+                    Toast.makeText(this, "Bạn chỉ có thể chọn tối đa " + maxImages + " ảnh", Toast.LENGTH_SHORT).show();
+                    return;
+                }
 
+                ArrayList<String> selectedPaths = new ArrayList<>();
+                for (Image img : imageList) {
+                    if (img != null && img.getUri() != null) {
+                        selectedPaths.add(String.valueOf(img.getUri()));
+                    }
+                }
 
-        // Lấy đường dẫn của các ảnh đã chọn
-        ArrayList<String> selectedPaths = new ArrayList<>();
-        for (Image img : imageList) {
-            if (img != null && img.getUri() != null) {
-                selectedPaths.add(String.valueOf(img.getUri()));
-            }
-        }
-
-        // Chuyển sang TemplateActivity để tạo video
-        Intent intent = new Intent(TemplatePreviewActivity.this, TemplateActivity.class);
-        intent.putExtra("TEMPLATE_ID", templateId);
-        intent.putExtra("FRAME_PATH", framePath);
-        Log.d("GIF", "Received framePath: " + framePath);
-        intent.putExtra("MUSIC_PATH", musicPathFinal);
-        intent.putStringArrayListExtra("SELECTED_PHOTOS", selectedPaths);
-        intent.putExtra("MUSIC_DURATION", duration);
-        startActivity(intent);
+                Intent intent = new Intent(TemplatePreviewActivity.this, TemplateActivity.class);
+                intent.putExtra("TEMPLATE_ID", templateId);
+                intent.putExtra("FRAME_PATH", framePath);
+                intent.putExtra("MUSIC_PATH", musicPathFinal);
+                intent.putExtra("MUSIC_DURATION", duration);
+                intent.putStringArrayListExtra("SELECTED_PHOTOS", selectedPaths);
+                startActivity(intent);
+            });
+        }).start();
     }
+
 
 
     private int getMusicDurationInSeconds(String musicPath) {
@@ -578,41 +569,41 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
     }
     private String saveMusicToLocalStorage(Uri musicUri) {
         try {
-            // Sử dụng thư mục Download công cộng
             File downloadDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
             File musicDir = new File(downloadDir, "VideoMaker");
             if (!musicDir.exists()) {
                 musicDir.mkdirs();
             }
 
-            // Tạo file đích
             String fileName = "template_music_" + System.currentTimeMillis() + ".mp3";
             File destFile = new File(musicDir, fileName);
 
-            // Mở InputStream từ URI và OutputStream đến file đích
-            InputStream inputStream = getContentResolver().openInputStream(musicUri);
+            InputStream inputStream;
+            if ("http".equals(musicUri.getScheme()) || "https".equals(musicUri.getScheme())) {
+                URL url = new URL(musicUri.toString());
+                HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+                connection.connect();
+                inputStream = connection.getInputStream();
+            } else {
+                inputStream = getContentResolver().openInputStream(musicUri);
+            }
+
             FileOutputStream outputStream = new FileOutputStream(destFile);
 
-            // Sao chép dữ liệu
             byte[] buffer = new byte[4096];
             int bytesRead;
             while ((bytesRead = inputStream.read(buffer)) != -1) {
                 outputStream.write(buffer, 0, bytesRead);
             }
 
-            // Đóng streams
             inputStream.close();
             outputStream.close();
 
-            // Thêm file vào Media Scanner để hiển thị trong ứng dụng Gallery
             MediaScannerConnection.scanFile(this,
                     new String[]{destFile.getAbsolutePath()},
-                    new String[]{"audio/mp3"},
-                    null);
+                    new String[]{"audio/mp3"}, null);
 
-            // Trả về đường dẫn đầy đủ đến file nhạc đã lưu
             return destFile.getAbsolutePath();
-
         } catch (IOException e) {
             Log.e("TemplateActivity", "Failed to save music file", e);
             return null;
@@ -622,7 +613,6 @@ public class TemplatePreviewActivity extends BaseSplitActivity implements IMovie
     @Override
     protected void onPause() {
         super.onPause();
-        // Không làm gì ở đây để tránh tắt khi chuyển Activity
     }
 
     @Override

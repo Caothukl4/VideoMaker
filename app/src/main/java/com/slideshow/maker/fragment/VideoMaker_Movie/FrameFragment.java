@@ -2,6 +2,7 @@ package com.slideshow.maker.fragment.VideoMaker_Movie;
 
 import android.os.Bundle;
 import android.os.SystemClock;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -105,6 +106,7 @@ public class FrameFragment extends Fragment {
                     showInterstitialAd(position,() -> apply(frameItem, position));
                 } else {
                     apply(frameItem,position);
+                    Log.d("FrameFragment", "Không hiển thị quảng cáo");
                 }
             }
         });
@@ -113,7 +115,6 @@ public class FrameFragment extends Fragment {
     }
 
     private void handleButtonClick(int buttonIndex) {
-        // Đặt lại màu sắc mặc định cho tất cả các nút
         resetButtonColors();
 
         switch (buttonIndex) {
@@ -514,11 +515,17 @@ public class FrameFragment extends Fragment {
     }
 
     private void apply(FrameItem frameItem, int position) {
+        Log.d("FrameApply", "Applying frame at position: " + position +
+                (frameItem.isFromUrl() ? ", URL: " + frameItem.getImgUrl() : ", ResId: " + frameItem.getImgRes()));
+
         if (this.prewedding_mframeFragmentListener != null) {
-            this.prewedding_mframeFragmentListener.onFrame(frameItem,position);
+            this.prewedding_mframeFragmentListener.onFrame(frameItem, position);
+            Log.d("FrameApply", "onFrame callback invoked");
         } else {
+            Log.w("FrameApply", "prewedding_mframeFragmentListener is null");
             Toast.makeText(getActivity(), getString(R.string.try_again), Toast.LENGTH_SHORT).show();
         }
     }
+
 }
 

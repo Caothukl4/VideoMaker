@@ -197,18 +197,17 @@ public class MusicFragment extends Fragment {
 
 
         MusicAdapter musicAdapter = new MusicAdapter(prewedding_arrayList, getActivity(), new MusicAdapter.MusicAdapterListener() {
-            public void onMusicSelected(int i) {
+            @Override
+            public void onMusicSelected(String name, String url) {
                 if (MusicFragment.this.prewedding_listener != null) {
                     MusicFragment.this.prewedding_btnMyMusicCheck.setImageResource(0);
-                    var selectedMusic = (MusicType) prewedding_arrayList.get(i);
-                    MusicFragment.this.prewedding_listener.onTypeMusic(selectedMusic.getPos());
-                    MusicFragment.this.prewedding_currentMusicName.setText(selectedMusic.getNameMusic());
-                    MusicFragment.this.prewedding_select_music_dialog.dismiss();
-                    return;
+                    prewedding_listener.onMusicSelected(name, url);
+                    prewedding_currentMusicName.setText(name);
+                    prewedding_select_music_dialog.dismiss();
                 }
-                Toast.makeText(MusicFragment.this.getActivity(), MusicFragment.this.getString(R.string.try_again), 0).show();
             }
         });
+
 
         this.prewedding_adapter = musicAdapter;
         this.prewedding_recyclerMusic.setAdapter(musicAdapter);

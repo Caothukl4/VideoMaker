@@ -169,7 +169,7 @@ public class DefaultMusicActivity extends AppCompatActivity {
         Intent resultIntent = new Intent();
         resultIntent.putExtra("SELECTED_MUSIC_NAME", selectedMusicName);
         resultIntent.putExtra("SELECTED_MUSIC_PATH", selectedMusicPath);
-        resultIntent.setData(Uri.fromFile(new File(selectedMusicPath))); // optional nhưng nên có
+        resultIntent.setData(Uri.fromFile(new File(selectedMusicPath)));
         setResult(Activity.RESULT_OK, resultIntent);
         finish();
     }
@@ -186,13 +186,9 @@ public class DefaultMusicActivity extends AppCompatActivity {
         for (Field field : fields) {
             try {
                 String fileName = field.getName();
-
-                // Kiểm tra nếu file không theo định dạng `country_category_` thì bỏ qua
                 if (!fileName.matches("^[a-zA-Z]+_[a-zA-Z]+_.*$")) {
                     continue;
                 }
-
-                // Nếu category = "all", hiển thị tất cả nhạc có format `country_category_`
                 if (category.equals("all")) {
                     musicList.add(createMusicFile(fileName));
                     continue;

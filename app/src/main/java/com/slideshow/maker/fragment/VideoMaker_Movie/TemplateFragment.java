@@ -40,7 +40,6 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
     private ArrayList<AnimationTemplate> dataSet5 = new ArrayList<>();
 
     public TemplateFragment() {
-        // Required empty public constructor
     }
 
     @Override
@@ -71,10 +70,7 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
         // Set layout manager
         StaggeredGridLayoutManager layoutManager = new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL);
         recyclerView.setLayoutManager(layoutManager);
-
-        // Load datasets
-        loadAllDataSets();
-
+        loadDataSet2();
         List<AnimationTemplate> initialList = getLimitedList(dataSet2);
         adapter = new TemplateAdapter(requireContext(), initialList, this);
         recyclerView.setAdapter(adapter);
@@ -85,6 +81,7 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
 
     private void setupButtonListeners() {
         btn1.setOnClickListener(v -> {
+            loadDataSet2();
             updateTemplateList(dataSet2);
             resetButtonBackgrounds();
             btn1.setTextColor(getResources().getColor(R.color.white));
@@ -92,6 +89,7 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
         });
 
         btn2.setOnClickListener(v -> {
+            loadDataSet1();
             updateTemplateList(dataSet1);
             resetButtonBackgrounds();
             btn2.setTextColor(getResources().getColor(R.color.white));
@@ -99,6 +97,7 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
         });
 
         btn3.setOnClickListener(v -> {
+            loadDataSet3();
             updateTemplateList(dataSet3);
             resetButtonBackgrounds();
             btn3.setTextColor(getResources().getColor(R.color.white));
@@ -106,6 +105,7 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
         });
 
         btn4.setOnClickListener(v -> {
+            loadDataSet4();
             updateTemplateList(dataSet4);
             resetButtonBackgrounds();
             btn4.setTextColor(getResources().getColor(R.color.white));
@@ -113,6 +113,7 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
         });
 
         btn5.setOnClickListener(v -> {
+            loadDataSet5();
             updateTemplateList(dataSet5);
             resetButtonBackgrounds();
             btn5.setTextColor(getResources().getColor(R.color.white));
@@ -138,7 +139,8 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
         adapter.updateData(getLimitedList(newData));
     }
 
-    private void loadAllDataSets() {
+    private void loadDataSet1() {
+        if (!dataSet1.isEmpty()) return;
         dataSet1.add(new AnimationTemplate(
                 1,
                 getString(R.string.template_daily_neon),
@@ -216,9 +218,9 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
                 "http://159.223.66.60:2025/public-pvm/image/dai13.png",
                 "http://159.223.66.60:2025/public-pvm/music/chill6.mp3",
                 R.drawable.dai13ex));
-
-
-// dataSet2 - Birthday
+    }
+    private void loadDataSet2() {
+        if (!dataSet2.isEmpty()) return;
         dataSet2.add(new AnimationTemplate(
                 1,
                 getString(R.string.template_birthday_rainbow),
@@ -284,8 +286,10 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
                 "http://159.223.66.60:2025/public-pvm/image/bd12.png",
                 "http://159.223.66.60:2025/public-pvm/music/birth6.mp3",
                 R.drawable.bd12ex));
+    }
 
-//// dataSet3 - Love
+    private void loadDataSet3(){
+        if (!dataSet3.isEmpty()) return;
         dataSet3.add(new AnimationTemplate(
                 1,
                 getString(R.string.animation_love_1),
@@ -363,9 +367,10 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
                 "http://159.223.66.60:2025/public-pvm/image/lo13.png",
                 "http://159.223.66.60:2025/public-pvm/music/love5.mp3",
                 R.drawable.lo13ex));
+    }
 
-
-// dataSet4 - Christmas
+    private void loadDataSet4(){
+        if (!dataSet4.isEmpty()) return;
         dataSet4.add(new AnimationTemplate(
                 1,
                 getString(R.string.animation_christmas_1),
@@ -430,9 +435,10 @@ public class TemplateFragment extends Fragment implements TemplateAdapter.OnTemp
                 "http://159.223.66.60:2025/public-pvm/image/ch12.png",
                 "http://159.223.66.60:2025/public-pvm/music/cere6.mp3",
                 R.drawable.ch12ex));
+    }
 
-
-// dataSet5 - New Year
+    private void loadDataSet5(){
+        if (!dataSet5.isEmpty()) return;
         dataSet5.add(new AnimationTemplate(
                 1,
                 getString(R.string.animation_newyear_1),

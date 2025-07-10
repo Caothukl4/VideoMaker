@@ -1563,12 +1563,17 @@ public class MovieActivity extends BaseSplitActivity implements View.OnClickList
             return;
         }
         if (frameItem != null) {
-            currentFrameId = frameItem.getImgRes();//get curentFramID cho Frame
-
-
-            Glide.with(this)
-                    .load(frameItem.getImgRes())
-                    .into(overlayFrame);
+            if (frameItem.isFromUrl()) {
+                currentFrameId = -2;
+                Glide.with(this)
+                        .load(frameItem.getImgUrl())
+                        .into(overlayFrame);
+            } else {
+                currentFrameId = frameItem.getImgRes();
+                Glide.with(this)
+                        .load(frameItem.getImgRes())
+                        .into(overlayFrame);
+            }
             overlayFrame.setVisibility(View.VISIBLE);
         } else {
             currentFrameId = -1;

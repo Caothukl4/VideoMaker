@@ -28,8 +28,9 @@ public class MusicAdapter extends RecyclerView.Adapter<MusicAdapter.ViewholderMu
     int prewedding_row_selected = -1;
 
     public interface MusicAdapterListener {
-        void onMusicSelected(int i);
+        void onMusicSelected(String name, String url);
     }
+
     public void updateData(int pos) {
         ArrayList<MusicType> newMusicList = new ArrayList<MusicType>();
 // Lọc các phần tử có type là "TRENDING"
@@ -131,11 +132,19 @@ public class MusicAdapter extends RecyclerView.Adapter<MusicAdapter.ViewholderMu
             this.prewedding_ic_playbtn = (ImageView) view.findViewById(R.id.music_playbtn);
             view.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View view) {
-                    MusicAdapter.this.prewedding_listener.onMusicSelected(ViewholderMusic.this.getAdapterPosition());
-                    MusicAdapter.this.prewedding_row_selected = ViewholderMusic.this.getAdapterPosition();
+                    int position = ViewholderMusic.this.getAdapterPosition();
+                    MusicType selected = prewedding_musicTypeArrayList.get(position);
+                    if (MusicAdapter.this.prewedding_listener != null) {
+                        MusicAdapter.this.prewedding_listener.onMusicSelected(
+                                selected.getNameMusic(),
+                                selected.getUrl()
+                        );
+                    }
+                    MusicAdapter.this.prewedding_row_selected = position;
                     MusicAdapter.this.notifyDataSetChanged();
                 }
             });
+
         }
     }
 

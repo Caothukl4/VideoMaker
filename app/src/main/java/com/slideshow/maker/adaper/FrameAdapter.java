@@ -45,29 +45,55 @@ public class FrameAdapter extends RecyclerView.Adapter<FrameAdapter.ViewHolderFr
 
 
     @SuppressLint("ResourceType")
+    @Override
     public void onBindViewHolder(FrameAdapter.ViewHolderFrame viewHolderFilter, int i) {
+        FrameItem item = prewedding_frameArrayList.get(i);
+
         viewHolderFilter.ic_ads.setVisibility(View.GONE);
-        if(this.prewedding_frameArrayList.get(i).getImgRes() == R.drawable.ic_clear_24){
+
+        // Scale nhỏ cho nút clear
+        if (item.getImgRes() == R.drawable.ic_clear_24) {
             viewHolderFilter.frame_section.setScaleX(0.6f);
             viewHolderFilter.frame_section.setScaleY(0.6f);
             viewHolderFilter.frame_section.setScaleType(ImageView.ScaleType.FIT_XY);
             viewHolderFilter.frame_section.setAdjustViewBounds(true);
-        }
-        if (this.prewedding_row_selected == i) {
-            Glide.with(this.prewedding_mContext).load(Integer.valueOf(this.prewedding_frameArrayList.get(i).getImgRes())).thumbnail(0.1f).into(viewHolderFilter.frame_section);
-            viewHolderFilter.frameContainer.setBorderWidth(this.prewedding_mContext.getResources().getDimension(R.dimen.border_width));
-            viewHolderFilter.frameContainer.setprewedding_borderColor(this.prewedding_mContext.getResources().getColor(R.color.colorPrimary));
-            return;
-        }
-        Glide.with(this.prewedding_mContext).load(Integer.valueOf(this.prewedding_frameArrayList.get(i).getImgRes())).thumbnail(0.1f).into(viewHolderFilter.frame_section);
-        viewHolderFilter.frameContainer.setBorderWidth(0.0f);
-        viewHolderFilter.frameContainer.setprewedding_borderColor(this.prewedding_mContext.getResources().getColor(17170445));
-        if (shouldShowAd(i) && !viewedAdPositions.contains(i)&& FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.FRAME_SELECTED_INTER).isOn()) {
-            viewHolderFilter.ic_ads.setVisibility(View.VISIBLE);
         } else {
-            viewHolderFilter.ic_ads.setVisibility(View.GONE);
+            viewHolderFilter.frame_section.setScaleX(1f);
+            viewHolderFilter.frame_section.setScaleY(1f);
+        }
+
+        // Load ảnh
+        if (item.isFromUrl()) {
+            Glide.with(prewedding_mContext)
+                    .load(item.getImgUrl())
+                    .thumbnail(0.1f)
+                    .into(viewHolderFilter.frame_section);
+        } else {
+            Glide.with(prewedding_mContext)
+                    .load(item.getImgRes())
+                    .thumbnail(0.1f)
+                    .into(viewHolderFilter.frame_section);
+        }
+
+        // Border khi được chọn
+        if (prewedding_row_selected == i) {
+            viewHolderFilter.frameContainer.setBorderWidth(
+                    prewedding_mContext.getResources().getDimension(R.dimen.border_width));
+            viewHolderFilter.frameContainer.setprewedding_borderColor(
+                    prewedding_mContext.getResources().getColor(R.color.colorPrimary));
+        } else {
+            viewHolderFilter.frameContainer.setBorderWidth(0f);
+            viewHolderFilter.frameContainer.setprewedding_borderColor(
+                    prewedding_mContext.getResources().getColor(android.R.color.transparent));
+        }
+
+        // Hiển thị icon quảng cáo nếu cần
+        if (shouldShowAd(i) && !viewedAdPositions.contains(i)
+                && FbRemoteConfig_v2.INSTANCE.find_remoteConfig_ad(AdConfig.FRAME_SELECTED_INTER).isOn()) {
+            viewHolderFilter.ic_ads.setVisibility(View.VISIBLE);
         }
     }
+
     private boolean shouldShowAd(int position) {
         return position == 3 || position == 6 || position == 8 || position == 10 || position >= 12;
     }
