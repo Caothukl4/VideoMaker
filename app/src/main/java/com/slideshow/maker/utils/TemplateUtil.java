@@ -11,6 +11,9 @@ import android.util.Log;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 
 public class TemplateUtil {
     private static final String TAG = "TemplateUtil";
@@ -18,18 +21,31 @@ public class TemplateUtil {
     /**
      * Load a resource from the provided android.resource URI
      */
-    private static Bitmap loadGifFromResourceUri(Context context, String framePath) {
+    private static Bitmap loadGifBitmap(Context context, String framePath) {
         try {
-            Uri uri = Uri.parse(framePath); // Chuyển đổi String thành URI
-            int resourceId = Integer.parseInt(uri.getLastPathSegment()); // Lấy resource ID từ URI
-
-            // Load resource như một Bitmap từ drawable
-            return BitmapFactory.decodeResource(context.getResources(), resourceId);
+            if (framePath.startsWith("http://") || framePath.startsWith("https://")) {
+                URL url = new URL(framePath);
+                HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+                connection.connect();
+                InputStream inputStream = connection.getInputStream();
+                Bitmap bitmap = BitmapFactory.decodeStream(inputStream);
+                inputStream.close();
+                connection.disconnect();
+                return bitmap;
+            } else if (framePath.startsWith("android.resource://")) {
+                Uri uri = Uri.parse(framePath);
+                int resourceId = Integer.parseInt(uri.getLastPathSegment());
+                return BitmapFactory.decodeResource(context.getResources(), resourceId);
+            } else {
+                Log.e(TAG, "Unsupported framePath format: " + framePath);
+                return null;
+            }
         } catch (Exception e) {
-            Log.e(TAG, "Failed to load resource from URI: " + framePath, e);
+            Log.e(TAG, "Failed to load GIF/overlay bitmap from path: " + framePath, e);
             return null;
         }
     }
+
 
     /**
      * Tạo thumbnail từ video và thêm overlay GIF từ resource URI.
@@ -43,8 +59,7 @@ public class TemplateUtil {
                 return null;
             }
 
-            // Load overlay GIF from resource URI
-            Bitmap overlayImage = loadGifFromResourceUri(context, framePath);
+            Bitmap overlayImage = loadGifBitmap(context, framePath);
             if (overlayImage == null) {
                 Log.e(TAG, "Failed to load overlay GIF from URI: " + framePath);
                 return null;

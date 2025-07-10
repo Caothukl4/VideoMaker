@@ -6,16 +6,12 @@ import android.animation.Animator;
 import com.facebook.appevents.AppEventsLogger;
 import com.slideshow.maker.features.reminder.ReminderWorker;
 import android.media.MediaScannerConnection;
-import com.slideshow.maker.utils.NetworkUtils;
 import android.annotation.SuppressLint;
-import android.app.ActivityManager;
 import android.app.ProgressDialog;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
-import android.content.res.AssetManager;
-import android.database.Cursor;
 import android.graphics.drawable.ColorDrawable;
 import android.media.MediaPlayer;
 import android.net.Uri;
@@ -26,17 +22,14 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
 import android.provider.MediaStore;
-import android.provider.OpenableColumns;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
-import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.FrameLayout;
-import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.RelativeLayout;
@@ -44,14 +37,9 @@ import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
-import androidx.annotation.RawRes;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.viewpager.widget.ViewPager;
 import androidx.work.ExistingPeriodicWorkPolicy;
 import androidx.work.PeriodicWorkRequest;
@@ -62,7 +50,6 @@ import com.arthenica.ffmpegkit.FFprobeKit;
 import com.arthenica.ffmpegkit.MediaInformation;
 import com.arthenica.ffmpegkit.MediaInformationSession;
 import com.arthenica.ffmpegkit.ReturnCode;
-import com.arthenica.ffmpegkit.Level;
 import com.bumptech.glide.Glide;
 import com.google.android.gms.ads.AdError;
 import com.google.android.gms.ads.AdSize;
@@ -72,60 +59,39 @@ import com.google.android.gms.ads.LoadAdError;
 import com.google.android.gms.ads.ResponseInfo;
 import com.google.android.gms.ads.nativead.NativeAd;
 import com.google.android.gms.ads.rewarded.RewardItem;
-import com.google.android.gms.ads.rewarded.RewardedAd;
-import com.google.android.gms.common.util.GmsVersion;
-import com.google.android.material.tabs.TabLayout;
 import com.ichime.photo.editor.collage.maker.remote_v2.AdConfig;
 import com.ichime.photo.editor.collage.maker.remote_v2.FbRemoteConfig_v2;
 import com.library.ads.code.admanager.AdData;
 import com.library.ads.code.admanager.AdLoad_BannerCallback;
 import com.library.ads.code.admanager.AdLoad_NativeCallback;
-import com.library.ads.code.admanager.AdLoad_RewardCallback;
-import com.library.ads.code.admanager.AdShow_InterstitialCallback;
 import com.library.ads.code.admanager.AdShow_RewardCallback;
 import com.library.ads.code.admanager.NativeAdManager;
 import com.library.ads.code.admanager_v1_9.BannerAdManager_preloadLiveData;
-import com.library.ads.code.admanager_v1_9.InterAdManager_preloadLiveData;
 import com.library.ads.code.admanager_v1_9.NativeAdManager_preloadLiveData;
 import com.library.ads.code.admanager_v1_9.RewardNormalAdManager_preloadLiveData;
-import com.slideshow.maker.VideoMakerApp;
 import com.slideshow.maker.VideoMaker_UriUtil;
 import com.slideshow.maker.adaper.ViewPagerAdapter;
 import com.slideshow.maker.ads.natip.NativeVideoCreationView;
-import com.slideshow.maker.base.WorkingManager;
-import com.slideshow.maker.base.viewmodel.BaseViewModel;
 import com.slideshow.maker.dialog.LoadingDialogApp;
 import com.slideshow.maker.dialog.PhotoDiscardDialog;
 import com.slideshow.maker.features.home.HomeActivityV2;
 import com.slideshow.maker.features.widget.EditTextApp;
 import com.slideshow.maker.features.widget.TextViewApp;
 import com.slideshow.maker.fragment.VideoMaker_Movie.DurationFragment;
-import com.slideshow.maker.fragment.VideoMaker_Movie.FilterFragment;
-import com.slideshow.maker.fragment.VideoMaker_Movie.FrameFragment;
 import com.slideshow.maker.fragment.VideoMaker_Movie.MusicFragment;
-import com.slideshow.maker.fragment.VideoMaker_Movie.RatioFragment;
-import com.slideshow.maker.fragment.VideoMaker_Movie.TransferFragment;
 import com.slideshow.maker.fragment.VideoProcessingFragment;
 import com.slideshow.maker.fragment.VideoSuccessFragment;
 import com.slideshow.maker.helper.DeviceUtils;
-import com.slideshow.maker.helper.ImagePickerHelper;
-import com.slideshow.maker.model.AnimationTemplate;
 import com.slideshow.maker.model.TemplateModel;
-import com.slideshow.maker.model.VideoModel;
 import com.slideshow.maker.remotev2.Config_ad;
 import com.slideshow.maker.storage.TemplateManager;
-import com.slideshow.maker.storage.VideoStoreManager;
-import com.slideshow.maker.storage.data.StorageLocal;
 import com.slideshow.maker.utils.Contants;
 import com.slideshow.maker.utils.EmptyUtils;
 import com.slideshow.maker.utils.FileUtils;
 import com.slideshow.maker.utils.GlideUtil;
-import com.slideshow.maker.utils.ImageUtil;
 import com.slideshow.maker.utils.LanguageUtils;
 import com.slideshow.maker.utils.StringUtils;
 import com.slideshow.maker.utils.TemplateUtil;
-import com.slideshow.maker.utils.ThreadUtils;
-import com.slideshow.maker.utils.VideoUtil;
 import com.slideshow.maker.viewsvideo.PlayPauseView;
 import com.slideshow.maker.viewsvideo.VideoMaker_radioview.VideoMaker_RatioFrameLayout;
 import com.slideshow.video.PhotoMovie;
@@ -133,7 +99,6 @@ import com.slideshow.video.PhotoMovieFactory;
 import com.slideshow.video.PhotoMoviePlayer;
 import com.slideshow.video.model.PhotoSource;
 import com.slideshow.video.model.SimplePhotoData;
-import com.slideshow.video.music.MusicPlayer;
 import com.slideshow.video.record.GLMovieRecorder;
 import com.slideshow.video.render.GLSurfaceMovieRenderer;
 import com.slideshow.video.render.GLTextureMovieRender;
@@ -142,12 +107,9 @@ import com.slideshow.video.timer.IMovieTimer;
 import com.slideshow.video.util._MLog;
 import com.triple.photo.video.maker.R;
 import com.triple.photo.video.maker.databinding.ActivityTemplateBinding;
-import com.triple.photo.video.maker.databinding.ActivityTemplatePreviewBinding;
 
-import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileOutputStream;
-import java.io.FileReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -159,11 +121,12 @@ import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Objects;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicReference;
 
 import io.reactivex.Observable;
-import io.reactivex.ObservableEmitter;
-import io.reactivex.ObservableOnSubscribe;
 import io.reactivex.disposables.CompositeDisposable;
 import io.reactivex.disposables.Disposable;
 
@@ -942,6 +905,7 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                 facebookLogger.logEvent(Contants.KEY_NAME_CLICK_SAVE_VIDEO);
                 Bundle saveName = new Bundle();
                 String idSave = getResources().getResourceEntryName(v.getId());
+                createdNameVideoLayoutpa.setVisibility(View.GONE);
                 saveName.putString("button_id", idSave);
                 saveName.putString("screen_name", Contants.SAVE_TEMPLATE);
                 textViewApp.setVisibility(View.GONE);
@@ -952,12 +916,10 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                     TemplateActivity.this.onPauseVideo();
                     showRewaAds(nameVideoCon);
                     findViewById(R.id.btnBack).setEnabled(true);
-//
                     binding.bannerAds.setVisibility(View.VISIBLE);
                 } else {
                     edName.requestFocus();
                     textViewApp.setVisibility(View.VISIBLE);
-//
                 }
             });
 
@@ -1215,16 +1177,22 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
             @Override
             public void onRecordFinish(boolean success) {
                 if (success) {
-                    String overlayGifPath = null;
-                    try {
-                        overlayGifPath = saveGifToTempFile(framePath, "frame_overlay.gif");
-                    } catch (IOException e) {
-                        e.printStackTrace();
-                    }
-                    processVideoWithFFmpeg(cachedVideoFile, finalOutputFile, overlayGifPath, () -> {
-                        finishRecordVideo(gLMovieRecorder, finalOutputFile, nameVideo, true);
-                        ReminderWorker.setVideoSaved(TemplateActivity.this);
-                        cleanupTempFiles(prewedding_audioPath);
+                    AtomicReference<String> overlayGifPath = new AtomicReference<>();
+                    ExecutorService executor = Executors.newSingleThreadExecutor();
+                    executor.execute(() -> {
+                        try {
+                            overlayGifPath.set(saveGifToTempFile(framePath, "frame_overlay.gif"));
+
+                            processVideoWithFFmpeg(cachedVideoFile, finalOutputFile, overlayGifPath.get(), () -> {
+                                runOnUiThread(() -> {
+                                    finishRecordVideo(gLMovieRecorder, finalOutputFile, nameVideo, true);
+                                    ReminderWorker.setVideoSaved(TemplateActivity.this);
+                                    cleanupTempFiles(prewedding_audioPath);
+                                });
+                            });
+                        } catch (IOException e) {
+                            e.printStackTrace();
+                        }
                     });
                 } else {
                     updateProgress(100);
@@ -1316,7 +1284,6 @@ public class TemplateActivity extends AppCompatActivity implements IMovieTimer.M
                     thumbnail,
                     file.getPath()
             );
-//            initToLoad(templateModel);
 
             Log.d("TemplateModel", templateModel.toString());
             Log.d("TemplateModel", nameVideo);

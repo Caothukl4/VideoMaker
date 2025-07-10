@@ -273,9 +273,6 @@ public class CollageActivity extends AppCompatActivity {
 
                 if (collageView != null) {
 
-//                    collageView.setScaleX(0.9f);
-//                    collageView.setScaleY(0.9f);
-
                     FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
                             FrameLayout.LayoutParams.WRAP_CONTENT,
                             FrameLayout.LayoutParams.WRAP_CONTENT
